@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan B EV trips</title>
+<meta name="claude:search" content="An electric car trip planner for South India, Goa and Maharashtra, with 59 places to choose from. Pick from 20 electric cars sold in India, with version and age, then a battery level and load, and it plans charging stops with a trust score and a backup for each. Mark a charger as down and the trip reroutes. Yellow and black, with a car on a hill road beside an Indian highway milestone. Demo with sample charger data; also called an EV route planner.">
+<meta name="description" content="Plan charging stops, backups, time and cost for EV road trips across South India and Maharashtra. Demo with sample chargers.">
+<meta property="og:title" content="Plan B EV trips">
+<meta property="og:description" content="Plan charging stops, backups, time and cost for EV road trips across South India and Maharashtra. Demo with sample chargers.">
+<meta name="theme-color" content="#ffd021">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd021'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-8z' fill='%2317171a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#222226);--ink:light-dark(#17171a,#f6f4ec);--soft:light-dark(#5d5b52,#b9b6aa);--line:light-dark(#dedbd0,#45454c);--red:light-dark(#c4201d,#ff7d74);--y:#ffd021}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1000px;margin:auto;padding:0 16px}
+h1,h2,h3,p{margin:0}h1{font-size:36px;line-height:1.05;font-weight:800}h2{font-size:24px;line-height:1.15;font-weight:800}
+:focus-visible{outline:3px solid #2467d6;outline-offset:2px}
+button{font:600 16px Overpass,system-ui,sans-serif;min-height:44px;border-radius:8px;padding:6px 16px;cursor:pointer;border:2px solid var(--ink);background:transparent;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--y);color:#17171a;padding-top:28px;overflow:hidden}
+header h1{font-size:clamp(48px,9vw,76px);line-height:.95}
+header p{margin-top:8px;font-size:19px;line-height:1.35;max-width:34ch}
+.demo{display:inline-block;margin-top:12px;border:2px solid #17171a;border-radius:6px;padding:4px 10px 2px;font-weight:600;font-size:15px}
+#scene{display:block;width:100%;height:clamp(230px,30vw,330px)}
+#scene text{fill:#17171a}
+#trip{background:#17171a;color:#fff;padding:22px 0 30px}
+form{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px 16px}
+form>label{grid-column:span 4}form>.q{grid-column:span 3}form>.ppl{grid-column:span 4}form>.bag{grid-column:span 8}
+.car,#spec{grid-column:1/-1}.car{display:flex;flex-wrap:wrap;gap:14px 16px}.car label{flex:2 1 240px}#ageL{flex:1 1 170px}[hidden]{display:none!important}
+#spec{margin:-4px 0 6px;color:#d6d3c8;font-size:15px;max-width:80ch}#spec b{color:var(--y);font-size:17px}
+label{font-weight:600;font-size:15px;display:block}
+output{color:var(--y);font-weight:800;font-size:19px}
+select:disabled{background:#c9c6bb;opacity:1}
+select{display:block;width:100%;height:48px;margin-top:5px;border:0;border-radius:8px;background:#fff;color:#17171a;font:600 16px Overpass,system-ui,sans-serif;padding:0 12px;color-scheme:light}
+input[type=range]{display:block;width:100%;height:46px;margin:2px 0 0;accent-color:var(--y);color-scheme:dark}
+#trip :focus-visible{outline-color:var(--y)}
+@media(max-width:700px){form>label,form>.q{grid-column:span 6}form>.dep{grid-column:span 7}form>.ppl{grid-column:span 5}form>.bag{grid-column:1/-1}}
+</style>
+<header>
+<div class="w"><h1>Plan B</h1><p>Plan your EV trip across South India and Maharashtra. If a charger is down, we reroute you.</p><span class="demo">Demo with sample chargers</span></div>
+<svg id="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="An electric car on a hill road beside a milestone">
+<circle cx="610" cy="120" r="74" fill="#fff3b8"/>
+<path d="M0 190C120 110 210 150 320 120S520 60 640 130 860 90 960 110 1120 80 1200 130V300H0Z" fill="#f7b71d"/>
+<path d="M0 220C140 160 240 210 380 180S600 130 720 190 960 140 1200 200V300H0Z" fill="#e8931a"/>
+<path d="M0 240C200 205 330 240 520 222S900 205 1200 236V300H0Z" fill="#b9601a"/>
+<path d="M0 246H1200V300H0Z" fill="#17171a"/><path d="M0 246H1200V251H0Z" fill="#fff"/>
+<path d="M0 279H1200" stroke="#ffd021" stroke-width="5" stroke-dasharray="44 30"/>
+<g transform="translate(395 186)">
+<ellipse cx="98" cy="85" rx="104" ry="6" fill="#000" opacity=".45"/>
+<path d="M4 62C2 44 10 38 34 34 52 14 68 6 104 6 136 6 150 18 166 34 186 38 196 46 194 64 194 70 190 72 184 72H14C8 72 4 70 4 62Z" fill="#fff"/>
+<path d="M4 62C3 56 4 51 6 47H193C194 52 194 58 194 64 194 70 190 72 184 72H14C8 72 4 70 4 62Z" fill="#d9dde2"/>
+<path d="M48 34C62 19 74 14 96 14V34Z" fill="#26323d"/><path d="M103 14C128 14 139 22 150 34H103Z" fill="#26323d"/>
+<path d="M62 32 76 18H84L70 32Z" fill="#fff" opacity=".25"/>
+<path d="M184 44 194 50V56H184Z" fill="#ffd021"/><path d="M5 48H16V55H4Z" fill="#c4201d"/>
+<path d="M102 46 90 60H99L95 70 109 55H100Z" fill="#1c7a3e"/>
+<g fill="#17171a"><circle cx="46" cy="70" r="17"/><circle cx="154" cy="70" r="17"/></g><g fill="#b8bec5"><circle cx="46" cy="70" r="9"/><circle cx="154" cy="70" r="9"/></g><g fill="#17171a"><circle cx="46" cy="70" r="3"/><circle cx="154" cy="70" r="3"/></g>
+</g>
+<g transform="translate(690 92)">
+<path d="M0 158V60A56 56 0 0 1 112 60V158Z" fill="#fff"/><path d="M0 66V60A56 56 0 0 1 112 60V66Z" fill="#ffd021"/>
+<path d="M94 158V20A56 56 0 0 1 112 60V158Z" fill="#17171a" opacity=".13"/>
+<path d="M0 158V60A56 56 0 0 1 112 60V158Z" fill="none" stroke="#17171a" stroke-width="4"/><path d="M0 66H112" stroke="#17171a" stroke-width="4"/>
+<text x="55" y="50" text-anchor="middle" font-size="22" font-weight="800" id="msTo">Where to?</text>
+<text x="55" y="115" text-anchor="middle" font-size="42" font-weight="800" id="msKm">?</text><text x="55" y="140" text-anchor="middle" font-size="19" font-weight="600">km</text>
+</g>
+</svg>
+</header>
+<section id="trip"><div class="w">
+<form id="f">
+<div class="car">
+<label>Car<select id="car"></select></label>
+<label id="verL">Version<select id="ver"></select></label>
+<label id="ageL">Age of car<select id="age"></select></label>
+</div>
+<p id="spec" aria-live="polite"></p>
+<label>From<select id="from"></select></label>
+<label>To<select id="to"></select></label>
+<label class="dep">Leaving at<select id="dep"><option value="">Choose a time</option><option value="now">Now</option><optgroup label="Early morning"><option value="04:00">4:00 am</option><option value="04:30">4:30 am</option><option value="05:00">5:00 am</option><option value="05:30">5:30 am</option><option value="06:00">6:00 am</option><option value="06:30">6:30 am</option></optgroup><optgroup label="Morning"><option value="07:00">7:00 am</option><option value="07:30">7:30 am</option><option value="08:00">8:00 am</option><option value="08:30">8:30 am</option><option value="09:00">9:00 am</option><option value="09:30">9:30 am</option><option value="10:00">10:00 am</option><option value="10:30">10:30 am</option><option value="11:00">11:00 am</option><option value="11:30">11:30 am</option></optgroup><optgroup label="Afternoon"><option value="12:00">12:00 pm</option><option value="12:30">12:30 pm</option><option value="13:00">1:00 pm</option><option value="13:30">1:30 pm</option><option value="14:00">2:00 pm</option><option value="14:30">2:30 pm</option><option value="15:00">3:00 pm</option><option value="15:30">3:30 pm</option><option value="16:00">4:00 pm</option><option value="16:30">4:30 pm</option></optgroup><optgroup label="Evening"><option value="17:00">5:00 pm</option><option value="17:30">5:30 pm</option><option value="18:00">6:00 pm</option><option value="18:30">6:30 pm</option><option value="19:00">7:00 pm</option><option value="19:30">7:30 pm</option><option value="20:00">8:00 pm</option><option value="20:30">8:30 pm</option></optgroup><optgroup label="Night"><option value="21:00">9:00 pm</option><option value="21:30">9:30 pm</option><option value="22:00">10:00 pm</option><option value="22:30">10:30 pm</option><option value="23:00">11:00 pm</option><option value="23:30">11:30 pm</option><option value="00:00">12:00 am</option><option value="00:30">12:30 am</option><option value="01:00">1:00 am</option><option value="01:30">1:30 am</option><option value="02:00">2:00 am</option><option value="02:30">2:30 am</option><option value="03:00">3:00 am</option><option value="03:30">3:30 am</option></optgroup></select></label>
+<label class="ppl">People<select id="ppl"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label class="bag">Luggage<select id="bag"><option value="">Choose</option><option value="0">None</option><option value="15">Light, 15 kg (backpacks)</option><option value="30">Medium, 30 kg (3 cabin bags)</option><option value="50">Heavy, 50 kg (2 big suitcases)</option><option value="75">Very heavy, 75 kg (3 big suitcases)</option><option value="100">Full boot, 100 kg</option></select></label>
+<label class="q">Battery now<select id="soc"><option value="">Choose</option><option value="100">100%</option><option value="95">95%</option><option value="90">90%</option><option value="85">85%</option><option value="80">80%</option><option value="75">75%</option><option value="70">70%</option><option value="65">65%</option><option value="60">60%</option><option value="55">55%</option><option value="50">50%</option><option value="45">45%</option><option value="40">40%</option><option value="35">35%</option><option value="30">30%</option><option value="25">25%</option><option value="20">20%</option><option value="15">15%</option></select></label>
+<label class="q">Battery on arrival<select id="end"><option value="">Choose</option><option value="80">80%</option><option value="75">75%</option><option value="70">70%</option><option value="65">65%</option><option value="60">60%</option><option value="55">55%</option><option value="50">50%</option><option value="45">45%</option><option value="40">40%</option><option value="35">35%</option><option value="30">30%</option><option value="25">25%</option><option value="20">20%</option><option value="15">15%</option><option value="10">10%</option></select></label>
+<label class="q">Time limit (optional)<select id="lim"><option value="0">No limit</option></select></label>
+<label class="q">Budget (optional)<select id="bud"><option value="0">No limit</option></select></label>
+</form>
+</div></section>
+<style>
+main.w{padding-block:24px 40px}
+#msg:not(:empty){background:light-dark(#fde0de,#5a2320);border-radius:10px;padding:16px;margin-bottom:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#msg p{flex:1 1 260px}
+#chk{margin:-18px 0 36px;max-width:70ch}#chk a{color:inherit;font-weight:600}#need{padding:10px 0 30px}#need p{margin-top:6px;font-size:17px;max-width:60ch}
+#opts{margin-bottom:34px}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin-top:14px}
+#cards button{text-align:start;padding:14px 16px;border:2px solid var(--line);border-radius:10px;display:block;font-weight:400;line-height:1.4}
+#cards button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#17171a}
+#cards span{display:block;font-size:15px}#cards .tg{font-weight:600}#cards b{display:block;font-size:22px;font-weight:800;line-height:1.25;margin:2px 0}
+#cards .no{color:var(--red);font-weight:600}#cards [aria-pressed=true] .no{color:#8f1512}
+#sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 36px}
+#via .warn{display:block;color:var(--red);font-size:16px;font-weight:600;line-height:1.4;margin-top:8px}
+#sum b{display:block;font-size:clamp(26px,3.7vw,38px);line-height:1.1;white-space:nowrap;font-weight:800}#sum span{color:var(--soft);font-size:15px}
+@media(max-width:600px){#sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#ch{display:block;width:100%;height:250px;margin:12px 0 36px}#ch text{font:600 13px Overpass,system-ui,sans-serif;fill:var(--ink)}
+ol{list-style:none;margin:20px 0 0;padding:0}
+li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:6px 16px;padding:0 0 30px;align-items:start;position:relative}
+li:not(:last-child)::before{content:"";position:absolute;left:18px;top:0;bottom:0;border-left:4px dashed var(--line)}
+li>i{font-style:normal;font-weight:800;font-size:18px;width:40px;height:40px;border-radius:50%;background:var(--y);color:#17171a;display:grid;place-items:center;padding-top:3px;position:relative}
+li.end>i{background:var(--ink)}li.end>i::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--bg);margin-top:-3px}
+li.down>i{background:var(--red);color:var(--bg)}li.down h3{text-decoration:line-through}
+h3{font-size:22px;line-height:1.2;font-weight:800}li p{margin-top:3px}
+.s{color:var(--soft);font-size:15px}
+li a{color:inherit;display:inline-block;padding:8px 0;font-weight:600;text-underline-offset:3px}
+#go{background:var(--y);color:#17171a;border-radius:12px;padding:22px 20px;margin-top:6px}#go p{margin-top:6px;max-width:62ch}
+.map{display:inline-flex;align-items:center;min-height:48px;margin:14px 10px 0 0;padding:8px 20px 6px;border-radius:8px;background:#17171a;color:#fff;font-weight:600;font-size:17px;text-decoration:none}
+#legs{border-top:2px solid #17171a;margin-top:20px;padding-top:16px}#legs h3{font-size:22px}#here{color:inherit;font-weight:600}#legList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin:12px 0 4px}
+#legList a{border:2px solid #17171a;border-radius:8px;color:#17171a;font-weight:600;min-height:48px;display:flex;align-items:center;padding:6px 14px 4px;text-decoration:none}
+#go :focus-visible{outline-color:#17171a}#msg .map{margin:0}.low{color:var(--red);font-weight:600}
+.bar{height:26px;border-radius:6px;background:var(--line);margin:10px 0 6px;overflow:hidden;display:flex;max-width:520px}
+.bar b{background:var(--ink)}.bar u{background:var(--y)}
+.tag{display:inline-block;border-radius:6px;padding:3px 9px 1px;font-weight:600;margin-right:6px;background:light-dark(#dff2e4,#1d4a2c);color:light-dark(#125c2c,#b9efca)}
+.tag.mid{background:light-dark(#fff0b8,#54470f);color:light-dark(#5f4a00,#ffe78a)}.tag.bad{background:light-dark(#fde0de,#5a2320);color:light-dark(#9d1714,#ffc5c0)}
+li button:hover,#undo:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){li button{grid-column:2;justify-self:start}li{grid-template-columns:40px minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:18px 0 32px;color:var(--soft);font-size:15px}footer p{max-width:75ch}
+</style>
+<main class="w">
+<div id="msg" role="status"></div>
+<div id="need"><h2>Tell us about your trip</h2><p id="needs"></p></div>
+<div id="out" hidden>
+<section id="opts">
+<h2>Choose your plan</h2>
+<p class="s" id="fit"></p>
+<div id="cards"></div>
+</section>
+<h2 id="via"></h2>
+<div id="sum"></div>
+<p id="chk"></p>
+<h2>Battery along the way</h2>
+<svg id="ch" role="img" aria-label="Expected battery percentage along the route"></svg>
+<h2>Your stops</h2>
+<p class="s">Sample charger data. Tap "It's down" to see what happens if a charger fails when you get there.</p>
+<ol id="list"></ol>
+<section id="go">
+<h2>Ready to go?</h2>
+<p>Check the route in Google Maps, with every stop on it.</p>
+<div id="maps"></div>
+<div id="legs">
+<h3>Drive it</h3>
+<p>Each button starts from where you are now. Tap the next one after you charge.</p>
+<div id="legList"></div>
+<p>Rather load every stop at once? <a id="here" href="#" target="_blank" rel="noopener">Open all stops from where I am</a>. If Maps asks for a starting point, choose "Your location".</p>
+</div>
+<p>Stops are set to the town, not to a charger. Before you leave, use "Find real chargers" on each stop to pick one that's open.</p>
+</section>
+</div>
+</main>
+<footer><div class="w"><p>This is a demo, so don't plan a real drive with it. Charger names, scores and speeds are samples, and distances are approximate. Range comes from Autocar India road tests where we found one, and is estimated from the maker's claim for other versions, then cut by 10% for highway driving. Battery wear assumes a 2.3% loss each year, the average in Geotab's 2026 study, so your car may differ. Extra load adds about 2% more battery use per 100 kg, counting 70 kg for each passenger. Driving times change with your leaving time. They're estimates, set against typical weekday times on Google Maps for eleven routes, and aren't live. Range adds battery for climbing between places, but not for every hill or the weather. It warns you about the Bandipur night closure, but other forest roads may close too, so check before you leave. Charging prices are samples between ₹18 and ₹27 a unit, and don't include the charge you leave home with. Tolls are rough estimates, apart from Bengaluru to Mysuru, and assume EVs go free on the Mumbai–Pune and Samruddhi expressways.</p></div></footer>
+<script>
+{
+// Cars by brand. Each version: name, battery (kWh), real-world range when new (km),
+// average fast-charging speed up to 80% (kW), first year sold, last year sold (0 = still on sale),
+// 1 if the range comes from an Autocar India road test, 0 if estimated.
+// Estimates use the claimed range times the tested/claimed ratio of the same model, or 0.7 if none was tested.
+// Speeds are worked out from the maker's fast-charging times.
+const CARS={
+ 'Tata':{
+  'Punch EV':[['40 kWh',40,304,55,2026,0,1],['30 kWh',30,243,42,2026,0,0],['35 kWh (older)',35,229,26,2024,2025,1],['25 kWh (older)',25,166,19,2024,2025,0]],
+  'Nexon EV':[['45 kWh',45,350,56,2024,0,1],['30 kWh',30,197,20,2023,0,0],['40.5 kWh Long Range (older)',40.5,273,35,2023,2025,1],['40.5 kWh Max (older)',40.5,263,35,2022,2023,1],['30.2 kWh or Prime (older)',30.2,208,24,2020,2023,1]],
+  'Harrier EV':[['75 kWh, rear-wheel drive',75,404,108,2025,0,0],['75 kWh, all-wheel drive',75,401,108,2025,0,1],['65 kWh, rear-wheel drive',65,347,94,2025,0,0]],
+  'Sierra EV':[['75 kWh, rear-wheel drive',75,466,104,2026,0,0],['75 kWh, all-wheel drive',75,437,104,2026,0,0],['63 kWh, rear-wheel drive',63,396,91,2026,0,0]],
+  'Tiago EV':[['24 kWh, 2026 model',24,194,29,2026,0,0],['19.2 kWh, 2026 model',19.2,154,23,2026,0,0],['24 kWh (older)',24,187,17,2023,2026,1],['19.2 kWh (older)',19.2,152,14,2023,2026,0]],
+  'Curvv EV':[['55 kWh',55,365,58,2024,0,1],['45 kWh',45,313,47,2024,0,0]]},
+ 'Mahindra':{
+  'XEV 9S':[['79 kWh',79,478,142,2025,0,1],['70 kWh',70,422,126,2025,0,0],['59 kWh',59,367,106,2025,0,0]],
+  'XEV 9e':[['79 kWh',79,456,142,2025,0,1],['59 kWh',59,377,106,2025,0,0]],
+  'BE 6':[['79 kWh',79,449,142,2025,0,1],['70 kWh',70,398,126,2026,0,0],['59 kWh',59,366,106,2025,0,0]],
+  'XUV 3XO EV':[['39.4 kWh',39.4,285,38,2026,0,0]]},
+ 'MG':{
+  'Windsor EV':[['38 kWh',38,308,39,2024,0,1],['52.9 kWh Pro',52.9,416,38,2025,0,0]],
+  'ZS EV':[['50.3 kWh',50.3,339,40,2022,0,1],['44.5 kWh (older)',44.5,317,43,2020,2022,1]]},
+ 'Maruti Suzuki':{'e Vitara':[['61 kWh',61,380,57,2026,0,0],['49 kWh',49,308,46,2026,0,0]]},
+ 'Hyundai':{'Creta Electric':[['51.4 kWh Long Range',51.4,432,37,2025,0,1],['42 kWh',42,356,30,2025,0,0]]},
+ 'Kia':{
+  'Syros EV':[['51.4 kWh Extended Range',51.4,368,55,2026,0,0],['42 kWh',42,310,45,2026,0,0]],
+  'Carens Clavis EV':[['51.4 kWh',51.4,364,55,2025,0,1],['42 kWh',42,300,45,2025,0,0]]},
+ 'VinFast':{
+  'VF 7':[['70.8 kWh, front-wheel drive',70.8,408,91,2025,0,0],['70.8 kWh, all-wheel drive',70.8,391,91,2025,0,1],['59.6 kWh, front-wheel drive',59.6,336,89,2025,0,0]],
+  'VF 6':[['59.6 kWh',59.6,328,86,2025,0,0]],
+  'Limo Green':[['60.1 kWh',60.1,358,72,2026,0,0]]},
+ 'BYD':{'Sealion 7':[['82.6 kWh, all-wheel drive',82.6,379,144,2025,0,0],['82.6 kWh, rear-wheel drive',82.6,397,144,2025,0,0],['71.8 kWh, rear-wheel drive',71.8,364,126,2026,0,0]]}};
+const MODELS=Object.fromEntries(Object.entries(CARS).flatMap(([b,m])=>Object.entries(m).map(([n,v])=>[b+' '+n,v])));
+const YEAR=new Date().getFullYear(),FADE=.023; // average battery capacity lost per year (Geotab, 2026)
+
+// A version's figures after some years of battery wear
+function specOf(model,ver,age){
+ const [name,kwh,km,kw,,,tested]=MODELS[model][ver],h=1-FADE*age;
+ return {name,kwh:kwh*h,km:km*h,kw,tested,health:h};
+}
+// Ages this version could be. Empty unless it first went on sale at least two years ago.
+function agesOf(model,ver){
+ const [,,,,from,to]=MODELS[model][ver];
+ return YEAR-from<2?[]:Array.from({length:YEAR-from-(to?YEAR-to:0)+1},(_,i)=>(to?YEAR-to:0)+i);
+}
+const useOf=o=>100/(o.spec.km*.9)*(1+.0215/100*(70*(o.ppl-1)+o.bag)); // % of battery per km
+// Places people can choose, by state
+const PLACES={
+ 'Maharashtra':['Mumbai','Pune','Nashik','Nagpur','Chhatrapati Sambhajinagar','Kolhapur','Lonavala','Mahabaleshwar','Ratnagiri','Satara','Shirdi','Solapur'],
+ 'Goa':['Goa (Panaji)'],
+ 'Telangana':['Hyderabad','Khammam','Nizamabad','Warangal'],
+ 'Andhra Pradesh':['Anantapur','Guntur','Kurnool','Nellore','Rajahmundry','Tirupati','Vijayawada','Visakhapatnam'],
+ 'Karnataka':['Bengaluru','Belagavi','Chikkamagaluru','Coorg (Madikeri)','Gokarna','Hampi','Hubballi','Kalaburagi','Mangaluru','Mysuru','Shivamogga','Udupi','Vijayapura'],
+ 'Tamil Nadu':['Chennai','Coimbatore','Kanyakumari','Kodaikanal','Madurai','Ooty','Rameswaram','Salem','Thanjavur','Tiruchirappalli','Tirunelveli','Vellore'],
+ 'Puducherry':['Puducherry'],
+ 'Kerala':['Kochi','Alappuzha','Kannur','Kozhikode','Munnar','Thiruvananthapuram','Thrissur','Wayanad (Kalpetta)']};
+const SHORT={'Chhatrapati Sambhajinagar':'Aurangabad','Goa (Panaji)':'Goa','Coorg (Madikeri)':'Coorg','Wayanad (Kalpetta)':'Wayanad','Thiruvananthapuram':'Trivandrum','Visakhapatnam':'Vizag','Tiruchirappalli':'Trichy','Chikkamagaluru':'Chikmagalur'};
+const short=n=>SHORT[n]||n;
+// Height above sea level (m), used to add battery for climbs. Includes junction towns.
+const HIGH={'Lonavala':620,'Pune':560,'Satara':650,'Mahabaleshwar':1350,'Kolhapur':550,'Nipani':600,'Belagavi':760,'Nashik':580,'Shirdi':500,'Ahilyanagar':650,'Chhatrapati Sambhajinagar':570,'Nagpur':310,'Solapur':460,'Hyderabad':540,'Armoor':370,'Nizamabad':390,'Warangal':270,'Khammam':110,'Suryapet':180,'Tirupati':160,'Kurnool':280,'Anantapur':340,'Bengaluru':900,'Krishnagiri':500,'Vellore':215,'Salem':280,'Coimbatore':410,'Ooty':2240,'Gundlupet':820,'Mysuru':760,'Coorg (Madikeri)':1150,'Wayanad (Kalpetta)':780,'Hubballi':640,'Chitradurga':730,'Tumakuru':820,'Kadur':760,'Shivamogga':570,'Chikkamagaluru':1090,'Hassan':970,'Hampi':470,'Vijayapura':590,'Kalaburagi':455,'Palakkad':85,'Munnar':1500,'Madurai':135,'Kodaikanal':2130,'Tiruchirappalli':85,'Thanjavur':60};
+// Roads: from, to, approximate km, typical km/h, sample charger towns with km from the start
+const ROADS=[
+ ['Mumbai','Panvel',40,45,''],['Panvel','Lonavala',45,65,'Khopoli 32'],['Lonavala','Pune',65,65,'Talegaon 30'],
+ ['Panvel','Ratnagiri',285,67,'Pen 30, Mangaon 100, Mahad 130, Chiplun 200, Sangameshwar 245'],['Ratnagiri','Goa (Panaji)',212,69,'Rajapur 55, Kankavli 105, Kudal 135, Sawantwadi 155, Mapusa 200'],
+ ['Mumbai','Nashik',167,60,'Bhiwandi 40, Shahapur 80, Igatpuri 122'],['Nashik','Shirdi',88,55,'Sinnar 30'],['Nashik','Pune',212,52,'Sangamner 70, Narayangaon 135, Chakan 180'],
+ ['Shirdi','Ahilyanagar',83,52,'Rahuri 45'],['Pune','Ahilyanagar',120,55,'Shirur 67'],['Ahilyanagar','Chhatrapati Sambhajinagar',115,58,'Nevasa 58'],
+ ['Shirdi','Chhatrapati Sambhajinagar',105,58,'Vaijapur 48'],['Chhatrapati Sambhajinagar','Nagpur',450,80,'Jalna 55, Sindkhed Raja 95, Mehkar 150, Malegaon 200, Karanja 245, Shivni 285, Dhamangaon 330, Wardha 380'],
+ ['Pune','Satara',112,60,'Shirwal 50'],['Satara','Mahabaleshwar',56,38,''],['Satara','Kolhapur',122,60,'Karad 52, Islampur 82'],['Kolhapur','Nipani',42,68,''],['Kolhapur','Ratnagiri',130,42,'Shahuwadi 48, Pali 110'],
+ ['Nipani','Belagavi',72,70,'Sankeshwar 22'],['Nipani','Goa (Panaji)',170,45,'Ajara 40, Amboli 78, Sawantwadi 108, Mapusa 157'],['Belagavi','Goa (Panaji)',125,40,'Jamboti 28, Sanquelim 85'],
+ ['Kolhapur','Solapur',225,60,'Miraj 48, Kavathe Mahankal 90, Sangola 145, Mangalvedha 172'],['Pune','Solapur',250,68,'Yavat 45, Bhigwan 100, Indapur 138, Tembhurni 163, Mohol 215'],
+ ['Solapur','Hyderabad',308,66,'Naldurg 45, Umarga 95, Humnabad 145, Zaheerabad 195, Sangareddy 250'],['Hyderabad','Kalaburagi',220,62,'Sangareddy 60, Zaheerabad 112, Humnabad 160'],['Kalaburagi','Solapur',110,58,'Akkalkot 72'],['Kalaburagi','Vijayapura',160,52,'Jewargi 40, Sindagi 98'],['Solapur','Vijayapura',100,65,'Zalaki 50'],
+ ['Chhatrapati Sambhajinagar','Solapur',310,60,'Pachod 45, Gevrai 88, Beed 130, Washi 190, Dharashiv 245, Tuljapur 265'],
+ ['Nagpur','Armoor',315,68,'Hinganghat 75, Pandharkawada 150, Adilabad 190, Neredigonda 225, Nirmal 270'],['Armoor','Nizamabad',27,45,''],['Armoor','Hyderabad',185,68,'Kamareddy 72, Toopran 130'],
+ ['Hyderabad','Warangal',145,60,'Bhongir 48, Jangaon 85'],['Warangal','Khammam',120,48,'Mahabubabad 65'],['Hyderabad','Suryapet',135,66,'Choutuppal 50, Nakrekal 100'],
+ ['Suryapet','Khammam',62,58,''],['Khammam','Rajahmundry',175,70,'Sathupalli 72, Jangareddygudem 115'],['Suryapet','Vijayawada',140,66,'Kodad 45, Nandigama 90'],['Vijayawada','Guntur',35,48,''],
+ ['Vijayawada','Rajahmundry',160,62,'Eluru 60, Tadepalligudem 105'],['Rajahmundry','Visakhapatnam',190,62,'Annavaram 70, Tuni 90, Anakapalli 155'],
+ ['Guntur','Ongole',115,70,'Chilakaluripet 40'],['Ongole','Nellore',130,70,'Kavali 75'],['Ongole','Hyderabad',322,62,'Addanki 38, Piduguralla 105, Miryalaguda 155, Nalgonda 205, Choutuppal 272'],['Guntur','Kurnool',285,52,'Narasaraopet 45, Vinukonda 85, Markapur 135, Giddalur 180, Nandyal 215'],
+ ['Nellore','Naidupeta',70,68,'Gudur 40'],['Naidupeta','Chennai',108,58,'Sullurpeta 28, Gummidipoondi 62'],['Naidupeta','Tirupati',62,58,'Srikalahasti 30'],
+ ['Tirupati','Chennai',135,50,'Puttur 35, Tiruvallur 90'],['Tirupati','Bengaluru',250,58,'Chittoor 70, Palamaner 110, Mulbagal 150, Kolar 180, Hoskote 222'],['Tirupati','Vellore',108,55,'Chittoor 70'],
+ ['Hyderabad','Kurnool',212,66,'Shadnagar 50, Jadcherla 85, Kothakota 132, Alampur 190'],['Kurnool','Anantapur',145,67,'Dhone 52, Gooty 92'],
+ ['Anantapur','Bengaluru',213,62,'Penukonda 75, Bagepalli 113, Chikkaballapur 157'],['Kurnool','Tirupati',340,55,'Nandyal 72, Allagadda 112, Mydukur 170, Kadapa 205, Rajampet 258, Kodur 295'],
+ ['Bengaluru','Krishnagiri',90,55,'Hosur 40'],['Krishnagiri','Vellore',120,68,'Vaniyambadi 52, Ambur 70'],['Vellore','Chennai',138,54,'Ranipet 25, Kanchipuram 68, Sriperumbudur 98'],
+ ['Krishnagiri','Salem',112,70,'Dharmapuri 47'],['Salem','Coimbatore',163,68,'Bhavani 58, Perundurai 80, Avinashi 124'],['Salem','Madurai',232,72,'Namakkal 52, Karur 95, Dindigul 168'],['Salem','Tiruchirappalli',140,62,'Namakkal 52, Musiri 95'],
+ ['Chennai','Puducherry',152,58,'Mahabalipuram 55, Marakkanam 112'],['Chennai','Villupuram',162,65,'Chengalpattu 55, Tindivanam 122'],['Villupuram','Puducherry',40,50,''],
+ ['Villupuram','Ulundurpet',40,70,''],['Ulundurpet','Tiruchirappalli',128,72,'Perambalur 68'],['Ulundurpet','Salem',140,65,'Kallakurichi 40, Attur 85'],
+ ['Puducherry','Thanjavur',175,48,'Cuddalore 22, Chidambaram 65, Kumbakonam 135'],['Thanjavur','Tiruchirappalli',58,60,''],
+ ['Tiruchirappalli','Madurai',138,72,'Viralimalai 30, Thuvarankurichi 62, Melur 108'],['Tiruchirappalli','Rameswaram',232,56,'Pudukkottai 52, Karaikudi 92, Devipattinam 160, Ramanathapuram 178'],
+ ['Madurai','Rameswaram',172,60,'Manamadurai 48, Paramakudi 78, Ramanathapuram 115'],['Madurai','Kodaikanal',118,38,'Batlagundu 60'],['Coimbatore','Kodaikanal',172,40,'Pollachi 42, Palani 108'],
+ ['Madurai','Coimbatore',215,60,'Dindigul 65, Oddanchatram 95, Dharapuram 130, Palladam 178'],['Madurai','Tirunelveli',162,72,'Virudhunagar 52, Kovilpatti 105'],
+ ['Tirunelveli','Kanyakumari',85,66,'Valliyur 45'],['Tirunelveli','Thiruvananthapuram',152,50,'Valliyur 45, Nagercoil 82, Neyyattinkara 132'],['Kanyakumari','Thiruvananthapuram',90,38,'Nagercoil 20, Neyyattinkara 70'],['Madurai','Munnar',155,42,'Theni 75, Bodinayakanur 92'],
+ ['Coimbatore','Ooty',86,34,'Mettupalayam 36'],['Mysuru','Gundlupet',60,55,'Nanjangud 24'],['Gundlupet','Ooty',66,34,''],['Gundlupet','Wayanad (Kalpetta)',76,42,'Sultan Bathery 52'],
+ ['Bengaluru','Mysuru',145,68,'Ramanagara 50, Mandya 100'],['Mysuru','Coorg (Madikeri)',120,50,'Hunsur 45, Kushalnagar 88'],['Coorg (Madikeri)','Mangaluru',138,42,'Sullia 52, Puttur (Karnataka) 85'],
+ ['Coorg (Madikeri)','Kannur',112,36,'Virajpet 32, Iritty 70'],['Wayanad (Kalpetta)','Kozhikode',72,36,'Thamarassery 42'],['Kozhikode','Kannur',92,40,'Vadakara 48'],
+ ['Kannur','Mangaluru',155,45,'Payyanur 38, Kanhangad 70, Kasaragod 97'],['Mangaluru','Udupi',58,55,'Mulki 28'],['Udupi','Gokarna',178,58,'Kundapura 37, Bhatkal 92, Honnavar 130'],
+ ['Gokarna','Goa (Panaji)',140,52,'Karwar 58, Margao 108'],['Gokarna','Hubballi',145,50,'Ankola 22, Yellapur 78'],['Hubballi','Goa (Panaji)',180,46,'Dharwad 20, Alnavar 55, Mollem 115, Ponda 150'],
+ ['Belagavi','Hubballi',97,68,'Kittur 48, Dharwad 76'],['Hubballi','Chitradurga',206,70,'Haveri 75, Ranebennur 105, Davanagere 147'],['Chitradurga','Tumakuru',132,72,'Hiriyur 40, Sira 80'],
+ ['Tumakuru','Bengaluru',70,55,'Nelamangala 43'],['Chitradurga','Hampi',135,64,'Chikkajogihalli 58, Kudligi 85'],['Hubballi','Hampi',160,60,'Gadag 58, Koppal 115'],['Hampi','Anantapur',165,50,'Ballari 65, Uravakonda 115'],
+ ['Hampi','Hyderabad',375,52,'Gangavathi 40, Sindhanur 85, Manvi 130, Raichur 172, Makthal 225, Mahabubnagar 275, Shadnagar 325'],
+ ['Vijayapura','Hampi',205,64,'Nidagundi 70, Ilkal 115, Kushtagi 140'],['Vijayapura','Hubballi',195,52,'Bilagi 60, Bagalkot 88, Nargund 142'],
+ ['Tumakuru','Kadur',142,60,'Tiptur 72, Arsikere 98'],['Kadur','Shivamogga',82,52,'Tarikere 30, Bhadravathi 62'],['Kadur','Chikkamagaluru',40,48,''],
+ ['Bengaluru','Hassan',185,68,'Kunigal 72, Channarayapatna 145'],['Hassan','Chikkamagaluru',60,48,'Belur 38'],['Hassan','Mangaluru',170,45,'Sakleshpur 38, Uppinangady 112, Bantwal 145'],
+ ['Mysuru','Hassan',118,52,'Krishnarajanagara 40, Holenarasipura 85'],['Shivamogga','Udupi',150,38,'Thirthahalli 62, Hebri 115'],['Shivamogga','Gokarna',210,42,'Sagara 72, Jog Falls 100, Honnavar 158'],
+ ['Shivamogga','Chitradurga',105,55,'Holalkere 75'],['Chikkamagaluru','Mangaluru',150,40,'Mudigere 30, Belthangady 90'],
+ ['Coimbatore','Palakkad',52,60,'Walayar 25'],['Palakkad','Thrissur',65,60,'Alathur 22'],['Palakkad','Kozhikode',132,42,'Mannarkkad 40, Perinthalmanna 65, Malappuram 82'],
+ ['Thrissur','Kochi',78,45,'Angamaly 45'],['Thrissur','Kozhikode',122,40,'Kunnamkulam 24, Edappal 48, Kottakkal 80'],['Kochi','Alappuzha',55,42,'Cherthala 33'],
+ ['Alappuzha','Thiruvananthapuram',155,42,'Haripad 33, Kollam 87, Attingal 125'],['Kochi','Munnar',128,35,'Kothamangalam 50, Adimali 100'],['Munnar','Coimbatore',160,42,'Marayoor 40, Udumalaipettai 88, Pollachi 118']];
+
+// State for each town, so Google Maps finds the right one
+const STATE={};
+for(const st in PLACES)for(const n of PLACES[st])STATE[n]=st;
+Object.entries({'Maharashtra':'Panvel, Ahilyanagar, Naldurg, Umarga, Akkalkot, Hinganghat, Pandharkawada, Ajara','Karnataka':'Nipani, Gundlupet, Chitradurga, Tumakuru, Kadur, Hassan, Jamboti, Humnabad, Zalaki, Mulbagal, Kolar, Hoskote, Bagepalli, Chikkaballapur, Karwar, Dharwad, Alnavar, Ballari, Gangavathi, Sindhanur, Manvi, Raichur, Virajpet',
+ 'Goa':'Mapusa, Sanquelim, Margao, Mollem, Ponda','Telangana':'Armoor, Suryapet, Zaheerabad, Sangareddy, Adilabad, Neredigonda, Nirmal, Kodad, Miryalaguda, Nalgonda, Choutuppal, Shadnagar, Jadcherla, Makthal, Mahabubnagar, Sathupalli','Andhra Pradesh':'Ongole, Naidupeta, Addanki, Piduguralla, Sullurpeta, Chittoor, Palamaner, Penukonda, Uravakonda, Jangareddygudem',
+ 'Tamil Nadu':'Krishnagiri, Villupuram, Ulundurpet, Gummidipoondi, Tiruvallur, Hosur, Mahabalipuram, Marakkanam, Cuddalore, Chidambaram, Kumbakonam, Valliyur, Nagercoil, Theni, Bodinayakanur, Udumalaipettai, Pollachi','Kerala':'Palakkad, Neyyattinkara, Sultan Bathery, Iritty, Payyanur, Kanhangad, Kasaragod, Walayar, Marayoor'})
+ .forEach(([st,l])=>l.split(', ').forEach(n=>STATE[n]=st));
+// Names that repeat, or that Google Maps knows differently
+const FULL={'Goa (Panaji)':'Panaji, Goa','Coorg (Madikeri)':'Madikeri, Karnataka','Wayanad (Kalpetta)':'Kalpetta, Kerala','Puttur (Karnataka)':'Puttur, Dakshina Kannada, Karnataka','Puttur':'Puttur, Tirupati district, Andhra Pradesh','Amboli':'Amboli, Sindhudurg, Maharashtra','Kudal':'Kudal, Sindhudurg, Maharashtra','Sawantwadi':'Sawantwadi, Sindhudurg, Maharashtra','Kankavli':'Kankavli, Sindhudurg, Maharashtra','Rajapur':'Rajapur, Ratnagiri, Maharashtra','Pali':'Pali, Ratnagiri, Maharashtra','Pen':'Pen, Raigad, Maharashtra','Mangaon':'Mangaon, Raigad, Maharashtra','Indapur':'Indapur, Pune, Maharashtra','Shirur':'Shirur, Pune, Maharashtra','Yavat':'Yavat, Pune, Maharashtra','Talegaon':'Talegaon Dabhade, Maharashtra','Islampur':'Islampur, Sangli, Maharashtra','Washi':'Washi, Dharashiv, Maharashtra','Malegaon':'Malegaon, Washim, Maharashtra','Karanja':'Karanja Lad, Washim, Maharashtra','Shivni':'Shivni Rasulapur, Amravati, Maharashtra','Dhamangaon':'Dhamangaon Railway, Maharashtra','Kothakota':'Kothakota, Wanaparthy, Telangana','Alampur':'Alampur, Jogulamba Gadwal, Telangana','Nandigama':'Nandigama, NTR district, Andhra Pradesh','Kodur':'Railway Koduru, Andhra Pradesh','Sagara':'Sagara, Shivamogga, Karnataka','Bilagi':'Bilagi, Bagalkot, Karnataka','Attur':'Attur, Salem, Tamil Nadu','Bhavani':'Bhavani, Erode, Tamil Nadu','Melur':'Melur, Madurai, Tamil Nadu'};
+ROADS.forEach(([a,b,,,t])=>t&&t.split(', ').forEach(x=>{const n=x.replace(/ \d+$/,'');STATE[n]??=STATE[a]===STATE[b]?STATE[a]:undefined}));
+const addr=n=>FULL[n]||n+', '+(STATE[n]||'India');
+
+// Google Maps links. The whole route uses the path form, with each stop as part of the address,
+// because the phone app can drop stops sent in the documented "waypoints" form.
+// The app holds 9 places after the start, so longer trips are split into parts.
+// start is a town, or '' to let the phone fill in where it is.
+const mapsParts=(start,stops,dest)=>{
+ const all=[...stops,dest],out=[];
+ for(let i=0;i<all.length;i+=9){
+  const part=all.slice(i,i+9);
+  out.push({from:i?all[i-1]:start,end:part.at(-1),url:'https://www.google.com/maps/dir/'+(i||start?encodeURIComponent(addr(i?all[i-1]:start)):'')+'/'+part.map(n=>encodeURIComponent(addr(n))).join('/')+'/'});
+ }
+ return out;
+};
+// One place at a time, from wherever the phone is
+const legUrl=n=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(addr(n))+'&travelmode=driving';
+const nearUrl=n=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('EV charging station near '+addr(n));
+
+// Tolls. Rough estimate: Rs 1.3 per km on faster main roads. Known cases are set by hand:
+// EVs go free on the Mumbai-Pune and Samruddhi expressways; Bengaluru-Mysuru is Rs 330 for a car.
+const TOLL={'Panvel>Lonavala':0,'Lonavala>Pune':0,'Chhatrapati Sambhajinagar>Nagpur':0,'Bengaluru>Mysuru':330,'Vellore>Chennai':180};
+const tollOf=r=>TOLL[r[0]+'>'+r[1]]??(r[3]>=60?Math.round(r[2]*1.3/5)*5:0);
+
+// Ways between two places, each as one line with chargers, time, climb and tolls along it
+const NEAR={};
+ROADS.forEach((r,i)=>{(NEAR[r[0]]??=[]).push([r[1],i]);(NEAR[r[1]]??=[]).push([r[0],i])});
+// Sample speed, trust score and last check, fixed for each name
+const sample=name=>{let h=7;for(const c of name)h=(h*31+c.charCodeAt(0))%9973;const rel=64+h%34;const kw=h%7<5?60:h%7===5?50:30;return {kw,price:(kw===60?22:kw===50?20:18)+h%(kw===60?6:3),rel,days:rel>=90?1+h%2:rel>=75?3+h%4:8+h%6}};
+// How much longer a road takes than its free-flowing time, by clock time. Set so that whole trips
+// match the typical times Google Maps gave for eleven routes at several leaving times.
+const METRO=new Set(['Mumbai','Pune','Bengaluru','Hyderabad','Chennai','Kochi','Nagpur','Coimbatore']);
+function traffic(min,city){
+ const h=min/60%24;
+ if(h>=22||h<5)return 1.09;
+ if(h>=16&&h<21)return city?1.22:1.17;
+ return city&&h>=8&&h<11?1.15:1.13;
+}
+// Minutes to drive from km a to km b of a road line, setting off at clock time "start" (minutes after midnight)
+function driveMin(R,a,b,start){
+ let t=0;
+ for(let i=1;i<R.pts.length;i++){
+  const p=R.pts[i-1],q=R.pts[i],v=(q.d-p.d)/(q.t-p.t);
+  for(let k=Math.max(a,p.d);k<Math.min(b,q.d);){
+   const e=Math.min(k+15,b,q.d),city=METRO.has(p.at)&&k-p.d<45||METRO.has(q.at)&&q.d-k<=45;
+   t+=(e-k)/v*traffic(start+t,city);k=e;
+  }
+ }
+ return t;
+}
+// Best path for a given cost per road
+function path(a,b,cost){
+ const T={[a]:0},prev={},open=new Set([a]);
+ while(open.size){
+  const x=[...open].reduce((p,q)=>T[q]<T[p]?q:p);open.delete(x);if(x===b)break;
+  for(const [y,i] of NEAR[x]){const t=T[x]+cost(i);if(!(y in T)||t<T[y]){T[y]=t;prev[y]=[x,i];open.add(y)}}
+ }
+ const legs=[];for(let x=b;x!==a;x=prev[x][0])legs.unshift([prev[x][0],x,prev[x][1]]);
+ return legs;
+}
+const cache={};
+// Quickest road first, then a lower-toll road and different roads if they aren't much slower
+function roadsOf(a,b){
+ const key=a+'>'+b;if(cache[key])return cache[key];
+ const mins=i=>ROADS[i][2]/ROADS[i][3]*60,used={},mark=l=>l.forEach(x=>used[x[2]]=(used[x[2]]||1)*1.6);
+ const list=[path(a,b,mins)];mark(list[0]);
+ list.push(path(a,b,i=>mins(i)+tollOf(ROADS[i])*.8));
+ for(let n=0;n<3;n++){const l=path(a,b,i=>mins(i)*(used[i]||1));list.push(l);mark(l)}
+ const seen=new Set(),out=[];
+ for(const l of list){const k=l.map(x=>x[2]).join();if(seen.has(k))continue;seen.add(k);const R=build(l);if(!out.length||R.time(R.D)<=out[0].time(out[0].D)*1.4)out.push(R)}
+ return cache[key]=out;
+}
+const routeOf=(a,b,n=0)=>roadsOf(a,b)[n];
+function build(legs){
+ const pts=[{d:0,t:0,up:0,at:legs[0]?.[0]}],ch=[];let d=0,forest=null;
+ const add=(name,at)=>ch.push({id:name+at,name,d:at,...sample(name)});
+ legs.forEach(([x,y,i],n)=>{
+  const [from,,km,v,towns]=ROADS[i],p=pts.at(-1),flip=from!==x;
+  let list=towns?towns.split(', ').map(s=>[s.replace(/ \d+$/,''),+s.match(/\d+$/)[0]]):[];
+  if(flip)list=list.map(([s,k])=>[s,km-k]).reverse();
+  list.forEach(([s,k])=>add(s,d+k));
+  if(x==='Gundlupet'&&/^(Ooty|Wayanad)/.test(y)||y==='Gundlupet'&&/^(Ooty|Wayanad)/.test(x))forest=[d,d+km]; // Bandipur: shut 9 pm to 6 am
+  d+=km;pts.push({at:y,d,t:p.t+km/v*60,up:p.up+Math.max(0,(HIGH[y]||15)-(HIGH[x]||15))});
+  if(n<legs.length-1)add(y,d);
+ });
+ const at=(k,f)=>{let i=1;while(i<pts.length-1&&pts[i].d<k)i++;const p=pts[i-1],q=pts[i];return p[f]+(q[f]-p[f])*(k-p.d)/(q.d-p.d)};
+ return {D:d,pts,forest,toll:legs.reduce((t,l)=>t+tollOf(ROADS[l[2]]),0),chargers:ch,via:legs.slice(0,-1).map(l=>l[1]),time:k=>at(k,'t'),up:k=>at(k,'up')};
+}
+const STOP=10; // minutes to park, plug in and pay
+// What each kind of plan cares about: minutes, rupees, charger trust, number of stops
+const GOALS={balance:{t:1,r:.8},time:{t:1,r:.05},cost:{t:.05,c:1,r:.05},mix:{t:1,c:.4,r:.1},thrift:{t:.4,c:1,r:.1},trust:{t:.3,r:4},stops:{t:1,r:.1,s:500}};
+
+// Minutes to charge from a% to b%; charging slows down above 80%
+const chargeMin=(a,b,c,kw)=>{const p=Math.min(c.kw,kw),fast=Math.max(0,Math.min(b,80)-a),slow=Math.max(0,b-Math.max(a,80));return (fast+slow/.4)/100*c.kwh/p*60};
+
+// Best set of stops from the current position. A stop is "safe" if you reach it with
+// enough charge to get to the next charger, plus 5% spare.
+// mode 0: every stop is safe. mode 1: only the first may be unsafe. mode 2: any may be.
+function plan(cur,chargers,D,end,c,use,mode,g){
+ const need=(a,b)=>Math.ceil(use(b)-use(a)),ahead=chargers.filter(x=>x.d>cur.d&&x.d<D);
+ const N=[{d:cur.d},...ahead,{d:D,dest:1}],best=N.map(()=>new Map());
+ best[0].set(cur.soc,{cost:0});
+ for(let i=0;i<N.length-1;i++)for(const [dep,s] of best[i])for(let j=i+1;j<N.length;j++){
+  const n=N[j],arr=dep-need(N[i].d,n.d);
+  if(arr<0)break;
+  const from={i,dep};
+  if(n.dest){if(arr>=end){const o=best[j].get(0);if(!o||s.cost<o.cost)best[j].set(0,{cost:s.cost,arr,from})}continue}
+  const safe=need(n.d,N[j+1].d)+5;
+  if(arr<(mode===0||(mode===1&&i>0)?safe:3))continue;
+  for(let t=Math.ceil((arr+5)/5)*5;t<=100;t+=5){
+   const cost=s.cost+g.t*(STOP+chargeMin(arr,t,c,n.kw))+(g.c||0)*(t-arr)/100*c.kwh*n.price+g.r*(100-n.rel)+(g.s||0),o=best[j].get(t);
+   if(!o||cost<o.cost)best[j].set(t,{cost,arr,from,safe:arr>=safe});
+  }
+ }
+ let k=N.length-1,s=best[k].get(0);if(!s)return null;
+ const r={arr:s.arr,stops:[]};
+ while(s.from.i){k=s.from.i;const dep=s.from.dep;s=best[k].get(dep);r.stops.unshift({c:N[k],arr:s.arr,dep,back:N[k+1],safe:s.safe})}
+ return r;
+}
+
+// Full trip, replayed through every charger the driver found to be down
+function trip(o,downs){
+ const c=o.spec,R=routeOf(o.from,o.to,o.road||0),g=GOALS[o.goal||'balance'],D=R.D,u=useOf(o);
+ // Climbing: weight (car guessed from battery size, plus load) x height, at 85% efficiency, as % of battery
+ const lift=(800+16*c.kwh+70*o.ppl+o.bag)*9.8/3.6e6/.85/c.kwh*100,use=k=>k*u+R.up(k)*lift;
+ let live=R.chargers;
+ let cur={d:0,soc:o.soc,t:0},items=[],paid=0,drive=0;const start=o.start??420;
+ for(let n=0;n<=downs.length;n++){
+  // Prefer safe plans. After a breakdown, accept arriving with less than asked.
+  let p=null;
+  for(const end of n?[o.end,5,3]:[o.end])for(const mode of [0,1,2])p=p||plan(cur,live,D,end,c,use,mode,g);
+  if(!p)return {D,via:R.via,items,fail:cur};
+  let hit=false;
+  for(const s of p.stops){
+   const dm=driveMin(R,cur.d,s.c.d,start+cur.t),at=cur.t+dm;drive+=dm;
+   if(s.c.id===downs[n]){items.push({...s,at,down:1});cur={d:s.c.d,soc:s.arr,t:at+5};live=live.filter(x=>x.id!==s.c.id);hit=true;break}
+   const min=chargeMin(s.arr,s.dep,c,s.c.kw);const rs=(s.dep-s.arr)/100*c.kwh*s.c.price;paid+=rs;
+   items.push({...s,at,min,rs});cur={d:s.c.d,soc:s.dep,t:at+STOP+min};
+  }
+  if(!hit){const dm=driveMin(R,cur.d,D,start+cur.t);drive+=dm;return {D,via:R.via,items,arr:p.arr,drive,t:cur.t+dm,charge:paid,toll:R.toll,cost:paid+R.toll}}
+ }
+}
+
+// Every road tried with every goal
+function allPlans(o){
+ const all=[];
+ roadsOf(o.from,o.to).forEach((_,road)=>{for(const goal in GOALS){const r=trip({...o,road,goal},[]);if(!r.fail)all.push({road,goal,r,t:r.t,cost:r.cost,n:r.items.length,low:Math.min(100,...r.items.map(i=>i.c.rel))})}});
+ return all;
+}
+// The best plan of each kind. lim is the longest total time in minutes and bud the most to
+// spend in rupees (0 = no limit).
+function choices(all,lim,bud){
+ if(!all.length)return [];
+ for(const p of all){delete p.tags;p.late=lim?Math.max(0,p.t-lim):0;p.over=bud?Math.max(0,p.cost-bud):0;p.fits=!p.late&&!p.over}
+ const out=[],best=(l,f)=>l.reduce((a,b)=>f(b)<f(a)?b:a);
+ // Reuse a plan already picked if it's as good, so the list has no near-copies
+ const pick=(tag,l,f,near)=>{if(!l.length)return;const b=best(l,f),e=out.find(p=>l.includes(p)&&near(p,b));if(e)e.tags.push(tag);else out.push(Object.assign(b,{tags:[tag]}))};
+ const score=p=>p.t+p.cost/5+(100-p.low)*.8;
+ if(lim||bud)pick('Best within your limits',all.filter(p=>p.fits),score,()=>false);
+ else pick('Recommended',all.filter(p=>!p.road&&p.goal==='balance'),score,()=>false);
+ pick('Fastest',all,p=>p.t,(p,b)=>p.t<b.t+.5);
+ pick('Cheapest',all,p=>p.cost+p.t/1000,(p,b)=>p.cost<b.cost+.5);
+ pick('Most trusted chargers',all.some(p=>!p.n)?[]:all,p=>-p.low*1000+p.t,(p,b)=>p.low===b.low);
+ pick('Fewest stops',all,p=>p.n*1000+p.t,(p,b)=>p.n===b.n);
+ if(out.every(p=>p.road===out[0].road))pick('Different road',all.filter(p=>p.road!==out[0].road),score,()=>false);
+ return out.sort((a,b)=>b.fits-a.fits);
+}
+// Limits worth offering: from the lowest possible value up to where a limit stops mattering
+function limitList(values,steps){
+ const lo=Math.min(...values),hi=Math.max(...values);if(!(lo>0))return [];
+ const st=steps.find(x=>(hi-lo)/x<=9)||steps.at(-1),out=[];
+ for(let v=Math.ceil(lo/st)*st;v<hi+st||out.length<3;v+=st)out.push(v);
+ return out;
+}
+// Each list only holds values that work with the other limit already chosen
+const timeList=(all,bud)=>limitList(all.filter(p=>!bud||p.cost<=bud).map(p=>p.t),[15,30,60,120,240]);
+const costList=(all,lim)=>limitList(all.filter(p=>!lim||p.t<=lim).map(p=>p.cost),[50,100,200,500,1000]);
+globalThis.planB={driveMin,trip,allPlans,choices,timeList,costList,roadsOf,tollOf,MODELS,specOf,agesOf,useOf,PLACES,ROADS,routeOf,addr,STATE,mapsParts};
+
+if(typeof document!=='undefined'){
+const $=i=>document.getElementById(i),ids=['car','ver','age','from','to','dep','soc','end','ppl','bag','lim','bud'];
+$('car').innerHTML='<option value="">Choose your car</option>'+Object.entries(CARS).map(([b,m])=>`<optgroup label="${b}">${Object.keys(m).map(n=>`<option value="${b} ${n}">${b} ${n}</option>`).join('')}</optgroup>`).join('');
+const setAges=()=>{const a=$('car').value&&$('ver').value!==''?agesOf($('car').value,+$('ver').value):[];$('ageL').hidden=!a.length;
+ $('age').innerHTML=(a.length?'<option value="">Choose</option>':'')+(a.length?a:[0]).map(n=>`<option value="${n}">${n?n+(n>1?' years':' year'):'Under 1 year'}</option>`).join('')};
+const setVers=()=>{const v=MODELS[$('car').value]||[];$('ver').innerHTML=(v.length!==1?'<option value="">Choose a version</option>':'')+v.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');$('verL').hidden=v.length<2;setAges()};
+setVers();
+$('from').innerHTML=$('to').innerHTML='<option value="">Choose</option>'+Object.entries(PLACES).map(([st,l])=>`<optgroup label="${st}">${l.map(n=>`<option>${n}</option>`).join('')}</optgroup>`).join('');
+
+let downs=[],last=null,o,opts=[],chosen=0,all=[],lim=0,bud=0,note='';
+const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const hm=m=>{m=Math.round(m);return `${m/60|0} h ${m%60} min`};
+const clock=m=>{const x=Math.round(o.start+m),d=x/1440|0,H=(x/60|0)%24;return `${H%12||12}:${String(x%60).padStart(2,'0')} ${H<12?'am':'pm'}${d===1?' next day':d?' on day '+(d+1):''}`};
+// Clock time when a trip would be on the Bandipur road while it's shut, or ''
+const shut=(p,road)=>{const R=routeOf(o.from,o.to,road||0);if(!R.forest||p.fail)return '';
+ for(const d of R.forest){let t=0,at=0;for(const i of p.items)if(i.c.d<d){t+=driveMin(R,at,i.c.d,o.start+t)+(i.down?5:10+i.min);at=i.c.d}
+  t+=driveMin(R,at,d,o.start+t);const h=(o.start+t)/60%24;if(h>=21||h<6)return clock(t)}return ''};
+const trust=c=>c.rel>=90?'Verified':c.rel>=75?'Mostly works':'Unverified';
+function draw(){
+ if(!last||last.fail)return;
+ const s=$('ch'),W=s.clientWidth,H=250,x=d=>36+d/last.D*(W-52),y=v=>24+(100-v)/100*(H-68);
+ const pts=[[0,o.soc]];const big=(W-52)/(last.items.length+1)>26;let marks='',n=0,lx=-99;
+ for(const i of last.items){pts.push([i.c.d,i.arr]);if(!i.down)pts.push([i.c.d,i.dep]);
+  marks+=`<circle cx="${x(i.c.d)}" cy="${y(i.arr)}" r="${big?11:5}" fill="${i.down?'var(--red)':'var(--y)'}"/><text x="${x(i.c.d)}" y="${y(i.arr)+5}" text-anchor="middle" style="fill:${i.down?'var(--bg)':'#17171a'}">${++n&&!big?'':i.down?(n--,'×'):n}</text>`;
+  if(!i.down&&x(i.c.d)-lx>38){lx=x(i.c.d);marks+=`<text x="${lx}" y="${y(i.dep)-8}" text-anchor="middle">${i.dep}%</text>`}}
+ pts.push([last.D,last.arr]);
+ const line=pts.map(p=>x(p[0])+','+y(p[1])).join(' ');
+ s.innerHTML=[0,50,100].map(v=>`<line x1="36" x2="${W-16}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="0" y="${y(v)+5}">${v}%</text>`).join('')
+ +`<polygon points="${x(0)},${y(0)} ${line} ${x(last.D)},${y(0)}" fill="var(--y)" opacity=".55"/><polyline points="${line}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>${marks}
+ <text x="36" y="${H-8}">${short(o.from)}</text><text x="${W-16}" y="${H-8}" text-anchor="end">${short(o.to)}, ${last.D} km</text>`;
+}
+function go(){
+ o=Object.fromEntries(ids.map(i=>[i,i==='from'||i==='to'?$(i).value:+$(i).value]));
+ const blank=i=>$(i).value==='',ready=i=>!blank(i);
+ const v=$('dep').value,w=new Date();o.start=v==='now'?w.getHours()*60+w.getMinutes():v?+v.slice(0,2)*60+ +v.slice(3):420;
+ const sp=$('car').value&&ready('ver')&&ready('age')?o.spec=specOf($('car').value,o.ver,o.age):null;$('spec').hidden=!sp;
+ if(sp)$('spec').innerHTML=`<b>About ${Math.round(100/useOf({...o,ppl:o.ppl||1})/5)*5} km</b> on a full charge at highway speeds. Fast charges at about ${sp.kw} kW${o.age?`. The battery holds about ${Math.round(sp.health*100)}% of what it did when new`:''}. Range is ${sp.tested?'from a road test':'an estimate'}.`;
+ const both=o.from&&o.to,dest=o.to?short(o.to):'Where to?',km=both?o.from===o.to?0:routeOf(o.from,o.to).D:'?';
+ $('msTo').textContent=dest;$('msTo').setAttribute('font-size',Math.min(22,155/dest.length));
+ $('msKm').textContent=km.toLocaleString('en-IN');$('msKm').setAttribute('font-size',km>999?35:42);
+ const msg=$('msg');msg.innerHTML='';
+ const NEED={car:'your car',ver:'its version',age:"the car's age",from:'where you start',to:'where you\'re going',dep:'when you leave',ppl:'how many people',bag:'how much luggage',soc:'your battery level now',end:'the battery level you want on arrival'};
+ const miss=Object.keys(NEED).filter(i=>blank(i)&&!((i==='ver'||i==='age')&&$(i+'L').hidden));
+ $('need').hidden=!miss.length;
+ if(miss.length){
+  $('out').hidden=true;lim=bud=0;for(const i of ['lim','bud']){$(i).innerHTML='<option value="0">No limit</option>';$(i).disabled=true}
+  const l=miss.map(i=>NEED[i]);$('needs').textContent=(miss.length>6?'Fill in the details above, and we\'ll plan your charging stops, backups, time and cost.':`Still needed: ${l.length>1?l.slice(0,-1).join(', ')+' and '+l.at(-1):l[0]}.`);return}
+ if(o.from===o.to){$('out').hidden=true;msg.innerHTML='<p>Pick two different places to plan a trip.</p>';return}
+ if(!downs.length){
+  all=allPlans(o);note='';
+  // A new trip can make an old limit impossible, so drop it and say why
+  if(all.length){
+   const t=Math.min(...all.map(p=>p.t)),c=Math.min(...all.map(p=>p.cost));
+   if(lim&&t>lim){note+=`Your ${hm(lim)} limit was removed, because this trip takes at least ${hm(t)}. `;lim=0}
+   if(bud&&!all.some(p=>p.cost<=bud&&(!lim||p.t<=lim))){note+=`Your ${rs(bud)} budget was removed, because this trip costs at least ${rs(Math.min(...all.filter(p=>!lim||p.t<=lim).map(p=>p.cost)))}${lim?' within your time limit':''}. `;bud=0}
+  }
+  const fill=(id,list,v,f,none)=>{const l=v&&!list.includes(v)?[...list,v].sort((a,b)=>a-b):list;$(id).innerHTML=`<option value="0">${l.length?'No limit':none}</option>`+l.map(x=>`<option value="${x}">${f(x)}</option>`).join('');$(id).value=v;$(id).disabled=!l.length};
+  fill('lim',all.length?timeList(all,bud):[],lim,x=>x%60?hm(x):x/60+(x===60?' hour':' hours'),'No limit');
+  fill('bud',all.length?costList(all,lim):[],bud,rs,all.length?'No cost on the way':'No limit');
+  opts=choices(all,lim,bud);if(chosen>=opts.length)chosen=0}
+ o.lim=lim;o.bud=bud;
+ if(opts[chosen]){o.road=opts[chosen].road;o.goal=opts[chosen].goal}
+ const r=last=trip(o,downs);$('out').hidden=!!r.fail;$('opts').hidden=!!downs.length;
+ const undo='<button type="button" id="undo">Undo</button>';
+ if(r.fail)msg.innerHTML=downs.length?`<p><b>No safe charger left within reach.</b> You're ${Math.round(r.fail.d)} km in with ${r.fail.soc}% battery. Stop somewhere safe and call roadside help.</p>${undo}`:'<p><b>This trip won\'t work with these settings.</b> Try starting with more battery, or arriving with less.</p>';
+ else{
+  if(downs.length){const k=r.items.findLastIndex(i=>i.down),d=r.items[k],nx=r.items[k+1],before=trip(o,downs.slice(0,-1)),diff=Math.round(r.t-before.t);
+   msg.innerHTML=`<p><b>${d.c.name} is down. You're rerouted.</b> ${nx?`Go to ${nx.c.name}, ${Math.round(nx.c.d-d.c.d)} km ahead. You'll get there with ${nx.arr}%.`:'You have enough battery to finish the trip.'} ${diff>0?`Adds ${diff} min.`:'No time lost.'}${r.arr<o.end?` You'll finish with ${r.arr}%, below the ${o.end}% you wanted.`:''}</p>${undo}`}
+  $('via').textContent=`${r.D.toLocaleString('en-IN')} km from ${o.from} to ${o.to}${r.via.length?', via '+r.via.join(', '):''}`;
+  const st=r.items.filter(i=>!i.down);
+  const limited=o.lim||o.bud;
+  if(downs.length&&limited){const w=[];if(o.lim&&r.t>o.lim)w.push(hm(r.t-o.lim)+' over your time limit');if(o.bud&&r.cost>o.bud)w.push(rs(r.cost-o.bud)+' over your budget');
+   if(w.length)msg.querySelector('p').insertAdjacentHTML('beforeend',` <b>You're now ${w.join(' and ')}.</b>`)}
+  const sh=shut(r,o.road);if(sh)$('via').insertAdjacentHTML('beforeend',`<span class="warn">You'd be on the Bandipur forest road around ${sh}. It's closed from 9 pm to 6 am, so change your leaving time or pick another road.</span>`);
+  if(!downs.length){
+   const fits=opts.filter(p=>p.fits).length,fast=opts.reduce((a,b)=>b.t<a.t?b:a),cheap=opts.reduce((a,b)=>b.cost<a.cost?b:a);
+   $('fit').textContent=note+(limited?`${fits} of ${opts.length} plans ${fits===1?'fits':'fit'} your limits. To see more limits to choose from, set one of them back to "No limit".`:cheap.cost?`This trip takes at least ${hm(fast.t)} and costs at least ${rs(cheap.cost)}, so the limits you can pick start there.`:`This trip takes at least ${hm(fast.t)}, and there's nothing to pay on the way.`);
+   $('cards').innerHTML=opts.map((p,i)=>`<button type="button" data-opt="${i}" aria-pressed="${i===chosen}"><span class="tg">${p.tags.join(', ')}</span><b>${hm(p.t)}, ${rs(p.cost)}</b>
+   <span>${p.n?`${p.n} stop${p.n===1?'':'s'}, lowest charger score ${p.low}`:'No charging needed'}</span><span>${p.r.via.length?'Via '+p.r.via.map(short).join(', '):'Direct road'}</span>
+   ${shut(p.r,p.road)?'<span class="no">Reaches Bandipur when it\'s closed</span>':''}${limited?p.fits?'<span class="tg">Fits your limits</span>':`<span class="no">Over by ${[p.late&&hm(p.late),p.over&&rs(p.over)].filter(Boolean).join(' and ')}</span>`:''}</button>`).join('')}
+  if(!downs.length){
+   // Google Maps link set to leave at the chosen time, today or tomorrow
+   const n=new Date(),day=n.getDate()+(v!=='now'&&o.start<n.getHours()*60+n.getMinutes()?1:0),sec=Date.UTC(n.getFullYear(),n.getMonth(),day,0,Math.round(o.start))/1000;
+   $('chk').innerHTML=`That's about <b>${hm(r.drive)} of driving</b>, based on typical traffic when leaving at ${clock(0)}. <a href="https://www.google.com/maps/dir/${encodeURIComponent(addr(o.from))}/${encodeURIComponent(addr(o.to))}/data=!4m6!4m5!2m3!6e0!7e2!8j${sec}!3e0" target="_blank" rel="noopener">Check the driving time on Google Maps</a>`}
+  $('chk').hidden=!!downs.length;
+  $('sum').innerHTML=[[hm(r.t),`total trip${r.t>600?', without rest breaks':''}. Usually ${hm(Math.round((r.t-r.drive*.17)/10)*10)} to ${hm(Math.round((r.t+r.drive*.38)/10)*10)}, depending on traffic`],[clock(r.t).replace(/ (next|on) day.*/,''),`arrive${clock(r.t).match(/ (next|on) day.*/)?.[0]||''} with ${r.arr}%`],[st.length,`charging stop${st.length===1?'':'s'}, ${Math.round(st.reduce((a,i)=>a+i.min,0))} min plugged in`],[rs(r.cost),`${rs(r.charge)} charging, about ${rs(r.toll)} tolls`]].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
+  const ahead=r.items.slice(r.items.findLastIndex(i=>i.down)+1).map(i=>i.c.name);
+  const from=r.items.findLast(i=>i.down)?.c.name||o.from,parts=mapsParts(from,ahead,o.to),here=mapsParts('',ahead,o.to),ext='target="_blank" rel="noopener"';
+  $('maps').innerHTML=parts.map((p,i)=>`<a class="map" href="${p.url}" ${ext}>${parts.length>1?`Part ${i+1}: ${short(p.from)} to ${short(p.end)}`:'See the whole route'}</a>`).join('');
+  $('legList').innerHTML=[...ahead,o.to].map((n,i)=>`<a href="${legUrl(n)}" ${ext}>${i+1}. Drive to ${short(n)}</a>`).join('');
+  $('here').href=here[0].url;$('here').parentElement.hidden=!ahead.length||here.length>1;
+  if(downs.length){const nx=ahead[0]||o.to;$('undo').insertAdjacentHTML('beforebegin',`<a class="map" href="${legUrl(nx)}" ${ext}>Go to ${short(nx)} in Google Maps</a>`)}
+  let n=0;
+  const cap=(name,text)=>`<li class="end"><i></i><div><h3>${name}</h3><p>${text}</p></div></li>`;
+  $('list').innerHTML=cap(o.from,`Leave ${clock(0)} with ${o.soc}%`)+(r.items.map(i=>i.down?`<li class="down"><i>×</i><div><h3>${i.c.name}</h3><p>Down when you arrived at ${clock(i.at)} with ${i.arr}%</p></div></li>`
+  :`<li><i>${++n}</i><div><h3>${i.c.name}</h3><p class="s">Arrive ${clock(i.at)}, ${i.c.d} km from ${o.from}</p>
+  <div class="bar" aria-hidden="true"><b style="width:${i.arr}%"></b><u style="width:${i.dep-i.arr}%"></u></div>
+  <p>Charge from ${i.arr}% to <b>${i.dep}%</b>, about ${Math.round(i.min)} min, ₹${Math.round(i.rs)} at ₹${i.c.price} a unit</p>
+  <p class="s" style="margin-top:8px"><span class="tag ${i.c.rel>=90?'':i.c.rel>=75?'mid':'bad'}">${trust(i.c)}, ${i.c.rel}/100</span> Last confirmed ${i.c.days===1?'yesterday':i.c.days+' days ago'}</p>
+  <p class="${i.safe?'':'low'}" style="margin-top:8px">${i.safe?'Backup':'Not enough battery to reach the backup'}: ${i.back.dest?`carry on to ${o.to}`:i.back.name}, ${i.back.d-i.c.d} km ahead</p><a href="${nearUrl(i.c.name)}" target="_blank" rel="noopener">Find real chargers near ${i.c.name}</a></div><button type="button" data-id="${i.c.id}" aria-label="${i.c.name}: it's down">It's down</button></li>`).join('')||'<li><i>✓</i><div><h3>No charging needed</h3><p>Your battery covers the whole trip.</p></div></li>')+cap(o.to,`Arrive ${clock(r.t)} with ${r.arr}%`);
+  draw();
+ }
+}
+$('f').addEventListener('input',e=>{chosen=0;if(e.target.id==='lim')lim=+e.target.value;if(e.target.id==='bud')bud=+e.target.value;if(e.target.id==='car')setVers();if(e.target.id==='ver')setAges();downs=[];go()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.opt){chosen=+b.dataset.opt;go();$('cards').children[chosen].focus();return}
+ if(b.id==='undo')downs.pop();
+ else if(b.dataset.id){const id=b.dataset.id,k=last.items.findIndex(i=>i.c.id===id);
+  downs=[...last.items.slice(0,k).filter(i=>i.down).map(i=>i.c.id),id]}
+ go();$('msg').scrollIntoView({block:'nearest'});
+});
+const start=d=>{if(d&&d.v){lim=+d.v.lim||0;bud=+d.v.bud||0;ids.forEach(i=>{const e=$(i),v=d.v[i];if(v==null||(e.options&&![...e.options].some(x=>x.value===v)))return;e.value=v;if(i==='car')setVers();if(i==='ver')setAges()});downs=d.downs||[];chosen=d.chosen||0;if(downs.length){const x=downs;downs=[];go();downs=x}}go()};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({v:Object.fromEntries(ids.map(i=>[i,$(i).value])),downs,chosen}));
+hot?.ready?hot.ready(start):start(hot?.data);
+const ro=new ResizeObserver(draw);ro.observe($('ch'));
+}
+}
+</script>
+</body>
+</html>
