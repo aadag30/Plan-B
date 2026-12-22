@@ -6,7 +6,9 @@ An EV trip planner for South India, Goa and Maharashtra that gives every chargin
 
 ## Try it
 
-Download `index.html` and open it in a browser. There is nothing to install.
+**Live site:** https://aadag30.github.io/Plan-B/
+
+It works in any browser. There is nothing to install.
 
 1. Pick one of 20 cars, its version and age, then your start, destination, battery level and load.
 2. Set a time limit or budget if you have one, then choose a plan, such as fastest, cheapest or most trusted chargers.
