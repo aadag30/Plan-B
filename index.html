@@ -33,16 +33,22 @@ header p{margin-top:8px;font-size:19px;line-height:1.35;max-width:34ch}
 #scene text{fill:#17171a}
 #trip{background:#17171a;color:#fff;padding:22px 0 30px}
 form{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px 16px}
-form>label{grid-column:span 4}form>.q{grid-column:span 3}form>.ppl{grid-column:span 4}form>.bag{grid-column:span 8}
-.car,#spec{grid-column:1/-1}.car{display:flex;flex-wrap:wrap;gap:14px 16px}.car label{flex:2 1 240px}#ageL{flex:1 1 170px}[hidden]{display:none!important}
+form>label,form>.cb{grid-column:span 4}form>.q{grid-column:span 3}form>.ppl{grid-column:span 4}form>.bag{grid-column:span 8}
+.car,#spec{grid-column:1/-1}.car{display:flex;flex-wrap:wrap;gap:14px 16px}.car label,.cb{flex:2 1 240px}#ageL{flex:1 1 170px}[hidden]{display:none!important}
 #spec{margin:-4px 0 6px;color:#d6d3c8;font-size:15px;max-width:80ch}#spec b{color:var(--y);font-size:17px}
 label{font-weight:600;font-size:15px;display:block}
 output{color:var(--y);font-weight:800;font-size:19px}
 select:disabled{background:#c9c6bb;opacity:1}
 select{display:block;width:100%;height:48px;margin-top:5px;border:0;border-radius:8px;background:#fff;color:#17171a;font:600 16px Overpass,system-ui,sans-serif;padding:0 12px;color-scheme:light}
+.cb{position:relative}
+.cb input{display:block;width:100%;height:48px;margin-top:5px;border:0;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2317171a' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;color:#17171a;font:600 16px Overpass,system-ui,sans-serif;padding:0 32px 0 12px;color-scheme:light}
+.cb input::placeholder{color:#17171a;opacity:1}.cb input:focus::placeholder{color:#6b6a63}
+.cb ul{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:6px;list-style:none;max-height:276px;overflow-y:auto;background:#fff;color:#17171a;border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.cb ul li::before,.cb ul li::after{content:none}.cb ul li{display:block;border:0;margin:0;padding:11px 10px 9px;border-radius:6px;font-weight:600;font-size:16px;line-height:1.3;cursor:pointer}.cb ul .on{background:var(--y)}.cb ul .no{font-weight:400;cursor:default}.cb small{font-weight:400;font-size:14px;color:#5b5a54;margin-left:8px}.cb .on small{color:#17171a}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 input[type=range]{display:block;width:100%;height:46px;margin:2px 0 0;accent-color:var(--y);color-scheme:dark}
 #trip :focus-visible{outline-color:var(--y)}
-@media(max-width:700px){form>label,form>.q{grid-column:span 6}form>.dep{grid-column:span 7}form>.ppl{grid-column:span 5}form>.bag{grid-column:1/-1}}
+@media(max-width:700px){form>label,form>.q{grid-column:span 6}form>.cb{grid-column:1/-1}form>.dep{grid-column:span 7}form>.ppl{grid-column:span 5}form>.bag{grid-column:1/-1}}
 </style>
 <header>
 <div class="w"><h1>Plan B</h1><p>Plan your EV trip across South India and Maharashtra. If a charger is down, we reroute you.</p><span class="demo">Demo with sample chargers</span></div>
@@ -75,13 +81,19 @@ input[type=range]{display:block;width:100%;height:46px;margin:2px 0 0;accent-col
 <section id="trip"><div class="w">
 <form id="f">
 <div class="car">
-<label>Car<select id="car"></select></label>
+<div class="cb"><label for="carQ">Car</label>
+<input id="carQ" type="text" role="combobox" aria-expanded="false" aria-controls="carL" aria-autocomplete="list" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Type or choose your car">
+<ul id="carL" role="listbox" aria-label="Car" hidden></ul><p id="carN" class="sr" role="status"></p><select id="car" hidden></select></div>
 <label id="verL">Version<select id="ver"></select></label>
 <label id="ageL">Age of car<select id="age"></select></label>
 </div>
 <p id="spec" aria-live="polite"></p>
-<label>From<select id="from"></select></label>
-<label>To<select id="to"></select></label>
+<div class="cb"><label for="fromQ">From</label>
+<input id="fromQ" type="text" role="combobox" aria-expanded="false" aria-controls="fromL" aria-autocomplete="list" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Type or choose">
+<ul id="fromL" role="listbox" aria-label="From" hidden></ul><p id="fromN" class="sr" role="status"></p><select id="from" hidden></select></div>
+<div class="cb"><label for="toQ">To</label>
+<input id="toQ" type="text" role="combobox" aria-expanded="false" aria-controls="toL" aria-autocomplete="list" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Type or choose">
+<ul id="toL" role="listbox" aria-label="To" hidden></ul><p id="toN" class="sr" role="status"></p><select id="to" hidden></select></div>
 <label class="dep">Leaving at<select id="dep"><option value="">Choose a time</option><option value="now">Now</option><optgroup label="Early morning"><option value="04:00">4:00 am</option><option value="04:30">4:30 am</option><option value="05:00">5:00 am</option><option value="05:30">5:30 am</option><option value="06:00">6:00 am</option><option value="06:30">6:30 am</option></optgroup><optgroup label="Morning"><option value="07:00">7:00 am</option><option value="07:30">7:30 am</option><option value="08:00">8:00 am</option><option value="08:30">8:30 am</option><option value="09:00">9:00 am</option><option value="09:30">9:30 am</option><option value="10:00">10:00 am</option><option value="10:30">10:30 am</option><option value="11:00">11:00 am</option><option value="11:30">11:30 am</option></optgroup><optgroup label="Afternoon"><option value="12:00">12:00 pm</option><option value="12:30">12:30 pm</option><option value="13:00">1:00 pm</option><option value="13:30">1:30 pm</option><option value="14:00">2:00 pm</option><option value="14:30">2:30 pm</option><option value="15:00">3:00 pm</option><option value="15:30">3:30 pm</option><option value="16:00">4:00 pm</option><option value="16:30">4:30 pm</option></optgroup><optgroup label="Evening"><option value="17:00">5:00 pm</option><option value="17:30">5:30 pm</option><option value="18:00">6:00 pm</option><option value="18:30">6:30 pm</option><option value="19:00">7:00 pm</option><option value="19:30">7:30 pm</option><option value="20:00">8:00 pm</option><option value="20:30">8:30 pm</option></optgroup><optgroup label="Night"><option value="21:00">9:00 pm</option><option value="21:30">9:30 pm</option><option value="22:00">10:00 pm</option><option value="22:30">10:30 pm</option><option value="23:00">11:00 pm</option><option value="23:30">11:30 pm</option><option value="00:00">12:00 am</option><option value="00:30">12:30 am</option><option value="01:00">1:00 am</option><option value="01:30">1:30 am</option><option value="02:00">2:00 am</option><option value="02:30">2:30 am</option><option value="03:00">3:00 am</option><option value="03:30">3:30 am</option></optgroup></select></label>
 <label class="ppl">People<select id="ppl"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
 <label class="bag">Luggage<select id="bag"><option value="">Choose</option><option value="0">None</option><option value="15">Light, 15 kg (backpacks)</option><option value="30">Medium, 30 kg (3 cabin bags)</option><option value="50">Heavy, 50 kg (2 big suitcases)</option><option value="75">Very heavy, 75 kg (3 big suitcases)</option><option value="100">Full boot, 100 kg</option></select></label>
@@ -464,6 +476,41 @@ const setAges=()=>{const a=$('car').value&&$('ver').value!==''?agesOf($('car').v
 const setVers=()=>{const v=MODELS[$('car').value]||[];$('ver').innerHTML=(v.length!==1?'<option value="">Choose a version</option>':'')+v.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');$('verL').hidden=v.length<2;setAges()};
 setVers();
 $('from').innerHTML=$('to').innerHTML='<option value="">Choose</option>'+Object.entries(PLACES).map(([st,l])=>`<optgroup label="${st}">${l.map(n=>`<option>${n}</option>`).join('')}</optgroup>`).join('');
+
+// Search boxes for the car, start and destination. Every word typed must start a word in the name (or in
+// another name for it), or the letters must run together in it, like "xuv3xo". Four letters also find a state.
+const AKA={'Bengaluru':'Bangalore','Mysuru':'Mysore','Mangaluru':'Mangalore','Belagavi':'Belgaum','Hubballi':'Hubli','Kalaburagi':'Gulbarga','Shivamogga':'Shimoga','Vijayapura':'Bijapur','Chikkamagaluru':'Chikmagalur','Mumbai':'Bombay','Pune':'Poona','Chhatrapati Sambhajinagar':'Aurangabad','Chennai':'Madras','Tiruchirappalli':'Trichy','Thanjavur':'Tanjore','Tirunelveli':'Nellai','Coimbatore':'Kovai','Kanyakumari':'Cape Comorin','Ooty':'Udhagamandalam','Puducherry':'Pondicherry Pondy','Kochi':'Cochin Ernakulam','Kozhikode':'Calicut','Alappuzha':'Alleppey','Kannur':'Cannanore','Thiruvananthapuram':'Trivandrum','Thrissur':'Trichur','Visakhapatnam':'Vizag Vishakhapatnam','Rajahmundry':'Rajamahendravaram','Goa (Panaji)':'Panjim'};
+const flat=t=>t.toLowerCase().replace(/[^a-z0-9]/g,''),words=t=>t.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+const find=(items,t)=>{const w=words(t),f=flat(t);if(!f)return items;
+ const lead=i=>flat(i.n).startsWith(f)?0:1,by=l=>l.sort((a,b)=>lead(a)-lead(b));
+ const a=items.filter(i=>{const p=words(i.n+' '+(AKA[i.n]||''));return w.every(x=>p.some(y=>y.startsWith(x)))});if(a.length)return by(a);
+ const s=f.length>3?items.filter(i=>flat(i.s).startsWith(f)):[];if(s.length||f.length<2)return s;
+ return by(items.filter(i=>flat(i.n+(AKA[i.n]||'')).includes(f)))};
+const search=(id,items,none)=>{const q=$(id+'Q'),L=$(id+'L'),S=$(id);let hits=[],on=-1;
+ const mark=i=>{on=i;[...L.children].forEach((e,k)=>{e.classList.toggle('on',k===i);if(hits.length)e.setAttribute('aria-selected',k===i)});
+  if(i<0)q.removeAttribute('aria-activedescendant');else{q.setAttribute('aria-activedescendant',id+'O'+i);const e=L.children[i];
+   if(e.offsetTop<L.scrollTop)L.scrollTop=e.offsetTop-6;else if(e.offsetTop+e.offsetHeight>L.scrollTop+L.clientHeight)L.scrollTop=e.offsetTop+e.offsetHeight-L.clientHeight+6}};
+ const show=t=>{hits=find(items,t);L.innerHTML=hits.map((x,i)=>`<li role="option" id="${id}O${i}" data-i="${i}">${x.n}${x.s?` <small>${x.s}</small>`:''}</li>`).join('')||`<li role="presentation" class="no">${none}</li>`;
+  L.hidden=false;L.scrollTop=0;q.setAttribute('aria-expanded','true');$(id+'N').textContent=t?hits.length?`${hits.length} found`:none:'';mark(t&&hits.length?0:hits.findIndex(x=>x.n===S.value))};
+ const close=()=>{L.hidden=true;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')};
+ const pick=n=>{q.value=n;close();if(S.value!==n){S.value=n;S.dispatchEvent(new Event('input',{bubbles:true}))}};
+ // On a phone, move the box up if the keyboard would cover the list
+ const room=()=>{const v=window.visualViewport;if(!v||L.hidden||innerWidth>700)return;if(L.getBoundingClientRect().bottom>v.offsetTop+v.height)scrollBy(0,q.getBoundingClientRect().top-v.offsetTop-36)};
+ q.addEventListener('focus',()=>{q.select();show('');setTimeout(room,350)});
+ q.addEventListener('click',()=>{if(L.hidden)show('')});
+ q.addEventListener('input',e=>{e.stopPropagation();show(q.value)});
+ q.addEventListener('blur',()=>{if(!q.value.trim())pick('');else{q.value=S.value;close()}});
+ q.addEventListener('keydown',e=>{const k=e.key;
+  if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();if(L.hidden)show('');else if(hits.length)mark((on+(k==='ArrowDown'?1:on<0?0:-1)+hits.length)%hits.length)}
+  else if(k==='Enter'){e.preventDefault();if(!L.hidden&&hits[on]){pick(hits[on].n);q.blur()}}
+  else if(k==='Escape'&&!L.hidden){e.preventDefault();q.value=S.value;close()}});
+ L.addEventListener('mousedown',e=>e.preventDefault());
+ L.addEventListener('click',e=>{const li=e.target.closest('[data-i]');if(li){pick(hits[li.dataset.i].n);q.blur()}});
+ document.addEventListener('pointerdown',e=>{if(document.activeElement===q&&!e.target.closest('.cb'))q.blur()})};
+const PL=Object.entries(PLACES).flatMap(([s,l])=>l.map(n=>({n,s:n.startsWith(s)?'':s})));
+search('car',Object.keys(MODELS).map(n=>({n,s:''})),'No match. We cover 20 popular EVs, so try another name.');
+search('from',PL,'No match. We cover 59 places from Maharashtra down, so try one nearby.');
+search('to',PL,'No match. We cover 59 places from Maharashtra down, so try one nearby.');
 
 let downs=[],last=null,o,opts=[],chosen=0,all=[],lim=0,bud=0,note='';
 const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
