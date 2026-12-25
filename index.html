@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plan B EV trips</title>
-<meta name="claude:search" content="An electric car trip planner for South India, Goa and Maharashtra, with 59 places to choose from. Pick from 20 electric cars sold in India, with version and age, then a battery level and load, and it plans charging stops with a trust score and a backup for each. Mark a charger as down and the trip reroutes. Yellow and black, with a car on a hill road beside an Indian highway milestone. Demo with sample charger data; also called an EV route planner.">
-<meta name="description" content="Plan charging stops, backups, time and cost for EV road trips across South India and Maharashtra. Demo with sample chargers.">
+<meta name="claude:search" content="An electric car trip planner for South India, Goa and Maharashtra, with 59 places to choose from. Pick from 20 electric cars sold in India, with version and age, then a battery level and load, and it plans charging stops with backups for each. Mark a charger as down, or enter the battery you really have, and the trip reroutes. Yellow and black, with a car on a hill road beside an Indian highway milestone. Real chargers from Mumbai to Bengaluru, samples elsewhere. Also called an EV route planner.">
+<meta name="description" content="Plan charging stops, backups, time and cost for EV road trips across South India and Maharashtra. Real chargers from Mumbai to Bengaluru, samples elsewhere.">
 <meta property="og:title" content="Plan B EV trips">
-<meta property="og:description" content="Plan charging stops, backups, time and cost for EV road trips across South India and Maharashtra. Demo with sample chargers.">
+<meta property="og:description" content="Plan charging stops, backups, time and cost for EV road trips across South India and Maharashtra. Real chargers from Mumbai to Bengaluru, samples elsewhere.">
 <meta name="theme-color" content="#ffd021">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd021'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-8z' fill='%2317171a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
@@ -35,7 +35,7 @@ header p{margin-top:8px;font-size:19px;line-height:1.35;max-width:34ch}
 #scene text{fill:#17171a}
 #trip{background:#17171a;color:#fff;padding:22px 0 30px}
 form{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px 16px}
-form>label,form>.cb{grid-column:span 4}form>.q{grid-column:span 3}form>.ppl{grid-column:span 4}form>.bag{grid-column:span 8}
+form>label,form>.pl{grid-column:span 4}.pl>label{margin-top:14px}form>.q{grid-column:span 3}form>.ppl{grid-column:span 4}form>.bag{grid-column:span 8}
 .car,#spec{grid-column:1/-1}.car{display:flex;flex-wrap:wrap;gap:14px 16px}.car label,.cb{flex:2 1 240px}#ageL{flex:1 1 170px}[hidden]{display:none!important}
 #spec{margin:-4px 0 6px;color:#d6d3c8;font-size:15px;max-width:80ch}#spec b{color:var(--y);font-size:17px}
 label{font-weight:600;font-size:15px;display:block}
@@ -50,10 +50,10 @@ select{display:block;width:100%;height:48px;margin-top:5px;border:0;border-radiu
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 input[type=range]{display:block;width:100%;height:46px;margin:2px 0 0;accent-color:var(--y);color-scheme:dark}
 #trip :focus-visible{outline-color:var(--y)}
-@media(max-width:700px){form>label,form>.q{grid-column:span 6}form>.cb{grid-column:1/-1}form>.dep{grid-column:span 7}form>.ppl{grid-column:span 5}form>.bag{grid-column:1/-1}}
+@media(max-width:700px){form>label,form>.q{grid-column:span 6}form>.pl{grid-column:1/-1}form>.dep{grid-column:span 7}form>.ppl{grid-column:span 5}form>.bag{grid-column:1/-1}}
 </style>
 <header>
-<div class="w"><h1>Plan B</h1><p>Plan your EV trip across South India and Maharashtra. If a charger is down, we reroute you.</p><div class="hd"><button type="button" id="sample">Try a sample trip</button><span class="demo">Demo with sample chargers</span></div></div>
+<div class="w"><h1>Plan B</h1><p>Plan your EV trip across South India and Maharashtra. If a charger is down, we reroute you.</p><div class="hd"><button type="button" id="sample">Try a sample trip</button><span class="demo">Real chargers, Mumbai to Bengaluru</span></div></div>
 <svg id="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="An electric car on a hill road beside a milestone">
 <circle cx="610" cy="120" r="74" fill="#fff3b8"/>
 <path d="M0 190C120 110 210 150 320 120S520 60 640 130 860 90 960 110 1120 80 1200 130V300H0Z" fill="#f7b71d"/>
@@ -90,12 +90,14 @@ input[type=range]{display:block;width:100%;height:46px;margin:2px 0 0;accent-col
 <label id="ageL">Age of car<select id="age"></select></label>
 </div>
 <p id="spec" aria-live="polite"></p>
-<div class="cb"><label for="fromQ">From</label>
+<div class="pl"><div class="cb"><label for="fromQ">From</label>
 <input id="fromQ" type="text" role="combobox" aria-expanded="false" aria-controls="fromL" aria-autocomplete="list" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Type or choose">
 <ul id="fromL" role="listbox" aria-label="From" hidden></ul><p id="fromN" class="sr" role="status"></p><select id="from" hidden></select></div>
-<div class="cb"><label for="toQ">To</label>
+<label id="fromAL" hidden><span></span><select id="fromA"></select></label></div>
+<div class="pl"><div class="cb"><label for="toQ">To</label>
 <input id="toQ" type="text" role="combobox" aria-expanded="false" aria-controls="toL" aria-autocomplete="list" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Type or choose">
 <ul id="toL" role="listbox" aria-label="To" hidden></ul><p id="toN" class="sr" role="status"></p><select id="to" hidden></select></div>
+<label id="toAL" hidden><span></span><select id="toA"></select></label></div>
 <label class="dep">Leaving at<select id="dep"><option value="">Choose a time</option><option value="now">Now</option><optgroup label="Early morning"><option value="04:00">4:00 am</option><option value="04:30">4:30 am</option><option value="05:00">5:00 am</option><option value="05:30">5:30 am</option><option value="06:00">6:00 am</option><option value="06:30">6:30 am</option></optgroup><optgroup label="Morning"><option value="07:00">7:00 am</option><option value="07:30">7:30 am</option><option value="08:00">8:00 am</option><option value="08:30">8:30 am</option><option value="09:00">9:00 am</option><option value="09:30">9:30 am</option><option value="10:00">10:00 am</option><option value="10:30">10:30 am</option><option value="11:00">11:00 am</option><option value="11:30">11:30 am</option></optgroup><optgroup label="Afternoon"><option value="12:00">12:00 pm</option><option value="12:30">12:30 pm</option><option value="13:00">1:00 pm</option><option value="13:30">1:30 pm</option><option value="14:00">2:00 pm</option><option value="14:30">2:30 pm</option><option value="15:00">3:00 pm</option><option value="15:30">3:30 pm</option><option value="16:00">4:00 pm</option><option value="16:30">4:30 pm</option></optgroup><optgroup label="Evening"><option value="17:00">5:00 pm</option><option value="17:30">5:30 pm</option><option value="18:00">6:00 pm</option><option value="18:30">6:30 pm</option><option value="19:00">7:00 pm</option><option value="19:30">7:30 pm</option><option value="20:00">8:00 pm</option><option value="20:30">8:30 pm</option></optgroup><optgroup label="Night"><option value="21:00">9:00 pm</option><option value="21:30">9:30 pm</option><option value="22:00">10:00 pm</option><option value="22:30">10:30 pm</option><option value="23:00">11:00 pm</option><option value="23:30">11:30 pm</option><option value="00:00">12:00 am</option><option value="00:30">12:30 am</option><option value="01:00">1:00 am</option><option value="01:30">1:30 am</option><option value="02:00">2:00 am</option><option value="02:30">2:30 am</option><option value="03:00">3:00 am</option><option value="03:30">3:30 am</option></optgroup></select></label>
 <label class="ppl">People<select id="ppl"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
 <label class="bag">Luggage<select id="bag"><option value="">Choose</option><option value="0">None</option><option value="15">Light, 15 kg (backpacks)</option><option value="30">Medium, 30 kg (3 cabin bags)</option><option value="50">Heavy, 50 kg (2 big suitcases)</option><option value="75">Very heavy, 75 kg (3 big suitcases)</option><option value="100">Full boot, 100 kg</option></select></label>
@@ -125,6 +127,13 @@ li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:6px 16px;paddi
 li:not(:last-child)::before{content:"";position:absolute;left:18px;top:0;bottom:0;border-left:4px dashed var(--line)}
 li>i{font-style:normal;font-weight:800;font-size:18px;width:40px;height:40px;border-radius:50%;background:var(--y);color:#17171a;display:grid;place-items:center;padding-top:3px;position:relative}
 li.end>i{background:var(--ink)}li.end>i::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--bg);margin-top:-3px}
+li.now>i{background:var(--bg);border:4px solid var(--y)}
+#now{border:2px solid var(--line);border-radius:12px;padding:18px 18px 16px;margin-bottom:36px}#now p{margin-top:4px;max-width:64ch}
+#now .row{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:flex-end;margin-top:14px}#now .at{flex:3 1 260px}#nowKmL{flex:1 1 130px}#now .pc{flex:1 1 190px}
+#now select,#now input{display:block;width:100%;height:48px;margin-top:5px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:#17171a;font:600 16px Overpass,system-ui,sans-serif;padding:0 12px;color-scheme:light}
+#now .pc span{display:flex;align-items:center;gap:8px}#now .pc b{margin-top:7px;font-size:18px}#nowGo{height:48px;background:var(--ink);color:var(--bg)}#nowErr:empty{display:none}#now input::placeholder{color:#6b6a63;font-weight:400;opacity:1}
+@media(max-width:600px){#nowGo{flex:1 1 100%}}
+#msg.ok:not(:empty){background:light-dark(#fff3c4,#4a3f12)}#left{margin:-6px 0 26px 56px}#left:empty{display:none}
 li.down>i{background:var(--red);color:var(--bg)}li.down h3{text-decoration:line-through}
 h3{font-size:22px;line-height:1.2;font-weight:800}li p{margin-top:3px}
 .s{color:var(--soft);font-size:15px}
@@ -140,11 +149,11 @@ li a{color:inherit;display:inline-block;padding:8px 0;font-weight:600;text-under
 .tag.mid{background:light-dark(#fff0b8,#54470f);color:light-dark(#5f4a00,#ffe78a)}.tag.bad{background:light-dark(#fde0de,#5a2320);color:light-dark(#9d1714,#ffc5c0)}
 li button:hover,#undo:hover{background:var(--ink);color:var(--bg)}
 @media(max-width:600px){li button{grid-column:2;justify-self:start}li{grid-template-columns:40px minmax(0,1fr)}}
-footer{border-top:1px solid var(--line);padding:18px 0 32px;color:var(--soft);font-size:15px}footer p{max-width:75ch}
+footer a{color:inherit}footer{border-top:1px solid var(--line);padding:18px 0 32px;color:var(--soft);font-size:15px}footer p{max-width:75ch}
 </style>
 <main class="w">
 <div id="msg" role="status"></div>
-<div id="need"><h2>Tell us about your trip</h2><p id="needs"></p></div>
+<div id="need"><h2>Tell us about your trip</h2><p id="needs"></p><p>From Mumbai to Bengaluru, through Pune, Kolhapur and Hubballi, the chargers are now real. Everywhere else they're still samples.</p></div>
 <div id="out" tabindex="-1" hidden>
 <section id="opts">
 <h2>Choose your plan</h2>
@@ -156,9 +165,21 @@ footer{border-top:1px solid var(--line);padding:18px 0 32px;color:var(--soft);fo
 <p id="chk"></p>
 <h2>Battery along the way</h2>
 <svg id="ch" role="img" aria-label="Expected battery percentage along the route"></svg>
+<section id="now">
+<h2>Already driving?</h2>
+<p>If your battery isn't at the level we expected, tell us. We'll replan the rest of the trip from the real number.</p>
+<div class="row">
+<label class="at">Where are you?<select id="nowAt"></select></label>
+<label id="nowKmL" hidden>Km driven so far<input id="nowKm" type="number" inputmode="decimal" min="1" step="any"></label>
+<label class="pc">My battery is actually at<span><input id="nowSoc" type="number" inputmode="numeric" min="1" max="100"><b>%</b></span></label>
+<button type="button" id="nowGo">Update my plan</button>
+</div>
+<p class="low" id="nowErr" role="alert"></p>
+</section>
 <h2>Your stops</h2>
-<p class="s">Sample charger data. Tap "It's down" to see what happens if a charger fails when you get there.</p>
+<p class="s" id="srcNote"></p>
 <ol id="list"></ol>
+<p class="s" id="left"></p>
 <section id="go">
 <h2>Ready to go?</h2>
 <p>Check the route in Google Maps, with every stop on it.</p>
@@ -169,11 +190,11 @@ footer{border-top:1px solid var(--line);padding:18px 0 32px;color:var(--soft);fo
 <div id="legList"></div>
 <p>Rather load every stop at once? <a id="here" href="#" target="_blank" rel="noopener">Open all stops from where I am</a>. If Maps asks for a starting point, choose "Your location".</p>
 </div>
-<p>Stops are set to the town, not to a charger. Before you leave, use "Find real chargers" on each stop to pick one that's open.</p>
+<p id="spotNote"></p>
 </section>
 </div>
 </main>
-<footer><div class="w"><p>This is a demo, so don't plan a real drive with it. Charger names, scores and speeds are samples, and distances are approximate. Range comes from Autocar India road tests where we found one, and is estimated from the maker's claim for other versions, then cut by 10% for highway driving. Battery wear assumes a 2.3% loss each year, the average in Geotab's 2026 study, so your car may differ. Extra load adds about 2% more battery use per 100 kg, counting 70 kg for each passenger. Driving times change with your leaving time. They're estimates, set against typical weekday times on Google Maps for eleven routes, and aren't live. Range adds battery for climbing between places, but not for every hill or the weather. It warns you about the Bandipur night closure, but other forest roads may close too, so check before you leave. Charging prices are samples between ₹18 and ₹27 a unit, and don't include the charge you leave home with. Tolls are rough estimates, apart from Bengaluru to Mysuru, and assume EVs go free on the Mumbai–Pune and Samruddhi expressways.</p></div></footer>
+<footer><div class="w"><p>Please don't rely on it alone for a real drive. From Mumbai to Bengaluru, through Pune, Kolhapur and Hubballi, the chargers are real, but we haven't confirmed that they work. Their details come from <a href="https://openchargemap.org" target="_blank" rel="noopener">Open Charge Map</a> contributors (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), <a href="https://www.hindustanpetroleum.com/pages/ev-charging" target="_blank" rel="noopener">HP's charger list</a> and company news, on the dates shown. We measured how far each one is by road, and which side it's on, using data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Everywhere else, charger names, scores and speeds are samples. All distances are approximate. Range comes from Autocar India road tests where we found one, and is estimated from the maker's claim for other versions, then cut by 10% for highway driving. Battery wear assumes a 2.3% loss each year, the average in Geotab's 2026 study, so your car may differ. Extra load adds about 2% more battery use per 100 kg, counting 70 kg for each passenger. Driving times change with your leaving time. They're estimates, set against typical weekday times on Google Maps for eleven routes, and aren't live. Range adds battery for climbing between places, but not for every hill or the weather. It warns you about the Bandipur night closure, but other forest roads may close too, so check before you leave. Real chargers use their listed price, or ₹24 a unit if we couldn't find a recent one. Samples cost between ₹18 and ₹27. Neither includes the charge you leave home with. Tolls are rough estimates, apart from Bengaluru to Mysuru, and assume EVs go free on the Mumbai–Pune and Samruddhi expressways.</p></div></footer>
 <script>
 {
 // Cars by brand. Each version: name, battery (kWh), real-world range when new (km),
@@ -232,7 +253,7 @@ const PLACES={
  'Puducherry':['Puducherry'],
  'Kerala':['Kochi','Alappuzha','Kannur','Kozhikode','Munnar','Thiruvananthapuram','Thrissur','Wayanad (Kalpetta)']};
 const SHORT={'Chhatrapati Sambhajinagar':'Aurangabad','Goa (Panaji)':'Goa','Coorg (Madikeri)':'Coorg','Wayanad (Kalpetta)':'Wayanad','Thiruvananthapuram':'Trivandrum','Visakhapatnam':'Vizag','Tiruchirappalli':'Trichy','Chikkamagaluru':'Chikmagalur'};
-const short=n=>SHORT[n]||n;
+const short=n=>SHORT[n]||PART[n]?.area||n;
 // Height above sea level (m), used to add battery for climbs. Includes junction towns.
 const HIGH={'Lonavala':620,'Pune':560,'Satara':650,'Mahabaleshwar':1350,'Kolhapur':550,'Nipani':600,'Belagavi':760,'Nashik':580,'Shirdi':500,'Ahilyanagar':650,'Chhatrapati Sambhajinagar':570,'Nagpur':310,'Solapur':460,'Hyderabad':540,'Armoor':370,'Nizamabad':390,'Warangal':270,'Khammam':110,'Suryapet':180,'Tirupati':160,'Kurnool':280,'Anantapur':340,'Bengaluru':900,'Krishnagiri':500,'Vellore':215,'Salem':280,'Coimbatore':410,'Ooty':2240,'Gundlupet':820,'Mysuru':760,'Coorg (Madikeri)':1150,'Wayanad (Kalpetta)':780,'Hubballi':640,'Chitradurga':730,'Tumakuru':820,'Kadur':760,'Shivamogga':570,'Chikkamagaluru':1090,'Hassan':970,'Hampi':470,'Vijayapura':590,'Kalaburagi':455,'Palakkad':85,'Munnar':1500,'Madurai':135,'Kodaikanal':2130,'Tiruchirappalli':85,'Thanjavur':60};
 // Roads: from, to, approximate km, typical km/h, sample charger towns with km from the start
@@ -282,6 +303,209 @@ const ROADS=[
  ['Thrissur','Kochi',78,45,'Angamaly 45'],['Thrissur','Kozhikode',122,40,'Kunnamkulam 24, Edappal 48, Kottakkal 80'],['Kochi','Alappuzha',55,42,'Cherthala 33'],
  ['Alappuzha','Thiruvananthapuram',155,42,'Haripad 33, Kollam 87, Attingal 125'],['Kochi','Munnar',128,35,'Kothamangalam 50, Adimali 100'],['Munnar','Coimbatore',160,42,'Marayoor 40, Udumalaipettai 88, Pollachi 118']];
 
+// Real chargers on the highway from Mumbai to Bengaluru, through Pune, Kolhapur and Hubballi. We haven't confirmed yet that they work,
+// so they have no trust score. Each one: id, name, where, company, kW one plug gives when both are in use, plugs,
+// listed rupees a unit (0 = no recent price), km from Mumbai, extra km to reach it when driving towards Bengaluru,
+// the same towards Mumbai, spot for Google Maps, where it's listed, when we or they last checked the listing.
+// Listed on: o = Open Charge Map contributors (CC BY 4.0), h = HP's own list, n = company news
+const REAL=[
+ ['h1733','HP Vashi','Navi Mumbai','HP',30,1,0,17.1,3.3,3.6,'19.08317,73.00115','h','25 Dec 2026'],
+ ['h2032','HP Raj Fleet Centre','Palaspe Phata, Panvel','HP',30,2,0,43.1,1.5,1.1,'18.97123,73.13173','h','25 Dec 2026'],
+ ['h1731','HP Trimurti Petroleum','Panvel','HP',30,1,0,46.5,1.6,0.3,'18.95624,73.16274','h','25 Dec 2026'],
+ ['x1','Khalapur Food Mall hub','on the expressway, Mumbai side','ChargeZone and Tata.ev',72,10,0,67.6,99,1,'ChargeZone x TATA.ev MegaCharger, Khalapur Food Mall, Mumbai Pune Expressway','n','29 Apr 2026'],
+ ['h1729','HP Khalapur','on the expressway','HP',60,5,0,70.2,0,29.6,'18.79303,73.29676','h','25 Dec 2026'],
+ ['h1975','HP Khandala','in town, off the expressway','HP',30,2,0,82.9,2,2,'18.76048,73.38713','h','25 Dec 2026'],
+ ['h1933','HP Taje','on the expressway','HP',30,3,0,97.2,57.2,0,'18.74984,73.51749','h','25 Dec 2026'],
+ ['h1959','HP Unique Service Station','Vadgaon Maval, on the old highway','HP',30,2,0,108.1,3,3,'18.75756,73.59325','h','25 Dec 2026'],
+ ['h1946','HP AK Fuels','Somatane, on the old highway','HP',30,2,0,120.3,0,3.9,'18.70775,73.68350','h','25 Dec 2026'],
+ ['h1750','HP Kalokhe Petroleum','Somatane, on the old highway','HP',30,1,0,122.2,4,0.1,'18.70699,73.68280','h','25 Dec 2026'],
+ ['x2','Shell Talegaon','on the old highway','Shell Recharge',60,2,0,123.2,2,0.5,'Shell Recharge Charging Station, Old Mumbai Pune Highway, Talegaon Dabhade, Maharashtra 410506','n','24 Feb 2026'],
+ ['o480930','E-Fill Ravet','Pune','E-Fill',30,2,25.99,132,2.4,0,'18.65176,73.73355','o','7 Apr 2026'],
+ ['o480932','Sai Darbar Hotel','Tathawade, Pune','Tata Power',30,2,25,133.8,0.2,3.4,'18.62390,73.74564','o','7 Apr 2026'],
+ ['h1943','HP Sai Expressway','Tathawade, Pune','HP',30,2,0,135.2,3.3,0.1,'18.62817,73.74264','h','25 Dec 2026'],
+ ['o480934','Burger King','Tathawade, Pune','Tata Power',25,2,24,136.7,6.5,0,'18.61653,73.74774','o','7 Apr 2026'],
+ ['o480935','Shell Tathawade','Pune','Shell Recharge',30,3,24,137.1,6.5,0,'18.61359,73.74883','o','7 Apr 2026'],
+ ['o481492','Gaurav Icon Tower','Wakad, Pune','ChargeZone',30,2,24,138.5,0,0.4,'18.59630,73.75600','o','8 Apr 2026'],
+ ['o481489','Hotel Sayaji','Wakad, Pune','Tata Power',30,2,0,138.6,1,1.7,'18.59909,73.75190','o','8 Apr 2026'],
+ ['o481488','Garve Hyundai','Wakad, Pune','ChargeZone',60,2,0,138.9,7.6,0.1,'18.59992,73.75372','o','8 Apr 2026'],
+ ['o481491','MG B.U. Bhandari showroom','Wakad, Pune','Statiq',30,2,20,139,7.5,0,'18.59901,73.75416','o','8 Apr 2026'],
+ ['o481493','Balewadi Charge Park','Balewadi, Pune','GO EC',30,2,0,139.4,0.7,4.8,'18.57894,73.76250','o','8 Apr 2026'],
+ ['o481494','Amar Business Zone','Baner, Pune','Jio-bp',30,2,0,142,2.5,2.8,'18.56414,73.77646','o','8 Apr 2026'],
+ ['o481495','Aditya School','Baner, Pune','Zeon',30,2,0,143.5,2.7,2.7,'18.56124,73.78121','o','8 Apr 2026'],
+ ['o481496','Crystal Kia','Baner, Pune','Tata Power',75,2,0,143.6,0.1,0.2,'18.55735,73.77054','o','8 Apr 2026'],
+ ['o481498','Shell Sus Road','Pune','Shell Recharge',30,2,0,144.1,2.3,2,'18.55167,73.76102','o','8 Apr 2026'],
+ ['o481497','B4S','Baner, Pune','Jio-bp',30,2,0,144.2,0.5,0,'18.55342,73.77066','o','8 Apr 2026'],
+ ['o485113','Panchjanya Automobiles','Warje, Pune','Tata Power',60,1,24,155.4,0.1,1.6,'18.48270,73.80274','o','10 Apr 2026'],
+ ['h1825','HP Shree Swami','Narhe, Pune','HP',30,2,0,160.5,0.5,0.8,'18.45431,73.82687','h','25 Dec 2026'],
+ ['h1945','HP Yogayog Konde Deshmukh','Khed Shivapur','HP',30,2,0,175.1,1.8,0.1,'18.34412,73.85198','h','25 Dec 2026'],
+ ['h1740','HP Rajgarh Petroleum','Shivare','HP',30,1,0,176,0.1,2.4,'18.32257,73.85690','h','25 Dec 2026'],
+ ['o485110','Shell Varve','near Khed Shivapur','Shell Recharge',60,2,24,177.9,0.1,4,'18.31054,73.86761','o','10 Apr 2026'],
+ ['o485109','Jio-bp Kelawade','on NH 48','Jio-bp',30,2,23.99,181,0,7.3,'18.28558,73.87505','o','10 Apr 2026'],
+ ['o485108','Grand Food Plaza','Kelawade','Tata Power',30,2,24,181.6,0,7.3,'18.28154,73.87636','o','10 Apr 2026'],
+ ['o308058','Vijaya Power Shindewadi','near Shirwal','Vijaya Power',60,4,0,200.9,10.1,0,'18.15733,73.96018','o','23 Jan 2025'],
+ ['o484948','Sant Savatamali','Pandharpur Phata, Shirwal','ChargeZone',30,2,22,205.4,1,0,'18.12750,73.98388','o','9 Apr 2026'],
+ ['o484947',"The Farmer's Kitchen",'Shirwal','Tata Power',30,1,24,206.6,11.7,0,'18.11791,73.98729','o','9 Apr 2026'],
+ ['o484946','Hotel Aram Regency','Wele, Khambatki Ghat','ChargeZone',30,2,22,221.3,2.1,0,'18.00265,73.99486','o','9 Apr 2026'],
+ ['o484945','Hotel Ashirwad Inn','Wele','Zeon',50,1,23.5,222.8,7.3,0,'17.99083,73.99071','o','9 Apr 2026'],
+ ['o484944','OscarWadi Misal','Wele, near Surur','Statiq',150,3,24,223.2,7.3,0,'17.98774,73.98953','o','9 Apr 2026'],
+ ['o484943','Hotel Sai Park Inn','Surur','ChargeZone',60,2,22,225.5,0,7.2,'17.97780,73.98815','o','9 Apr 2026'],
+ ['h1721','HP Raut Petroleum','Bopegaon, Wai','HP',60,2,0,230.7,4.9,0,'17.92293,73.97451','h','25 Dec 2026'],
+ ['o484942','Hotel Sai Palace','near Bopegaon, Wai','Zeon',30,2,23.5,232.7,0,4.9,'17.91698,73.97485','o','9 Apr 2026'],
+ ['o484941','Hotel Ruchi Park','near Bopegaon, Wai','Jio-bp',30,2,23.99,234.6,0,8.4,'17.89954,73.97251','o','9 Apr 2026'],
+ ['o484940','Hotel Tatyancha Wada','Asale, Wai','',30,2,0,239.1,0,2.8,'17.86786,73.95718','o','9 Apr 2026'],
+ ['o484939','Anewadi Toll Plaza','on NH 48','Zeon',30,2,23.5,245,1.8,0,'17.81036,73.97104','o','9 Apr 2026'],
+ ['h1963','HP Pooja Petroleum','Mhasve, Satara','HP',30,2,0,255.5,7.1,0.1,'17.72998,74.01681','h','25 Dec 2026'],
+ ['h1954','HP Dewaasheesh Petroleum','Wadhe, Satara','HP',30,2,0,257.1,0,7,'17.72913,74.01916','h','25 Dec 2026'],
+ ['h1953','HP Aruna Petroleum','Satara MIDC','HP',30,2,0,261.9,23.6,0.6,'17.67824,74.02244','h','25 Dec 2026'],
+ ['o484938','Amrai Resort','Shendre, Satara','ChargeZone',120,4,22,266.5,2.7,0.2,'17.63772,74.01241','o','9 Apr 2026'],
+ ['h1949','HP Shriram Petroleum','Shendre, Satara','HP',30,2,0,268.1,0,9.9,'17.63523,74.01393','h','25 Dec 2026'],
+ ['o484937','Hotel Rajmarg','Bharatgaonwadi, Satara','Jio-bp',30,2,21.99,272,0.1,5,'17.60601,74.03156','o','9 Apr 2026'],
+ ['h1947','HP Sakshi Petroleum','Borgaon, Satara','HP',30,2,0,273.1,3.7,0,'17.58916,74.04401','h','25 Dec 2026'],
+ ['h1936','HP J B Petroleum','Khodshi, Karad','HP',30,2,0,308.2,14,0,'17.30302,74.16285','h','25 Dec 2026'],
+ ['o484936','Hotel Mahendra','Mundhe, Karad','Jio-bp',30,2,23.99,310.2,0,14,'17.29810,74.16724','o','9 Apr 2026'],
+ ['o484935','Hotel Sangam','Malkapur, Karad','Tata Power',30,3,24,313.3,0.1,6,'17.27377,74.18033','o','9 Apr 2026'],
+ ['o484933','Sai Restaurant and Cafe','Nandlapur, Karad','Zeon',30,2,23.5,318.3,0,1.1,'17.22569,74.18004','o','9 Apr 2026'],
+ ['o484930','One Bite Restaurant','Kedargaon','ChargeZone',30,1,24,332.5,0,7.7,'17.10677,74.20528','o','9 Apr 2026'],
+ ['o484929','Jio-bp Sangli','on NH 48, Sangli district','Jio-bp',30,2,23.99,350.4,0,4.5,'16.96075,74.27239','o','9 Apr 2026'],
+ ['o484928','Hotel 7/12 Food Mall','Kini','ChargeZone',30,2,22,362.6,0,3.5,'16.86187,74.29702','o','9 Apr 2026'],
+ ['o484926','Jio-bp Peth Vadgaon','on NH 48','Jio-bp',30,2,23.99,366.3,4.2,0,'16.82115,74.28579','o','9 Apr 2026'],
+ ['h2003','HP Highway Services','Peth Vadgaon','HP',30,2,0,367.1,0.4,0.3,'16.81706,74.28491','h','25 Dec 2026'],
+ ['o484927','Nakshatra Hotel','Peth Vadgaon','',30,2,20.88,367.3,0,4.2,'16.82185,74.28635','o','9 Apr 2026'],
+ ['o307912','Vijaya Power Shiye Phata','near Kolhapur','Vijaya Power',60,1,0,371.9,0,2.9,'16.78233,74.27818','o','20 Jan 2025'],
+ ['o484924','Konduskar Kia','Shiroli, Kolhapur','Tata Power',45,2,21,374.1,3,0,'16.75366,74.27895','o','9 Apr 2026'],
+ ['o484923','Unique Hyundai','Shiroli, Kolhapur','ChargeZone',30,2,22,377.6,2,1.4,'16.73132,74.28183','o','9 Apr 2026'],
+ ['o481509','CWC Kolhapur','Kolhapur','Jio-bp',30,2,21.99,381.2,1.1,1.3,'16.70252,74.26649','o','8 Apr 2026'],
+ ['o481508','Hotel Jurkis Thali','Sarnobatwadi, Kolhapur','ChargeZone',30,1,20,381.4,4.6,6.5,'16.68280,74.27191','o','8 Apr 2026'],
+ ['o307911','DYP City Mall','Kolhapur','Vijaya Power',60,2,0,383.1,1.2,1.3,'16.70337,74.25046','o','23 Jan 2025'],
+ ['o481510','MAI Hyundai','Kolhapur','ChargeZone',30,2,22,383.2,1.1,1.3,'16.70239,74.25030','o','8 Apr 2026'],
+ ['o481511','Kolhapur Railway Station','Kolhapur','Zeon',30,1,23.5,383.7,1.2,2,'16.70296,74.23710','o','8 Apr 2026'],
+ ['o481512','Reliance Mall','Kolhapur','Jio-bp',30,2,34,383.8,3.4,4.3,'16.69888,74.23114','o','8 Apr 2026'],
+ ['o481507','Hotel Purn Kolhapuri','Kaneriwadi, near Kolhapur','Jio-bp',30,2,21.99,397.3,1.1,0,'16.62191,74.29600','o','8 Apr 2026'],
+ ['o474191','Viraj Junction','near Koganoli, on NH 48','E-Fill',60,2,22,408,0.1,5.5,'16.53667,74.31996','o','18 Jan 2026'],
+ ['h1032','HP Shetkari Petroleum','Koganoli','HP',30,1,0,408.9,0,5.5,'16.52922,74.32212','h','25 Dec 2026'],
+ ['h988','HP Adhoc Shetkari','Koganoli','HP',60,2,0,409.2,5.5,0.1,'16.52960,74.32071','h','25 Dec 2026'],
+ ['h1142','HP Amol Fuel Station','Koganoli','HP',30,2,0,411.5,0,4.7,'16.50929,74.33117','h','25 Dec 2026'],
+ ['h1122','HP Renu Petroleum','Soundalga, near Nipani','HP',30,2,0,414.3,0.1,9.3,'16.48699,74.34023','h','25 Dec 2026'],
+ ['h1144','HP AP Petrolinks','Yamagarni, near Nipani','HP',30,2,0,420.6,5.6,0,'16.44150,74.36065','h','25 Dec 2026'],
+ ['o481506','Hotel Udupi Grand','Nipani','ChargeZone',30,2,22,426.5,3.5,0,'16.39545,74.37336','o','8 Apr 2026'],
+ ['o308994','Jio-bp Chikkalagudda','near Hukkeri, on NH 48','Jio-bp',30,2,0,457.5,1.8,0.1,'16.19321,74.51800','o','4 Mar 2025'],
+ ['h1146','HP S K Rathod Petroleum','Hanchinal, near Yamakanmardi','HP',30,2,0,461.9,1.6,0,'16.15452,74.51744','h','25 Dec 2026'],
+ ['o308992','Gogte Plaza','Kakati, Belagavi','Tata Power',30,3,0,489.7,2,2,'15.92845,74.52904','o','4 Mar 2025'],
+ ['o309368','Welcomhotel by ITC','Kakati, Belagavi','',30,2,0,489.9,1.5,2.5,'15.92777,74.53233','o','8 Mar 2025'],
+ ['o308991','Reliance Mall Belagavi','in the city','Jio-bp',30,2,0,492.8,0.9,1.2,'15.90161,74.52143','o','4 Mar 2025'],
+ ['o308990','Hotel Ramdev','Belagavi city','ChargeZone',30,4,0,495.1,1.5,3.8,'15.87829,74.51580','o','4 Mar 2025'],
+ ['o308988','Pai Resorts','Belagavi','Wheels Drive',30,1,0,496.9,1.3,0.7,'15.86734,74.52868','o','4 Mar 2025'],
+ ['h1121','HP Om Petroleum','Halaga, Belagavi','HP',30,2,0,502,0.9,0,'15.82980,74.55050','h','25 Dec 2026'],
+ ['o308984','Shri Mahalingeshwar Petroleum','Shaganamatti, near Belagavi','Statiq',30,1,0,506.2,0,1.2,'15.80585,74.57531','o','4 Mar 2025'],
+ ['h1023','HP Highway Fuel Point','M.K. Hubli','HP',30,1,0,522.5,0,10.5,'15.73328,74.68301','h','25 Dec 2026'],
+ ['o308983','Hotel Gajaraj Palace','Kittur','ChargeZone',30,2,0,544,4.7,0,'15.58799,74.78388','o','4 Mar 2025'],
+ ['o308914','Shell Dharwad','Belur, on NH 48','Shell Recharge',60,2,0,561.4,5.7,0,'15.52849,74.90613','o','4 Mar 2025'],
+ ['h1022','HP Fivestar Highway Service','Mummigatti, near Dharwad','HP',30,1,0,564.4,0.1,0.1,'15.51563,74.93006','h','25 Dec 2026'],
+ ['o309367','OM EV Charging','Mummigatti, near Dharwad','Bolt.Earth',30,2,0,565.7,0,4.1,'15.51205,74.94282','o','8 Mar 2025'],
+ ['o481504','Bellad Hyundai','Dharwad','ChargeZone',30,2,22,573.4,6,6,'15.46307,74.97746','o','8 Apr 2026'],
+ ['o481503','Big Mishra Pedha','Hubballi-Dharwad bypass','ChargeZone',60,4,22,580.3,3,2,'15.39448,75.00854','o','8 Apr 2026'],
+ ['o308949','Shreya Stellar Mall','Hubballi city','Tata Power',30,2,0,595,2,2,'15.35930,75.12727','o','4 Mar 2025'],
+ ['o308946','Sai Ganesh Restaurant','Adargunchi, near Hubballi','ChargeZone',60,3,0,603.2,2.8,3.7,'15.27878,75.14759','o','4 Mar 2025'],
+ ['o308913','Shell Pale','Chabbi, near Hubballi','Shell Recharge',60,2,0,610.3,2.3,2.9,'15.24006,75.14345','o','4 Mar 2025'],
+ ['h1136','HP Vidyalalit Petroleum','Tadas, near Shiggaon','HP',30,2,0,618.8,4.7,4,'15.13535,75.13125','h','25 Dec 2026'],
+ ['h1139','HP Veerabhadreshwar Petroleum','Madli, near Shiggaon','HP',30,2,0,631.4,1.3,0,'15.04487,75.17014','h','25 Dec 2026'],
+ ['h1031','HP Shri Narahari','Shiggaon','HP',30,1,0,641.6,0.8,1.2,'14.97341,75.23378','h','25 Dec 2026'],
+ ['o308945','Hotel Panchavati','near Shiggaon','ChargeZone',30,2,0,645.2,0.1,0,'14.94519,75.25032','o','4 Mar 2025'],
+ ['h1143','HP Shivaparvati Petroleum','Kadamanahalli, near Haveri','HP',30,2,0,677.2,0.1,0.2,'14.74742,75.45306','h','25 Dec 2026'],
+ ['h1130','HP Highway Point','Motebennur, near Haveri','HP',30,2,0,680.2,0.4,2.7,'14.72500,75.47309','h','25 Dec 2026'],
+ ['o308953','Deol Punjabi Hotel','Kunabev, near Ranebennur','Wheels Drive',30,1,0,693.8,0.4,0.6,'14.65406,75.56992','o','4 Mar 2025'],
+ ['o297629','Jio-bp Kamadod','near Ranebennur','Jio-bp',30,2,0,709.7,0.2,0.7,'14.57297,75.69027','o','18 Feb 2025'],
+ ['o308982','Nisarga Family Restaurant','Chalageri','Statiq',60,2,0,713.6,0,6.8,'14.55971,75.72506','o','4 Mar 2025'],
+ ['h1140','HP Mudadyavannanavar Petroleum','Karur, near Ranebennur','HP',30,2,0,715.9,0.5,2.8,'14.54751,75.74492','h','25 Dec 2026'],
+ ['o308977','Shiva Hotel','Makanur, near Harihar','Tata Power',30,2,0,718.2,0.7,2.6,'14.53811,75.75962','o','4 Mar 2025'],
+ ['o308979','Mahanth Motors','Davanagere','Statiq',60,1,0,734.8,4.5,4.7,'14.47385,75.88627','o','4 Mar 2025'],
+ ['o308980','Kahaani','Shamanur, Davanagere','ChargeZone',30,4,0,736.9,0,0.6,'14.44549,75.89110','o','4 Mar 2025'],
+ ['o308981','Raastha Resto Bar','Shamanur, Davanagere','ChargeZone',30,2,0,737.1,3.3,0,'14.44452,75.89139','o','4 Mar 2025'],
+ ['h1171','HP Om Lakshmi Venkateshwara','Vaddinahalli, Davanagere','HP',30,2,0,746.1,0.4,1.5,'14.42938,75.96915','h','25 Dec 2026'],
+ ['o481500','Paakashala Chitradurga','on NH 48','Zeon',75,8,22.9,800.6,0,5.2,'14.24888,76.42599','o','8 Apr 2026'],
+ ['o308877','Hotel Guruprasad','Kyadiggere, near Chitradurga','Zeon',60,4,0,811.3,0.1,0,'14.17052,76.47221','o','4 Mar 2025'],
+ ['o308974','Akshara Pure Veg','Aimangala','Tata Power',30,2,0,824.4,2.4,0,'14.08641,76.54001','o','4 Mar 2025'],
+ ['o308973','Purohit Hotel','Guilalu toll plaza, near Hiriyur','ChargeZone',30,2,0,828.8,0.7,0.3,'14.05210,76.56153','o','4 Mar 2025'],
+ ['h1154','HP Kamala Fuel Hub','Metikurke, near Hiriyur','HP',30,2,0,832.9,0,0.1,'14.02133,76.58152','h','25 Dec 2026'],
+ ['h990','HP Vijayasarathi Service Station','Javagondanahalli','HP',60,2,0,861.1,1.2,0,'13.84110,76.73381','h','25 Dec 2026'],
+ ['o308970','Hotel Aroma','Javagondanahalli','ChargeZone',30,2,21,861.5,0.6,0.1,'13.83953,76.73915','o','8 Apr 2026'],
+ ['o308971','Hotel Aroma, second charger','Javagondanahalli','Statiq',30,2,14.99,861.6,0.6,0.1,'13.83953,76.73915','o','8 Apr 2026'],
+ ['h1102','HP Sri Sai K M Fuels','Kalukote, Sira','HP',30,2,0,879.9,1.2,0.4,'13.75415,76.88059','h','25 Dec 2026'],
+ ['h984','HP Balajis Sira Fuels','Kalukote, Sira','HP',60,2,0,880,0.1,1.3,'13.75522,76.88123','h','25 Dec 2026'],
+ ['o308876','Paakashala Sira','Sira','Zeon',80,9,0,880.1,0.5,1.3,'13.75492,76.88246','o','8 Mar 2025'],
+ ['o481499','Sri Kamadenu Restaurant','Kallambella','Tata Power',30,1,21,899.2,12.4,0,'13.61216,76.95346','o','8 Apr 2026'],
+ ['h985','HP Manjunatheshwara Petroleum','Vasanthanarasapura, near Tumakuru','HP',60,2,0,918.2,0,0.9,'13.46811,77.04035','h','25 Dec 2026'],
+ ['h982','HP Ganga Filling Station','Gubbi Gate, Tumakuru','HP',60,2,0,933.4,2,2,'13.34499,77.08339','h','25 Dec 2026'],
+ ['o485107','Hotel Nanjundeshwara','Kyathasandra, near Tumakuru','Charge_iN by Mahindra',90,4,20,945,2.4,0.1,'13.28562,77.18275','o','10 Apr 2026'],
+ ['o308964','Ghar Ka Khana','Hale Nijagal, on NH 48','Jio-bp',30,2,0,950.4,0.1,2.7,'13.24891,77.22395','o','4 Mar 2025'],
+ ['h1093','HP Service Centre Dobbaspet','Nijagal, on NH 48','HP',30,3,0,951.2,7.1,0,'13.24659,77.22616','h','25 Dec 2026'],
+ ['h1020','HP Auto Care Centre','Yedehalli, near Dobbaspet','HP',30,1,0,956.6,3.2,0,'13.21081,77.25875','h','25 Dec 2026'],
+ ['h1094','HP Samyulla','Thippagondanahalli, near Nelamangala','HP',30,2,0,965,0.4,0,'13.16010,77.32225','h','25 Dec 2026'],
+ ['h1095','HP S N Rao','T Begur, near Nelamangala','HP',30,2,0,966.2,0,4.4,'13.15428,77.33485','h','25 Dec 2026'],
+ ['o308783','Paakashala T Begur','near Nelamangala','Zeon',80,4,0,966.7,0.1,4.5,'13.15172,77.33795','o','4 Mar 2025'],
+ ['o308661','Jio-bp Nelamangala','on NH 48','Jio-bp',30,2,0,977.7,5.9,0.1,'13.08653,77.40847','o','18 Feb 2025'],
+ ['o309352','Miracle Dhaba','Nelamangala','Adani',30,2,0,977.8,0,2.2,'13.08468,77.41488','o','7 Mar 2025'],
+ ['h1098','HP Srinivasa Highway Service','Arasinakunte, Nelamangala','HP',30,2,0,979.6,2.5,0.5,'13.07969,77.42328','h','25 Dec 2026'],
+ ['o308662','Shell Tumkur Road','Dasarahalli, Bengaluru','Shell Recharge',60,2,0,988.5,2.7,0,'13.04673,77.50216','o','18 Feb 2025'],
+ ['o308733','VST Central Kia','Bagalagunte, Bengaluru','Tata Power',150,1,0,988.8,2.2,2.2,'13.05335,77.50798','o','17 Feb 2025'],
+ ['h1078','HP Raghavendra Fuels','Peenya, Bengaluru','HP',30,2,0,992.4,2,2,'13.03359,77.53094','h','25 Dec 2026'],
+ ['o308734','Shell Yeshwanthpur','Bengaluru','Shell Recharge',60,2,0,993.3,0.1,1.6,'13.02499,77.54759','o','18 Feb 2025']].map(([id,name,area,co,kw,plugs,price,km,s,n,q,src,seen])=>({id,name,area,co,kw,plugs,price:price||24,guess:!price,km,s,n,q,src,seen,real:1}));
+const REALROADS={'Mumbai>Panvel':0,'Panvel>Lonavala':40,'Lonavala>Pune':85,'Pune>Satara':150,'Satara>Kolhapur':262,'Kolhapur>Nipani':384,'Nipani>Belagavi':426,'Belagavi>Hubballi':498,'Hubballi>Chitradurga':595,'Chitradurga>Tumakuru':801,'Tumakuru>Bengaluru':933}; // km from Mumbai where each road starts
+const TOWNS={Panvel:40,Pune:150,Satara:262,Kolhapur:384,Nipani:426,Belagavi:498,Hubballi:595,Chitradurga:801,Tumakuru:933};
+// Chargers in a town: the extra km if you drive straight past it on the highway, southbound and northbound
+const THRU={o481509:['Kolhapur',4.2,4.1],o481508:['Kolhapur',1.1,0],o307911:['Kolhapur',4,4.6],o481510:['Kolhapur',4.6,3.9],o481511:['Kolhapur',6.7,6.5],o481512:['Kolhapur',7.1,7],o308949:['Hubballi',6,6],h982:['Tumakuru',6.9,6.7]};
+// Results of our phone calls, by charger id: ['ok','27 Dec 2026'] if it works, ['down','27 Dec 2026'] if it doesn't
+const CHECKS={};
+const NEARBY=5,FAR=12; // most extra km for a normal stop, and when you're in trouble
+
+// Parts of the five biggest cities. For each road out of the city: the extra km and minutes compared with the city centre.
+// Measured by road with OpenStreetMap data (OSRM)
+const AREAS={
+ 'Mumbai':[['Panvel','Nashik'],{'South Mumbai':[1,4,3,6],'Dadar':[0,3,-6,-6],'Bandra':[1,5,-6,-4],'Andheri':[5,13,-9,-6],'Borivali':[19,35,-12,-8],'Powai':[4,13,-19,-18],'Chembur':[-7,-7,-14,-14],'Thane':[-1,5,-32,-30],'Vashi':[-19,-22,-19,-13],'Kharghar':[-30,-37,-13,-14]}],
+ 'Pune':[['Lonavala','Nashik','Ahilyanagar','Satara','Solapur'],{'Hinjawadi':[-13,-11,-3,1,17,23,15,14,18,22],'Wakad':[-11,-12,-4,-8,12,15,11,10,13,16],'Pimpri-Chinchwad':[-14,-18,-13,-16,8,13,14,15,13,19],'Baner':[-9,-11,-2,-3,7,8,7,7,8,10],'Kothrud':[-1,-1,5,5,6,7,-3,-2,4,5],'Shivajinagar':[-2,-3,-2,-4,0,-2,1,0,1,1],'Viman Nagar':[5,6,-2,-2,-9,-10,9,12,1,2],'Kharadi':[8,8,4,5,-10,-11,12,17,-4,-2],'Hadapsar':[11,10,8,10,-5,-4,7,5,-9,-8],'Katraj':[8,10,9,15,9,12,-9,-7,6,5]}],
+ 'Bengaluru':[['Tirupati','Anantapur','Krishnagiri','Mysuru','Tumakuru','Hassan'],{'Whitefield':[-12,-13,6,0,-5,-16,29,19,46,22,19,20],'Marathahalli':[-4,0,14,10,-3,-11,17,14,15,20,15,17],'KR Puram':[-12,-17,3,-4,8,-5,13,13,11,12,11,10],'Indiranagar':[-5,-8,3,4,7,-3,7,8,5,6,5,5],'Koramangala':[0,0,7,9,-5,-10,9,2,7,10,7,8],'Electronic City':[11,19,18,23,-14,-19,9,0,26,15,26,13],'Jayanagar':[6,9,5,5,-2,-5,3,-5,4,5,4,4],'Kengeri':[14,23,12,13,10,-2,-15,-20,3,-4,3,-3],'Yeshwanthpur':[9,17,-5,-5,11,12,9,-2,-10,-14,-10,-12],'Hebbal':[0,6,-6,-8,9,9,8,9,0,-1,0,0],'Yelahanka':[-20,3,-15,-19,17,17,20,16,2,5,2,4]}],
+ 'Hyderabad':[['Solapur','Kalaburagi','Armoor','Warangal','Suryapet','Ongole','Kurnool','Hampi'],{'HITEC City':[-12,-19,-12,-19,8,-2,15,24,44,22,44,25,4,-6,4,-7],'Gachibowli':[-18,-21,-18,-21,9,2,19,28,44,20,44,24,3,-7,3,-9],'Kukatpally':[-18,-20,-18,-20,1,-12,35,17,17,24,17,28,11,3,11,3],'Miyapur':[-29,-24,-29,-24,-1,-13,33,16,49,26,49,30,8,-1,8,-1],'Banjara Hills':[-5,-9,-5,-9,1,1,8,13,9,13,9,15,11,3,11,4],'Secunderabad':[-5,1,-5,1,-6,-10,0,-1,6,9,6,10,8,9,8,11],'Uppal':[8,12,8,12,2,2,-8,-12,-1,-1,-1,-2,7,10,7,13],'LB Nagar':[11,11,11,11,31,11,6,-2,-9,-12,-9,-14,3,5,3,7],'Shamshabad':[0,-9,0,-9,48,20,37,16,23,7,23,8,-18,-23,-18,-28]}],
+ 'Chennai':[['Naidupeta','Tirupati','Vellore','Puducherry','Villupuram'],{'T. Nagar':[8,8,8,12,-4,-1,-5,-1,-5,-1],'Anna Nagar':[-1,0,-1,0,-6,-8,-5,-7,-5,-6],'Ambattur':[-5,-2,-5,-3,-7,-10,-6,-7,-6,-6],'Porur':[4,6,4,5,-14,-15,-14,-13,-14,-12],'Guindy':[11,13,11,20,-5,-2,-14,-5,-14,-4],'Adyar':[11,12,11,18,-2,2,-26,-8,-11,-1],'Velachery':[12,16,12,24,-4,2,-13,-7,-13,-7],'Tambaram':[21,18,13,16,-17,-10,-30,-27,-30,-25],'Sholinganallur':[25,26,26,36,-3,8,-40,-22,-17,-12]}]};
+// Real chargers close to home, for a trip that starts or ends in that part of the city, by the road you take:
+// charger id, km from home, extra km on the way out, extra km on the way home (blank = too far off)
+const HOME={
+ 'South Mumbai, Mumbai':{'Panvel':'h1733,23.7,8.7,9.7'},
+ 'Dadar, Mumbai':{'Panvel':'h1733,19.6,3.3,3.6'},
+ 'Bandra, Mumbai':{'Panvel':'h1733,20.6,3.3,3.6'},
+ 'Andheri, Mumbai':{'Panvel':'h1733,24.8,3.3,3.6'},
+ 'Borivali, Mumbai':{'Panvel':'h1733,38.5,1,2.6'},
+ 'Powai, Mumbai':{'Panvel':'h1733,21.2,0,4.1'},
+ 'Chembur, Mumbai':{'Panvel':'h1733,12.4,3.3,3.6'},
+ 'Thane, Mumbai':{'Panvel':'h1733,17.9,4.1,5.9'},
+ 'Vashi, Mumbai':{'Panvel':'h1733,0.5,2.1,2.1'},
+ 'Kharghar, Mumbai':{'Panvel':''},
+ 'Hinjawadi, Pune':{'Lonavala':'o481495,1.5,,11.6 o481489,2.1,1.9,1 o481491,2.4,1,3.2 o481488,2.5,1.1,3.3 o481493,2.5,8.2,6.9 o481497,2.5,11.9,10.4 o481494,2.6,11,9 o481496,2.7,11.2,9.2 o481492,2.8,1.4,1.5 o480934,3.5,0,6.4 o480935,3.5,0,6.4 h1943,5.8,0.1,3.4 o480932,5.9,3.3,0.1 o480930,9.2,0,2.4 h1750,17.9,0.1,3.9 h1946,17.9,3.9,0 h1959,29.4,2.3,0','Satara':'o481488,1.6,5.9,1.8 o481491,1.6,5.9,1.7 h1943,2.4,8.1,9.3 o480932,2.4,8.1,9.2 o480935,2.4,4.8,6 o480934,2.5,4.8,6 o481489,2.5,0.3,1.2 o481492,3,0,1.6 o481493,5,0.2,4.9 o481494,6.1,3.4,2.8 o481495,7.4,3.4,2.7 o481496,7.5,0.9,0.2 o481497,7.8,0.9,0 o481498,7.9,3.1,2 o485113,19.3,1,1.6 h1825,23.5,1.4,0.8 h1945,36.7,2.7,0.1 h1740,39.6,0.9,2.4 o485110,41.2,1,4'},
+ 'Wakad, Pune':{'Lonavala':'o481498,1.3,11.4, o481492,1.4,0,0.3 o481495,1.5,10.9, o481496,1.5,8.4,10.3 o481489,1.6,1.7,1.7 o481493,1.6,6.1,8 o481494,1.6,8.2,10.1 o481497,1.6,9.6,11.5 o481488,2.1,0,5.8 o481491,2.2,0,5.8 o480934,3.3,2,6.4 o480935,3.4,2,6.4 o480932,4.8,1.7,0 h1943,5.7,2.1,3.3 o480930,8.9,2,2.3 h1750,18,2.6,4.7 h1946,18,6.4,0.8 h1959,29.6,4.9,0.8','Satara':'o481488,0.9,6.8,3.9 o480932,1,8.4,8.7 o481491,1,6.8,3.8 o481492,1.4,0.5,0 o481489,1.6,2.1,1.6 h1943,1.9,12,8.7 o480934,1.9,8.8,5.5 o480935,1.9,8.8,5.5 o481493,3.6,0,5.5 o481494,4.7,2.5,3.4 o481495,5.8,2.7,2.8 o481496,6,0.1,0.8 o481498,6.5,2.3,2.6 o481497,6.6,0.5,0.7 o485113,17.9,0.1,2.4 h1825,22.1,0.5,1.4 h1945,35.3,1.8,0.7 h1740,38.2,0.1,3 o485110,39.8,0.1,4.6'},
+ 'Pimpri-Chinchwad, Pune':{'Lonavala':'o481489,5.2,9.1,9.6 o481492,5.2,8.1,8.5 o481488,5.4,8.1,11.9 o481491,5.4,8.1,11.9 o480932,7.2,6.6,5.9 o480935,7.3,8.2, h1943,7.4,6.7,7.1 o480934,7.7,8.2, o480930,9.2,2.1,4.5 h1750,16.9,0.1,3.9 h1946,16.9,3.9,0 h1959,28.4,2.3,0','Satara':'h1943,4.7,,11.1 o481488,5.4,11.4,8.6 o480932,5.5,9.8, o481491,5.5,11.3,8.6 o480934,5.8,11.4,10.1 o480935,5.8,11.4,10 o481489,6.3,5.9,8.1 o481492,6.3,5.1,6.8 o481493,8.3,3.8,11.7 o481494,8.8,6.3,7.9 o481495,9.6,5.9,6 o481496,10.4,3.9,5.9 o481498,10.8,6.1,7.7 o481497,10.9,4.3,5.8 o485113,21.1,2.5,4.2 h1825,24.2,1.1,0.8 h1945,37.3,1.8,0.1 h1740,40.1,0.1,2.4 o485110,41.7,0.1,4'},
+ 'Baner, Pune':{'Lonavala':'o481495,0.6,1.3,0.6 o481494,1.7,0,0.7 o481496,1.7,0.8,0.4 o481497,1.9,1.9,2.1 o481498,2,4.4,4 o481493,3.6,3.4,0.5 o481489,5.9,1.7,1 o481492,6,0.4,0 o481488,7.2,0.1,7.6 o481491,7.2,0,7.5 o480934,7.4,0,6.5 o480935,7.4,0,6.5 h1943,9.8,0.1,3.4 o480932,9.8,3.3,0.1 o480930,13,0,2.4 h1750,21.7,0.1,3.9 h1946,21.7,3.9,0 h1959,33.2,2.3,0','Satara':'o481494,0.5,2,3.7 o481495,0.8,0.8,0.8 o481493,1.4,5,7.7 o481489,1.6,9.7,10.4 o481492,1.6,8.6,9.3 o481496,1.9,0.1,0.6 o481497,2.5,0.5,1 o481498,2.7,3,2.9 o485113,13.9,1.1,1.6 h1825,18,1.5,0.8 h1945,31,1.8,0.1 h1740,34,0.1,2.4 o485110,35.5,0.1,4'},
+ 'Kothrud, Pune':{'Lonavala':'o485113,1.3,7.2,6.4 o481497,9.6,0,0.5 o481498,9.6,2,2.3 o481495,10.1,2.7,2.7 o481496,10.1,0.2,0.1 o481494,11.5,2.8,2.5 o481493,12.4,4.9,0 o481489,14.6,1.7,1 o481492,14.6,0.4,0 o481488,15.8,0.1,7.6 o481491,15.8,0,7.5 o480934,16.1,0,6.5 o480935,16.1,0,6.5 h1943,18.4,0.1,3.4 o480932,18.4,3.3,0.1 o480930,21.6,0,2.4 h1750,30.4,0.1,3.9 h1946,30.4,3.9,0 h1959,41.9,2.3,0','Satara':'o485113,4.2,0.8,1.3 h1825,8.2,0.5,0.8 h1945,21.5,1.8,0.1 h1740,24.4,0.1,2.4 o485110,25.9,0.1,4'},
+ 'Shivajinagar, Pune':{'Lonavala':'o481495,8.7,1.5,1.3 o481498,9.4,3.4,3.3 o481494,9.5,0,0.7 o481496,9.8,1,1.1 o481497,9.9,2.2,2.8 o481493,11.3,3.4,0.5 o481489,13.8,1.7,1 o481492,13.8,0.4,0 o481488,14.2,0.1,5 o481491,14.2,0,5 o480934,15.2,0,6.5 o480935,15.2,0,6.5 h1943,17.6,0.1,3.4 o480932,17.6,3.3,0.1 o480930,20.9,0,2.4 h1750,29.5,0.1,3.9 h1946,29.5,3.9,0 h1959,41,2.3,0','Satara':'o485113,8.6,2.5,3.6 h1825,11.8,1.1,0.8 h1945,24.9,1.8,0.1 h1740,27.8,0.1,2.4 o485110,29.4,0.1,4'},
+ 'Viman Nagar, Pune':{'Lonavala':'o481495,16.1,5.1,5.2 o481498,16.8,6.9,7.2 o481494,16.9,3.6,4.6 o481496,17.2,4.6,5 o481497,17.3,5.8,6.7 o481493,18.8,7,4.4 o481489,21.1,5.3,4.9 o481492,21.2,4,3.9 o481488,21.7,3.6,8.9 o481491,21.8,3.6,8.9 o480934,22.6,3.6,10.4 o480935,22.6,3.6,10.4 h1943,25,3.7,7.3 o480932,25,6.9,4 o480930,27.8,3.6,4.5 h1750,35,0.1,3.9 h1946,35,3.9,0 h1959,46.6,2.3,0','Satara':'o485113,16.9,2.4,3.7 h1825,20.1,1,0.8 h1945,33.2,1.8,0.1 h1740,36,0,2.4 o485110,37.6,0,4'},
+ 'Kharadi, Pune':{'Lonavala':'o481495,19.2,5.1,5.2 o481498,19.9,6.9,7.2 o481494,20,3.6,4.6 o481496,20.3,4.6,5 o481497,20.4,5.8,6.7 o481493,21.9,7,4.4 o481489,24.3,5.3,4.9 o481492,24.3,4,3.9 o481488,24.8,3.6,8.9 o481491,24.8,3.6,8.9 o480935,25.7,3.6,10.4 o480934,25.8,3.6,10.4 h1943,28.1,3.7,7.3 o480932,28.1,6.9,4 o480930,30.9,3.6,4.5 h1750,38.2,0.1,3.9 h1946,38.2,3.9,0 h1959,49.6,2.3,0','Satara':'o485113,19.8,2.9,3.7 h1825,22.9,1,0.8 h1945,36,1.8,0.1 h1740,38.9,0,2.4 o485110,40.5,0,4'},
+ 'Hadapsar, Pune':{'Lonavala':'o485113,12.4,7.5,9 o481495,20,1.5,1.3 o481498,20.7,3.4,3.3 o481494,20.8,0,0.7 o481496,21.1,1,1.1 o481497,21.2,2.2,2.8 o481493,22.6,3.4,0.5 o481489,25,1.7,1 o481492,25.1,0.4,0 o481488,25.6,0.1,5 o481491,25.6,0,5 o480934,26.5,0,6.5 o480935,26.6,0,6.5 h1943,28.9,0.1,3.4 o480932,28.9,3.3,0.1 o480930,32.1,0,2.4 h1750,40.8,0.1,3.9 h1946,40.8,3.9,0 h1959,52.4,2.3,0','Satara':'o485113,14.8,3.3,4 h1825,17.6,1,0.7 h1945,30.8,1.8,0 h1740,33.6,0,2.4 o485110,35.2,0,4'},
+ 'Katraj, Pune':{'Lonavala':'h1825,3.5,1.4,1 o485113,7.3,1.6,0.1 o481495,18.5,2,0.6 o481497,18.6,0,0.5 o481498,18.7,2,2.3 o481496,19.1,0.2,0.1 o481494,19.3,0.5,0 o481493,21.2,3.8,0 o481489,23.6,1.7,1 o481492,23.6,0.4,0 o481488,24.8,0.1,7.6 o481491,24.8,0,7.5 o480935,25,0,6.5 o480934,25.1,0,6.5 h1943,27.4,0.1,3.4 o480932,27.4,3.3,0.1 o480930,30.7,0,2.4 h1750,39.4,0.1,3.9 h1946,39.4,3.9,0 h1959,50.9,2.3,0','Satara':'h1825,2.3,2.3,4.6 o485113,3,10.2, h1945,14.2,1.8,0.1 h1740,17.1,0.1,2.4 o485110,18.6,0.1,4'},
+ 'Whitefield, Bengaluru':{'Tumakuru':'o308734,28.1,1.6,0.1 h1078,29.2,2,2 o308733,33,2.2,2.2 o308662,33.6,0,2.7'},
+ 'Marathahalli, Bengaluru':{'Tumakuru':'o308734,23.6,1.6,0.1 h1078,24.9,2,2 o308733,28.6,2.2,2.2 o308662,29.2,0,2.7'},
+ 'KR Puram, Bengaluru':{'Tumakuru':'o308734,20.1,1.6,0.1 h1078,21.4,2,2 o308733,24.8,2.2,1.1 o308662,25.7,0,2.7'},
+ 'Indiranagar, Bengaluru':{'Tumakuru':'o308734,13.8,1.6,0.1 h1078,15,2,2 o308733,18.7,2.2,2.2 o308662,19.4,0,2.7'},
+ 'Koramangala, Bengaluru':{'Tumakuru':'o308734,16.4,1.6,0.1 h1078,17.6,2,2 o308733,21.4,2.2,2.2 o308662,22,0,2.7'},
+ 'Electronic City, Bengaluru':{'Tumakuru':'o308734,27.6,0,0 h1078,28.8,0.4,1.9'},
+ 'Jayanagar, Bengaluru':{'Tumakuru':'o308734,13.4,1.6,0.1 h1078,14.7,2,2 o308733,18.4,2.2,2.2 o308662,19,0,2.7'},
+ 'Kengeri, Bengaluru':{'Tumakuru':'h1078,13.9,4.3, o308734,14.6,7.3,7.3 o308662,19.8,7.5,6.8 o308733,19.8,9.6,8.9'},
+ 'Yeshwanthpur, Bengaluru':{'Tumakuru':'o308734,0.5,3.3,2.3 h1078,0.6,2,2 o308733,4.2,2.2,2.2 o308662,4.8,0,2.7'},
+ 'Hebbal, Bengaluru':{'Tumakuru':'o308734,8.1,2.3,1 h1078,9.1,2.7,2 o308733,12.1,0.8,1.7 o308662,13.3,0,2.9'},
+ 'Yelahanka, Bengaluru':{'Tumakuru':'o308734,13.1,5.5,3.7 h1078,13.3,5,2.6 o308733,15.2,0.9,0 o308662,16.4,0,1.2'}};
+const ZONE={'Mumbai':'h1733','Pune':'h1740 h1750 h1825 h1943 h1945 h1946 h1959 o480930 o480932 o480934 o480935 o481488 o481489 o481491 o481492 o481493 o481494 o481495 o481496 o481497 o481498 o485110 o485113','Bengaluru':'h1078 o308662 o308733 o308734'};
+const PART={};
+for(const c in AREAS){const [roads,list]=AREAS[c];for(const a in list)PART[a+', '+c]={city:c,area:a,add:Object.fromEntries(roads.map((r,i)=>[r,list[a].slice(2*i,2*i+2)]))}}
+for(const h of Object.values(HOME))for(const r in h)h[r]=Object.fromEntries(h[r].split(' ').filter(Boolean).map(e=>{const [id,...v]=e.split(',');return [id,v.map(x=>x===''?99:+x)]}));
+const cityOf=n=>PART[n]?.city||n,more=(n,road)=>PART[n]?.add[road]||[0,0];
+
 // State for each town, so Google Maps finds the right one
 const STATE={};
 for(const st in PLACES)for(const n of PLACES[st])STATE[n]=st;
@@ -290,7 +514,8 @@ Object.entries({'Maharashtra':'Panvel, Ahilyanagar, Naldurg, Umarga, Akkalkot, H
  'Tamil Nadu':'Krishnagiri, Villupuram, Ulundurpet, Gummidipoondi, Tiruvallur, Hosur, Mahabalipuram, Marakkanam, Cuddalore, Chidambaram, Kumbakonam, Valliyur, Nagercoil, Theni, Bodinayakanur, Udumalaipettai, Pollachi','Kerala':'Palakkad, Neyyattinkara, Sultan Bathery, Iritty, Payyanur, Kanhangad, Kasaragod, Walayar, Marayoor'})
  .forEach(([st,l])=>l.split(', ').forEach(n=>STATE[n]=st));
 // Names that repeat, or that Google Maps knows differently
-const FULL={'Goa (Panaji)':'Panaji, Goa','Coorg (Madikeri)':'Madikeri, Karnataka','Wayanad (Kalpetta)':'Kalpetta, Kerala','Puttur (Karnataka)':'Puttur, Dakshina Kannada, Karnataka','Puttur':'Puttur, Tirupati district, Andhra Pradesh','Amboli':'Amboli, Sindhudurg, Maharashtra','Kudal':'Kudal, Sindhudurg, Maharashtra','Sawantwadi':'Sawantwadi, Sindhudurg, Maharashtra','Kankavli':'Kankavli, Sindhudurg, Maharashtra','Rajapur':'Rajapur, Ratnagiri, Maharashtra','Pali':'Pali, Ratnagiri, Maharashtra','Pen':'Pen, Raigad, Maharashtra','Mangaon':'Mangaon, Raigad, Maharashtra','Indapur':'Indapur, Pune, Maharashtra','Shirur':'Shirur, Pune, Maharashtra','Yavat':'Yavat, Pune, Maharashtra','Talegaon':'Talegaon Dabhade, Maharashtra','Islampur':'Islampur, Sangli, Maharashtra','Washi':'Washi, Dharashiv, Maharashtra','Malegaon':'Malegaon, Washim, Maharashtra','Karanja':'Karanja Lad, Washim, Maharashtra','Shivni':'Shivni Rasulapur, Amravati, Maharashtra','Dhamangaon':'Dhamangaon Railway, Maharashtra','Kothakota':'Kothakota, Wanaparthy, Telangana','Alampur':'Alampur, Jogulamba Gadwal, Telangana','Nandigama':'Nandigama, NTR district, Andhra Pradesh','Kodur':'Railway Koduru, Andhra Pradesh','Sagara':'Sagara, Shivamogga, Karnataka','Bilagi':'Bilagi, Bagalkot, Karnataka','Attur':'Attur, Salem, Tamil Nadu','Bhavani':'Bhavani, Erode, Tamil Nadu','Melur':'Melur, Madurai, Tamil Nadu'};
+const FULL={'Goa (Panaji)':'Panaji, Goa','South Mumbai, Mumbai':'Fort, Mumbai, Maharashtra','Thane, Mumbai':'Thane, Maharashtra','Vashi, Mumbai':'Vashi, Navi Mumbai, Maharashtra','Kharghar, Mumbai':'Kharghar, Navi Mumbai, Maharashtra','Pimpri-Chinchwad, Pune':'Pimpri-Chinchwad, Maharashtra','Coorg (Madikeri)':'Madikeri, Karnataka','Wayanad (Kalpetta)':'Kalpetta, Kerala','Puttur (Karnataka)':'Puttur, Dakshina Kannada, Karnataka','Puttur':'Puttur, Tirupati district, Andhra Pradesh','Amboli':'Amboli, Sindhudurg, Maharashtra','Kudal':'Kudal, Sindhudurg, Maharashtra','Sawantwadi':'Sawantwadi, Sindhudurg, Maharashtra','Kankavli':'Kankavli, Sindhudurg, Maharashtra','Rajapur':'Rajapur, Ratnagiri, Maharashtra','Pali':'Pali, Ratnagiri, Maharashtra','Pen':'Pen, Raigad, Maharashtra','Mangaon':'Mangaon, Raigad, Maharashtra','Indapur':'Indapur, Pune, Maharashtra','Shirur':'Shirur, Pune, Maharashtra','Yavat':'Yavat, Pune, Maharashtra','Talegaon':'Talegaon Dabhade, Maharashtra','Islampur':'Islampur, Sangli, Maharashtra','Washi':'Washi, Dharashiv, Maharashtra','Malegaon':'Malegaon, Washim, Maharashtra','Karanja':'Karanja Lad, Washim, Maharashtra','Shivni':'Shivni Rasulapur, Amravati, Maharashtra','Dhamangaon':'Dhamangaon Railway, Maharashtra','Kothakota':'Kothakota, Wanaparthy, Telangana','Alampur':'Alampur, Jogulamba Gadwal, Telangana','Nandigama':'Nandigama, NTR district, Andhra Pradesh','Kodur':'Railway Koduru, Andhra Pradesh','Sagara':'Sagara, Shivamogga, Karnataka','Bilagi':'Bilagi, Bagalkot, Karnataka','Attur':'Attur, Salem, Tamil Nadu','Bhavani':'Bhavani, Erode, Tamil Nadu','Melur':'Melur, Madurai, Tamil Nadu'};
+for(const n in PART)STATE[n]=STATE[PART[n].city];
 ROADS.forEach(([a,b,,,t])=>t&&t.split(', ').forEach(x=>{const n=x.replace(/ \d+$/,'');STATE[n]??=STATE[a]===STATE[b]?STATE[a]:undefined}));
 const addr=n=>FULL[n]||n+', '+(STATE[n]||'India');
 
@@ -298,17 +523,20 @@ const addr=n=>FULL[n]||n+', '+(STATE[n]||'India');
 // because the phone app can drop stops sent in the documented "waypoints" form.
 // The app holds 9 places after the start, so longer trips are split into parts.
 // start is a town, or '' to let the phone fill in where it is.
+const spot=c=>c.real?{n:c.name,q:c.q}:c.name,nm=p=>p.n||p,qry=p=>encodeURIComponent(p.q||addr(p));
 const mapsParts=(start,stops,dest)=>{
  const all=[...stops,dest],out=[];
  for(let i=0;i<all.length;i+=9){
   const part=all.slice(i,i+9);
-  out.push({from:i?all[i-1]:start,end:part.at(-1),url:'https://www.google.com/maps/dir/'+(i||start?encodeURIComponent(addr(i?all[i-1]:start)):'')+'/'+part.map(n=>encodeURIComponent(addr(n))).join('/')+'/'});
+  out.push({from:i?all[i-1]:start,end:part.at(-1),url:'https://www.google.com/maps/dir/'+(i||start?qry(i?all[i-1]:start):'')+'/'+part.map(qry).join('/')+'/'});
  }
  return out;
 };
 // One place at a time, from wherever the phone is
-const legUrl=n=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(addr(n))+'&travelmode=driving';
+const legUrl=n=>'https://www.google.com/maps/dir/?api=1&destination='+qry(n)+'&travelmode=driving';
 const nearUrl=n=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('EV charging station near '+addr(n));
+// The EV chargers right at a real charger's spot, with reviews, photos and a phone number
+const seeUrl=c=>/^[\d.,]+$/.test(c.q)?'https://www.google.com/maps/search/EV+charging+station/@'+c.q+',17z':'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.q);
 
 // Tolls. Rough estimate: Rs 1.3 per km on faster main roads. Known cases are set by hand:
 // EVs go free on the Mumbai-Pune and Samruddhi expressways; Bengaluru-Mysuru is Rs 330 for a car.
@@ -355,29 +583,56 @@ const cache={};
 // Quickest road first, then a lower-toll road and different roads if they aren't much slower
 function roadsOf(a,b){
  const key=a+'>'+b;if(cache[key])return cache[key];
- const mins=i=>ROADS[i][2]/ROADS[i][3]*60,used={},mark=l=>l.forEach(x=>used[x[2]]=(used[x[2]]||1)*1.6);
- const list=[path(a,b,mins)];mark(list[0]);
- list.push(path(a,b,i=>mins(i)+tollOf(ROADS[i])*.8));
- for(let n=0;n<3;n++){const l=path(a,b,i=>mins(i)*(used[i]||1));list.push(l);mark(l)}
+ // Minutes for a road. Where you are in the city can change which road is quickest.
+ const A=cityOf(a),B=cityOf(b),mins=i=>{const [x,y,km,v]=ROADS[i];return km/v*60+(x===A||y===A?more(a,x===A?y:x)[1]:0)+(x===B||y===B?more(b,x===B?y:x)[1]:0)},used={},mark=l=>l.forEach(x=>used[x[2]]=(used[x[2]]||1)*1.6);
+ const list=[path(A,B,mins)];mark(list[0]);
+ list.push(path(A,B,i=>mins(i)+tollOf(ROADS[i])*.8));
+ for(let n=0;n<3;n++){const l=path(A,B,i=>mins(i)*(used[i]||1));list.push(l);mark(l)}
  const seen=new Set(),out=[];
- for(const l of list){const k=l.map(x=>x[2]).join();if(seen.has(k))continue;seen.add(k);const R=build(l);if(!out.length||R.time(R.D)<=out[0].time(out[0].D)*1.4)out.push(R)}
+ for(const l of list){const k=l.map(x=>x[2]).join();if(seen.has(k))continue;seen.add(k);const R=build(l,a,b);if(!out.length||R.time(R.D)<=out[0].time(out[0].D)*1.4)out.push(R)}
  return cache[key]=out;
 }
 const routeOf=(a,b,n=0)=>roadsOf(a,b)[n];
-function build(legs){
- const pts=[{d:0,t:0,up:0,at:legs[0]?.[0]}],ch=[];let d=0,forest=null;
- const add=(name,at)=>ch.push({id:name+at,name,d:at,...sample(name)});
+function build(legs,a,b){
+ const pts=[{d:0,t:0,up:0,at:legs[0]?.[0]}],ch=[],left=[];let d=0,forest=null;
+ const add=(name,at)=>ch.push({id:name+at,name,d:at,...sample(name)}),base=i=>REALROADS[ROADS[i][0]+'>'+ROADS[i][1]];
+ // Do you drive straight past this town on the highway, rather than starting, ending or turning off there?
+ const end=legs.length-1,past=t=>legs.some(([,y,i],n)=>n<end&&y===t&&base(i)!=null&&base(legs[n+1][2])!=null);
  legs.forEach(([x,y,i],n)=>{
-  const [from,,km,v,towns]=ROADS[i],p=pts.at(-1),flip=from!==x;
+  // If you start or end in a part of a big city, that road is longer or shorter
+  const [from,,km0,v,towns]=ROADS[i],p=pts.at(-1),flip=from!==x,s=n?[0,0]:more(a,y),e=n<end?[0,0]:more(b,x),km=km0+s[0]+e[0];
   let list=towns?towns.split(', ').map(s=>[s.replace(/ \d+$/,''),+s.match(/\d+$/)[0]]):[];
-  if(flip)list=list.map(([s,k])=>[s,km-k]).reverse();
-  list.forEach(([s,k])=>add(s,d+k));
+  if(flip)list=list.map(([t,k])=>[t,km0-k]).reverse();
+  if(s[0]||e[0])list=list.map(([t,k])=>[t,k+s[0]]).filter(([,k])=>k>3&&k<km-3);
+  // On a road with real chargers, use those instead, with the extra km for the way you're driving
+  const b0=base(i);
+  if(b0!=null){
+   // Near home, use the distances measured from that part of the city
+   const H=!n&&HOME[a]?.[y],G=n===end&&HOME[b]?.[x],zone=(H?ZONE[cityOf(a)]:G?ZONE[cityOf(b)]:'').split(' ');
+   REAL.map(c=>{
+    const h=H&&H[c.id],g=G&&G[c.id],near=zone.includes(c.id);
+    if(near?!h&&!g:c.km<b0||c.km>=b0+km0)return null;
+    const t=THRU[c.id],k=h?h[0]:g?km-g[0]:(flip?b0+km0-c.km:c.km-b0)+s[0];
+    return (H||G)&&(k<=0||k>=km)?null:{...c,d:Math.round((d+k)*10)/10,x:h?h[1]:g?g[2]:t&&past(t[0])?t[flip?2:1]:flip?c.n:c.s,check:CHECKS[c.id]};
+   }).filter(c=>c&&c.x<=FAR).sort((a,z)=>a.d-z.d).forEach(c=>(c.check?.[0]==='down'?left:ch).push(c));
+  }else list.forEach(([t,k])=>add(t,d+k));
+  // The climb from Panvel to Lonavala is nearly all in the ghat after Khopoli
+  if(x==='Panvel'&&y==='Lonavala')pts.push({at:'Khopoli',d:d+32,t:p.t+32/v*60,up:p.up+45});
   if(x==='Gundlupet'&&/^(Ooty|Wayanad)/.test(y)||y==='Gundlupet'&&/^(Ooty|Wayanad)/.test(x))forest=[d,d+km]; // Bandipur: shut 9 pm to 6 am
-  d+=km;pts.push({at:y,d,t:p.t+km/v*60,up:p.up+Math.max(0,(HIGH[y]||15)-(HIGH[x]||15))});
-  if(n<legs.length-1)add(y,d);
+  d+=km;pts.push({at:y,d,t:p.t+km0/v*60+s[1]+e[1],up:p.up+Math.max(0,(HIGH[y]||15)-(HIGH[x]||15))});
+  if(n<legs.length-1&&b0==null&&base(legs[n+1][2])==null)add(y,d);
  });
+ // Where the trip starts, ends, or joins or leaves this highway in a town, the nearest charger beyond the town counts too
+ pts.forEach((q,j)=>{const n=legs.findIndex(l=>l[1]===q.at),k=TOWNS[q.at],last=j===pts.length-1;if(k==null||PART[!j?a:last?b:''])return;
+  const r=[n<0?null:base(legs[n][2]),last?null:base(legs[n+1][2])];if((r[0]==null)===(r[1]==null))return;
+  const c=REAL.filter(c=>Math.abs(c.km-k)<=8&&CHECKS[c.id]?.[0]!=='down'&&!ch.some(e=>e.id===c.id)).sort((a,z)=>Math.abs(a.km-k)-Math.abs(z.km-k))[0];
+  if(c)ch.push({...c,d:!j?.5:last?q.d-.5:q.d,x:Math.abs(c.km-k)<=4?2:10,check:CHECKS[c.id]})});
+ ch.sort((a,z)=>a.d-z.d);
+ ch.forEach((c,i)=>{if(i&&c.real&&c.d<=ch[i-1].d)c.d=Math.round((ch[i-1].d+.1)*10)/10}); // two at the same spot stay two choices
+ // How many other chargers are close behind each real one. More of them makes a safer stop.
+ for(const c of ch)if(c.real){c.near=ch.filter(y=>y.real&&y.x<=NEARBY&&y.d>c.d&&y.d<=c.d+15).length;c.rel=64+6*Math.min(5,c.near)+(c.check?6:0)}
  const at=(k,f)=>{let i=1;while(i<pts.length-1&&pts[i].d<k)i++;const p=pts[i-1],q=pts[i];return p[f]+(q[f]-p[f])*(k-p.d)/(q.d-p.d)};
- return {D:d,pts,forest,toll:legs.reduce((t,l)=>t+tollOf(ROADS[l[2]]),0),chargers:ch,via:legs.slice(0,-1).map(l=>l[1]),time:k=>at(k,'t'),up:k=>at(k,'up')};
+ return {D:d,pts,forest,toll:legs.reduce((t,l)=>t+tollOf(ROADS[l[2]]),0),chargers:ch,left:left.filter(c=>c.x<=NEARBY),via:legs.slice(0,-1).map(l=>l[1]),time:k=>at(k,'t'),up:k=>at(k,'up')};
 }
 const STOP=10; // minutes to park, plug in and pay
 // What each kind of plan cares about: minutes, rupees, charger trust, number of stops
@@ -386,58 +641,93 @@ const GOALS={balance:{t:1,r:.8},time:{t:1,r:.05},cost:{t:.05,c:1,r:.05},mix:{t:1
 // Minutes to charge from a% to b%; charging slows down above 80%
 const chargeMin=(a,b,c,kw)=>{const p=Math.min(c.kw,kw),fast=Math.max(0,Math.min(b,80)-a),slow=Math.max(0,b-Math.max(a,80));return (fast+slow/.4)/100*c.kwh/p*60};
 
-// Best set of stops from the current position. A stop is "safe" if you reach it with
-// enough charge to get to the next charger, plus 5% spare.
-// mode 0: every stop is safe. mode 1: only the first may be unsafe. mode 2: any may be.
+// Best set of stops from the current position. A stop is "safe" if you reach it with enough charge for its backup,
+// plus 5% spare. Real chargers aren't confirmed yet, so there it's enough to try two backups in a row, and at least 15%.
+// mode 0: every stop is safe. In modes 1 to 3 the first stop may be less safe: one backup and at least 10%, then just
+// enough to reach the next charger, then anything over 3%. mode 4: any stop may be unsafe.
+// If you're at a charger now (cur.at), you can also charge there first.
 function plan(cur,chargers,D,end,c,use,mode,g){
- const need=(a,b)=>Math.ceil(use(b)-use(a)),ahead=chargers.filter(x=>x.d>cur.d&&x.d<D);
- const N=[{d:cur.d},...ahead,{d:D,dest:1}],best=N.map(()=>new Map());
+ const N=[cur,...chargers.filter(x=>x.d>cur.d&&x.d<D),{d:D,dest:1}],last=N.length-1,best=N.map(()=>new Map());
+ // Battery used up to each place, and to leave the highway for it and come back
+ const U=N.map(n=>use(n.d)),X=N.map(n=>(n.x||0)/2*use.km),need=(a,b)=>Math.ceil(U[b]-U[a]+X[a]+X[b]);
+ const keep=N.map((n,j)=>n.dest||!j&&!n.at?0:(n.at||n).real?Math.max(15,need(j,j+1)+(j+1<last?need(j+1,j+2):0)+5):need(j,j+1)+5);
+ const first=mode>2?N.map(()=>3):mode?N.map((n,j)=>n.real&&j?Math.min(keep[j],mode===1?Math.max(10,need(j,j+1)+5):Math.max(5,need(j,j+1)+1)):keep[j]):keep,floor=(i,j)=>!i||mode===4?first[j]:keep[j];
+ const cost=(s,n,arr,t)=>s.cost+g.t*(STOP+chargeMin(arr,t,c,n.kw)+(n.x||0)*1.5)+(g.c||0)*(t-arr)/100*c.kwh*n.price+g.r*(100-n.rel)+(g.s||0);
  best[0].set(cur.soc,{cost:0});
- for(let i=0;i<N.length-1;i++)for(const [dep,s] of best[i])for(let j=i+1;j<N.length;j++){
-  const n=N[j],arr=dep-need(N[i].d,n.d);
-  if(arr<0)break;
-  const from={i,dep};
-  if(n.dest){if(arr>=end){const o=best[j].get(0);if(!o||s.cost<o.cost)best[j].set(0,{cost:s.cost,arr,from})}continue}
-  const safe=need(n.d,N[j+1].d)+5;
-  if(arr<(mode===0||(mode===1&&i>0)?safe:3))continue;
-  for(let t=Math.ceil((arr+5)/5)*5;t<=100;t+=5){
-   const cost=s.cost+g.t*(STOP+chargeMin(arr,t,c,n.kw))+(g.c||0)*(t-arr)/100*c.kwh*n.price+g.r*(100-n.rel)+(g.s||0),o=best[j].get(t);
-   if(!o||cost<o.cost)best[j].set(t,{cost,arr,from,safe:arr>=safe});
+ if(cur.at)for(let t=Math.ceil((cur.soc+5)/5)*5;t<=100;t+=5)best[0].set(t,{cost:cost({cost:0},cur.at,cur.soc,t)});
+ // reach: the cheapest way to pull in at each place with each battery level. best: the same for leaving it.
+ const reach=N.map(()=>new Map());let order=0;
+ for(let i=0;i<last;i++){
+  if(i)for(const [arr,s] of reach[i])for(let t=Math.ceil((arr+5)/5)*5;t<=100;t+=5){
+   const v=cost(s,N[i],arr,t),o=best[i].get(t);
+   if(!o||v<o.cost||v===o.cost&&s.order<o.order)best[i].set(t,{cost:v,arr,from:s.from,order:s.order});
+  }
+  for(const [dep,s] of best[i])for(let j=i+1;j<=last;j++){
+   const n=N[j],arr=dep-need(i,j);
+   if(arr<0){if(dep<U[j]-U[i])break;continue}
+   if(n.dest){if(arr>=end){const o=best[j].get(0);if(!o||s.cost<o.cost)best[j].set(0,{cost:s.cost,arr,from:{i,dep}})}continue}
+   if(arr<floor(i,j))continue;
+   // When the first stop can't be fully safe, take the safest one: 10 points for each 1% it falls short
+   const o=reach[j].get(arr),v=s.cost+(!i&&mode&&n.real?10*Math.max(0,keep[j]-arr):0);
+   if(!o||v<o.cost)reach[j].set(arr,{cost:v,from:{i,dep},order:order++});
   }
  }
- let k=N.length-1,s=best[k].get(0);if(!s)return null;
+ let k=last,s=best[k].get(0);if(!s)return null;
  const r={arr:s.arr,stops:[]};
- while(s.from.i){k=s.from.i;const dep=s.from.dep;s=best[k].get(dep);r.stops.unshift({c:N[k],arr:s.arr,dep,back:N[k+1],safe:s.safe})}
+ // back and next are the backups. one: enough battery for the first. safe: enough for all we want in reach.
+ const stop=(k,c,arr,dep)=>({c,arr,dep,back:N[k+1],next:N[k+2],one:arr>=need(k,k+1)+5,safe:arr>=keep[k]});
+ while(s.from.i){k=s.from.i;const dep=s.from.dep;s=best[k].get(dep);r.stops.unshift(stop(k,N[k],s.arr,dep))}
+ if(s.from.dep>cur.soc)r.stops.unshift({...stop(0,cur.at,cur.soc,s.from.dep),here:1});
  return r;
 }
 
-// Full trip, replayed through every charger the driver found to be down
-function trip(o,downs){
+// Full trip, replayed through everything the driver told us on the way, in order:
+// {id} = that charger was down, {id,bat} = real battery on reaching it, {d,bat} = real battery after d km
+function trip(o,evs){
  const c=o.spec,R=routeOf(o.from,o.to,o.road||0),g=GOALS[o.goal||'balance'],D=R.D,u=useOf(o);
  // Climbing: weight (car guessed from battery size, plus load) x height, at 85% efficiency, as % of battery
- const lift=(800+16*c.kwh+70*o.ppl+o.bag)*9.8/3.6e6/.85/c.kwh*100,use=k=>k*u+R.up(k)*lift;
+ const lift=(800+16*c.kwh+70*o.ppl+o.bag)*9.8/3.6e6/.85/c.kwh*100;
+ // f: how much battery the car really uses compared with our estimate, learned from the driver's readings
+ let f=1,use;const setUse=()=>{const v=f;use=k=>(k*u+R.up(k)*lift)*v;use.km=u*v};setUse();
  let live=R.chargers;
  let cur={d:0,soc:o.soc,t:0},items=[],paid=0,drive=0;const start=o.start??420;
- for(let n=0;n<=downs.length;n++){
-  // Prefer safe plans. After a breakdown, accept arriving with less than asked.
-  let p=null;
-  for(const end of n?[o.end,5,3]:[o.end])for(const mode of [0,1,2])p=p||plan(cur,live,D,end,c,use,mode,g);
-  if(!p)return {D,via:R.via,items,fail:cur};
+ const off=n=>(n.x||0)/2*1.5; // minutes to leave the highway for a charger, or come back, at 40 km/h
+ const reading=(ev,n,d,at,want,c)=>{
+  const used=cur.soc-want,was=f;
+  // After less than 8% used, a reading says too little about the car
+  if(used>=8&&ev.bat<=cur.soc){f=Math.min(1.7,Math.max(.7,f*(cur.soc-ev.bat)/used));setUse()}
+  items.push({bat:1,ev:n,c,d,at,want,arr:ev.bat,more:Math.round((f/was-1)*100)});
+  cur={d,x:c?.x,soc:ev.bat,t:at,at:c};
+ };
+ for(let n=0;n<=evs.length;n++){
+  // Prefer safe plans. After a surprise, accept arriving with less than asked, then a longer way off the highway.
+  let p=null;const ev=evs[n];
+  for(const far of n?[NEARBY,FAR]:[NEARBY]){const l=live.filter(x=>!(x.x>far));for(const end of n?[o.end,5,3]:[o.end])for(const mode of [0,1,2,3,4])p=p||plan(cur,l,D,end,c,use,mode,g)}
+  if(!p){// Can't finish the trip. Is any charger still in reach?
+   let near=null;for(const x of live)if(x.d>cur.d&&x.d<D){const arr=cur.soc-Math.ceil(use(x.d)-use(cur.d)+((cur.x||0)+(x.x||0))/2*use.km);if(arr>=3&&(!near||x.x<=NEARBY&&near.c.x>NEARBY))near={c:x,arr}}
+   return {D,via:R.via,items,fail:cur,near,f}}
   let hit=false;
+  const road=to=>!hit&&ev?.bat!=null&&!ev.id&&ev.d>=cur.d&&ev.d<to; // a reading taken before the next place
+  const onRoad=()=>{const dm=driveMin(R,cur.d,ev.d,start+cur.t)+off(cur);drive+=dm;hit=true;
+   reading(ev,n,ev.d,cur.t+dm,Math.max(0,Math.round(cur.soc-(use(ev.d)-use(cur.d))-(cur.x||0)/2*use.km)))};
   for(const s of p.stops){
-   const dm=driveMin(R,cur.d,s.c.d,start+cur.t),at=cur.t+dm;drive+=dm;
-   if(s.c.id===downs[n]){items.push({...s,at,down:1});cur={d:s.c.d,soc:s.arr,t:at+5};live=live.filter(x=>x.id!==s.c.id);hit=true;break}
+   if(!s.here&&road(s.c.d)){onRoad();break}
+   const dm=s.here?0:driveMin(R,cur.d,s.c.d,start+cur.t)+off(cur)+off(s.c),at=cur.t+dm;drive+=dm;
+   if(ev&&ev.id===s.c.id&&!(s.here&&ev.bat!=null)){hit=true;
+    if(ev.bat!=null){reading(ev,n,s.c.d,at,s.arr,s.c);break}
+    items.push({...s,d:s.c.d,at,down:1,ev:n});cur={d:s.c.d,x:s.c.x,soc:s.arr,t:at+5};live=live.filter(x=>x.id!==s.c.id);break}
    const min=chargeMin(s.arr,s.dep,c,s.c.kw);const rs=(s.dep-s.arr)/100*c.kwh*s.c.price;paid+=rs;
-   items.push({...s,at,min,rs});cur={d:s.c.d,soc:s.dep,t:at+STOP+min};
+   items.push({...s,d:s.c.d,at,min,rs});cur={d:s.c.d,x:s.c.x,soc:s.dep,t:at+STOP+min};
   }
-  if(!hit){const dm=driveMin(R,cur.d,D,start+cur.t);drive+=dm;return {D,via:R.via,items,arr:p.arr,drive,t:cur.t+dm,charge:paid,toll:R.toll,cost:paid+R.toll}}
+  if(road(D))onRoad();
+  if(!hit){const dm=driveMin(R,cur.d,D,start+cur.t)+off(cur);drive+=dm;return {D,via:R.via,items,arr:p.arr,drive,t:cur.t+dm,charge:paid,toll:R.toll,cost:paid+R.toll,f}}
  }
 }
 
 // Every road tried with every goal
 function allPlans(o){
  const all=[];
- roadsOf(o.from,o.to).forEach((_,road)=>{for(const goal in GOALS){const r=trip({...o,road,goal},[]);if(!r.fail)all.push({road,goal,r,t:r.t,cost:r.cost,n:r.items.length,low:Math.min(100,...r.items.map(i=>i.c.rel))})}});
+ roadsOf(o.from,o.to).forEach((_,road)=>{for(const goal in GOALS){const r=trip({...o,road,goal},[]);if(!r.fail)all.push({road,goal,r,t:r.t,cost:r.cost,n:r.items.length,low:Math.min(100,...r.items.map(i=>i.c.rel)),real:r.items.filter(i=>i.c.real).length,near:Math.min(9,...r.items.map(i=>i.c.near??9))})}});
  return all;
 }
 // The best plan of each kind. lim is the longest total time in minutes and bud the most to
@@ -453,7 +743,8 @@ function choices(all,lim,bud){
  else pick('Recommended',all.filter(p=>!p.road&&p.goal==='balance'),score,()=>false);
  pick('Fastest',all,p=>p.t,(p,b)=>p.t<b.t+.5);
  pick('Cheapest',all,p=>p.cost+p.t/1000,(p,b)=>p.cost<b.cost+.5);
- pick('Most trusted chargers',all.some(p=>!p.n)?[]:all,p=>-p.low*1000+p.t,(p,b)=>p.low===b.low);
+ const real=all.filter(p=>p.n&&p.real===p.n); // where there are real chargers, count backups only among those
+ pick(real.length?'Most backups nearby':'Most trusted chargers',all.some(p=>!p.n)?[]:real.length?real:all,p=>-p.low*1000+p.t,(p,b)=>p.low===b.low);
  pick('Fewest stops',all,p=>p.n*1000+p.t,(p,b)=>p.n===b.n);
  if(out.every(p=>p.road===out[0].road))pick('Different road',all.filter(p=>p.road!==out[0].road),score,()=>false);
  return out.sort((a,b)=>b.fits-a.fits);
@@ -468,16 +759,22 @@ function limitList(values,steps){
 // Each list only holds values that work with the other limit already chosen
 const timeList=(all,bud)=>limitList(all.filter(p=>!bud||p.cost<=bud).map(p=>p.t),[15,30,60,120,240]);
 const costList=(all,lim)=>limitList(all.filter(p=>!lim||p.t<=lim).map(p=>p.cost),[50,100,200,500,1000]);
-globalThis.planB={driveMin,trip,allPlans,choices,timeList,costList,roadsOf,tollOf,MODELS,specOf,agesOf,useOf,PLACES,ROADS,routeOf,addr,STATE,mapsParts};
+globalThis.planB={REAL,CHECKS,PART,cityOf,HOME,THRU,plan,GOALS,chargeMin,driveMin,trip,allPlans,choices,timeList,costList,roadsOf,tollOf,MODELS,specOf,agesOf,useOf,PLACES,ROADS,routeOf,addr,STATE,mapsParts};
 
 if(typeof document!=='undefined'){
-const $=i=>document.getElementById(i),ids=['car','ver','age','from','to','dep','soc','end','ppl','bag','lim','bud'];
+const $=i=>document.getElementById(i),ids=['car','ver','age','from','fromA','to','toA','dep','soc','end','ppl','bag','lim','bud'];
 $('car').innerHTML='<option value="">Choose your car</option>'+Object.entries(CARS).map(([b,m])=>`<optgroup label="${b}">${Object.keys(m).map(n=>`<option value="${b} ${n}">${b} ${n}</option>`).join('')}</optgroup>`).join('');
 const setAges=()=>{const a=$('car').value&&$('ver').value!==''?agesOf($('car').value,+$('ver').value):[];$('ageL').hidden=!a.length;
  $('age').innerHTML=(a.length?'<option value="">Choose</option>':'')+(a.length?a:[0]).map(n=>`<option value="${n}">${n?n+(n>1?' years':' year'):'Under 1 year'}</option>`).join('')};
 const setVers=()=>{const v=MODELS[$('car').value]||[];$('ver').innerHTML=(v.length!==1?'<option value="">Choose a version</option>':'')+v.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');$('verL').hidden=v.length<2;setAges()};
 setVers();
 $('from').innerHTML=$('to').innerHTML='<option value="">Choose</option>'+Object.entries(PLACES).map(([st,l])=>`<optgroup label="${st}">${l.map(n=>`<option>${n}</option>`).join('')}</optgroup>`).join('');
+
+// In the biggest cities you can also say which part you're in. That's optional.
+const setPart=(id,area)=>{const c=$(id).value,S=$(id+'A'),L=Object.keys(AREAS[c]?.[1]||{}).sort();$(id+'AL').hidden=!L.length;
+ if(S.dataset.city!==c){S.dataset.city=c;S.previousElementSibling.textContent=`Which part of ${c}? (optional)`;S.innerHTML='<option value="">Not sure, or the centre</option>'+L.map(a=>`<option>${a}</option>`).join('')}
+ else if(area==null)return;S.value=area||''};
+const place=id=>{const c=$(id).value,a=$(id+'A').value;return a?a+', '+c:c};
 
 // Search boxes for the car, start and destination. Every word typed must start a word in the name (or in
 // another name for it), or the letters must run together in it, like "xuv3xo". Four letters also find a state.
@@ -488,14 +785,14 @@ const find=(items,t)=>{const w=words(t),f=flat(t);if(!f)return items;
  const a=items.filter(i=>{const p=words(i.n+' '+(AKA[i.n]||''));return w.every(x=>p.some(y=>y.startsWith(x)))});if(a.length)return by(a);
  const s=f.length>3?items.filter(i=>flat(i.s).startsWith(f)):[];if(s.length||f.length<2)return s;
  return by(items.filter(i=>flat(i.n+(AKA[i.n]||'')).includes(f)))};
-const search=(id,items,none)=>{const q=$(id+'Q'),L=$(id+'L'),S=$(id);let hits=[],on=-1;
+const search=(id,items,none,extra=[])=>{const q=$(id+'Q'),L=$(id+'L'),S=$(id);let hits=[],on=-1;
  const mark=i=>{on=i;[...L.children].forEach((e,k)=>{e.classList.toggle('on',k===i);if(hits.length)e.setAttribute('aria-selected',k===i)});
   if(i<0)q.removeAttribute('aria-activedescendant');else{q.setAttribute('aria-activedescendant',id+'O'+i);const e=L.children[i];
    if(e.offsetTop<L.scrollTop)L.scrollTop=e.offsetTop-6;else if(e.offsetTop+e.offsetHeight>L.scrollTop+L.clientHeight)L.scrollTop=e.offsetTop+e.offsetHeight-L.clientHeight+6}};
- const show=t=>{hits=find(items,t);L.innerHTML=hits.map((x,i)=>`<li role="option" id="${id}O${i}" data-i="${i}">${x.n}${x.s?` <small>${x.s}</small>`:''}</li>`).join('')||`<li role="presentation" class="no">${none}</li>`;
+ const show=t=>{hits=find(t.trim()?[...items,...extra]:items,t);L.innerHTML=hits.map((x,i)=>`<li role="option" id="${id}O${i}" data-i="${i}">${x.n}${x.s?` <small>${x.s}</small>`:''}</li>`).join('')||`<li role="presentation" class="no">${none}</li>`;
   L.hidden=false;L.scrollTop=0;q.setAttribute('aria-expanded','true');$(id+'N').textContent=t?hits.length?`${hits.length} found`:none:'';mark(t&&hits.length?0:hits.findIndex(x=>x.n===S.value))};
  const close=()=>{L.hidden=true;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')};
- const pick=n=>{q.value=n;close();if(S.value!==n){S.value=n;S.dispatchEvent(new Event('input',{bubbles:true}))}};
+ const pick=x=>{const p=PART[x],n=p?p.city:x;q.value=n;close();if(p||S.value!==n){S.value=n;if(p)setPart(id,p.area);S.dispatchEvent(new Event('input',{bubbles:true}))}};
  // On a phone, move the box up if the keyboard would cover the list
  const room=()=>{const v=window.visualViewport;if(!v||L.hidden||innerWidth>700)return;if(L.getBoundingClientRect().bottom>v.offsetTop+v.height)scrollBy(0,q.getBoundingClientRect().top-v.offsetTop-36)};
  q.addEventListener('focus',()=>{q.select();show('');setTimeout(room,350)});
@@ -510,33 +807,44 @@ const search=(id,items,none)=>{const q=$(id+'Q'),L=$(id+'L'),S=$(id);let hits=[]
  L.addEventListener('click',e=>{const li=e.target.closest('[data-i]');if(li){pick(hits[li.dataset.i].n);q.blur()}});
  document.addEventListener('pointerdown',e=>{if(document.activeElement===q&&!e.target.closest('.cb'))q.blur()})};
 const PL=Object.entries(PLACES).flatMap(([s,l])=>l.map(n=>({n,s:n.startsWith(s)?'':s})));
+// Typing the name of an area finds it too
+const PARTS=Object.entries(PART).map(([n,p])=>({n,s:STATE[p.city]}));
+Object.assign(AKA,{'South Mumbai, Mumbai':'Colaba Fort Churchgate CST','Vashi, Mumbai':'Navi','Kharghar, Mumbai':'Navi','Pimpri-Chinchwad, Pune':'PCMC','HITEC City, Hyderabad':'Hitech Madhapur','Sholinganallur, Chennai':'OMR'});
+for(const {n} of PARTS)AKA[n]=(AKA[n]||'')+' '+(AKA[PART[n].city]||'');
 search('car',Object.keys(MODELS).map(n=>({n,s:''})),'No match. We cover 20 popular EVs, so try another name.');
-search('from',PL,'No match. We cover 59 places from Maharashtra down, so try one nearby.');
-search('to',PL,'No match. We cover 59 places from Maharashtra down, so try one nearby.');
+search('from',PL,'No match. We cover 59 places from Maharashtra down, so try one nearby.',PARTS);
+search('to',PL,'No match. We cover 59 places from Maharashtra down, so try one nearby.',PARTS);
 
 // One tap fills in the whole form, so a first-time visitor can see a plan straight away
-const SAMPLE={car:'Tata Nexon EV',ver:0,age:1,from:'Bengaluru',to:'Kochi',dep:'07:00',ppl:4,bag:30,soc:90,end:20};
+const SAMPLE={car:'Tata Nexon EV',ver:0,age:1,from:'Mumbai',to:'Kolhapur',dep:'07:00',ppl:4,bag:30,soc:90,end:20};
 $('sample').addEventListener('click',()=>{
  for(const [id,v] of Object.entries(SAMPLE)){$(id).value=v;if(id==='car')setVers();if(id==='ver')setAges()}
  for(const id of ['car','from','to'])$(id+'Q').value=$(id).value;
- downs=[];chosen=lim=bud=0;go();
+ setPart('from','');setPart('to','');evs=[];chosen=lim=bud=0;go();
  $('out').focus({preventScroll:true});
  $('out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 
-let downs=[],last=null,o,opts=[],chosen=0,all=[],lim=0,bud=0,note='';
+let evs=[],last=null,o,opts=[],chosen=0,all=[],lim=0,bud=0,note='';
 const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const hm=m=>{m=Math.round(m);return `${m/60|0} h ${m%60} min`};
 const clock=m=>{const x=Math.round(o.start+m),d=x/1440|0,H=(x/60|0)%24;return `${H%12||12}:${String(x%60).padStart(2,'0')} ${H<12?'am':'pm'}${d===1?' next day':d?' on day '+(d+1):''}`};
 // Clock time when a trip would be on the Bandipur road while it's shut, or ''
 const shut=(p,road)=>{const R=routeOf(o.from,o.to,road||0);if(!R.forest||p.fail)return '';
- for(const d of R.forest){let t=0,at=0;for(const i of p.items)if(i.c.d<d){t+=driveMin(R,at,i.c.d,o.start+t)+(i.down?5:10+i.min);at=i.c.d}
+ for(const d of R.forest){let t=0,at=0;for(const i of p.items)if(i.d<d){t+=driveMin(R,at,i.d,o.start+t)+(i.bat?0:i.down?5:10+i.min);at=i.d}
   t+=driveMin(R,at,d,o.start+t);const h=(o.start+t)/60%24;if(h>=21||h<6)return clock(t)}return ''};
 const trust=c=>c.rel>=90?'Verified':c.rel>=75?'Mostly works':'Unverified';
+const kmTo=(a,b)=>{const k=Math.round(b.d-a.d);return k<1?'less than 1 km ahead':k+' km ahead'};
+const listed=c=>c.src==='o'?`Listed on Open Charge Map, last checked by a volunteer on ${c.seen}.`:c.src==='h'?`On HP's own charger list, read on ${c.seen}.`:`From company news, ${c.seen}.`;
+// Battery we expected after d km
+const wantAt=d=>{const e=[...told(i=>i.d<d||i.d===d&&i.down),{d,bat:50}];return trip(o,e).items.find(i=>i.ev===e.length-1)?.want};
 function draw(){
  if(!last||last.fail)return;
  const s=$('ch'),W=s.clientWidth,H=250,x=d=>36+d/last.D*(W-52),y=v=>24+(100-v)/100*(H-68);
  const pts=[[0,o.soc]];const big=(W-52)/(last.items.length+1)>26;let marks='',n=0,lx=-99;
- for(const i of last.items){pts.push([i.c.d,i.arr]);if(!i.down)pts.push([i.c.d,i.dep]);
+ for(const [k,i] of last.items.entries()){
+  // A real battery reading: the line drops or jumps to it
+  if(i.bat){pts.push([i.d,i.want],[i.d,i.arr]);if(last.items[k+1]?.d!==i.d)marks+=`<path d="M${x(i.d)} ${y(i.arr)-8}l8 8-8 8-8-8z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`;continue}
+  if(!i.here)pts.push([i.d,i.arr]);if(!i.down)pts.push([i.d,i.dep]);
   marks+=`<circle cx="${x(i.c.d)}" cy="${y(i.arr)}" r="${big?11:5}" fill="${i.down?'var(--red)':'var(--y)'}"/><text x="${x(i.c.d)}" y="${y(i.arr)+5}" text-anchor="middle" style="fill:${i.down?'var(--bg)':'#17171a'}">${++n&&!big?'':i.down?(n--,'×'):n}</text>`;
   if(!i.down&&x(i.c.d)-lx>38){lx=x(i.c.d);marks+=`<text x="${lx}" y="${y(i.dep)-8}" text-anchor="middle">${i.dep}%</text>`}}
  pts.push([last.D,last.arr]);
@@ -546,12 +854,12 @@ function draw(){
  <text x="36" y="${H-8}">${short(o.from)}</text><text x="${W-16}" y="${H-8}" text-anchor="end">${short(o.to)}, ${last.D} km</text>`;
 }
 function go(){
- o=Object.fromEntries(ids.map(i=>[i,i==='from'||i==='to'?$(i).value:+$(i).value]));
+ o=Object.fromEntries(ids.map(i=>[i,i==='from'||i==='to'?place(i):+$(i).value]));
  const blank=i=>$(i).value==='',ready=i=>!blank(i);
  const v=$('dep').value,w=new Date();o.start=v==='now'?w.getHours()*60+w.getMinutes():v?+v.slice(0,2)*60+ +v.slice(3):420;
  const sp=$('car').value&&ready('ver')&&ready('age')?o.spec=specOf($('car').value,o.ver,o.age):null;$('spec').hidden=!sp;
  if(sp)$('spec').innerHTML=`<b>About ${Math.round(100/useOf({...o,ppl:o.ppl||1})/5)*5} km</b> on a full charge at highway speeds. Fast charges at about ${sp.kw} kW${o.age?`. The battery holds about ${Math.round(sp.health*100)}% of what it did when new`:''}. Range is ${sp.tested?'from a road test':'an estimate'}.`;
- const both=o.from&&o.to,dest=o.to?short(o.to):'Where to?',km=both?o.from===o.to?0:routeOf(o.from,o.to).D:'?';
+ const both=o.from&&o.to,one=cityOf(o.from)===cityOf(o.to),dest=o.to?short(cityOf(o.to)):'Where to?',km=both?one?0:routeOf(o.from,o.to).D:'?';
  $('msTo').textContent=dest;$('msTo').setAttribute('font-size',Math.min(22,155/dest.length));
  $('msKm').textContent=km.toLocaleString('en-IN');$('msKm').setAttribute('font-size',km>999?35:42);
  const msg=$('msg');msg.innerHTML='';
@@ -561,8 +869,8 @@ function go(){
  if(miss.length){
   $('out').hidden=true;lim=bud=0;for(const i of ['lim','bud']){$(i).innerHTML='<option value="0">No limit</option>';$(i).disabled=true}
   const l=miss.map(i=>NEED[i]);$('needs').textContent=(miss.length>6?'Fill in the details above, and we\'ll plan your charging stops, backups, time and cost.':`Still needed: ${l.length>1?l.slice(0,-1).join(', ')+' and '+l.at(-1):l[0]}.`);return}
- if(o.from===o.to){$('out').hidden=true;msg.innerHTML='<p>Pick two different places to plan a trip.</p>';return}
- if(!downs.length){
+ if(one){$('out').hidden=true;msg.innerHTML=`<p>${o.from===o.to?'Pick two different places to plan a trip.':`Both places are in ${cityOf(o.to)}. Plan B is for longer trips, so pick another town for one of them.`}</p>`;return}
+ if(!evs.length){
   all=allPlans(o);note='';
   // A new trip can make an old limit impossible, so drop it and say why
   if(all.length){
@@ -576,60 +884,93 @@ function go(){
   opts=choices(all,lim,bud);if(chosen>=opts.length)chosen=0}
  o.lim=lim;o.bud=bud;
  if(opts[chosen]){o.road=opts[chosen].road;o.goal=opts[chosen].goal}
- const r=last=trip(o,downs);$('out').hidden=!!r.fail;$('opts').hidden=!!downs.length;
+ const r=last=trip(o,evs);$('out').hidden=!!r.fail;$('opts').hidden=!!evs.length;msg.className='';
  const undo='<button type="button" id="undo">Undo</button>';
- if(r.fail)msg.innerHTML=downs.length?`<p><b>No safe charger left within reach.</b> You're ${Math.round(r.fail.d)} km in with ${r.fail.soc}% battery. Stop somewhere safe and call roadside help.</p>${undo}`:'<p><b>This trip won\'t work with these settings.</b> Try starting with more battery, or arriving with less.</p>';
+ if(r.fail&&r.near&&evs.length)msg.innerHTML=`<p><b>We can't get you all the way to ${o.to} from here.</b> You're ${Math.round(r.fail.d)} km in with ${r.fail.soc}% battery. Go to ${r.near.c.name}, ${kmTo(r.fail,r.near.c)}. You'll get there with about ${r.near.arr}%. Charge as much as you can there, then plan again from the nearest town.</p><a class="map" href="${legUrl(spot(r.near.c))}" target="_blank" rel="noopener">Go to ${short(r.near.c.name)} in Google Maps</a>${undo}`;
+ else if(r.fail)msg.innerHTML=evs.length?`<p><b>No safe charger left within reach.</b> You're ${Math.round(r.fail.d)} km in with ${r.fail.soc}% battery. Stop somewhere safe and call roadside help.</p>${undo}`:'<p><b>This trip won\'t work with these settings.</b> Try starting with more battery, or arriving with less.</p>';
  else{
-  if(downs.length){const k=r.items.findLastIndex(i=>i.down),d=r.items[k],nx=r.items[k+1],before=trip(o,downs.slice(0,-1)),diff=Math.round(r.t-before.t);
-   msg.innerHTML=`<p><b>${d.c.name} is down. You're rerouted.</b> ${nx?`Go to ${nx.c.name}, ${Math.round(nx.c.d-d.c.d)} km ahead. You'll get there with ${nx.arr}%.`:'You have enough battery to finish the trip.'} ${diff>0?`Adds ${diff} min.`:'No time lost.'}${r.arr<o.end?` You'll finish with ${r.arr}%, below the ${o.end}% you wanted.`:''}</p>${undo}`}
+  const lk=r.items.findLastIndex(i=>i.ev!=null),le=r.items[lk]; // the last thing the driver told us
+  if(le){const nx=r.items[lk+1],before=trip(o,evs.slice(0,-1)),diff=Math.round(r.t-before.t),low=r.arr<o.end?` You'll finish with ${r.arr}%, below the ${o.end}% you wanted.`:'';
+   if(le.down)msg.innerHTML=`<p><b>${le.c.name} is down. You're rerouted.</b> ${nx?`Go to ${nx.c.name}, ${kmTo(le,nx)}. You'll get there with ${nx.arr}%.`:'You have enough battery to finish the trip.'} ${diff>0?`Adds ${diff} min.`:'No time lost.'}${low}</p>${undo}`;
+   else{const gap=le.want-le.arr;msg.className='ok';
+    msg.innerHTML=`<p><b>Plan updated from ${le.arr}%.</b> ${gap?`That's ${Math.abs(gap)}% ${gap>0?'less':'more'} than we expected`:"That's what we expected"}${Math.abs(le.more)>2?`. Your car is using about ${Math.abs(le.more)}% ${le.more>0?'more':'less'} battery than planned, so we've counted that in from here.`:'.'} ${nx?nx.here?`Charge here to ${nx.dep}%.`:`Your next stop is ${nx.c.name}, ${kmTo(le,nx)}. You'll get there with ${nx.arr}%.`:'You have enough battery to finish the trip.'} ${diff>0?`Adds ${diff} min.`:diff<0?`Saves ${-diff} min.`:'No time lost.'}${low}</p>${undo}`}}
   $('via').textContent=`${r.D.toLocaleString('en-IN')} km from ${o.from} to ${o.to}${r.via.length?', via '+r.via.join(', '):''}`;
-  const st=r.items.filter(i=>!i.down);
+  const st=r.items.filter(i=>!i.down&&!i.bat),real=st.filter(i=>i.c.real).length;
   const limited=o.lim||o.bud;
-  if(downs.length&&limited){const w=[];if(o.lim&&r.t>o.lim)w.push(hm(r.t-o.lim)+' over your time limit');if(o.bud&&r.cost>o.bud)w.push(rs(r.cost-o.bud)+' over your budget');
+  if(evs.length&&limited){const w=[];if(o.lim&&r.t>o.lim)w.push(hm(r.t-o.lim)+' over your time limit');if(o.bud&&r.cost>o.bud)w.push(rs(r.cost-o.bud)+' over your budget');
    if(w.length)msg.querySelector('p').insertAdjacentHTML('beforeend',` <b>You're now ${w.join(' and ')}.</b>`)}
   const sh=shut(r,o.road);if(sh)$('via').insertAdjacentHTML('beforeend',`<span class="warn">You'd be on the Bandipur forest road around ${sh}. It's closed from 9 pm to 6 am, so change your leaving time or pick another road.</span>`);
-  if(!downs.length){
+  if(!evs.length){
+   const mixed=opts.some(p=>p.real),kind=p=>!mixed?`lowest charger score ${p.low}`:!p.real?'sample chargers only':p.real<p.n?`${p.real} real and ${p.n-p.real} sample`:p.near?`${p.near>8?'9':p.near}+ backups near ${p.n>1?'each':'it'}`:'few backups nearby';
    const fits=opts.filter(p=>p.fits).length,fast=opts.reduce((a,b)=>b.t<a.t?b:a),cheap=opts.reduce((a,b)=>b.cost<a.cost?b:a);
    $('fit').textContent=note+(limited?`${fits} of ${opts.length} plans ${fits===1?'fits':'fit'} your limits. To see more limits to choose from, set one of them back to "No limit".`:cheap.cost?`This trip takes at least ${hm(fast.t)} and costs at least ${rs(cheap.cost)}, so the limits you can pick start there.`:`This trip takes at least ${hm(fast.t)}, and there's nothing to pay on the way.`);
    $('cards').innerHTML=opts.map((p,i)=>`<button type="button" data-opt="${i}" aria-pressed="${i===chosen}"><span class="tg">${p.tags.join(', ')}</span><b>${hm(p.t)}, ${rs(p.cost)}</b>
-   <span>${p.n?`${p.n} stop${p.n===1?'':'s'}, lowest charger score ${p.low}`:'No charging needed'}</span><span>${p.r.via.length?'Via '+p.r.via.map(short).join(', '):'Direct road'}</span>
+   <span>${p.n?`${p.n} stop${p.n===1?'':'s'}, ${kind(p)}`:'No charging needed'}</span><span>${p.r.via.length?'Via '+p.r.via.map(short).join(', '):'Direct road'}</span>
    ${shut(p.r,p.road)?'<span class="no">Reaches Bandipur when it\'s closed</span>':''}${limited?p.fits?'<span class="tg">Fits your limits</span>':`<span class="no">Over by ${[p.late&&hm(p.late),p.over&&rs(p.over)].filter(Boolean).join(' and ')}</span>`:''}</button>`).join('')}
-  if(!downs.length){
+  if(!evs.length){
    // Google Maps link set to leave at the chosen time, today or tomorrow
    const n=new Date(),day=n.getDate()+(v!=='now'&&o.start<n.getHours()*60+n.getMinutes()?1:0),sec=Date.UTC(n.getFullYear(),n.getMonth(),day,0,Math.round(o.start))/1000;
    $('chk').innerHTML=`That's about <b>${hm(r.drive)} of driving</b>, based on typical traffic when leaving at ${clock(0)}. <a href="https://www.google.com/maps/dir/${encodeURIComponent(addr(o.from))}/${encodeURIComponent(addr(o.to))}/data=!4m6!4m5!2m3!6e0!7e2!8j${sec}!3e0" target="_blank" rel="noopener">Check the driving time on Google Maps</a>`}
-  $('chk').hidden=!!downs.length;
+  $('chk').hidden=!!evs.length;
   $('sum').innerHTML=[[hm(r.t),`total trip${r.t>600?', without rest breaks':''}. Usually ${hm(Math.round((r.t-r.drive*.17)/10)*10)} to ${hm(Math.round((r.t+r.drive*.38)/10)*10)}, depending on traffic`],[clock(r.t).replace(/ (next|on) day.*/,''),`arrive${clock(r.t).match(/ (next|on) day.*/)?.[0]||''} with ${r.arr}%`],[st.length,`charging stop${st.length===1?'':'s'}, ${Math.round(st.reduce((a,i)=>a+i.min,0))} min plugged in`],[rs(r.cost),`${rs(r.charge)} charging, about ${rs(r.toll)} tolls`]].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
-  const ahead=r.items.slice(r.items.findLastIndex(i=>i.down)+1).map(i=>i.c.name);
-  const from=r.items.findLast(i=>i.down)?.c.name||o.from,parts=mapsParts(from,ahead,o.to),here=mapsParts('',ahead,o.to),ext='target="_blank" rel="noopener"';
-  $('maps').innerHTML=parts.map((p,i)=>`<a class="map" href="${p.url}" ${ext}>${parts.length>1?`Part ${i+1}: ${short(p.from)} to ${short(p.end)}`:'See the whole route'}</a>`).join('');
-  $('legList').innerHTML=[...ahead,o.to].map((n,i)=>`<a href="${legUrl(n)}" ${ext}>${i+1}. Drive to ${short(n)}</a>`).join('');
+  const ahead=r.items.slice(lk+1).filter(i=>!i.here).map(i=>spot(i.c));
+  const from=le?le.c?spot(le.c):'':o.from,parts=mapsParts(from,ahead,o.to),here=mapsParts('',ahead,o.to),ext='target="_blank" rel="noopener"';
+  $('maps').innerHTML=parts.map((p,i)=>`<a class="map" href="${p.url}" ${ext}>${parts.length>1?`Part ${i+1}: ${short(nm(p.from))||'here'} to ${short(nm(p.end))}`:'See the whole route'}</a>`).join('');
+  $('legList').innerHTML=[...ahead,o.to].map((n,i)=>`<a href="${legUrl(n)}" ${ext}>${i+1}. Drive to ${short(nm(n))}</a>`).join('');
   $('here').href=here[0].url;$('here').parentElement.hidden=!ahead.length||here.length>1;
-  if(downs.length){const nx=ahead[0]||o.to;$('undo').insertAdjacentHTML('beforebegin',`<a class="map" href="${legUrl(nx)}" ${ext}>Go to ${short(nx)} in Google Maps</a>`)}
+  if(evs.length){const nx=ahead[0]||o.to;$('undo').insertAdjacentHTML('beforebegin',`<a class="map" href="${legUrl(nx)}" ${ext}>Go to ${short(nm(nx))} in Google Maps</a>`)}
+  $('spotNote').textContent=!real?'Stops are set to the town, not to a charger. Before you leave, use "Find real chargers" on each stop to pick one that\'s open.':real<st.length?'Real chargers are set to their exact spot. Sample stops are only set to the town, so use "Find real chargers" on those.':'Each stop is set to the charger\'s exact spot. Check that it\'s open before you leave.';
+  $('srcNote').textContent=!real?st.length?'Sample charger data. Tap "It\'s down" to see what happens if a charger fails when you get there.':'':`${real<st.length?'Stops marked "Sample" aren\'t real chargers yet. The others are real':'These are real chargers'}, but we haven't confirmed that they work${st.some(i=>i.c.check)?', apart from the ones marked in green':''}. So we try to keep two backups in reach at each one. Check them on Google Maps before you leave, and if one is down, tap "It's down" to reroute.`;
+  const lf=routeOf(o.from,o.to,o.road||0).left;$('left').textContent=lf.length?`Left out, because our phone check found them not working: ${lf.map(c=>`${c.name} (${c.check[1]})`).join(', ')}.`:'';
+  // Where the driver can be: at a stop still to come, or on the road
+  const nx=r.items.slice(lk+1).filter(i=>!i.here),k0=st.length-nx.length;
+  $('nowAt').innerHTML=nx.map((i,k)=>`<option value="${i.c.id}">At stop ${k0+k+1}, ${i.c.name}</option>`).join('')+'<option value="road">On the road between stops</option>';
+  $('nowSoc').value=$('nowKm').value=$('nowErr').textContent='';nowHint();
   let n=0;
   const cap=(name,text)=>`<li class="end"><i></i><div><h3>${name}</h3><p>${text}</p></div></li>`;
-  $('list').innerHTML=cap(o.from,`Leave ${clock(0)} with ${o.soc}%`)+(r.items.map(i=>i.down?`<li class="down"><i>×</i><div><h3>${i.c.name}</h3><p>Down when you arrived at ${clock(i.at)} with ${i.arr}%</p></div></li>`
-  :`<li><i>${++n}</i><div><h3>${i.c.name}</h3><p class="s">Arrive ${clock(i.at)}, ${i.c.d} km from ${o.from}</p>
+  const seen=i=>i.here?`You're here at ${clock(i.at)} with ${i.arr}%. We expected ${r.items.findLast(x=>x.bat&&x.d===i.d).want}%`:`Arrive ${clock(i.at)}, ${Math.round(i.d)} km from ${o.from}`;
+  const back=i=>{const two=i.c.real&&!i.back.dest&&i.next&&!i.next.dest,ok=i.c.real?i.one:i.safe;
+   return `<p class="${i.safe?'':'low'}" style="margin-top:8px">${!ok?'Not enough battery to reach the backup':i.safe?`Backup${two?'s':''}`:'Only just enough battery for a backup'}: ${i.back.dest?`carry on to ${o.to}`:i.back.name}, ${kmTo(i,i.back)}${two&&i.safe?`, then ${i.next.name}, ${kmTo(i,i.next)}`:''}</p>`};
+  const row=(i,k)=>{const c=i.c;
+   if(i.bat){if(r.items[k+1]?.d===i.d&&(r.items[k+1].here||r.items[k+1].down))return ''; // shown on the stop itself
+    return `<li class="now"><i></i><div><h3>${c?c.name:Math.round(i.d)+' km from '+o.from}</h3><p>${c?"You're here":'Battery checked'} at ${clock(i.at)} with ${i.arr}%. We expected ${i.want}%.${c?' No need to charge.':''}</p></div></li>`}
+   if(i.down)return `<li class="down"><i>×</i><div><h3>${c.name}</h3><p>Down when you arrived at ${clock(i.at)} with ${i.arr}%</p></div></li>`;
+   return `<li><i>${++n}</i><div><h3>${c.name}</h3><p class="s">${c.real?[c.co,c.area].filter(Boolean).join(', ')+'<br>':''}${seen(i)}</p>
   <div class="bar" aria-hidden="true"><b style="width:${i.arr}%"></b><u style="width:${i.dep-i.arr}%"></u></div>
-  <p>Charge from ${i.arr}% to <b>${i.dep}%</b>, about ${Math.round(i.min)} min, ₹${Math.round(i.rs)} at ₹${i.c.price} a unit</p>
-  <p class="s" style="margin-top:8px"><span class="tag ${i.c.rel>=90?'':i.c.rel>=75?'mid':'bad'}">${trust(i.c)}, ${i.c.rel}/100</span> Last confirmed ${i.c.days===1?'yesterday':i.c.days+' days ago'}</p>
-  <p class="${i.safe?'':'low'}" style="margin-top:8px">${i.safe?'Backup':'Not enough battery to reach the backup'}: ${i.back.dest?`carry on to ${o.to}`:i.back.name}, ${i.back.d-i.c.d} km ahead</p><a href="${nearUrl(i.c.name)}" target="_blank" rel="noopener">Find real chargers near ${i.c.name}</a></div><button type="button" data-id="${i.c.id}" aria-label="${i.c.name}: it's down">It's down</button></li>`).join('')||'<li><i>✓</i><div><h3>No charging needed</h3><p>Your battery covers the whole trip.</p></div></li>')+cap(o.to,`Arrive ${clock(r.t)} with ${r.arr}%`);
+  <p>Charge from ${i.arr}% to <b>${i.dep}%</b>, about ${Math.round(i.min)} min${c.real?` at ${Math.round(Math.min(c.kw,o.spec.kw))} kW`:''}, ₹${Math.round(i.rs)} ${c.guess?`if it costs ₹${c.price} a unit. We couldn't find its price`:`at ₹${c.price} a unit`}</p>
+  <p class="s" style="margin-top:8px">${c.real?`<span class="tag ${c.check?'':'mid'}">${c.check?'Confirmed by phone, '+c.check[1]:'Not confirmed yet'}</span> ${c.plugs>1?c.plugs+' plugs. ':''}${listed(c)}`:real?'<span class="tag bad">Sample</span> This isn\'t a real charger':`<span class="tag ${c.rel>=90?'':c.rel>=75?'mid':'bad'}">${trust(c)}, ${c.rel}/100</span> Last confirmed ${c.days===1?'yesterday':c.days+' days ago'}`}</p>
+  ${c.x>=2?`<p class="s" style="margin-top:8px">Adds about ${Math.round(c.x)} km to reach it and get back on the highway.</p>`:''}
+  ${back(i)}<a href="${c.real?seeUrl(c):nearUrl(c.name)}" target="_blank" rel="noopener">${c.real?'See its reviews, hours and phone number on Google Maps':'Find real chargers near '+c.name}</a></div><button type="button" data-id="${c.id}" aria-label="${c.name}: it's down">It's down</button></li>`};
+  $('list').innerHTML=cap(o.from,`Leave ${clock(0)} with ${o.soc}%`)+(r.items.map(row).join('')||'<li><i>✓</i><div><h3>No charging needed</h3><p>Your battery covers the whole trip.</p></div></li>')+cap(o.to,`Arrive ${clock(r.t)} with ${r.arr}%`);
   draw();
  }
 }
-$('f').addEventListener('input',e=>{chosen=0;if(e.target.id==='lim')lim=+e.target.value;if(e.target.id==='bud')bud=+e.target.value;if(e.target.id==='car')setVers();if(e.target.id==='ver')setAges();downs=[];go()});
+$('f').addEventListener('input',e=>{chosen=0;if(e.target.id==='lim')lim=+e.target.value;if(e.target.id==='bud')bud=+e.target.value;if(e.target.id==='car')setVers();if(e.target.id==='ver')setAges();if(e.target.id==='from'||e.target.id==='to')setPart(e.target.id);evs=[];go()});
 $('f').addEventListener('submit',e=>e.preventDefault());
+// What the driver already told us, up to some point in the trip
+const told=f=>evs.filter((_,k)=>{const i=last.items.find(x=>x.ev===k);return i&&f(i)});
+function nowHint(){const at=$('nowAt').value,r=at==='road';$('nowKmL').hidden=!r;
+ const d=r?+$('nowKm').value:0,i=!r&&last.items.findLast(x=>x.c?.id===at),w=i?i.arr:d>0&&d<last.D?wantAt(d):null;$('nowSoc').placeholder=w==null?'':`We expected ${w}`}
+$('nowAt').addEventListener('change',nowHint);$('nowKm').addEventListener('input',nowHint);
+for(const i of ['nowKm','nowSoc'])$(i).addEventListener('keydown',e=>{if(e.key==='Enter')$('nowGo').click()});
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.id==='sample')return;
  if(b.dataset.opt){chosen=+b.dataset.opt;go();$('cards').children[chosen].focus();return}
- if(b.id==='undo')downs.pop();
- else if(b.dataset.id){const id=b.dataset.id,k=last.items.findIndex(i=>i.c.id===id);
-  downs=[...last.items.slice(0,k).filter(i=>i.down).map(i=>i.c.id),id]}
+ if(b.id==='undo')evs.pop();
+ else if(b.id==='nowGo'){
+  const v=Math.round(+$('nowSoc').value),at=$('nowAt').value,bad=(i,t)=>{$('nowErr').textContent=t;$(i).focus()};let d;
+  if(at==='road'){const lo=Math.max(1,last.items.findLast(i=>i.ev!=null)?.d||0);d=Math.round(+$('nowKm').value*10)/10;
+   if(!(d>=lo&&d<last.D)){bad('nowKm',`Type how far you've driven, from ${Math.ceil(lo)} to ${last.D-1} km.`);return}}
+  else d=last.items.findLast(i=>i.c?.id===at).d;
+  if(!(v>=1&&v<=100)){bad('nowSoc','Type the battery level your car shows, from 1 to 100.');return}
+  evs=[...told(i=>i.d<d||i.d===d&&i.down),at==='road'?{d,bat:v}:{id:at,bat:v}]}
+ else if(b.dataset.id){const id=b.dataset.id,i=last.items.findLast(i=>i.c?.id===id);evs=[...told(x=>x.d<=i.d),{id}]}
+ else return;
  go();$('msg').scrollIntoView({block:'nearest'});
 });
-const start=d=>{if(d&&d.v){lim=+d.v.lim||0;bud=+d.v.bud||0;ids.forEach(i=>{const e=$(i),v=d.v[i];if(v==null||(e.options&&![...e.options].some(x=>x.value===v)))return;e.value=v;if(i==='car')setVers();if(i==='ver')setAges()});downs=d.downs||[];chosen=d.chosen||0;if(downs.length){const x=downs;downs=[];go();downs=x}}go()};
+const start=d=>{if(d&&d.v){lim=+d.v.lim||0;bud=+d.v.bud||0;ids.forEach(i=>{const e=$(i),v=d.v[i];if(v==null||(e.options&&![...e.options].some(x=>x.value===v)))return;e.value=v;if(i==='car')setVers();if(i==='ver')setAges();if(i==='from'||i==='to')setPart(i)});for(const i of ['car','from','to'])$(i+'Q').value=$(i).value;evs=d.evs||[];chosen=d.chosen||0;if(evs.length){const x=evs;evs=[];go();evs=x}}go()};
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({v:Object.fromEntries(ids.map(i=>[i,$(i).value])),downs,chosen}));
+hot?.snapshot?.(()=>({v:Object.fromEntries(ids.map(i=>[i,$(i).value])),evs,chosen}));
 hot?.ready?hot.ready(start):start(hot?.data);
 const ro=new ResizeObserver(draw);ro.observe($('ch'));
 }

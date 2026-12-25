@@ -2,7 +2,7 @@
 
 An EV trip planner for South India, Goa and Maharashtra that gives every charging stop a backup. If a charger is down when you arrive, it reroutes you.
 
-**This is a demo.** Charger names, trust scores and speeds are sample data. Don't plan a real drive with it.
+**From Mumbai to Bengaluru, through Pune, Kolhapur and Hubballi, it uses 141 real chargers.** We haven't confirmed yet that they work, so please don't rely on it alone for a real drive. Everywhere else, charger names, trust scores and speeds are still sample data.
 
 ## Try it
 
@@ -10,14 +10,18 @@ An EV trip planner for South India, Goa and Maharashtra that gives every chargin
 
 It works in any browser. There is nothing to install.
 
-1. Pick one of 20 cars, its version and age, then your start, destination, battery level and load.
-2. Set a time limit or budget if you have one, then choose a plan, such as fastest, cheapest or most trusted chargers.
-3. Check the stops: how long to charge, what percentage to charge to, the trust score and the backup.
+1. Pick one of 20 cars, its version and age, then your start, destination, battery level and load. In Mumbai, Pune, Bengaluru, Hyderabad and Chennai you can also say which part of the city you're in.
+2. Set a time limit or budget if you have one, then choose a plan, such as fastest, cheapest or most backups nearby.
+3. Check the stops: how long to charge, what percentage to charge to, and the backups.
 4. Tap **It's down** on any stop to see the trip reroute.
-5. Tap **See the whole route** to check it in Google Maps, then use the **Drive to** buttons to go stop by stop.
+5. Already driving? Type the battery level your car really shows, and the rest of the trip is replanned from there.
+6. Tap **See the whole route** to check it in Google Maps, then use the **Drive to** buttons to go stop by stop.
 
 ## How it works
 
+- **Real chargers:** taken from Open Charge Map, HP's own charger list and company news. Each one shows where it's listed and when that was last checked. They have no trust score, because we haven't confirmed them yet.
+- **Side of the highway:** each real charger has the extra distance to reach it, worked out separately for each direction.
+- **Parts of a city:** 49 areas in five cities, each with its own distance and time to every road out of the city.
 - **Range:** uses Autocar India road-test range where available, or an estimate from the maker's claimed range. It then cuts 10% for highway driving and adjusts for passengers and luggage.
 - **Battery age:** assumes 2.3% of capacity is lost each year, the average in Geotab's 2026 study.
 - **Cars:** based on the 20 best-selling electric cars of October 2026. The MG Comet is swapped for the MG ZS EV because the Comet can't use DC fast chargers.
@@ -26,19 +30,23 @@ It works in any browser. There is nothing to install.
 - **Climbs:** adds battery for the height difference between places, such as the climb to Ooty or Munnar.
 - **Stops:** compares combinations of chargers and charge levels, and picks the best mix of time and charger trust.
 - **Choice of plans:** tries several roads with several goals, then shows the best of each kind and whether it fits your limits.
-- **Cost:** adds up sample charging prices and rough toll estimates. EVs are counted as toll-free on the Mumbai-Pune and Samruddhi expressways.
-- **Backups:** where possible, you reach each stop with enough battery to get to the next charger, plus 5% spare. The app warns you about any stop where you can't.
-- **Google Maps:** uses plain Google Maps links, so no API key is needed. One link shows the whole route with every stop, and separate buttons drive to one stop at a time from your current location. Stops are set to towns, with a link on each to search for real chargers nearby.
-- **Rerouting:** replans from the broken charger using the battery you have left.
+- **Cost:** adds up charging prices and rough toll estimates. Real chargers use their listed price, or ₹24 a unit if there's no recent one. EVs are counted as toll-free on the Mumbai-Pune and Samruddhi expressways.
+- **Backups:** where possible, you reach each stop with enough battery to get to the next charger, plus 5% spare. At real chargers it's enough to try two backups in a row, and at least 15%. The app warns you about any stop where you can't.
+- **Google Maps:** uses plain Google Maps links, so no API key is needed. One link shows the whole route with every stop, and separate buttons drive to one stop at a time from your current location. Real chargers open at their exact spot. Sample stops are set to the town, with a link to search for real chargers nearby.
+- **Rerouting:** replans from the broken charger using the battery you have left. If your real battery is lower or higher than planned, it also learns how much your car is using.
 
 ## Not included yet
 
-- Live charger data and driver reports
+- Real chargers on the other roads, live charger data and driver reports
 - Live traffic, weather, every small hill, and rest breaks
 - Night closures on forest roads, apart from a warning for Bandipur
 - Exact toll prices
-- Comparing actual battery with the plan
 - Round trips, food, overnight stays and sightseeing
+
+## Data credits
+
+- Charger details: [Open Charge Map](https://openchargemap.org) contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and [HP's charger list](https://www.hindustanpetroleum.com/pages/ev-charging), read on 25 December 2026
+- Road distances: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, measured with [OSRM](https://project-osrm.org)
 
 ## Built with
 
