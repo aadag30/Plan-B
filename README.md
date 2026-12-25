@@ -2,7 +2,7 @@
 
 An EV trip planner for South India, Goa and Maharashtra that gives every charging stop a backup. If a charger is down when you arrive, it reroutes you.
 
-**It uses 270 real chargers on four highways: Bengaluru to Mumbai (through Hubballi, Kolhapur and Pune), to Chennai (through Krishnagiri and Vellore) and to Hyderabad (through Anantapur and Kurnool), and Mumbai to Goa (through Ratnagiri, or through Kolhapur and Amboli).** We haven't confirmed yet that they work, so please don't rely on it alone for a real drive. Everywhere else, charger names, trust scores and speeds are still sample data.
+**It uses 321 real chargers on six highways: Bengaluru to Mumbai (through Hubballi, Kolhapur and Pune), to Chennai (through Krishnagiri and Vellore), to Hyderabad (through Anantapur and Kurnool), to Ooty (through Mysuru and Gudalur) and to Coorg (through Mysuru), and Mumbai to Goa (through Ratnagiri, or through Kolhapur and Amboli).** We haven't confirmed yet that they work, so please don't rely on it alone for a real drive. Everywhere else, charger names, trust scores and speeds are still sample data.
 
 ## Try it
 
@@ -27,6 +27,7 @@ It works in any browser. There is nothing to install.
 - **Cars:** based on the 20 best-selling electric cars of October 2026. The MG Comet is swapped for the MG ZS EV because the Comet can't use DC fast chargers.
 - **Driving time:** changes with the leaving time. Road speeds and time-of-day traffic were set against typical weekday times on Google Maps for eleven routes. These are estimates, not live traffic, so each plan links to Google Maps to check.
 - **Roads:** 59 places linked by a network of main roads. Distances and speeds are approximate, and it picks the quickest way through.
+- **Ooty:** trips from Mysuru go through Gudalur. The shorter Kalhatti road past Masinagudi is closed or limited for tourist cars, and Google Maps may still suggest it, so the app says so and its links go through Gudalur.
 - **Climbs:** adds battery for the height difference between places, such as the climb to Ooty or Munnar.
 - **Stops:** compares combinations of chargers and charge levels, and picks the best mix of time and charger trust.
 - **Choice of plans:** tries several roads with several goals, then shows the best of each kind and whether it fits your limits.
