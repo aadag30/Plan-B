@@ -2,7 +2,7 @@
 
 An EV trip planner for South India, Goa and Maharashtra that gives every charging stop a backup. If a charger is down when you arrive, it reroutes you.
 
-**It uses 321 real chargers on six highways: Bengaluru to Mumbai (through Hubballi, Kolhapur and Pune), to Chennai (through Krishnagiri and Vellore), to Hyderabad (through Anantapur and Kurnool), to Ooty (through Mysuru and Gudalur) and to Coorg (through Mysuru), and Mumbai to Goa (through Ratnagiri, or through Kolhapur and Amboli).** We haven't confirmed yet that they work, so please don't rely on it alone for a real drive. Everywhere else, charger names, trust scores and speeds are still sample data.
+**It uses 456 real chargers on eight highways: Bengaluru to Mumbai (through Hubballi, Kolhapur and Pune), to Chennai (through Krishnagiri and Vellore), to Hyderabad (through Anantapur and Kurnool), to Ooty (through Mysuru and Gudalur), to Coorg (through Mysuru) and to Kochi (through Salem, Coimbatore and Thrissur), Kochi to Thiruvananthapuram (through Alappuzha and Kollam), and Mumbai to Goa (through Ratnagiri, or through Kolhapur and Amboli).** We haven't confirmed yet that they work, so please don't rely on it alone for a real drive. Everywhere else, charger names, trust scores and speeds are still sample data.
 
 ## Try it
 
@@ -25,8 +25,9 @@ It works in any browser. There is nothing to install.
 - **Range:** uses Autocar India road-test range where available, or an estimate from the maker's claimed range. It then cuts 10% for highway driving and adjusts for passengers and luggage.
 - **Battery age:** assumes 2.3% of capacity is lost each year, the average in Geotab's 2026 study.
 - **Cars:** based on the 20 best-selling electric cars of October 2026. The MG Comet is swapped for the MG ZS EV because the Comet can't use DC fast chargers.
-- **Driving time:** changes with the leaving time. Road speeds and time-of-day traffic were set against typical weekday times on Google Maps for eleven routes. These are estimates, not live traffic, so each plan links to Google Maps to check.
-- **Roads:** 59 places linked by a network of main roads. Distances and speeds are approximate, and it picks the quickest way through.
+- **Driving time:** changes with the leaving time. Road speeds and time-of-day traffic were set against typical weekday times on Google Maps for eleven routes. Bengaluru to Coimbatore and Bengaluru to Kochi were checked in December 2026. These are estimates, not live traffic, so each plan links to Google Maps to check.
+- **Roads:** 59 places linked by a network of main roads. Distances and speeds are approximate, and it picks the quickest way through. Where the highway goes around a town, such as Thrissur, driving straight past counts as shorter.
+- **Salem:** trips from Bengaluru use the newer highway from Hosur to Dharmapuri, about 20 km shorter than going through Krishnagiri. None of the lists we use has a charger on about 80 km of it, so the planner also tries the way through Krishnagiri.
 - **Ooty:** trips from Mysuru go through Gudalur. The shorter Kalhatti road past Masinagudi is closed or limited for tourist cars, and Google Maps may still suggest it, so the app says so and its links go through Gudalur.
 - **Climbs:** adds battery for the height difference between places, such as the climb to Ooty or Munnar.
 - **Stops:** compares combinations of chargers and charge levels, and picks the best mix of time and charger trust.
