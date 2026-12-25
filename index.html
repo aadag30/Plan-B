@@ -763,8 +763,9 @@ function build(legs,a,b){
  return {D:d,pts,forest,toll:legs.reduce((t,l)=>t+tollOf(ROADS[l[2]]),0),chargers:ch,left:left.filter(c=>c.x<=NEARBY),via:legs.slice(0,-1).map(l=>l[1]),time:k=>at(k,'t'),up:k=>at(k,'up')};
 }
 const STOP=10; // minutes to park, plug in and pay
-// What each kind of plan cares about: minutes, rupees, charger trust, number of stops
-const GOALS={balance:{t:1,r:.8},time:{t:1,r:.05},cost:{t:.05,c:1,r:.05},mix:{t:1,c:.4,r:.1},thrift:{t:.4,c:1,r:.1},trust:{t:.3,r:4},stops:{t:1,r:.1,s:500}};
+// What each kind of plan cares about: minutes, rupees, charger trust, number of stops,
+// and not stopping while the battery is still nearly full (counts in full from 75%, not at all below 65%)
+const GOALS={balance:{t:1,r:.8,e:60},time:{t:1,r:.05,e:15},cost:{t:.05,c:1,r:.05,e:25},mix:{t:1,c:.4,r:.1,e:60},thrift:{t:.4,c:1,r:.1,e:40},trust:{t:.3,r:4,e:250},stops:{t:1,r:.1,s:500,e:60}};
 
 // Minutes to charge from a% to b%; charging slows down above 80%
 const chargeMin=(a,b,c,kw)=>{const p=Math.min(c.kw,kw),fast=Math.max(0,Math.min(b,80)-a),slow=Math.max(0,b-Math.max(a,80));return (fast+slow/.4)/100*c.kwh/p*60};
@@ -780,7 +781,7 @@ function plan(cur,chargers,D,end,c,use,mode,g){
  const U=N.map(n=>use(n.d)),X=N.map(n=>(n.x||0)/2*use.km),need=(a,b)=>Math.ceil(U[b]-U[a]+X[a]+X[b]);
  const keep=N.map((n,j)=>n.dest||!j&&!n.at?0:(n.at||n).real?Math.max(15,need(j,j+1)+(j+1<last?need(j+1,j+2):0)+5):need(j,j+1)+5);
  const first=mode>2?N.map(()=>3):mode?N.map((n,j)=>n.real&&j?Math.min(keep[j],mode===1?Math.max(10,need(j,j+1)+5):Math.max(5,need(j,j+1)+1)):keep[j]):keep,floor=(i,j)=>!i||mode===4?first[j]:keep[j];
- const cost=(s,n,arr,t)=>s.cost+g.t*(STOP+chargeMin(arr,t,c,n.kw)+(n.x||0)*1.5)+(g.c||0)*(t-arr)/100*c.kwh*n.price+g.r*(100-n.rel)+(g.s||0);
+ const cost=(s,n,arr,t)=>s.cost+g.t*(STOP+chargeMin(arr,t,c,n.kw)+(n.x||0)*1.5)+(g.c||0)*(t-arr)/100*c.kwh*n.price+g.r*(100-n.rel)+(g.s||0)+(g.e||0)*Math.min(1,Math.max(0,arr-65)/10);
  best[0].set(cur.soc,{cost:0});
  if(cur.at)for(let t=Math.ceil((cur.soc+5)/5)*5;t<=100;t+=5)best[0].set(t,{cost:cost({cost:0},cur.at,cur.soc,t)});
  // reach: the cheapest way to pull in at each place with each battery level. best: the same for leaving it.
