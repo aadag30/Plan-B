@@ -2,7 +2,7 @@
 
 An EV trip planner for South India, Goa and Maharashtra that gives every charging stop a backup. If a charger is down when you arrive, it reroutes you.
 
-**It uses 200 real chargers on two highways: Mumbai to Bengaluru, through Pune, Kolhapur and Hubballi, and Bengaluru to Chennai, through Krishnagiri and Vellore.** We haven't confirmed yet that they work, so please don't rely on it alone for a real drive. Everywhere else, charger names, trust scores and speeds are still sample data.
+**It uses 250 real chargers on three highways from Bengaluru: to Mumbai (through Hubballi, Kolhapur and Pune), to Chennai (through Krishnagiri and Vellore) and to Hyderabad (through Anantapur and Kurnool).** We haven't confirmed yet that they work, so please don't rely on it alone for a real drive. Everywhere else, charger names, trust scores and speeds are still sample data.
 
 ## Try it
 
