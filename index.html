@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plan B EV trips</title>
-<meta name="claude:search" content="An electric car trip planner for South India, Goa and Maharashtra, with 59 places to choose from. Pick from 20 electric cars sold in India, with version and age, then a battery level and load, and it plans charging stops with backups for each. Mark a charger as down, or enter the battery you really have, and the trip reroutes. Yellow and black, with a car on a hill road beside an Indian highway milestone. Real chargers from Bengaluru to Mumbai, Chennai and Hyderabad, samples elsewhere. Also called an EV route planner.">
-<meta name="description" content="Plan charging stops, backups, time and cost for EV road trips across South India and Maharashtra. Real chargers from Bengaluru to Mumbai, Chennai and Hyderabad, samples elsewhere.">
+<meta name="claude:search" content="An electric car trip planner for South India, Goa and Maharashtra, with 59 places to choose from. Pick from 20 electric cars sold in India, with version and age, then a battery level and load, and it plans charging stops with backups for each. Mark a charger as down, or enter the battery you really have, and the trip reroutes. Yellow and black, with a car on a hill road beside an Indian highway milestone. Real chargers from Bengaluru to Mumbai, Chennai and Hyderabad, and from Mumbai to Goa, samples elsewhere. Also called an EV route planner.">
+<meta name="description" content="Plan charging stops, backups, time and cost for EV road trips across South India and Maharashtra. Real chargers from Bengaluru to Mumbai, Chennai and Hyderabad, and from Mumbai to Goa, samples elsewhere.">
 <meta property="og:title" content="Plan B EV trips">
-<meta property="og:description" content="Plan charging stops, backups, time and cost for EV road trips across South India and Maharashtra. Real chargers from Bengaluru to Mumbai, Chennai and Hyderabad, samples elsewhere.">
+<meta property="og:description" content="Plan charging stops, backups, time and cost for EV road trips across South India and Maharashtra. Real chargers from Bengaluru to Mumbai, Chennai and Hyderabad, and from Mumbai to Goa, samples elsewhere.">
 <meta name="theme-color" content="#ffd021">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd021'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-8z' fill='%2317171a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
@@ -53,7 +53,7 @@ input[type=range]{display:block;width:100%;height:46px;margin:2px 0 0;accent-col
 @media(max-width:700px){form>label,form>.q{grid-column:span 6}form>.pl{grid-column:1/-1}form>.dep{grid-column:span 7}form>.ppl{grid-column:span 5}form>.bag{grid-column:1/-1}}
 </style>
 <header>
-<div class="w"><h1>Plan B</h1><p>Plan your EV trip across South India and Maharashtra. If a charger is down, we reroute you.</p><div class="hd"><button type="button" id="sample">Try a sample trip</button><span class="demo">Real chargers on 3 highways</span></div></div>
+<div class="w"><h1>Plan B</h1><p>Plan your EV trip across South India and Maharashtra. If a charger is down, we reroute you.</p><div class="hd"><button type="button" id="sample">Try a sample trip</button><span class="demo">Real chargers on 4 highways</span></div></div>
 <svg id="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="An electric car on a hill road beside a milestone">
 <circle cx="610" cy="120" r="74" fill="#fff3b8"/>
 <path d="M0 190C120 110 210 150 320 120S520 60 640 130 860 90 960 110 1120 80 1200 130V300H0Z" fill="#f7b71d"/>
@@ -153,7 +153,7 @@ footer a{color:inherit}footer{border-top:1px solid var(--line);padding:18px 0 32
 </style>
 <main class="w">
 <div id="msg" role="status"></div>
-<div id="need"><h2>Tell us about your trip</h2><p id="needs"></p><p>The chargers are now real on three highways from Bengaluru: to Mumbai (through Hubballi, Kolhapur and Pune), to Chennai (through Krishnagiri and Vellore) and to Hyderabad (through Anantapur and Kurnool). Everywhere else they're still samples.</p></div>
+<div id="need"><h2>Tell us about your trip</h2><p id="needs"></p><p>The chargers are now real on four highways: Bengaluru to Mumbai (through Hubballi, Kolhapur and Pune), to Chennai (through Krishnagiri and Vellore) and to Hyderabad (through Anantapur and Kurnool), and Mumbai to Goa (through Ratnagiri, or through Kolhapur and Amboli). Everywhere else they're still samples.</p></div>
 <div id="out" tabindex="-1" hidden>
 <section id="opts">
 <h2>Choose your plan</h2>
@@ -194,7 +194,7 @@ footer a{color:inherit}footer{border-top:1px solid var(--line);padding:18px 0 32
 </section>
 </div>
 </main>
-<footer><div class="w"><p>Please don't rely on it alone for a real drive. On the highways from Bengaluru to Mumbai (through Hubballi, Kolhapur and Pune), to Chennai (through Krishnagiri and Vellore) and to Hyderabad (through Anantapur and Kurnool), the chargers are real, but we haven't confirmed that they work. Their details come from <a href="https://openchargemap.org" target="_blank" rel="noopener">Open Charge Map</a> contributors (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), <a href="https://www.hindustanpetroleum.com/pages/ev-charging" target="_blank" rel="noopener">HP's charger list</a> and company news, on the dates shown. We measured how far each one is by road, and which side it's on, using data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Everywhere else, charger names, scores and speeds are samples. All distances are approximate. Range comes from Autocar India road tests where we found one, and is estimated from the maker's claim for other versions, then cut by 10% for highway driving. Battery wear assumes a 2.3% loss each year, the average in Geotab's 2026 study, so your car may differ. Extra load adds about 2% more battery use per 100 kg, counting 70 kg for each passenger. Driving times change with your leaving time. They're estimates, set against typical weekday times on Google Maps for eleven routes, and aren't live. Range adds battery for climbing between places, but not for every hill or the weather. It warns you about the Bandipur night closure, but other forest roads may close too, so check before you leave. Real chargers use their listed price, or ₹24 a unit if we couldn't find a recent one. Samples cost between ₹18 and ₹27. Neither includes the charge you leave home with. Tolls are rough estimates, apart from Bengaluru to Mysuru, and assume EVs go free on the Mumbai–Pune and Samruddhi expressways.</p></div></footer>
+<footer><div class="w"><p>Please don't rely on it alone for a real drive. On the highways from Bengaluru to Mumbai (through Hubballi, Kolhapur and Pune), to Chennai (through Krishnagiri and Vellore) and to Hyderabad (through Anantapur and Kurnool), and from Mumbai to Goa (through Ratnagiri, or through Kolhapur and Amboli), the chargers are real, but we haven't confirmed that they work. Their details come from <a href="https://openchargemap.org" target="_blank" rel="noopener">Open Charge Map</a> contributors (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), <a href="https://www.hindustanpetroleum.com/pages/ev-charging" target="_blank" rel="noopener">HP's charger list</a>, <a href="https://ev-stations.chargezone.co.in/location/maharashtra" target="_blank" rel="noopener">ChargeZone's</a> and <a href="https://pulse.jiobp.com/location/maharashtra" target="_blank" rel="noopener">Jio-bp's</a> station lists, and company news, on the dates shown. We measured how far each one is by road, and which side it's on, using data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Everywhere else, charger names, scores and speeds are samples. All distances are approximate. Range comes from Autocar India road tests where we found one, and is estimated from the maker's claim for other versions, then cut by 10% for highway driving. Battery wear assumes a 2.3% loss each year, the average in Geotab's 2026 study, so your car may differ. Extra load adds about 2% more battery use per 100 kg, counting 70 kg for each passenger. Driving times change with your leaving time. They're estimates, set against typical weekday times on Google Maps for eleven routes, and aren't live. Range adds battery for climbing between places, but not for every hill or the weather. It warns you about the Bandipur night closure, but other forest roads may close too, so check before you leave. Real chargers use their listed price, or ₹24 a unit if we couldn't find a recent one. Samples cost between ₹18 and ₹27. Neither includes the charge you leave home with. Tolls are rough estimates, apart from Bengaluru to Mysuru, and assume EVs go free on the Mumbai–Pune and Samruddhi expressways.</p></div></footer>
 <script>
 {
 // Cars by brand. Each version: name, battery (kWh), real-world range when new (km),
@@ -303,12 +303,15 @@ const ROADS=[
  ['Thrissur','Kochi',78,45,'Angamaly 45'],['Thrissur','Kozhikode',122,40,'Kunnamkulam 24, Edappal 48, Kottakkal 80'],['Kochi','Alappuzha',55,42,'Cherthala 33'],
  ['Alappuzha','Thiruvananthapuram',155,42,'Haripad 33, Kollam 87, Attingal 125'],['Kochi','Munnar',128,35,'Kothamangalam 50, Adimali 100'],['Munnar','Coimbatore',160,42,'Marayoor 40, Udumalaipettai 88, Pollachi 118']];
 
-// Real chargers on three highways out of Bengaluru: to Mumbai, through Hubballi, Kolhapur and Pune, to Chennai, through Krishnagiri and
-// Vellore, and to Hyderabad, through Anantapur and Kurnool. We haven't confirmed yet that they work, so they have no trust score.
+// Real chargers on four highways: Bengaluru to Mumbai, through Hubballi, Kolhapur and Pune, to Chennai, through Krishnagiri and Vellore,
+// and to Hyderabad, through Anantapur and Kurnool, and Mumbai to Goa, along the coast (NH 66), or through Kolhapur and Amboli.
+// We haven't confirmed yet that they work, so they have no trust score.
 // Each one: id, name, where, company, kW one plug gives when both are in use, plugs, listed rupees a unit (0 = no recent price),
-// km from Mumbai (to Chennai: 2000 + km from Bengaluru, from Hyderabad: 3000 + km from there), extra km to reach it when that number
-// goes up as you drive, the same when driving the other way, spot for Google Maps, where it's listed, when we or they last checked it.
-// Listed on: o = Open Charge Map contributors (CC BY 4.0), h = HP's own list, n = company news
+// km from Mumbai (to Chennai: 2000 + km from Bengaluru, from Hyderabad: 3000 + km from there, to Goa: 4000 + km from Panvel or
+// 5000 + km from Nipani), extra km to reach it when that number goes up as you drive, the same when driving the other way,
+// spot for Google Maps, where it's listed, when we or they last checked it. 0 plugs = the list doesn't say.
+// Listed on: o = Open Charge Map contributors (CC BY 4.0), h = HP's own list, c = ChargeZone's own list, j = Jio-bp's own list, n = company news.
+// A charger beside two of these roads has a row for each, and the second id has an ending: h2032 and h2032-g
 const REAL=[
  ['h1733','HP Vashi','Navi Mumbai','HP',30,1,0,17.1,3.3,3.6,'19.08317,73.00115','h','25 Dec 2026'],
  ['h2032','HP Raj Fleet Centre','Palaspe Phata, Panvel','HP',30,2,0,43.1,1.5,1.1,'18.97123,73.13173','h','25 Dec 2026'],
@@ -559,13 +562,38 @@ const REAL=[
  ['o309158','Jio-bp Chikkajala','Airport Road, Bengaluru','Jio-bp',30,2,0,3546.4,4,0.1,'13.16554,77.62933','o','4 Mar 2025'],
  ['o309185','Jaguar Land Rover showroom','Airport Road, Bengaluru','Tata Power',50,1,0,3551.8,0,2.8,'13.11756,77.60923','o','6 Mar 2025'],
  ['o308886','Shell Kogilu Road','Yelahanka, Bengaluru','Shell Recharge',60,2,0,3553.7,0.7,1.1,'13.10430,77.60448','o','4 Mar 2025'],
- ['o309190','Sixth Gear Cars','Hebbal, Bengaluru','ChargeZone',30,2,0,3560.4,3.5,0,'13.04676,77.59124','o','6 Mar 2025']].map(([id,name,area,co,kw,plugs,price,km,s,n,q,src,seen])=>({id,name,area,co,kw,plugs,price:price||24,guess:!price,km,s,n,q,src,seen,real:1}));
-const REALROADS={'Mumbai>Panvel':0,'Panvel>Lonavala':40,'Lonavala>Pune':85,'Pune>Satara':150,'Satara>Kolhapur':262,'Kolhapur>Nipani':384,'Nipani>Belagavi':426,'Belagavi>Hubballi':498,'Hubballi>Chitradurga':595,'Chitradurga>Tumakuru':801,'Tumakuru>Bengaluru':933,'Bengaluru>Krishnagiri':2000,'Krishnagiri>Vellore':2090,'Vellore>Chennai':2210,'Hyderabad>Kurnool':3000,'Kurnool>Anantapur':3212,'Anantapur>Bengaluru':3357}; // km where each road starts
-const TOWNS={Panvel:40,Pune:150,Satara:262,Kolhapur:384,Nipani:426,Belagavi:498,Hubballi:595,Chitradurga:801,Tumakuru:933,Krishnagiri:2090,Vellore:2210,Kurnool:3212,Anantapur:3357};
+ ['o309190','Sixth Gear Cars','Hebbal, Bengaluru','ChargeZone',30,2,0,3560.4,3.5,0,'13.04676,77.59124','o','6 Mar 2025'],
+ ['h2032-g','HP Raj Fleet Centre','Palaspe Phata, Panvel','HP',30,2,0,4003.4,0,1.1,'18.97123,73.13173','h','25 Dec 2026'],
+ ['h1746','HP Shree Ganesh Highway','Shirdhon, near Panvel','HP',30,1,0,4008.5,0.1,0.4,'18.92723,73.12711','h','25 Dec 2026'],
+ ['c4MSLbL','ChargeZone Shirdhon','Shirdhon, near Panvel','ChargeZone',30,0,0,4009.9,0,2.8,'18.91602,73.12253','c','25 Dec 2026'],
+ ['h2037','HP Vandana Petroleum','Pen','HP',30,2,0,4028.8,2.2,0,'18.76457,73.09199','h','25 Dec 2026'],
+ ['h2030','HP Mahalxmi Petroleum','Pen','HP',30,2,0,4029.5,0.6,0.7,'18.74944,73.09709','h','25 Dec 2026'],
+ ['h2021','HP Shri Vighnaharta Petroleum','Khacolate, near Pen','HP',30,2,0,4051.8,0.1,12.5,'18.59836,73.10864','h','25 Dec 2026'],
+ ['h2033','HP Soni Petroleum','near Kolad','HP',30,2,0,4075.3,2.1,0.1,'18.44371,73.20327','h','25 Dec 2026'],
+ ['h1784','HP Ekta Fuel Centre','Mangaon','HP',30,1,0,4097,0,0,'18.24439,73.27670','h','25 Dec 2026'],
+ ['c3Fk5mG','TATA.ev MegaCharger, Mahad','Hotel Fountain Inn, Nadgaon Tarf Birwadi','ChargeZone',60,0,0,4130.9,2.9,0.1,'18.09401,73.46238','c','25 Dec 2026'],
+ ['h2002','HP Kammakshi Petroleum Centre','Kalambani Budruk, near Khed','HP',30,2,0,4170.9,0,1.5,'17.77586,73.41537','h','25 Dec 2026'],
+ ['cAGAVE','TATA.ev MegaCharger, Agave','near Hotel Oceano Pacific, between Chiplun and Sangameshwar','ChargeZone',60,0,0,4227.8,2.8,0,'17.38727,73.52836','c','25 Dec 2026'],
+ ['h2013','HP Shri Swami Samarth Petroleum','Hatkhamba, near Ratnagiri','HP',30,2,0,4285,0,0,'17.02249,73.40670','h','25 Dec 2026'],
+ ['h2009','HP Damodar Shivaram & Co','Hatkhamba, near Ratnagiri','HP',30,4,0,4286.1,0,0,'17.01484,73.40655','h','25 Dec 2026'],
+ ['c5W2npa','TATA.ev MegaCharger, Kodavali','near Gurumauli Hotel, Rajapur','ChargeZone',60,0,0,4336.7,0,0.5,'16.68278,73.54670','c','25 Dec 2026'],
+ ['h2007','HP Shree Krupa Petroleum','Jambhulwadi, near Kankavli','HP',30,2,0,4376.6,0,9,'16.41427,73.68018','h','25 Dec 2026'],
+ ['c42USEi','TATA.ev MegaCharger, Kudal','near Hotel Aaradhya, Bhom','ChargeZone',60,0,0,4436.6,0,2.8,'15.93069,73.75534','c','25 Dec 2026'],
+ ['j17651','Jio-bp pulse, Banda','NH 66, near Sawantwadi','Jio-bp',30,0,0,4454.2,2,0.5,'Jio-bp pulse Charging Station, NH 66, Banda, Maharashtra','j','25 Dec 2026'],
+ ['h484','HP Dattaprasad Service Station','Colvale, near Mapusa','HP',30,1,0,4478.7,1.8,0,'15.62933,73.82573','h','25 Dec 2026'],
+ ['h487','HP V.S. Ticlo & Sons','Porvorim, near Panaji','HP',30,2,0,4488,0,3.5,'15.55854,73.81387','h','25 Dec 2026'],
+ ['o481506-a','Hotel Udupi Grand','Nipani','ChargeZone',30,2,22,5000.5,3.5,0,'16.39545,74.37336','o','8 Apr 2026'],
+ ['o308993','Hotel Paradise','Sulgaon, near Ajara','Tata Power',30,2,0,5044.5,0,0,'16.14641,74.21505','o','4 Mar 2025'],
+ ['o308057','Hotel Madhuban','Amboli','Vijaya Power',60,1,0,5075.9,0,0,'16.00266,74.04358','o','23 Jan 2025'],
+ ['j17651-a','Jio-bp pulse, Banda','NH 66, near Sawantwadi','Jio-bp',30,0,0,5122,2,0.5,'Jio-bp pulse Charging Station, NH 66, Banda, Maharashtra','j','25 Dec 2026'],
+ ['h484-a','HP Dattaprasad Service Station','Colvale, near Mapusa','HP',30,1,0,5150.2,1.8,0,'15.62933,73.82573','h','25 Dec 2026'],
+ ['h487-a','HP V.S. Ticlo & Sons','Porvorim, near Panaji','HP',30,2,0,5159.9,0,3.5,'15.55854,73.81387','h','25 Dec 2026']].map(([id,name,area,co,kw,plugs,price,km,s,n,q,src,seen])=>({id,name,area,co,kw,plugs,price:price||24,guess:!price,km,s,n,q,src,seen,real:1}));
+const REALROADS={'Mumbai>Panvel':0,'Panvel>Lonavala':40,'Lonavala>Pune':85,'Pune>Satara':150,'Satara>Kolhapur':262,'Kolhapur>Nipani':384,'Nipani>Belagavi':426,'Belagavi>Hubballi':498,'Hubballi>Chitradurga':595,'Chitradurga>Tumakuru':801,'Tumakuru>Bengaluru':933,'Bengaluru>Krishnagiri':2000,'Krishnagiri>Vellore':2090,'Vellore>Chennai':2210,'Hyderabad>Kurnool':3000,'Kurnool>Anantapur':3212,'Anantapur>Bengaluru':3357,'Panvel>Ratnagiri':4000,'Ratnagiri>Goa (Panaji)':4285,'Nipani>Goa (Panaji)':5000}; // km where each road starts
+const TOWNS={Panvel:40,Pune:150,Satara:262,Kolhapur:384,Nipani:426,Belagavi:498,Hubballi:595,Chitradurga:801,Tumakuru:933,Krishnagiri:2090,Vellore:2210,Kurnool:3212,Anantapur:3357,Ratnagiri:4285};
 // Chargers in a town: the extra km if you drive straight past it on the highway, towards Bengaluru and towards Mumbai
 const THRU={o481509:['Kolhapur',4.2,4.1],o481508:['Kolhapur',1.1,0],o307911:['Kolhapur',4,4.6],o481510:['Kolhapur',4.6,3.9],o481511:['Kolhapur',6.7,6.5],o481512:['Kolhapur',7.1,7],o308949:['Hubballi',6,6],h982:['Tumakuru',6.9,6.7]};
 // Results of our phone calls, by charger id: ['ok','27 Dec 2026'] if it works, ['down','27 Dec 2026'] if it doesn't
-const CHECKS={};
+const CHECKS={},idOf=c=>c.id.split('-')[0];
 const NEARBY=5,FAR=12; // most extra km for a normal stop, and when you're in trouble
 
 // Parts of the five biggest cities. For each road out of the city: the extra km and minutes compared with the city centre.
@@ -741,7 +769,7 @@ function build(legs,a,b){
     const h=H&&H[c.id],g=G&&G[c.id],near=zone.includes(c.id);
     if(near?!h&&!g:c.km<b0||c.km>=b0+km0)return null;
     const t=THRU[c.id],k=h?h[0]:g?km-g[0]:(flip?b0+km0-c.km:c.km-b0)+s[0];
-    return (H||G)&&(k<=0||k>=km)?null:{...c,d:Math.round((d+k)*10)/10,x:h?h[1]:g?g[2]:t&&past(t[0])?t[flip?2:1]:flip?c.n:c.s,check:CHECKS[c.id]};
+    return (H||G)&&(k<=0||k>=km)?null:{...c,d:Math.round((d+k)*10)/10,x:h?h[1]:g?g[2]:t&&past(t[0])?t[flip?2:1]:flip?c.n:c.s,check:CHECKS[idOf(c)]};
    }).filter(c=>c&&c.x<=FAR).sort((a,z)=>a.d-z.d).forEach(c=>(c.check?.[0]==='down'?left:ch).push(c));
   }else list.forEach(([t,k])=>add(t,d+k));
   // The climb from Panvel to Lonavala is nearly all in the ghat after Khopoli
@@ -753,9 +781,11 @@ function build(legs,a,b){
  // Where the trip starts, ends, or joins or leaves this highway in a town, the nearest charger beyond the town counts too
  pts.forEach((q,j)=>{const n=legs.findIndex(l=>l[1]===q.at),k=TOWNS[q.at],last=j===pts.length-1;if(k==null||PART[!j?a:last?b:''])return;
   const r=[n<0?null:base(legs[n][2]),last?null:base(legs[n+1][2])];if((r[0]==null)===(r[1]==null))return;
-  const c=REAL.filter(c=>Math.abs(c.km-k)<=8&&CHECKS[c.id]?.[0]!=='down'&&!ch.some(e=>e.id===c.id)).sort((a,z)=>Math.abs(a.km-k)-Math.abs(z.km-k))[0];
-  if(c)ch.push({...c,d:!j?.5:last?q.d-.5:q.d,x:Math.abs(c.km-k)<=4?2:10,check:CHECKS[c.id]})});
+  const c=REAL.filter(c=>Math.abs(c.km-k)<=8&&CHECKS[idOf(c)]?.[0]!=='down'&&!ch.some(e=>idOf(e)===idOf(c))).sort((a,z)=>Math.abs(a.km-k)-Math.abs(z.km-k))[0];
+  if(c)ch.push({...c,d:!j?.5:last?q.d-.5:q.d,x:Math.abs(c.km-k)<=4?2:10,check:CHECKS[idOf(c)]})});
  ch.sort((a,z)=>a.d-z.d);
+ // Where two of these roads meet, a charger can be on both. It's still only one charger.
+ for(let i=ch.length;i--;)if(ch[i].real&&ch.findIndex(c=>c.real&&idOf(c)===idOf(ch[i]))<i)ch.splice(i,1);
  ch.forEach((c,i)=>{if(i&&c.real&&c.d<=ch[i-1].d)c.d=Math.round((ch[i-1].d+.1)*10)/10}); // two at the same spot stay two choices
  // How many other chargers are close behind each real one. More of them makes a safer stop.
  for(const c of ch)if(c.real){c.near=ch.filter(y=>y.real&&y.x<=NEARBY&&y.d>c.d&&y.d<=c.d+15).length;c.rel=64+6*Math.min(5,c.near)+(c.check?6:0)}
@@ -773,7 +803,8 @@ const chargeMin=(a,b,c,kw)=>{const p=Math.min(c.kw,kw),fast=Math.max(0,Math.min(
 // Best set of stops from the current position. A stop is "safe" if you reach it with enough charge for its backup,
 // plus 5% spare. Real chargers aren't confirmed yet, so there it's enough to try two backups in a row, and at least 15%.
 // mode 0: every stop is safe. In modes 1 to 3 the first stop may be less safe: one backup and at least 10%, then just
-// enough to reach the next charger, then anything over 3%. mode 4: any stop may be unsafe.
+// enough to reach the next charger, then anything over 3%. mode 4: any stop may be less safe, but each one then counts
+// as extra minutes: 30 if you can only try one backup, 120 if none, and 20 more for each 1% under 10%.
 // If you're at a charger now (cur.at), you can also charge there first.
 function plan(cur,chargers,D,end,c,use,mode,g){
  const N=[cur,...chargers.filter(x=>x.d>cur.d&&x.d<D),{d:D,dest:1}],last=N.length-1,best=N.map(()=>new Map());
@@ -782,6 +813,7 @@ function plan(cur,chargers,D,end,c,use,mode,g){
  const keep=N.map((n,j)=>n.dest||!j&&!n.at?0:(n.at||n).real?Math.max(15,need(j,j+1)+(j+1<last?need(j+1,j+2):0)+5):need(j,j+1)+5);
  const first=mode>2?N.map(()=>3):mode?N.map((n,j)=>n.real&&j?Math.min(keep[j],mode===1?Math.max(10,need(j,j+1)+5):Math.max(5,need(j,j+1)+1)):keep[j]):keep,floor=(i,j)=>!i||mode===4?first[j]:keep[j];
  const cost=(s,n,arr,t)=>s.cost+g.t*(STOP+chargeMin(arr,t,c,n.kw)+(n.x||0)*1.5)+(g.c||0)*(t-arr)/100*c.kwh*n.price+g.r*(100-n.rel)+(g.s||0)+(g.e||0)*Math.min(1,Math.max(0,arr-65)/10);
+ const risk=(j,arr)=>arr>=keep[j]?0:(arr>=Math.max(10,need(j,j+1)+5)?30:120)+20*Math.max(0,10-arr);
  best[0].set(cur.soc,{cost:0});
  if(cur.at)for(let t=Math.ceil((cur.soc+5)/5)*5;t<=100;t+=5)best[0].set(t,{cost:cost({cost:0},cur.at,cur.soc,t)});
  // reach: the cheapest way to pull in at each place with each battery level. best: the same for leaving it.
@@ -797,7 +829,7 @@ function plan(cur,chargers,D,end,c,use,mode,g){
    if(n.dest){if(arr>=end){const o=best[j].get(0);if(!o||s.cost<o.cost)best[j].set(0,{cost:s.cost,arr,from:{i,dep}})}continue}
    if(arr<floor(i,j))continue;
    // When the first stop can't be fully safe, take the safest one: 10 points for each 1% it falls short
-   const o=reach[j].get(arr),v=s.cost+(!i&&mode&&n.real?10*Math.max(0,keep[j]-arr):0);
+   const o=reach[j].get(arr),v=s.cost+(!n.real?0:mode===4?risk(j,arr):!i&&mode?10*Math.max(0,keep[j]-arr):0);
    if(!o||v<o.cost)reach[j].set(arr,{cost:v,from:{i,dep},order:order++});
   }
  }
@@ -829,9 +861,12 @@ function trip(o,evs){
   cur={d,x:c?.x,soc:ev.bat,t:at,at:c};
  };
  for(let n=0;n<=evs.length;n++){
-  // Prefer safe plans. After a surprise, accept arriving with less than asked, then a longer way off the highway.
+  // Prefer safe plans. If there are none, or after a surprise, also look further off the highway. After a surprise, accept arriving with less than asked too.
   let p=null;const ev=evs[n];
-  for(const far of n?[NEARBY,FAR]:[NEARBY]){const l=live.filter(x=>!(x.x>far));for(const end of n?[o.end,5,3]:[o.end])for(const mode of [0,1,2,3,4])p=p||plan(cur,l,D,end,c,use,mode,g)}
+  for(const far of n?[NEARBY,FAR]:[NEARBY]){const near=live.filter(x=>!(x.x>far)),wide=live.filter(x=>!(x.x>FAR));for(const end of n?[o.end,5,3]:[o.end])for(const mode of [0,1,2,3,4])if(!p){
+   p=plan(cur,mode===4?wide:near,D,end,c,use,mode,g);
+   // If staying that safe means stopping with a nearly full battery, weigh the risk instead
+   if(p&&mode<4&&live.every(x=>x.real)&&p.stops.some(s=>!s.here&&s.arr>=75))p=plan(cur,wide,D,end,c,use,4,g)||p}}
   if(!p){// Can't finish the trip. Is any charger still in reach?
    let near=null;for(const x of live)if(x.d>cur.d&&x.d<D){const arr=cur.soc-Math.ceil(use(x.d)-use(cur.d)+((cur.x||0)+(x.x||0))/2*use.km);if(arr>=3&&(!near||x.x<=NEARBY&&near.c.x>NEARBY))near={c:x,arr}}
    return {D,via:R.via,items,fail:cur,near,f}}
@@ -963,7 +998,7 @@ const shut=(p,road)=>{const R=routeOf(o.from,o.to,road||0);if(!R.forest||p.fail)
   t+=driveMin(R,at,d,o.start+t);const h=(o.start+t)/60%24;if(h>=21||h<6)return clock(t)}return ''};
 const trust=c=>c.rel>=90?'Verified':c.rel>=75?'Mostly works':'Unverified';
 const kmTo=(a,b)=>{const k=Math.round(b.d-a.d);return k<1?'less than 1 km ahead':k+' km ahead'};
-const listed=c=>c.src==='o'?`Listed on Open Charge Map, last checked by a volunteer on ${c.seen}.`:c.src==='h'?`On HP's own charger list, read on ${c.seen}.`:`From company news, ${c.seen}.`;
+const listed=c=>c.src==='o'?`Listed on Open Charge Map, last checked by a volunteer on ${c.seen}.`:c.src==='h'?`On HP's own charger list, read on ${c.seen}.`:c.src==='c'||c.src==='j'?`On ${c.src==='c'?'ChargeZone':'Jio-bp'}'s own station list, read on ${c.seen}. It doesn't give the power, so we've assumed ${c.kw} kW.`:`From company news, ${c.seen}.`;
 // Battery we expected after d km
 const wantAt=d=>{const e=[...told(i=>i.d<d||i.d===d&&i.down),{d,bat:50}];return trip(o,e).items.find(i=>i.ev===e.length-1)?.want};
 function draw(){
@@ -1049,7 +1084,8 @@ function go(){
   $('here').href=here[0].url;$('here').parentElement.hidden=!ahead.length||here.length>1;
   if(evs.length){const nx=ahead[0]||o.to;$('undo').insertAdjacentHTML('beforebegin',`<a class="map" href="${legUrl(nx)}" ${ext}>Go to ${short(nm(nx))} in Google Maps</a>`)}
   $('spotNote').textContent=!real?'Stops are set to the town, not to a charger. Before you leave, use "Find real chargers" on each stop to pick one that\'s open.':real<st.length?'Real chargers are set to their exact spot. Sample stops are only set to the town, so use "Find real chargers" on those.':'Each stop is set to the charger\'s exact spot. Check that it\'s open before you leave.';
-  $('srcNote').textContent=!real?st.length?'Sample charger data. Tap "It\'s down" to see what happens if a charger fails when you get there.':'':`${real<st.length?'Stops marked "Sample" aren\'t real chargers yet. The others are real':'These are real chargers'}, but we haven't confirmed that they work${st.some(i=>i.c.check)?', apart from the ones marked in green':''}. So we try to keep two backups in reach at each one. Check them on Google Maps before you leave, and if one is down, tap "It's down" to reroute.`;
+  const red=st.filter(i=>i.c.real&&!i.safe).length;
+  $('srcNote').textContent=!real?st.length?'Sample charger data. Tap "It\'s down" to see what happens if a charger fails when you get there.':'':`${real<st.length?'Stops marked "Sample" aren\'t real chargers yet. The others are real':'These are real chargers'}, but we haven't confirmed that they work${st.some(i=>i.c.check)?', apart from the ones marked in green':''}. So we try to keep two backups in reach at each one.${red?` With this battery, that isn\'t possible at ${red} of them (in red), so call ahead before you count on ${red>1?'them':'it'}.`:''} Check them on Google Maps before you leave, and if one is down, tap "It's down" to reroute.`;
   const lf=routeOf(o.from,o.to,o.road||0).left;$('left').textContent=lf.length?`Left out, because our phone check found them not working: ${lf.map(c=>`${c.name} (${c.check[1]})`).join(', ')}.`:'';
   // Where the driver can be: at a stop still to come, or on the road
   const nx=r.items.slice(lk+1).filter(i=>!i.here),k0=st.length-nx.length;

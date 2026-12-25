@@ -2,7 +2,7 @@
 
 An EV trip planner for South India, Goa and Maharashtra that gives every charging stop a backup. If a charger is down when you arrive, it reroutes you.
 
-**It uses 250 real chargers on three highways from Bengaluru: to Mumbai (through Hubballi, Kolhapur and Pune), to Chennai (through Krishnagiri and Vellore) and to Hyderabad (through Anantapur and Kurnool).** We haven't confirmed yet that they work, so please don't rely on it alone for a real drive. Everywhere else, charger names, trust scores and speeds are still sample data.
+**It uses 270 real chargers on four highways: Bengaluru to Mumbai (through Hubballi, Kolhapur and Pune), to Chennai (through Krishnagiri and Vellore) and to Hyderabad (through Anantapur and Kurnool), and Mumbai to Goa (through Ratnagiri, or through Kolhapur and Amboli).** We haven't confirmed yet that they work, so please don't rely on it alone for a real drive. Everywhere else, charger names, trust scores and speeds are still sample data.
 
 ## Try it
 
@@ -19,7 +19,7 @@ It works in any browser. There is nothing to install.
 
 ## How it works
 
-- **Real chargers:** taken from Open Charge Map, HP's own charger list and company news. Each one shows where it's listed and when that was last checked. They have no trust score, because we haven't confirmed them yet.
+- **Real chargers:** taken from Open Charge Map, the station lists of HP, ChargeZone and Jio-bp, and company news. Each one shows where it's listed and when that was last checked. ChargeZone and Jio-bp don't list the power, so there it's our own careful guess, and the app says so. They have no trust score, because we haven't confirmed them yet.
 - **Side of the highway:** each real charger has the extra distance to reach it, worked out separately for each direction.
 - **Parts of a city:** 49 areas in five cities, each with its own distance and time to every road out of the city.
 - **Range:** uses Autocar India road-test range where available, or an estimate from the maker's claimed range. It then cuts 10% for highway driving and adjusts for passengers and luggage.
@@ -31,7 +31,7 @@ It works in any browser. There is nothing to install.
 - **Stops:** compares combinations of chargers and charge levels, and picks the best mix of time and charger trust.
 - **Choice of plans:** tries several roads with several goals, then shows the best of each kind and whether it fits your limits.
 - **Cost:** adds up charging prices and rough toll estimates. Real chargers use their listed price, or ₹24 a unit if there's no recent one. EVs are counted as toll-free on the Mumbai-Pune and Samruddhi expressways.
-- **Backups:** where possible, you reach each stop with enough battery to get to the next charger, plus 5% spare. At real chargers it's enough to try two backups in a row, and at least 15%. The app warns you about any stop where you can't.
+- **Backups:** where possible, you reach each stop with enough battery to get to the next charger, plus 5% spare. At real chargers it's enough to try two backups in a row, and at least 15%. If no plan is that safe, it picks the least risky one, and may use chargers up to 12 km off the highway instead of 5. The app warns you about any stop where you can't.
 - **Google Maps:** uses plain Google Maps links, so no API key is needed. One link shows the whole route with every stop, and separate buttons drive to one stop at a time from your current location. Real chargers open at their exact spot. Sample stops are set to the town, with a link to search for real chargers nearby.
 - **Rerouting:** replans from the broken charger using the battery you have left. If your real battery is lower or higher than planned, it also learns how much your car is using.
 
@@ -39,6 +39,7 @@ It works in any browser. There is nothing to install.
 
 - Real chargers on the other roads, live charger data and driver reports
 - The new Bengaluru-Chennai expressway (NE 7). Trips to Chennai use the older highway through Krishnagiri and Vellore, where these chargers are
+- More chargers on the coast road to Goa (NH 66). There are few in the lists we use, so a car with a small battery often can't keep two backups in reach there
 - Live traffic, weather, every small hill, and rest breaks
 - Night closures on forest roads, apart from a warning for Bandipur
 - Exact toll prices
@@ -46,7 +47,7 @@ It works in any browser. There is nothing to install.
 
 ## Data credits
 
-- Charger details: [Open Charge Map](https://openchargemap.org) contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and [HP's charger list](https://www.hindustanpetroleum.com/pages/ev-charging), read on 25 December 2026
+- Charger details: [Open Charge Map](https://openchargemap.org) contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [HP's charger list](https://www.hindustanpetroleum.com/pages/ev-charging), and the station lists of [ChargeZone](https://ev-stations.chargezone.co.in/location/maharashtra) and [Jio-bp](https://pulse.jiobp.com/location/maharashtra), read on 25 December 2026
 - Road distances: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, measured with [OSRM](https://project-osrm.org)
 
 ## Built with
