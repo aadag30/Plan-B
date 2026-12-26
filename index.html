@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plan B EV trips</title>
-<meta name="claude:search" content="An electric car trip planner for South India, Goa and Maharashtra, with 59 places to choose from. Pick from 20 electric cars sold in India, with version and age, then a battery level and load, and it plans charging stops with backups for each. Mark a charger as down, or enter the battery you really have, and the trip reroutes. Yellow and black, with a car on a hill road beside an Indian highway milestone. Real chargers from Bengaluru to Mumbai, Chennai, Hyderabad, Mysuru, Ooty, Coorg, Coimbatore, Kochi and Thiruvananthapuram, and from Mumbai to Goa, samples elsewhere. Also called an EV route planner.">
-<meta name="description" content="Plan charging stops, backups, time and cost for EV road trips across South India and Maharashtra. Real chargers from Bengaluru to Mumbai, Chennai, Hyderabad, Mysuru, Ooty, Coorg, Coimbatore, Kochi and Thiruvananthapuram, and from Mumbai to Goa, samples elsewhere.">
+<meta name="claude:search" content="An electric car trip planner for South India, Goa and Maharashtra, and for Delhi, Jaipur and Agra, with 62 places to choose from. Pick from 20 electric cars sold in India, with version and age, then a battery level and load, and it plans charging stops with backups for each. Mark a charger as down, or enter the battery you really have, and the trip reroutes. Yellow and black, with a car on a hill road beside an Indian highway milestone. Real chargers from Bengaluru to Mumbai, Chennai, Hyderabad, Ooty, Coorg, Kochi, Thiruvananthapuram and Kanyakumari, from Mumbai to Goa, and between Delhi, Jaipur and Agra, samples elsewhere. Also called an EV route planner.">
+<meta name="description" content="Plan charging stops, backups, time and cost for EV road trips across South India and Maharashtra, and between Delhi, Jaipur and Agra. Real chargers from Bengaluru to Mumbai, Chennai, Hyderabad, Ooty, Coorg, Kochi, Thiruvananthapuram and Kanyakumari, from Mumbai to Goa, and between Delhi, Jaipur and Agra, samples elsewhere.">
 <meta property="og:title" content="Plan B EV trips">
-<meta property="og:description" content="Plan charging stops, backups, time and cost for EV road trips across South India and Maharashtra. Real chargers from Bengaluru to Mumbai, Chennai, Hyderabad, Mysuru, Ooty, Coorg, Coimbatore, Kochi and Thiruvananthapuram, and from Mumbai to Goa, samples elsewhere.">
+<meta property="og:description" content="Plan charging stops, backups, time and cost for EV road trips across South India and Maharashtra, and between Delhi, Jaipur and Agra. Real chargers from Bengaluru to Mumbai, Chennai, Hyderabad, Ooty, Coorg, Kochi, Thiruvananthapuram and Kanyakumari, from Mumbai to Goa, and between Delhi, Jaipur and Agra, samples elsewhere.">
 <meta name="theme-color" content="#ffd021">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd021'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-8z' fill='%2317171a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
@@ -53,7 +53,7 @@ input[type=range]{display:block;width:100%;height:46px;margin:2px 0 0;accent-col
 @media(max-width:700px){form>label,form>.q{grid-column:span 6}form>.pl{grid-column:1/-1}form>.dep{grid-column:span 7}form>.ppl{grid-column:span 5}form>.bag{grid-column:1/-1}}
 </style>
 <header>
-<div class="w"><h1>Plan B</h1><p>Plan your EV trip across South India and Maharashtra. If a charger is down, we reroute you.</p><div class="hd"><button type="button" id="sample">Try a sample trip</button><span class="demo">Real chargers on 8 highways</span></div></div>
+<div class="w"><h1>Plan B</h1><p>Plan your EV trip across South India and Maharashtra, or between Delhi, Jaipur and Agra. If a charger is down, we reroute you.</p><div class="hd"><button type="button" id="sample">Try a sample trip</button><span class="demo">Real chargers on 12 highways</span></div></div>
 <svg id="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="An electric car on a hill road beside a milestone">
 <circle cx="610" cy="120" r="74" fill="#fff3b8"/>
 <path d="M0 190C120 110 210 150 320 120S520 60 640 130 860 90 960 110 1120 80 1200 130V300H0Z" fill="#f7b71d"/>
@@ -153,7 +153,7 @@ footer a{color:inherit}footer{border-top:1px solid var(--line);padding:18px 0 32
 </style>
 <main class="w">
 <div id="msg" role="status"></div>
-<div id="need"><h2>Tell us about your trip</h2><p id="needs"></p><p>The chargers are now real on eight highways: Bengaluru to Mumbai (through Hubballi, Kolhapur and Pune), to Chennai (through Krishnagiri and Vellore), to Hyderabad (through Anantapur and Kurnool), to Ooty (through Mysuru and Gudalur), to Coorg (through Mysuru) and to Kochi (through Salem, Coimbatore and Thrissur), Kochi to Thiruvananthapuram (through Alappuzha and Kollam), and Mumbai to Goa (through Ratnagiri, or through Kolhapur and Amboli). Everywhere else they're still samples.</p></div>
+<div id="need"><h2>Tell us about your trip</h2><p id="needs"></p><p>The chargers are now real on twelve highways: Bengaluru to Mumbai (through Hubballi, Kolhapur and Pune), to Chennai (through Krishnagiri and Vellore), to Hyderabad (through Anantapur and Kurnool), to Ooty (through Mysuru and Gudalur), to Coorg (through Mysuru), to Kochi (through Salem, Coimbatore and Thrissur) and to Kanyakumari and Thiruvananthapuram (through Salem, Madurai and Tirunelveli), Kochi to Thiruvananthapuram (through Alappuzha and Kollam), Mumbai to Goa (through Ratnagiri, or through Kolhapur and Amboli), Delhi to Jaipur (the Delhi-Mumbai Expressway, or NH 48), Delhi to Agra (the Yamuna Expressway, or NH 44 through Mathura) and Agra to Jaipur (through Bharatpur and Dausa). Everywhere else they're still samples.</p></div>
 <div id="out" tabindex="-1" hidden>
 <section id="opts">
 <h2>Choose your plan</h2>
@@ -194,7 +194,7 @@ footer a{color:inherit}footer{border-top:1px solid var(--line);padding:18px 0 32
 </section>
 </div>
 </main>
-<footer><div class="w"><p>Please don't rely on it alone for a real drive. On the highways from Bengaluru to Mumbai (through Hubballi, Kolhapur and Pune), to Chennai (through Krishnagiri and Vellore), to Hyderabad (through Anantapur and Kurnool), to Ooty (through Mysuru and Gudalur), to Coorg (through Mysuru) and to Kochi (through Salem, Coimbatore and Thrissur), from Kochi to Thiruvananthapuram (through Alappuzha and Kollam), and from Mumbai to Goa (through Ratnagiri, or through Kolhapur and Amboli), the chargers are real, but we haven't confirmed that they work. Their details come from <a href="https://openchargemap.org" target="_blank" rel="noopener">Open Charge Map</a> contributors (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), <a href="https://www.hindustanpetroleum.com/pages/ev-charging" target="_blank" rel="noopener">HP's charger list</a>, <a href="https://ev-stations.chargezone.co.in/location/maharashtra" target="_blank" rel="noopener">ChargeZone's</a> and <a href="https://pulse.jiobp.com/location/maharashtra" target="_blank" rel="noopener">Jio-bp's</a> station lists, and company news, on the dates shown. We measured how far each one is by road, and which side it's on, using data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Everywhere else, charger names, scores and speeds are samples. All distances are approximate. Range comes from Autocar India road tests where we found one, and is estimated from the maker's claim for other versions, then cut by 10% for highway driving. Battery wear assumes a 2.3% loss each year, the average in Geotab's 2026 study, so your car may differ. Extra load adds about 2% more battery use per 100 kg, counting 70 kg for each passenger. Driving times change with your leaving time. They're estimates, set against typical weekday times on Google Maps for eleven routes, and aren't live. Range adds battery for climbing between places, but not for every hill or the weather. It warns you about the Bandipur night closure, but other forest roads may close too, so check before you leave. Real chargers use their listed price, or ₹24 a unit if we couldn't find a recent one. Samples cost between ₹18 and ₹27. Neither includes the charge you leave home with. Tolls are rough estimates, apart from Bengaluru to Mysuru, and assume EVs go free on the Mumbai–Pune and Samruddhi expressways.</p></div></footer>
+<footer><div class="w"><p>Please don't rely on it alone for a real drive. On the highways from Bengaluru to Mumbai (through Hubballi, Kolhapur and Pune), to Chennai (through Krishnagiri and Vellore), to Hyderabad (through Anantapur and Kurnool), to Ooty (through Mysuru and Gudalur), to Coorg (through Mysuru), to Kochi (through Salem, Coimbatore and Thrissur) and to Kanyakumari and Thiruvananthapuram (through Salem, Madurai and Tirunelveli), from Kochi to Thiruvananthapuram (through Alappuzha and Kollam), from Mumbai to Goa (through Ratnagiri, or through Kolhapur and Amboli), from Delhi to Jaipur (the Delhi-Mumbai Expressway, or NH 48) and to Agra (the Yamuna Expressway, or NH 44 through Mathura), and from Agra to Jaipur (through Bharatpur and Dausa), the chargers are real, but we haven't confirmed that they work. Their details come from <a href="https://openchargemap.org" target="_blank" rel="noopener">Open Charge Map</a> contributors (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), <a href="https://www.hindustanpetroleum.com/pages/ev-charging" target="_blank" rel="noopener">HP's charger list</a>, <a href="https://ev-stations.chargezone.co.in/location/maharashtra" target="_blank" rel="noopener">ChargeZone's</a> and <a href="https://pulse.jiobp.com/location/maharashtra" target="_blank" rel="noopener">Jio-bp's</a> station lists, and company news, mainly <a href="https://www.tatapower.com/news-and-media/media-releases" target="_blank" rel="noopener">Tata Power's</a>, on the dates shown. We measured how far each one is by road, and which side it's on, using data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Everywhere else, charger names, scores and speeds are samples. All distances are approximate. Range comes from Autocar India road tests where we found one, and is estimated from the maker's claim for other versions, then cut by 10% for highway driving. Battery wear assumes a 2.3% loss each year, the average in Geotab's 2026 study, so your car may differ. Extra load adds about 2% more battery use per 100 kg, counting 70 kg for each passenger. Driving times change with your leaving time. They're estimates, set against typical weekday times on Google Maps for eleven routes, and aren't live. Range adds battery for climbing between places, but not for every hill or the weather. It warns you about the Bandipur night closure, but other forest roads may close too, so check before you leave. Real chargers use their listed price, or ₹24 a unit if we couldn't find a recent one. Samples cost between ₹18 and ₹27. Neither includes the charge you leave home with. Tolls are rough estimates, apart from Bengaluru to Mysuru, and assume EVs go free on the Mumbai–Pune and Samruddhi expressways.</p></div></footer>
 <script>
 {
 // Cars by brand. Each version: name, battery (kWh), real-world range when new (km),
@@ -251,12 +251,15 @@ const PLACES={
  'Karnataka':['Bengaluru','Belagavi','Chikkamagaluru','Coorg (Madikeri)','Gokarna','Hampi','Hubballi','Kalaburagi','Mangaluru','Mysuru','Shivamogga','Udupi','Vijayapura'],
  'Tamil Nadu':['Chennai','Coimbatore','Kanyakumari','Kodaikanal','Madurai','Ooty','Rameswaram','Salem','Thanjavur','Tiruchirappalli','Tirunelveli','Vellore'],
  'Puducherry':['Puducherry'],
- 'Kerala':['Kochi','Alappuzha','Kannur','Kozhikode','Munnar','Thiruvananthapuram','Thrissur','Wayanad (Kalpetta)']};
+ 'Kerala':['Kochi','Alappuzha','Kannur','Kozhikode','Munnar','Thiruvananthapuram','Thrissur','Wayanad (Kalpetta)'],
+ 'Delhi':['Delhi'],
+ 'Rajasthan':['Jaipur'],
+ 'Uttar Pradesh':['Agra']};
 const SHORT={'Chhatrapati Sambhajinagar':'Aurangabad','Goa (Panaji)':'Goa','Coorg (Madikeri)':'Coorg','Wayanad (Kalpetta)':'Wayanad','Thiruvananthapuram':'Trivandrum','Visakhapatnam':'Vizag','Tiruchirappalli':'Trichy','Chikkamagaluru':'Chikmagalur'};
 const short=n=>SHORT[n]||PART[n]?.area||n;
 // Height above sea level (m), used to add battery for climbs. Includes junction towns.
 const GUDALUR={Gundlupet:50,'Wayanad (Kalpetta)':68}; // km from there to Gudalur, on the way to Ooty
-const HIGH={'Lonavala':620,'Pune':560,'Satara':650,'Mahabaleshwar':1350,'Kolhapur':550,'Nipani':600,'Belagavi':760,'Nashik':580,'Shirdi':500,'Ahilyanagar':650,'Chhatrapati Sambhajinagar':570,'Nagpur':310,'Solapur':460,'Hyderabad':540,'Armoor':370,'Nizamabad':390,'Warangal':270,'Khammam':110,'Suryapet':180,'Tirupati':160,'Kurnool':280,'Anantapur':340,'Bengaluru':900,'Krishnagiri':500,'Vellore':215,'Salem':280,'Coimbatore':410,'Ooty':2240,'Gundlupet':820,'Mysuru':760,'Coorg (Madikeri)':1150,'Wayanad (Kalpetta)':780,'Hubballi':640,'Chitradurga':730,'Tumakuru':820,'Kadur':760,'Shivamogga':570,'Chikkamagaluru':1090,'Hassan':970,'Hampi':470,'Vijayapura':590,'Kalaburagi':455,'Palakkad':85,'Munnar':1500,'Madurai':135,'Kodaikanal':2130,'Tiruchirappalli':85,'Thanjavur':60};
+const HIGH={'Delhi':215,'Jaipur':430,'Agra':170,'Bandikui':290,'Dausa':330,'Mathura':175,'Lonavala':620,'Pune':560,'Satara':650,'Mahabaleshwar':1350,'Kolhapur':550,'Nipani':600,'Belagavi':760,'Nashik':580,'Shirdi':500,'Ahilyanagar':650,'Chhatrapati Sambhajinagar':570,'Nagpur':310,'Solapur':460,'Hyderabad':540,'Armoor':370,'Nizamabad':390,'Warangal':270,'Khammam':110,'Suryapet':180,'Tirupati':160,'Kurnool':280,'Anantapur':340,'Bengaluru':900,'Krishnagiri':500,'Vellore':215,'Salem':280,'Coimbatore':410,'Ooty':2240,'Gundlupet':820,'Mysuru':760,'Coorg (Madikeri)':1150,'Wayanad (Kalpetta)':780,'Hubballi':640,'Chitradurga':730,'Tumakuru':820,'Kadur':760,'Shivamogga':570,'Chikkamagaluru':1090,'Hassan':970,'Hampi':470,'Vijayapura':590,'Kalaburagi':455,'Palakkad':85,'Munnar':1500,'Madurai':135,'Kodaikanal':2130,'Tiruchirappalli':85,'Thanjavur':60};
 // Roads: from, to, approximate km, typical km/h, sample charger towns with km from the start
 const ROADS=[
  ['Mumbai','Panvel',40,45,''],['Panvel','Lonavala',45,65,'Khopoli 32'],['Lonavala','Pune',65,65,'Talegaon 30'],
@@ -302,17 +305,22 @@ const ROADS=[
  ['Shivamogga','Chitradurga',105,55,'Holalkere 75'],['Chikkamagaluru','Mangaluru',150,40,'Mudigere 30, Belthangady 90'],
  ['Coimbatore','Palakkad',52,60,'Walayar 25'],['Palakkad','Thrissur',65,60,'Alathur 22'],['Palakkad','Kozhikode',132,42,'Mannarkkad 40, Perinthalmanna 65, Malappuram 82'],
  ['Thrissur','Kochi',78,45,'Angamaly 45'],['Thrissur','Kozhikode',122,40,'Kunnamkulam 24, Edappal 48, Kottakkal 80'],['Kochi','Alappuzha',55,42,'Cherthala 33'],
- ['Alappuzha','Thiruvananthapuram',155,42,'Haripad 33, Kollam 87, Attingal 125'],['Kochi','Munnar',128,35,'Kothamangalam 50, Adimali 100'],['Munnar','Coimbatore',160,42,'Marayoor 40, Udumalaipettai 88, Pollachi 118']];
+ ['Alappuzha','Thiruvananthapuram',155,42,'Haripad 33, Kollam 87, Attingal 125'],['Kochi','Munnar',128,35,'Kothamangalam 50, Adimali 100'],['Munnar','Coimbatore',160,42,'Marayoor 40, Udumalaipettai 88, Pollachi 118'],
+ // The north. It isn't linked to the other roads yet. Bandikui is where the link road to Jaipur leaves the Delhi-Mumbai Expressway
+ ['Delhi','Jaipur',265,60,''],['Delhi','Bandikui',219,85,''],['Bandikui','Jaipur',79,73,''],['Bandikui','Dausa',12,75,''],['Dausa','Jaipur',67,55,''],['Agra','Dausa',168,61,''],
+ ['Delhi','Agra',211,68,''],['Delhi','Mathura',146,56,''],['Mathura','Agra',60,60,'']];
 
-// Real chargers on eight highways: Bengaluru to Mumbai, through Hubballi, Kolhapur and Pune, to Chennai, through Krishnagiri and Vellore,
+// Real chargers on twelve highways: Bengaluru to Mumbai, through Hubballi, Kolhapur and Pune, to Chennai, through Krishnagiri and Vellore,
 // and to Hyderabad, through Anantapur and Kurnool, Mumbai to Goa, along the coast (NH 66), or through Kolhapur and Amboli,
 // Bengaluru to Mysuru, and on to Ooty, through Bandipur and Gudalur, or to Coorg, through Kushalnagar, Bengaluru to Coimbatore and Kochi,
-// through Salem, Palakkad and Thrissur, and Kochi to Thiruvananthapuram, through Alappuzha and Kollam (NH 66).
+// through Salem, Palakkad and Thrissur, Kochi to Thiruvananthapuram, through Alappuzha and Kollam (NH 66), Bengaluru to Kanyakumari and on to Thiruvananthapuram,
+// through Salem, Madurai and Tirunelveli (NH 44), Delhi to Jaipur (the Delhi-Mumbai Expressway and NH 48), Delhi to Agra (the Yamuna Expressway and NH 44) and Agra to Jaipur (NH 21).
 // We haven't confirmed yet that they work, so they have no trust score.
 // Each one: id, name, where, company, kW one plug gives when both are in use, plugs, listed rupees a unit (0 = no recent price),
 // km from Mumbai (to Chennai: 2000 + km from Bengaluru, from Hyderabad: 3000 + km from there, to Goa: 4000 + km from Panvel or
 // 5000 + km from Nipani, to Mysuru and Ooty: 6000 + km from Bengaluru, to Coorg: 7000 + km from Mysuru, Krishnagiri to Thiruvananthapuram through Salem, Coimbatore and Kochi: 8000 + km from Krishnagiri,
-// Bengaluru to Salem through Hosur and Dharmapuri: 9000 + km from Bengaluru), extra km to reach it when that number goes up as you drive, the same when driving the other way,
+// Bengaluru to Salem through Hosur and Dharmapuri: 9000 + km from Bengaluru, Salem to Kanyakumari: 10000 + km from Salem, Tirunelveli to Thiruvananthapuram: 10500, Kanyakumari to Thiruvananthapuram: 10700,
+// Delhi to Jaipur: 11000 on NH 48 and 11300 on the expressway, 11600 for its other end at Dausa, Agra to Jaipur: 11700, Delhi to Agra: 12000 on the expressway and 12300 on NH 44), extra km to reach it when that number goes up as you drive, the same when driving the other way,
 // spot for Google Maps, where it's listed, when we or they last checked it. 0 plugs = the list doesn't say.
 // Listed on: o = Open Charge Map contributors (CC BY 4.0), h = HP's own list, c = ChargeZone's own list, j = Jio-bp's own list, n = company news.
 // A charger beside two or three of these roads has a row for each, and the other ids have an ending: h2032 and h2032-g
@@ -817,27 +825,200 @@ const REAL=[
  ['o311490-d','Jio-bp Pannapatti','near Omalur, on NH 44','Jio-bp',30,2,0,9160.7,4.6,0.2,'11.82426,78.06513','o','2 Apr 2025'],
  ['o311491-d','Anandha Bhavan','Omalur','Zeon',50,1,0,9168.3,0,4.8,'11.75518,78.05113','o','2 Apr 2025'],
  ['o311492-d','Aasai Aasai Anandha Bhavan','Omalur','Zeon',60,2,0,9168.9,5.4,0.6,'11.75299,78.05057','o','2 Apr 2025'],
- ['o311493-d','Salem RR Biryani','Salem','',30,2,0,9173.5,3,0,'11.72134,78.07146','o','2 Apr 2025']].map(([id,name,area,co,kw,plugs,price,km,s,n,q,src,seen])=>({id,name,area,co,kw,plugs,price:price||24,guess:!price,km,s,n,q,src,seen,real:1}));
-const REALROADS={'Mumbai>Panvel':0,'Panvel>Lonavala':40,'Lonavala>Pune':85,'Pune>Satara':150,'Satara>Kolhapur':262,'Kolhapur>Nipani':384,'Nipani>Belagavi':426,'Belagavi>Hubballi':498,'Hubballi>Chitradurga':595,'Chitradurga>Tumakuru':801,'Tumakuru>Bengaluru':933,'Bengaluru>Krishnagiri':2000,'Krishnagiri>Vellore':2090,'Vellore>Chennai':2210,'Hyderabad>Kurnool':3000,'Kurnool>Anantapur':3212,'Anantapur>Bengaluru':3357,'Panvel>Ratnagiri':4000,'Ratnagiri>Goa (Panaji)':4285,'Nipani>Goa (Panaji)':5000,'Bengaluru>Mysuru':6000,'Mysuru>Gundlupet':6145,'Gundlupet>Ooty':6205,'Mysuru>Coorg (Madikeri)':7000,'Krishnagiri>Salem':8000,'Salem>Coimbatore':8112,'Coimbatore>Palakkad':8275,'Palakkad>Thrissur':8327,'Thrissur>Kochi':8392,'Kochi>Alappuzha':8470,'Alappuzha>Thiruvananthapuram':8525,'Bengaluru>Salem':9000}; // km where each road starts
-const TOWNS={Panvel:40,Pune:150,Satara:262,Kolhapur:384,Nipani:426,Belagavi:498,Hubballi:595,Chitradurga:801,Tumakuru:933,Krishnagiri:2090,Vellore:2210,Kurnool:3212,Anantapur:3357,Ratnagiri:4285,Mysuru:6145,Gundlupet:6205,Salem:8112,Coimbatore:8275,Palakkad:8327,Thrissur:8392,Kochi:8470,Alappuzha:8525};
+ ['o311493-d','Salem RR Biryani','Salem','',30,2,0,9173.5,3,0,'11.72134,78.07146','o','2 Apr 2025'],
+ ['o478876-m','Kovai Hyundai','Salem','ChargeZone',30,2,0,10002.8,8.5,3.8,'11.64836,78.12021','o','25 Feb 2026'],
+ ['o311496-m','Adyar Ananda Bhavan','Neikarapatti, Salem','',30,2,0,10004.2,10.7,11,'11.61856,78.10700','o','2 Apr 2025'],
+ ['h2745-m','HP Ponnuthai A1 Fuels','Kondalampatti bypass, Salem','HP',30,2,0,10004.9,4,6.6,'11.63600,78.12320','h','25 Dec 2026'],
+ ['h2750-m','HP AMS Dhivyam Fuels','Kondalampatti, Salem','HP',30,2,0,10005,5,2.2,'11.62767,78.13467','h','25 Dec 2026'],
+ ['h2748-m','HP RRT Elite Fuels','Seelanaickenpatti, Salem','HP',30,2,0,10005.7,1.7,3.6,'11.62532,78.15246','h','25 Dec 2026'],
+ ['o311497','RRK Hitech Petroleum','Sandiyur, on NH 44','Statiq',30,2,0,10011.2,0.1,4.7,'11.57853,78.14611','o','2 Apr 2025'],
+ ['o311498','Sai Annapoorna','Sandiyur, on NH 44','',30,2,0,10011.3,0.1,4.7,'11.57838,78.14588','o','2 Apr 2025'],
+ ['o311499','Saravana Parottas','Mallur, on NH 44','ChargeZone',30,4,0,10016,0,3.6,'11.53586,78.14556','o','25 Feb 2026'],
+ ['o311500','Adyar Ananda Bhavan','Brindavan Garden, near Rasipuram','Zeon',30,2,0,10020.9,0,5.1,'11.49253,78.15367','o','2 Apr 2025'],
+ ['h2738','HP Ram Filling Station','Athanur, near Rasipuram','HP',30,3,0,10021.2,0,5.1,'11.48988,78.15396','h','26 Dec 2026'],
+ ['o311501','New Poesh Garden','Andagalur Gate, near Rasipuram','',30,2,0,10025.8,0.8,0.9,'11.44779,78.16161','o','2 Apr 2025'],
+ ['h2553','HP Lakshmi Fuel Services','Kurukkapuram, near Rasipuram','HP',30,1,0,10027.6,0.1,4.6,'11.43241,78.15668','h','26 Dec 2026'],
+ ['h2739','HP Thunaivan Agencies','Navani, near Namakkal','HP',30,2,0,10036.5,7.7,0,'11.34543,78.16821','h','26 Dec 2026'],
+ ['h2732','HP Sri Ambal Agencies','Bommaikuttaimedu, near Namakkal','HP',30,2,0,10042.1,5.2,0,'11.29479,78.16625','h','26 Dec 2026'],
+ ['h2525','HP Mohan Enterprises','Pappinaickanpatti, near Namakkal','HP',60,4,0,10042.9,0.1,5.3,'11.29414,78.16704','h','26 Dec 2026'],
+ ['o311502','Jio-bp Namakkal','on NH 44','Jio-bp',30,2,0,10043.8,2.2,0,'11.27967,78.16411','o','2 Apr 2025'],
+ ['o311503','Sri Nathi Restaurant','Pappinayakkanpatti, near Namakkal','',30,2,0,10045.3,0,2.2,'11.27246,78.16423','o','2 Apr 2025'],
+ ['o470897','RK Mess','Manmangalam, near Karur','Statiq',30,2,0,10083,6.3,0,'11.04494,78.05586','o','15 Dec 2025'],
+ ['o311524','The True Saai Works','Salem bypass road, Karur','Tata Power',30,2,0,10090.8,0,2.9,'10.97867,78.06428','o','4 Apr 2025'],
+ ['o470709','AKR Textiles','Karur','Zeon',30,2,0,10092.5,3.2,3,'10.96396,78.04804','o','11 Dec 2025'],
+ ['o470710','VSB Auto Care','Karur','Relux',30,2,0,10092.6,4.7,4.5,'10.96421,78.04656','o','11 Dec 2025'],
+ ['o311525','Subbanna Hotel','Madurai bypass road, Karur','Zeon',30,2,0,10093.1,0,2.8,'10.95773,78.06033','o','12 Dec 2025'],
+ ['o311529','Jio-bp Dindigul','Thadikombu, near Dindigul','Jio-bp',30,2,0,10159.7,11.3,0,'10.42633,77.95391','o','4 Apr 2025'],
+ ['o311528','A.R. Fuels','Thadikombu, near Dindigul','Statiq',30,2,0,10159.9,0,11.3,'10.42743,77.95434','o','4 Apr 2025'],
+ ['o311530','Vel Saravana Bhavan','Dindigul bypass','Zeon',30,2,0,10164.5,1.2,1.3,'10.38600,77.96756','o','14 Jun 2025'],
+ ['o311534','Adyar Ananda Bhavan','Thomaiyarpuram, near Dindigul','',30,2,0,10170.5,3,0,'10.33668,77.95701','o','4 Apr 2025'],
+ ['h2534','HP Chitra Agencies','A. Vellode, near Dindigul','HP',30,1,0,10172.6,0,2.9,'10.32148,77.95170','h','26 Dec 2026'],
+ ['o311535','BPCL Chinnalapatti','on NH 44','Statiq',30,2,0,10175.2,0,9.3,'10.29980,77.94130','o','4 Apr 2025'],
+ ['o311536','Hotel Eden Garden','Pandiarajapuram, on NH 44','Tata Power',30,2,0,10197.6,0,4,'10.11237,77.93769','o','4 Apr 2025'],
+ ['o311537','Hotel Temple City','Chellakulam, on NH 44','Zeon',30,3,0,10203.7,0,2.6,'10.07991,77.97778','o','4 Apr 2025'],
+ ['o311538','Aras Kia','Nagari, near Madurai','Tata Power',38,2,0,10212.5,8.2,0,'10.01240,78.01737','o','4 Apr 2025'],
+ ['o311549','Ever Power','near Anna University, Madurai','',25,2,0,10223.8,6.6,9.1,'9.90170,78.04536','o','4 Apr 2025'],
+ ['o478869','Veepees Bistro and Cafe','Tirumangalam','ChargeZone',30,2,21,10256.4,5.9,2.1,'9.81712,77.97834','o','25 Feb 2026'],
+ ['h2680','HP Vellai Durai Fuel Station','Sivarakottai, near Tirumangalam','HP',30,2,0,10265.1,9.7,0,'9.73508,77.97940','h','26 Dec 2026'],
+ ['h2681','HP Guru Filling Station','Kallikudi, on NH 44','HP',30,3,0,10270.8,0.1,9.8,'9.71063,77.97538','h','26 Dec 2026'],
+ ['o478868','Shanmuganadar Mattai Kadai','Mettupatti, near Sattur','ChargeZone',30,2,21,10317.4,4.5,0,'9.30000,77.91566','o','25 Feb 2026'],
+ ['h2685','HP Pon Fuels','Sidharchatram, near Kayathar','HP',30,2,0,10370.9,9.8,0,'8.88140,77.77131','h','26 Dec 2026'],
+ ['h2533','HP Jai Lakshmi Energy','Naranammalpuram, near Tirunelveli','HP',30,1,0,10386.5,5.4,4.6,'8.76241,77.73691','h','26 Dec 2026'],
+ ['o297622','Regency by GRT Hotels','Tirunelveli','Zeon',50,1,0,10391.9,4.2,3.3,'8.72921,77.72092','o','7 Apr 2025'],
+ ['o297622-t','Regency by GRT Hotels','Tirunelveli','Zeon',50,1,0,10397.4,2,2,'8.72921,77.72092','o','7 Apr 2025'],
+ ['o297624','Statiq Tuckerammalpuram','Tirunelveli','Statiq',60,1,0,10404.6,2,2,'8.66847,77.71834','o','31 Mar 2025'],
+ ['h2688','HP Eagle Automotive','near Nanguneri toll gate','HP',30,2,0,10416.9,3.5,0.1,'8.56263,77.67530','h','26 Dec 2026'],
+ ['o478865','JBS Bistro Cafe','near Nanguneri, on NH 44','ChargeMOD',30,2,0,10419.5,5,0,'8.54025,77.66952','o','25 Feb 2026'],
+ ['h2518','HP SAV Fuels','Vagaikulam, near Nanguneri','HP',60,2,0,10431.1,0,1.8,'8.46387,77.65416','h','26 Dec 2026'],
+ ['h2689','HP SAV Transports','Panagudi, on NH 44','HP',30,3,0,10452.4,4.3,0,'8.29180,77.57195','h','26 Dec 2026'],
+ ['h2723','HP Shankar Agencies','Kavalkinaru','HP',30,2,0,10454.2,0.2,1.2,'8.28165,77.56837','h','26 Dec 2026'],
+ ['o301962','Marshal E Tech Station','Kottaram, near Kanyakumari','Relux',49,2,0,10476.5,1.8,1.7,'8.11541,77.53222','o','27 Jul 2024'],
+ ['o297622-v','Regency by GRT Hotels','Tirunelveli','Zeon',50,1,0,10503.4,2,2,'8.72921,77.72092','o','7 Apr 2025'],
+ ['o297624-v','Statiq Tuckerammalpuram','Tirunelveli','Statiq',60,1,0,10510.7,2,2,'8.66847,77.71834','o','31 Mar 2025'],
+ ['h2688-v','HP Eagle Automotive','near Nanguneri toll gate','HP',30,2,0,10522.9,3.5,0.1,'8.56263,77.67530','h','26 Dec 2026'],
+ ['o478865-v','JBS Bistro Cafe','near Nanguneri, on NH 44','ChargeMOD',30,2,0,10525.6,5,0,'8.54025,77.66952','o','25 Feb 2026'],
+ ['h2518-v','HP SAV Fuels','Vagaikulam, near Nanguneri','HP',60,2,0,10537.4,0,1.8,'8.46387,77.65416','h','26 Dec 2026'],
+ ['h2689-v','HP SAV Transports','Panagudi, on NH 44','HP',30,3,0,10558.5,4.3,0,'8.29180,77.57195','h','26 Dec 2026'],
+ ['h2723-v','HP Shankar Agencies','Kavalkinaru','HP',30,2,0,10560.4,0.2,1.2,'8.28165,77.56837','h','26 Dec 2026'],
+ ['h2706-v','HP Glasco Fuels','Thovalai, near Nagercoil','HP',30,2,0,10571.8,6.3,0,'8.21611,77.49387','h','26 Dec 2026'],
+ ['o478855-v','KKOH','Nagercoil','ChargeMOD',30,2,0,10585.2,0,0,'8.19450,77.39442','o','25 Feb 2026'],
+ ['h1277-v','HP Vijay Star','Kurumkutty, Parassala','HP',30,2,0,10619.9,2,2,'8.35147,77.14634','h','26 Dec 2026'],
+ ['o313601-v','ChargeMOD NH 66','near Poovar','ChargeMOD',40,2,0,10628.3,0,0,'8.35787,77.07294','o','19 Jun 2025'],
+ ['o313600-v','Emily by JDaniels','Poojappura, Thiruvananthapuram','ChargeMOD',30,2,0,10649.8,3.2,6,'8.49497,76.97757','o','19 Jun 2025'],
+ ['o480438-v','Mall of Travancore','Thiruvananthapuram bypass','Zeon',60,2,20.9,10650.1,5.8,5.5,'8.48740,76.92639','o','16 Mar 2026'],
+ ['o313398-v','Hilton Garden Inn','Thiruvananthapuram','Statiq',60,2,0,10651.4,2.5,2.4,'8.49964,76.95030','o','11 Jun 2025'],
+ ['o474467-v','JKV Power Hub','Palayam, Thiruvananthapuram','ChargeMOD',45,4,0,10651.5,3.1,2.9,'8.50048,76.95229','o','22 Jan 2026'],
+ ['o301962-k','Marshal E Tech Station','Kottaram, near Kanyakumari','Relux',49,2,0,10703.4,0,0,'8.11541,77.53222','o','27 Jul 2024'],
+ ['o478855-k','KKOH','Nagercoil','ChargeMOD',30,2,0,10722.8,0,0,'8.19450,77.39442','o','25 Feb 2026'],
+ ['h1277-k','HP Vijay Star','Kurumkutty, Parassala','HP',30,2,0,10757.7,2,2,'8.35147,77.14634','h','26 Dec 2026'],
+ ['o313601-k','ChargeMOD NH 66','near Poovar','ChargeMOD',40,2,0,10766.1,0,0,'8.35787,77.07294','o','19 Jun 2025'],
+ ['o313600-k','Emily by JDaniels','Poojappura, Thiruvananthapuram','ChargeMOD',30,2,0,10787.8,3.2,6,'8.49497,76.97757','o','19 Jun 2025'],
+ ['o480438-k','Mall of Travancore','Thiruvananthapuram bypass','Zeon',60,2,20.9,10788.1,5.8,5.5,'8.48740,76.92639','o','16 Mar 2026'],
+ ['o313398-k','Hilton Garden Inn','Thiruvananthapuram','Statiq',60,2,0,10789.4,2.5,2.4,'8.49964,76.95030','o','11 Jun 2025'],
+ ['o474467-k','JKV Power Hub','Palayam, Thiruvananthapuram','ChargeMOD',45,4,0,10789.5,3.1,2.9,'8.50048,76.95229','o','22 Jan 2026'],
+ ['o307107','Hotel Pullman','Aerocity, Delhi','ChargeZone',30,2,0,11014.6,1.3,2.7,'28.55336,77.12362','o','23 Jan 2025'],
+ ['o306803','Aloft','Aerocity, Delhi','ChargeZone',30,2,0,11014.7,1.9,2.9,'28.55237,77.12382','o','16 Dec 2024'],
+ ['o306874','Statiq Cyber City','DLF Cyber City, Gurugram','Statiq',60,1,0,11021.8,2.6,2.7,'28.49766,77.09312','o','23 Jan 2025'],
+ ['o307111','Sarhol Charging Hub','near Udyog Vihar, Gurugram','ChargeZone',30,6,0,11024.2,3.9,4,'28.48757,77.07332','o','23 Jan 2025'],
+ ['o306878','Galleria Market','Gurugram','Statiq',60,2,0,11024.8,4.4,6.7,'28.46771,77.08176','o','23 Jan 2025'],
+ ['o307108','The Westin','Sector 29, Gurugram','ChargeZone',30,2,0,11025.3,2.5,3.1,'28.47685,77.07068','o','23 Jan 2025'],
+ ['o306876','Bikanervala','Sector 29, Gurugram','Statiq',60,2,0,11025.6,1.4,4.1,'28.46883,77.06388','o','23 Jan 2025'],
+ ['o306877','JMD Pacific Square','Gurugram','Statiq',60,3,0,11027.8,1.7,1.5,'28.46393,77.04875','o','23 Jan 2025'],
+ ['h774','HP Verma Oil','Manesar, on NH 48','HP',30,2,0,11045.3,0.1,5.9,'28.37538,76.95510','h','26 Dec 2026'],
+ ['h743','HP Destination Fuels','Bilaspur Chowk, on NH 48','HP',30,2,0,11060.2,0.1,13,'28.28716,76.85979','h','26 Dec 2026'],
+ ['h687','HP Haryana Oil Stores','near Bilaspur Chowk, on NH 48','HP',60,2,0,11061.8,13,0,'28.28093,76.85215','h','26 Dec 2026'],
+ ['h723','HP Ashok Fuel Station','Bhora Kalan, on NH 48','HP',30,1,0,11062.7,0,5.7,'28.27303,76.84000','h','26 Dec 2026'],
+ ['h742','HP Baba Bhajle Ram','near Dharuhera, on NH 48','HP',30,2,0,11065.1,3.8,0,'28.26203,76.82811','h','26 Dec 2026'],
+ ['o307131','Fortune Park Orange','near Dharuhera, on NH 48','ChargeZone',30,2,0,11066.9,1.9,0.2,'28.24953,76.81701','o','23 Jan 2025'],
+ ['h745','HP Raj Filling Station','Dharuhera','HP',30,2,0,11069.6,0,6.5,'28.22313,76.79926','h','26 Dec 2026'],
+ ['o306978','Subway Bhiwadi','near Dharuhera','Statiq',60,1,0,11071.5,4.4,5.6,'28.20192,76.80954','o','23 Jan 2025'],
+ ['h779','HP Gaurav Fuels','Dharuhera','HP',30,2,0,11072.2,0,1.8,'28.20491,76.78539','h','26 Dec 2026'],
+ ['h754','HP Shripal Omprakash Jain','Dharuhera','HP',30,2,0,11072.9,5.2,0,'28.20563,76.78404','h','26 Dec 2026'],
+ ['h728','HP Karma Filling Station','Dharuhera, on NH 48','HP',30,1,0,11073.4,0,2.5,'28.20397,76.77285','h','26 Dec 2026'],
+ ['h689','HP Kunwar Manohar Auto Fuels','near Rewari, on NH 48','HP',60,2,0,11079.3,0.1,3.9,'28.18472,76.72117','h','26 Dec 2026'],
+ ['h710','HP Raghav Filling Station','Khijuri, on NH 48','HP',30,1,0,11080.9,9.9,0,'28.18005,76.71274','h','26 Dec 2026'],
+ ['h783','HP Shahid Naik','near Rewari, on NH 48','HP',30,2,0,11081.1,0,24.5,'28.17461,76.70645','h','26 Dec 2026'],
+ ['h778','HP Birju Singh','near Bawal','HP',30,2,0,11083,4.9,4.1,'28.14868,76.71390','h','26 Dec 2026'],
+ ['h780','HP Bhawani Sahai','Kathuwas, near Bawal','HP',30,4,0,11087.7,0,8.2,'28.13696,76.65358','h','26 Dec 2026'],
+ ['o306979','Hans Resorts','near Bawal, on NH 48','Statiq',60,1,0,11089.9,0.3,5.2,'28.12564,76.63806','o','23 Jan 2025'],
+ ['h751','HP Sai Vinay Fuels','near Bawal, on NH 48','HP',30,2,0,11090,0,4.9,'28.12439,76.63564','h','26 Dec 2026'],
+ ['h690','HP Pinkcity Midway','Jaisinghpur Khera, on NH 48','HP',60,2,0,11105.3,0,7.7,'28.04095,76.51170','h','26 Dec 2026'],
+ ['h744','HP Best Fuels','Jaisinghpur Khera, on NH 48','HP',30,4,0,11105.5,0,7.7,'28.03993,76.51050','h','26 Dec 2026'],
+ ['h712','HP Ashwani Sidharth Yadav','Jaisinghpur Khera, on NH 48','HP',30,1,0,11106.2,0,7.7,'28.03601,76.50459','h','26 Dec 2026'],
+ ['h714','HP Shri Sheolal','Jaisinghpur Khera, on NH 48','HP',30,1,0,11106.5,7.7,0,'28.03952,76.50867','h','26 Dec 2026'],
+ ['o307288','Hotel Tokas','Neemrana, on NH 48','GLIDA',30,2,0,11118.6,0,3.4,'27.97835,76.40049','o','23 Jan 2025'],
+ ['h2277','HP Maan Highway','Behror','HP',60,2,0,11136.8,14.9,0.2,'27.87720,76.27884','h','26 Dec 2026'],
+ ['o307134','Hotel Highway Xpress, Delhi side','Behror, on NH 48','ChargeZone',30,2,0,11137.3,14.8,0,'27.87421,76.27631','o','23 Jan 2025'],
+ ['o307135','Hotel Highway Xpress','Behror, on NH 48','ChargeZone',30,2,0,11139.5,0,14.8,'27.85742,76.26573','o','23 Jan 2025'],
+ ['h2326','HP Saluram Prahlad Chand','Badabas, Kotputli','HP',30,2,0,11156.2,0,5.6,'27.71975,76.20719','h','26 Dec 2026'],
+ ['h2323','HP Tirupati Fuel Centre','Paota, on NH 48','HP',30,3,0,11177.7,0,10.9,'27.57196,76.07396','h','26 Dec 2026'],
+ ['h2284','HP Shree Balaji','Khelna, near Paota','HP',30,1,0,11178.6,11,0.1,'27.56722,76.07278','h','26 Dec 2026'],
+ ['o475873','Mannat','Paota, on NH 48','Charge_iN by Mahindra',90,4,22,11178.8,0,10.9,'27.56241,76.07498','o','13 Feb 2026'],
+ ['o475874','Earthtron at Mannat','Paota, on NH 48','EarthtronEV',30,2,0,11178.9,0,10.9,'27.56255,76.07509','o','13 Feb 2026'],
+ ['o307282','Hotel Highway King','Shahpura, on NH 48','Statiq',30,2,0,11187.4,0,8.7,'27.48859,76.05287','o','23 Jan 2025'],
+ ['h2329','HP Saran Filling Station','Jaje Khurd, near Shahpura','HP',30,2,0,11200.6,6.7,0,'27.40006,75.98221','h','26 Dec 2026'],
+ ['h2331','HP Mahadev Filling Station','Nawalpura, on NH 48','HP',30,3,0,11215.6,6.1,0,'27.28228,75.95383','h','26 Dec 2026'],
+ ['h2318','HP Auto Care Centre Srigovindpura','on NH 48, near Jaipur','HP',30,2,0,11233.2,6,4.3,'27.14944,75.85843','h','26 Dec 2026'],
+ ['h2286','HP Rambagh Service Station','Jaipur','HP',30,1,0,11263.3,3,3,'26.89615,75.80932','h','26 Dec 2026'],
+ ['o307033','The Suryaa','New Friends Colony, Delhi','Statiq',30,2,0,11311.3,0.5,0.7,'28.56132,77.26967','o','23 Jan 2025'],
+ ['o307031','Mohan Estate parking','Badarpur, Delhi','Statiq',30,2,0,11318.3,1.8,0.1,'28.51873,77.29480','o','23 Jan 2025'],
+ ['o306952','Jio-bp FBD One','Faridabad','Jio-bp',30,10,0,11320.3,0.5,0.9,'28.48817,77.30577','o','23 Jan 2025'],
+ ['o307032','Statiq Mathura Road','Faridabad','Statiq',30,2,0,11326.6,0.5,0.1,'28.45909,77.30640','o','23 Jan 2025'],
+ ['h761','HP Omera Fuels','Southern Peripheral Road, Gurugram','HP',30,2,0,11336.1,0.5,6.9,'28.41100,77.07257','h','26 Dec 2026'],
+ ['h735','HP Nain Singh Tyagi','Sector 66, Gurugram','HP',30,2,0,11337.2,0.5,5.4,'28.39305,77.06272','h','26 Dec 2026'],
+ ['h734','HP Goverdhan','Ghamroj, Sohna Road','HP',30,2,0,11342.6,1.1,8.8,'28.33017,77.06787','h','26 Dec 2026'],
+ ['o306971','Golden Galaxy Hotel','near Faridabad','',50,1,0,11343,0.5,1.6,'28.28940,77.29664','o','23 Jan 2025'],
+ ['t63','Tata Power, expressway 63 km','Indian Oil rest stop near Ferozepur Jhirka, towards Jaipur','Tata Power',60,4,0,11413.6,0.5,33.7,'27.79256,77.01107','n','20 May 2026'],
+ ['o477284','KFC rest stop, expressway 69 km','near Ferozepur Jhirka, towards Delhi','Statiq',60,2,0,11417.4,34.1,0.1,'27.73556,76.98388','o','13 Feb 2026'],
+ ['t69','Tata Power, expressway 69 km','Indian Oil rest stop near Ferozepur Jhirka, towards Delhi','Tata Power',60,0,0,11417.5,34.1,0.1,'27.73560,76.98380','n','20 May 2026'],
+ ['o469744','Volttic, expressway 125 km','rest stop near Pinan, Alwar district','Volttic',30,2,0,11475.5,0.5,32.7,'27.28713,76.77469','o','24 Nov 2025'],
+ ['h2335','HP Sanwariya','near Dausa, on NH 21','HP',30,2,0,11631.2,5.7,0,'26.89603,76.26405','h','26 Dec 2026'],
+ ['h2324','HP Saachi','Gothda, on NH 21','HP',30,2,0,11639.3,0.1,2.5,'26.86911,76.19370','h','26 Dec 2026'],
+ ['h2285','HP Raj and Sons','Mansar Khedi, near Bassi','HP',30,1,0,11657.1,8.1,0,'26.85615,76.01580','h','26 Dec 2026'],
+ ['h3055','HP Ananta Petroleum','near Fatehpur Sikri, on NH 21','HP',30,2,0,11725.9,0,6.5,'27.12948,77.76031','h','26 Dec 2026'],
+ ['h2433','HP Pragati Centre','Agra Road, Bharatpur','HP',30,2,0,11755.8,2.1,1.1,'27.20637,77.49548','h','26 Dec 2026'],
+ ['h2291','HP Deshraj Filling Station','Paharsar, on NH 21','HP',30,1,0,11778,4.7,0,'27.15427,77.28538','h','26 Dec 2026'],
+ ['h2337','HP Laxmi Filling Station','Mehndipur Balaji Road','HP',30,2,0,11833.7,1.3,1.4,'26.96385,76.78638','h','26 Dec 2026'],
+ ['h2281','HP Shiv Shakti','Manpur, near Dausa','HP',30,1,0,11848.6,6.6,0.1,'26.95391,76.63381','h','26 Dec 2026'],
+ ['h2490','HP Shri Ram Filling Station','Dubbi, near Dausa','HP',30,2,0,11861.3,4.9,0.1,'26.92689,76.51043','h','26 Dec 2026'],
+ ['o307028','Berger Tower','Sector 16B, Noida','Statiq',60,2,0,12013.5,2,3.9,'28.57454,77.31348','o','23 Jan 2025'],
+ ['o306792','DLF Mall of India','Sector 18, Noida','',30,2,0,12014,3.7,2.7,'28.56721,77.32153','o','9 Dec 2024'],
+ ['o306790','Windsor IT Park','Sector 125, Noida','',30,3,0,12016.1,5.5,1.6,'28.54471,77.32719','o','9 Dec 2024'],
+ ['o306791','Windsor Grand','Sector 126, Noida','',60,2,0,12016.5,7.1,1.4,'28.54220,77.34071','o','9 Dec 2024'],
+ ['o306770','Advant IT Park','Sector 142, Noida','',60,1,0,12026.8,0.3,3,'28.50091,77.40992','o','8 Dec 2024'],
+ ['o307030','Savoy Suites','Greater Noida','Statiq',60,2,0,12037.6,4.4,5.7,'28.46461,77.50847','o','23 Jan 2025'],
+ ['t16','Tata Power, Yamuna Expressway 16 km','rest stop near Greater Noida, towards Delhi','Tata Power',60,4,0,12054.2,4.9,0,'28.31798,77.55172','n','10 Sep 2026'],
+ ['t35','Tata Power, Yamuna Expressway 35 km','rest stop near Jewar, towards Agra','Tata Power',60,4,0,12073.3,0,26.4,'28.14849,77.57333','n','10 Sep 2026'],
+ ['o472811','Tata Power, Yamuna Expressway 100 km','rest stop near Mathura, towards Delhi','Tata Power',60,4,24,12139,16.4,0.3,'27.61205,77.74185','o','12 Jan 2026'],
+ ['o472810','Tata Power, Yamuna Expressway 107 km','rest stop near Mathura, towards Agra','Tata Power',60,4,24.78,12146.1,0.2,0.9,'27.55040,77.75506','o','12 Jan 2026'],
+ ['c3sMUgI','ChargeZone Bhagwan Talkies','Bypass Road, Agra','ChargeZone',30,0,0,12207.3,1,1,'ChargeZone Charging Station, Bhagwan Talkies, Bypass Road, Khandari, Agra, Uttar Pradesh 282005','c','26 Dec 2026'],
+ ['o307033-m','The Suryaa','New Friends Colony, Delhi','Statiq',30,2,0,12310.7,0.6,0.7,'28.56132,77.26967','o','23 Jan 2025'],
+ ['o307031-m','Mohan Estate parking','Badarpur, Delhi','Statiq',30,2,0,12315.5,6.9,0.1,'28.51873,77.29480','o','23 Jan 2025'],
+ ['o306952-m','Jio-bp FBD One','Faridabad','Jio-bp',30,10,0,12319.9,0.6,0.9,'28.48817,77.30577','o','23 Jan 2025'],
+ ['o307032-m','Statiq Mathura Road','Faridabad','Statiq',30,2,0,12322.5,4,0.1,'28.45909,77.30640','o','23 Jan 2025'],
+ ['h765','HP Raj Auto Service','Faridabad','HP',30,2,0,12332.1,2.6,2.5,'28.37745,77.30128','h','26 Dec 2026'],
+ ['h739','HP Shiva Cares','Sector 11, Faridabad','HP',30,2,0,12333.5,0,2.3,'28.37260,77.31486','h','26 Dec 2026'],
+ ['o306971-m','Golden Galaxy Hotel','near Faridabad','',50,1,0,12342.1,1.2,1.6,'28.28940,77.29664','o','23 Jan 2025'],
+ ['h785','HP Akash Arjun','near Ballabgarh','HP',30,2,0,12344.5,3.5,0,'28.26602,77.28673','h','26 Dec 2026'],
+ ['h713','HP Sarlanand','Aghwanpur, near Palwal','HP',30,1,0,12356,0,5.8,'28.18296,77.31600','h','26 Dec 2026'],
+ ['h804','HP Suraksha Fuel Point','Palwal','HP',30,2,0,12356.6,6.2,5.2,'28.17058,77.27233','h','26 Dec 2026'],
+ ['h755','HP Tirupati Fuels','Bamnikhera, near Palwal','HP',30,3,0,12369.9,11.8,0,'28.05468,77.34542','h','26 Dec 2026'],
+ ['h791','HP Akash Filling Station','near Palwal, on NH 44','HP',30,2,0,12374.5,0,11.8,'28.03018,77.33846','h','26 Dec 2026'],
+ ['h737','HP Gupta Filling Station','Banchari, near Hodal','HP',30,2,0,12382.2,0.1,8.4,'27.96580,77.34487','h','26 Dec 2026'],
+ ['h709','HP Akash Prithvi','near Hodal, on NH 44','HP',30,1,0,12382.9,8.3,0,'27.94361,77.34833','h','26 Dec 2026'],
+ ['h782','HP Dev Fuels','near Hodal, on NH 44','HP',30,3,0,12385.6,5.9,0,'27.92205,77.35686','h','26 Dec 2026'],
+ ['h711','HP Shri Chandan','Hodal','HP',30,1,0,12390.3,0,2.2,'27.90141,77.37285','h','26 Dec 2026'],
+ ['o306973','Asli Pappu Dhaba','Kotwan, near Kosi Kalan','Statiq',30,2,0,12400.6,0,1.7,'27.82397,77.42520','o','23 Jan 2025'],
+ ['h3002','HP Ujala','Akbarpur, near Chhata','HP',30,1,0,12427,0,6.6,'27.63854,77.56538','h','26 Dec 2026'],
+ ['h3025','HP Maa Gayatri Devi','Jaint, near Vrindavan','HP',30,4,0,12431.1,7.9,0,'27.59079,77.60061','h','26 Dec 2026'],
+ ['h3024','HP Harit','Arsena, on NH 44','HP',30,2,0,12484,6.1,0,'27.24111,77.83208','h','26 Dec 2026'],
+ ['h2995','HP Shagun','Runakta, near Agra','HP',30,1,0,12489,0.1,4.7,'27.23233,77.88661','h','26 Dec 2026'],
+ ['c3sMUgI-m','ChargeZone Bhagwan Talkies','Bypass Road, Agra','ChargeZone',30,0,0,12502.3,1,1,'ChargeZone Charging Station, Bhagwan Talkies, Bypass Road, Khandari, Agra, Uttar Pradesh 282005','c','26 Dec 2026']].map(([id,name,area,co,kw,plugs,price,km,s,n,q,src,seen])=>({id,name,area,co,kw,plugs,price:price||24,guess:!price,km,s,n,q,src,seen,real:1}));
+const REALROADS={'Mumbai>Panvel':0,'Panvel>Lonavala':40,'Lonavala>Pune':85,'Pune>Satara':150,'Satara>Kolhapur':262,'Kolhapur>Nipani':384,'Nipani>Belagavi':426,'Belagavi>Hubballi':498,'Hubballi>Chitradurga':595,'Chitradurga>Tumakuru':801,'Tumakuru>Bengaluru':933,'Bengaluru>Krishnagiri':2000,'Krishnagiri>Vellore':2090,'Vellore>Chennai':2210,'Hyderabad>Kurnool':3000,'Kurnool>Anantapur':3212,'Anantapur>Bengaluru':3357,'Panvel>Ratnagiri':4000,'Ratnagiri>Goa (Panaji)':4285,'Nipani>Goa (Panaji)':5000,'Bengaluru>Mysuru':6000,'Mysuru>Gundlupet':6145,'Gundlupet>Ooty':6205,'Mysuru>Coorg (Madikeri)':7000,'Krishnagiri>Salem':8000,'Salem>Coimbatore':8112,'Coimbatore>Palakkad':8275,'Palakkad>Thrissur':8327,'Thrissur>Kochi':8392,'Kochi>Alappuzha':8470,'Alappuzha>Thiruvananthapuram':8525,'Bengaluru>Salem':9000,'Salem>Madurai':10000,'Madurai>Tirunelveli':10232,'Tirunelveli>Kanyakumari':10394,'Tirunelveli>Thiruvananthapuram':10500,'Kanyakumari>Thiruvananthapuram':10700,'Delhi>Jaipur':11000,'Delhi>Bandikui':11300,'Bandikui>Jaipur':11519,'Bandikui>Dausa':11600,'Dausa>Jaipur':11612,'Agra>Dausa':11700,'Delhi>Agra':12000,'Delhi>Mathura':12300,'Mathura>Agra':12446}; // km where each road starts
+const TOWNS={Panvel:40,Pune:150,Satara:262,Kolhapur:384,Nipani:426,Belagavi:498,Hubballi:595,Chitradurga:801,Tumakuru:933,Krishnagiri:2090,Vellore:2210,Kurnool:3212,Anantapur:3357,Ratnagiri:4285,Mysuru:6145,Gundlupet:6205,Salem:8112,Coimbatore:8275,Palakkad:8327,Thrissur:8392,Kochi:8470,Alappuzha:8525,Madurai:10232,Tirunelveli:10394,Kanyakumari:10479,Jaipur:11265,Agra:12211};
 // The highway goes around these towns, so driving straight past is this many km shorter than going in
-const AROUND={Palakkad:3,Thrissur:12,Kochi:3};
+const AROUND={Palakkad:3,Thrissur:12,Kochi:3,Madurai:20};
+// What people call these roads
+const NAMED={'Delhi>Jaipur':'NH 48','Delhi>Bandikui':'the Delhi-Mumbai Expressway','Delhi>Agra':'the Yamuna Expressway','Delhi>Mathura':'NH 44','Bandikui>Jaipur':'the Bandikui link road'};
+// New expressways with few chargers so far, next to an older highway with many
+const FEW=['the Delhi-Mumbai Expressway','the Yamuna Expressway'];
 // Chargers in a town: the extra km if you drive straight past it on the highway, towards Bengaluru and towards Mumbai
 const THRU={o481509:['Kolhapur',4.2,4.1],o481508:['Kolhapur',1.1,0],o307911:['Kolhapur',4,4.6],o481510:['Kolhapur',4.6,3.9],o481511:['Kolhapur',6.7,6.5],o481512:['Kolhapur',7.1,7],o308949:['Hubballi',6,6],h982:['Tumakuru',6.9,6.7]};
 // Chargers near a town that a highway passes: the extra km if you drive straight past the town, in the order of the ways through it
-const WAYS={"Mysuru":["Bengaluru>Gundlupet","Gundlupet>Bengaluru","Bengaluru>Coorg (Madikeri)","Coorg (Madikeri)>Bengaluru","Gundlupet>Coorg (Madikeri)","Coorg (Madikeri)>Gundlupet"],"Salem":["Krishnagiri>Coimbatore","Coimbatore>Krishnagiri","Bengaluru>Coimbatore","Coimbatore>Bengaluru"],"Coimbatore":["Salem>Palakkad","Palakkad>Salem"],"Palakkad":["Coimbatore>Thrissur","Thrissur>Coimbatore"],"Thrissur":["Palakkad>Kochi","Kochi>Palakkad"],"Kochi":["Thrissur>Alappuzha","Alappuzha>Thrissur"]},TURN={o313728:["Mysuru",1.4,0.3,0.6,3.5,7.7,10.9],o309061:["Mysuru",6.6,3.8,0.4,0.4,5.8,7.7],o309062:["Mysuru",6.2,3.4,0.7,0.0,6.2,7.3],o308815:["Mysuru",1.9,1.2,1.4,3.4,2.7,4.5],o313729:["Mysuru",5.6,4.6,0.1,0.1,5.1,5.1],o309063:["Mysuru",1.1,1.1,4.1,5.1,3.9,4.0],o309066:["Mysuru",3.0,2.9,3.2,3.2,0.7,0],o308814:["Mysuru",1.2,0.6,7.6,7.8,1.5,1.4],o308816:["Mysuru",6.7,5.7,1.2,1.2,6.2,6.2],o309060:["Mysuru",8.2,7.2,1.2,1.2,6.1,6.2],o308817:["Mysuru",7.9,7.3,0.1,0.2,5.0,4.8],o308883:["Mysuru",9.5,10.6,1.2,3.7,0.0,0.5],o308881:["Mysuru",10.7,11.9,2.4,3.3,1.2,0.1],o308818:["Mysuru",10.7,11.8,2.3,3.2,1.2,0],o308916:["Mysuru",18.8,17.9,0.7,0.7,0.7,0.7],o478876:["Salem",4.6,0,4.6,0],o311496:["Salem",0.0,3.1,0.0,3.1],h2745:["Salem",2.3,3.1,2.3,3.1],h2750:["Salem",7.1,7.9,7.1,7.9],h2748:["Salem",8.8,9.6,8.8,9.6],o311607:["Coimbatore",6.5,5.1],o478875:["Coimbatore",13.9,12.4],o311603:["Coimbatore",7.8,10.1],o311599:["Coimbatore",9.1,12.0],o478863:["Coimbatore",4.6,5.1],h2655:["Coimbatore",0.1,0.0],h2671:["Coimbatore",0.0,0.0],h2544:["Coimbatore",0.1,0.1],o311610:["Coimbatore",1.5,1.9],o313503:["Palakkad",7.1,8.7],h1306:["Thrissur",0.0,6.0],o474563:["Thrissur",1.0,1.5],o313453:["Thrissur",0.2,0.5],o478867:["Thrissur",3.9,0],o458907:["Thrissur",0.0,1.5],o313452:["Thrissur",1.2,0.5],o474561:["Thrissur",10.4,10.4],o313455:["Thrissur",15.2,18.5],o313662:["Thrissur",2.0,0],o313502:["Thrissur",2.1,0.0],h1278:["Kochi",1.0,0.1],o313859:["Kochi",1.6,1.4],o313447:["Kochi",0,1.4],o313860:["Kochi",0.2,1.8],o458918:["Kochi",3.1,0.1],o474558:["Kochi",0.0,0.1],o313864:["Kochi",2.0,0.0],o480428:["Kochi",4.4,4.2],o480429:["Kochi",6.6,5.5],o480423:["Kochi",0.6,0.6],o480422:["Kochi",4.3,1.1],o313499:["Kochi",0.0,3.6],o480421:["Kochi",2.2,2.2]};
+const WAYS={"Mysuru":["Bengaluru>Gundlupet","Gundlupet>Bengaluru","Bengaluru>Coorg (Madikeri)","Coorg (Madikeri)>Bengaluru","Gundlupet>Coorg (Madikeri)","Coorg (Madikeri)>Gundlupet"],"Salem":["Krishnagiri>Coimbatore","Coimbatore>Krishnagiri","Bengaluru>Coimbatore","Coimbatore>Bengaluru","Krishnagiri>Madurai","Madurai>Krishnagiri","Bengaluru>Madurai","Madurai>Bengaluru"],"Coimbatore":["Salem>Palakkad","Palakkad>Salem"],"Palakkad":["Coimbatore>Thrissur","Thrissur>Coimbatore"],"Thrissur":["Palakkad>Kochi","Kochi>Palakkad"],"Kochi":["Thrissur>Alappuzha","Alappuzha>Thrissur"],"Madurai":["Salem>Tirunelveli","Tirunelveli>Salem"],"Tirunelveli":["Madurai>Kanyakumari","Kanyakumari>Madurai","Madurai>Thiruvananthapuram","Thiruvananthapuram>Madurai"]},TURN={o313728:["Mysuru",1.4,0.3,0.6,3.5,7.7,10.9],o309061:["Mysuru",6.6,3.8,0.4,0.4,5.8,7.7],o309062:["Mysuru",6.2,3.4,0.7,0.0,6.2,7.3],o308815:["Mysuru",1.9,1.2,1.4,3.4,2.7,4.5],o313729:["Mysuru",5.6,4.6,0.1,0.1,5.1,5.1],o309063:["Mysuru",1.1,1.1,4.1,5.1,3.9,4.0],o309066:["Mysuru",3.0,2.9,3.2,3.2,0.7,0],o308814:["Mysuru",1.2,0.6,7.6,7.8,1.5,1.4],o308816:["Mysuru",6.7,5.7,1.2,1.2,6.2,6.2],o309060:["Mysuru",8.2,7.2,1.2,1.2,6.1,6.2],o308817:["Mysuru",7.9,7.3,0.1,0.2,5.0,4.8],o308883:["Mysuru",9.5,10.6,1.2,3.7,0.0,0.5],o308881:["Mysuru",10.7,11.9,2.4,3.3,1.2,0.1],o308818:["Mysuru",10.7,11.8,2.3,3.2,1.2,0],o308916:["Mysuru",18.8,17.9,0.7,0.7,0.7,0.7],o478876:["Salem",4.6,0,4.6,0,4.6,0.0,4.6,0.0],o311496:["Salem",0.0,3.1,0.0,3.1,6.7,8.8,6.7,8.8],h2745:["Salem",2.3,3.1,2.3,3.1,0.0,4.6,0.0,4.6],h2750:["Salem",7.1,7.9,7.1,7.9,5.0,0,5.0,0],h2748:["Salem",8.8,9.6,8.8,9.6,1.7,1.8,1.7,1.8],o311607:["Coimbatore",6.5,5.1],o478875:["Coimbatore",13.9,12.4],o311603:["Coimbatore",7.8,10.1],o311599:["Coimbatore",9.1,12.0],o478863:["Coimbatore",4.6,5.1],h2655:["Coimbatore",0.1,0.0],h2671:["Coimbatore",0.0,0.0],h2544:["Coimbatore",0.1,0.1],o311610:["Coimbatore",1.5,1.9],o313503:["Palakkad",7.1,8.7],h1306:["Thrissur",0.0,6.0],o474563:["Thrissur",1.0,1.5],o313453:["Thrissur",0.2,0.5],o478867:["Thrissur",3.9,0],o458907:["Thrissur",0.0,1.5],o313452:["Thrissur",1.2,0.5],o474561:["Thrissur",10.4,10.4],o313455:["Thrissur",15.2,18.5],o313662:["Thrissur",2.0,0],o313502:["Thrissur",2.1,0.0],h1278:["Kochi",1.0,0.1],o313859:["Kochi",1.6,1.4],o313447:["Kochi",0,1.4],o313860:["Kochi",0.2,1.8],o458918:["Kochi",3.1,0.1],o474558:["Kochi",0.0,0.1],o313864:["Kochi",2.0,0.0],o480428:["Kochi",4.4,4.2],o480429:["Kochi",6.6,5.5],o480423:["Kochi",0.6,0.6],o480422:["Kochi",4.3,1.1],o313499:["Kochi",0.0,3.6],o480421:["Kochi",2.2,2.2],o311536:["Madurai",3.5,5.9],o311537:["Madurai",3.5,5.8],o311538:["Madurai",14.0,3.9],o311549:["Madurai",4.5,3.9],o478869:["Madurai",5.5,1.0],o297622:["Tirunelveli",2,2,2,2],o297624:["Tirunelveli",2,2,2,2],h2533:["Tirunelveli",3.2,0.6,3.2,0.6]};
 // Results of our phone calls, by charger id: ['ok','27 Dec 2026'] if it works, ['down','27 Dec 2026'] if it doesn't
 const CHECKS={},idOf=c=>c.id.split('-')[0];
 const NEARBY=5,FAR=12; // most extra km for a normal stop, and when you're in trouble
 
-// Parts of the five biggest cities. For each road out of the city: the extra km and minutes compared with the city centre.
+// Parts of the six biggest cities. For each road out of the city: the extra km and minutes compared with the city centre.
 // Measured by road with OpenStreetMap data (OSRM)
 const AREAS={
  'Mumbai':[['Panvel','Nashik'],{'South Mumbai':[1,4,3,6],'Dadar':[0,3,-6,-6],'Bandra':[1,5,-6,-4],'Andheri':[5,13,-9,-6],'Borivali':[19,35,-12,-8],'Powai':[4,13,-19,-18],'Chembur':[-7,-7,-14,-14],'Thane':[-1,5,-32,-30],'Vashi':[-19,-22,-19,-13],'Kharghar':[-30,-37,-13,-14]}],
  'Pune':[['Lonavala','Nashik','Ahilyanagar','Satara','Solapur'],{'Hinjawadi':[-13,-11,-3,1,17,23,15,14,18,22],'Wakad':[-11,-12,-4,-8,12,15,11,10,13,16],'Pimpri-Chinchwad':[-14,-18,-13,-16,8,13,14,15,13,19],'Baner':[-9,-11,-2,-3,7,8,7,7,8,10],'Kothrud':[-1,-1,5,5,6,7,-3,-2,4,5],'Shivajinagar':[-2,-3,-2,-4,0,-2,1,0,1,1],'Viman Nagar':[5,6,-2,-2,-9,-10,9,12,1,2],'Kharadi':[8,8,4,5,-10,-11,12,17,-4,-2],'Hadapsar':[11,10,8,10,-5,-4,7,5,-9,-8],'Katraj':[8,10,9,15,9,12,-9,-7,6,5]}],
  'Bengaluru':[['Tirupati','Anantapur','Krishnagiri','Mysuru','Tumakuru','Hassan','Salem'],{'Whitefield':[-12,-13,6,-11,-5,6,27,50,46,22,19,20,-5,6],'Marathahalli':[-4,0,14,10,-3,7,17,40,15,20,15,17,-3,7],'KR Puram':[-12,-17,3,-4,8,15,13,30,11,12,11,10,8,15],'Indiranagar':[-5,-8,3,4,7,-3,7,8,5,6,5,5,7,-3],'Koramangala':[0,0,7,9,-5,-10,9,2,7,10,7,8,-5,-10],'Electronic City':[11,19,18,32,-14,-19,5,0,26,15,26,13,-14,-19],'Jayanagar':[6,9,5,5,-2,-5,3,-5,4,5,4,4,-2,-5],'Kengeri':[14,23,12,13,10,-2,-15,-20,3,-4,3,-3,10,-2],'Yeshwanthpur':[9,17,-5,-5,11,12,9,-2,-10,-14,-10,-12,11,12],'Hebbal':[0,6,-6,-8,9,29,8,20,0,-1,0,0,9,29],'Yelahanka':[-20,3,-15,-19,17,37,20,27,2,5,2,4,17,37]}],
  'Hyderabad':[['Solapur','Kalaburagi','Armoor','Warangal','Suryapet','Ongole','Kurnool','Hampi'],{'HITEC City':[-12,-19,-12,-19,8,-2,15,24,44,22,44,25,4,9,4,-7],'Gachibowli':[-18,-21,-18,-21,9,2,19,28,44,20,44,24,3,8,3,-9],'Kukatpally':[-18,-20,-18,-20,1,-12,35,17,17,24,17,28,11,18,11,3],'Miyapur':[-29,-24,-29,-24,-1,-13,33,16,49,26,49,30,8,14,8,-1],'Banjara Hills':[-5,-9,-5,-9,1,1,8,13,9,13,9,15,11,3,11,4],'Secunderabad':[-5,1,-5,1,-6,-10,0,-1,6,9,6,10,8,18,8,11],'Uppal':[8,12,8,12,2,2,-8,-12,-1,-1,-1,-2,7,10,7,13],'LB Nagar':[11,11,11,11,31,11,6,-2,-9,-12,-9,-14,3,5,3,7],'Shamshabad':[0,-9,0,-9,48,20,37,16,23,7,23,8,-18,-23,-18,-28]}],
- 'Chennai':[['Naidupeta','Tirupati','Vellore','Puducherry','Villupuram'],{'T. Nagar':[8,8,8,12,-4,-1,-5,-1,-5,-1],'Anna Nagar':[-1,0,-1,0,-6,-8,-5,-7,-5,-6],'Ambattur':[-5,-2,-5,-3,-7,-10,-6,-7,-6,-6],'Porur':[4,6,4,5,-14,-15,-14,-13,-14,-12],'Guindy':[11,13,11,20,-5,-2,-14,-5,-14,-4],'Adyar':[11,12,11,18,-2,2,-26,-8,-11,-1],'Velachery':[12,16,12,24,-4,2,-13,-7,-13,-7],'Tambaram':[21,18,13,16,-17,-30,-30,-27,-30,-25],'Sholinganallur':[25,26,26,36,-3,0,-40,-22,-17,-12]}]};
+ 'Chennai':[['Naidupeta','Tirupati','Vellore','Puducherry','Villupuram'],{'T. Nagar':[8,8,8,12,-4,-1,-5,-1,-5,-1],'Anna Nagar':[-1,0,-1,0,-6,-8,-5,-7,-5,-6],'Ambattur':[-5,-2,-5,-3,-7,-10,-6,-7,-6,-6],'Porur':[4,6,4,5,-14,-15,-14,-13,-14,-12],'Guindy':[11,13,11,20,-5,-2,-14,-5,-14,-4],'Adyar':[11,12,11,18,-2,2,-26,-8,-11,-1],'Velachery':[12,16,12,24,-4,2,-13,-7,-13,-7],'Tambaram':[21,18,13,16,-17,-30,-30,-27,-30,-25],'Sholinganallur':[25,26,26,36,-3,0,-40,-22,-17,-12]}],
+ 'Delhi':[['Jaipur','Bandikui','Agra','Mathura'],{'Dwarka':[-9,-17,-14,-6,17,26,11,16],'Rohini':[10,8,6,19,15,22,16,22],'Saket':[-8,-5,-13,-8,-1,1,-8,-10],'Laxmi Nagar':[6,8,-2,-5,-6,-7,4,-2],'Gurugram':[-28,-35,-32,-31,20,34,-7,-9],'Noida':[10,14,-10,-9,-13,-14,-4,-6],'Greater Noida':[30,37,11,11,-35,-37,-15,-9],'Ghaziabad':[32,31,21,15,-4,5,26,12],'Faridabad':[3,9,-33,-27,3,4,-28,-29]}]};
 // Real chargers close to home, for a trip that starts or ends in that part of the city, by the road you take:
 // charger id, km from home, extra km on the way out, extra km on the way home (blank = too far off)
 const HOME={
@@ -889,8 +1070,17 @@ const HOME={
  'Secunderabad, Hyderabad':{'Kurnool':'h2808,24.5,0.1,5 h2861,26.6,1.2,0.1 h2866,42.2,1.5,1.5 h2827,53.9,,0 h2829,53.9,0,'},
  'Uppal, Hyderabad':{'Kurnool':'h2808,23.7,0.1,5 h2861,25.9,1.2,0.1 h2866,41.4,1.5,1.5 h2829,52.4,0, h2827,53.7,,0'},
  'LB Nagar, Hyderabad':{'Kurnool':'h2808,18.9,0.1,5 h2861,21.1,1.2,0.1 h2866,36.5,1.5,1.5 h2829,48.2,0, h2827,48.3,,0'},
- 'Shamshabad, Hyderabad':{'Kurnool':'h2808,1.8,10.8,9.2 h2861,1.8,4.5,2.9 h2866,15.8,1.5,1.5 h2827,27.5,,0 h2829,27.5,0,'}};
-const ZONE={'Mumbai':'h1733','Pune':'h1740 h1750 h1825 h1943 h1945 h1946 h1959 o480930 o480932 o480934 o480935 o481488 o481489 o481491 o481492 o481493 o481494 o481495 o481496 o481497 o481498 o485110 o485113','Bengaluru':'h1019 h1040 h1078 h1096 h1096-d h1115 o308662 o308678 o308679 o308731 o308733 o308734 o308886 o308902 o308905 o308905-d o308906 o308919 o308919-d o308920 o308920-d o308921 o308921-d o308923 o308923-d o309076 o309151 o309152 o309156 o309157 o309158 o309185 o309190 o309277 o309303 o309303-d o309304 o309304-d o309306 o309306-d o311453 o311453-d o311454 o311454-d o311455 o311455-d','Chennai':'h2601 o301153 o301545 o311680 o478880 o478881','Hyderabad':'h2808 h2827 h2829 h2861 h2866'};
+ 'Shamshabad, Hyderabad':{'Kurnool':'h2808,1.8,10.8,9.2 h2861,1.8,4.5,2.9 h2866,15.8,1.5,1.5 h2827,27.5,,0 h2829,27.5,0,'},
+ 'Dwarka, Delhi':{'Jaipur':'o307107,9.3,9, o306803,9.6,9.6, o306874,14.2,5.6,7.1 o307111,15.4,6.1,5.6 o306878,16.9,7.5,10 o307108,17.5,5.7,7.1 o306876,18,4.4,7.9 o306877,19.2,3.4,4','Bandikui':'h761,26,5.3,0 h735,29.7,3.2,5.5 h734,34.9,5.3,7.5','Mathura':'o307033-m,25.8,6.5,1.5 o307031-m,30.4,11.3,0.5 o306952-m,33.8,3.2,0.4 o307032-m,37.8,6.8,0 h765,46.1,5.4,2.4 h739,46.6,2.9,2.1 o306971-m,56,4.1,1.5','Agra':'o307028,30.7,1.6,3.9 o306792,31.8,3.7,2.7 o306790,34.4,6.9,1.6 o306791,34.4,7.1,1.4 o306770,44.1,0.3,3 o307030,55,4.5,5.7'},
+ 'Rohini, Delhi':{'Jaipur':'o306803,25.6,5,6.4 o307107,25.6,4.4,6.1 o306874,33,5.6,7.1 o307111,34.4,6.1,5.7 o306878,36,7.5,10.6 o307108,36.4,5.6,7.1 o306876,36.9,4.4,8.1 o306877,38.1,3.3,4.1','Bandikui':'o307033,25.4,5.5,0.7 o307031,30.4,11.8,0 o306952,34.5,5.5,0.9 o307032,38.3,8.9,0 h761,44.8,5.3,0.4 h735,48.5,3.2,5.8 h734,53.7,5.3,7.9 o306971,56,8.2,1.6','Mathura':'o307033-m,26.6,0.6,0.8 o307031-m,31.6,6.9,0.1 o306952-m,35.7,0.6,0.9 o307032-m,39.5,4,0.1 h765,47.9,2.6,2.5 h739,48.4,0,2.3 o306971-m,57.8,1.2,1.6','Agra':'o307028,28.9,2,3.9 o306792,29.8,3.7,2.8 o306790,32,5.4,1.6 o306791,32.5,7.1,1.4 o306770,42.2,0.3,3 o307030,53,4.5,5.7'},
+ 'Saket, Delhi':{'Jaipur':'o306803,9.9,8.6,6.5 o307107,9.9,8.4,6.2 o306874,15.5,7.7,1.4 o306878,16.1,2.7,2.3 o307108,17.4,1.8,1.5 o306876,17.8,1.3,1.4 o307111,18.3,6.4,7.5 o306877,20.1,1.7,0','Bandikui':'o307033,6.2,6.8,5.8 o307031,9.8,8.5,4.1 o306952,12.3,0.4,0.6 o307032,16.3,4,0.1 h761,22.9,1.2,0.4 h735,26.1,2.5,0.3 h734,32.5,6.5,5.4 o306971,33.9,3.3,1.6','Mathura':'o307033-m,6.2,6.8,5.8 o307031-m,9.8,8.5,4.1 o306952-m,12.3,0.4,0.5 o307032-m,16.2,4,0.1 h765,24.6,2.6,2.4 h739,25.2,0.1,2.2 o306971-m,34.5,1.2,1.5','Agra':'o307028,14,5.2,6.4 o306792,14.8,5.9,5.3 o306790,14.9,3.5,0.4 o306791,15.9,6,1.4 o306770,25.9,0.3,3.1 o307030,36.8,4.4,5.7'},
+ 'Laxmi Nagar, Delhi':{'Jaipur':'o306803,20.5,1.9,2.9 o307107,20.5,1.4,2.6 o306874,27.8,2.5,2.7 o307111,30.1,4,4.1 o306878,30.8,4.4,6.7 o307108,31.2,2.6,3.1 o306876,31.8,1.3,4.2 o306877,33.8,1.8,1.5','Bandikui':'o307033,11.1,0,0.6 o307031,16.1,6.4,0 o306952,21.1,1.6,3.3 o307032,24,3.4,0 h761,36.1,11.1,11.8 h735,38.2,9.5,10.3 o306971,43.7,6.2,6.1','Mathura':'o307033-m,10.9,0.5,0.7 o307031-m,15.9,6.9,0.1 o306952-m,21,2.1,3.3 o307032-m,23.9,3.9,0.1 h739,32.8,0,2.2 h765,32.9,5.4,2.5 o306971-m,44,4.6,6.1','Agra':'o307028,7.8,2,3.9 o306792,8.9,3.7,2.8 o306790,11.1,5.5,1.6 o306791,11.4,7.1,1.4 o306770,21.3,0.4,3.1 o307030,32.1,4.5,5.7'},
+ 'Gurugram, Delhi':{'Jaipur':'o306877,1,4.7,4.6 o306876,1.1,8.9,10.7 o307108,1.2,11.5,10.8','Bandikui':'h761,6.3,5.6,4.5 h735,8.3,3.2,3.2 h734,13.4,5.3,5.3','Mathura':'','Agra':'o306790,35.1,3.5,0.4 o307028,35.2,6.4,9.9 o306791,36,5.9,1.4 o306792,36.4,8.5,8.8 o306770,46,0.3,3 o307030,56.9,4.4,5.7'},
+ 'Noida, Delhi':{'Jaipur':'o306803,25.1,1.9,5 o307107,25.1,1.3,4.7 o306874,31.2,2.5,0.5 o306878,32.8,1.3,1.4 o307111,34.1,4,4.1 o307108,35.2,2.6,3.1 o306876,35.8,1.3,4.2 o306877,37.7,1.7,1.5','Bandikui':'o307033,7.6,5,6.4 o307031,10,6.7,0 o306952,13.8,0,0.1 o307032,17.9,3.7,0 o306971,36.2,4.7,2.8','Mathura':'o307033-m,7.3,5.2,7.1 o307031-m,9.8,6.9,0.7 o306952-m,13.6,0.2,0.7 o307032-m,17.7,3.9,0.7 h765,26.1,3.5,2.4 h739,26.4,0,2.2 o306971-m,36.6,2.8,3.4','Agra':'o306792,1,3.7,1.2 o307028,1.1,4.8,4 o306790,3.6,5.5,1.6 o306791,4,7.2,1.4 o306770,13.8,0.3,3 o307030,24.6,4.4,5.7'},
+ 'Greater Noida, Delhi':{'Jaipur':'o306803,48,6.9,6.6 o307107,48,6.3,6.3 o306874,54,7.5,1.4 o306878,54.6,2.7,2.4 o307108,56,1.8,1.6 o306876,56.4,1.3,1.4 o307111,57.5,9,7.3 o306877,58.6,1.7,0','Bandikui':'o307033,30.1,7.6,5.6 o307031,32.1,6.6,0 o306952,35.9,0,0 o307032,40,3.7,0 o306971,58.4,4.6,2.8','Mathura':'','Agra':'o307030,1.6,1.4,0.1'},
+ 'Ghaziabad, Delhi':{'Jaipur':'o307107,47.1,1.3,2.7 o306803,47.2,1.9,3 o306874,54.5,2.5,2.8 o307111,56.7,3.9,4.1 o306878,57.5,4.4,6.7 o307108,57.8,2.5,3.1 o306876,58.4,1.3,4.2 o306877,60.4,1.7,1.5','Bandikui':'o307033,34.2,0,0.7 o307031,39.2,6.4,0 o306952,44.3,1.6,3.4 o307032,47.1,3.4,0 h761,57.9,,10.6 o306971,66.8,6.2,6.1','Mathura':'o307033-m,34,0.5,0.8 o307031-m,39.1,6.9,0.1 o306952-m,44.2,2.1,3.4 o307032-m,47,3.9,0.1 h739,55.9,0,2.3 h765,56,5.4,2.5 o306971-m,67.2,4.6,6.1','Agra':'o306770,27.4,6.9,9.9 o307030,32.6,1.4,0'},
+ 'Faridabad, Delhi':{'Jaipur':'o306878,28.8,7.6,8.2 o306874,28.9,,9.8 o307108,30.9,8.2,9.3 o307111,31.1,,10.9 o306876,31.4,7.7,9.1 o306877,33.6,8.1,7.7','Bandikui':'o307032,1.1,11.8,10.3 o306971,14.3,3.3,1.6','Mathura':'o307032-m,1.1,11.8,10.3 h765,4.9,2.5,2.4 h739,5.5,0,2.2 o306971-m,14.9,1.2,1.5','Agra':'o306790,19.4,3.5,0.4 o306792,19.8,5.9,7.4 o307028,19.8,7.6,9.1 o306791,20.4,5.9,1.4 o306770,30.4,0.3,3 o307030,41.2,4.4,5.7'}};
+const ZONE={'Mumbai':'h1733','Pune':'h1740 h1750 h1825 h1943 h1945 h1946 h1959 o480930 o480932 o480934 o480935 o481488 o481489 o481491 o481492 o481493 o481494 o481495 o481496 o481497 o481498 o485110 o485113','Bengaluru':'h1019 h1040 h1078 h1096 h1096-d h1115 o308662 o308678 o308679 o308731 o308733 o308734 o308886 o308902 o308905 o308905-d o308906 o308919 o308919-d o308920 o308920-d o308921 o308921-d o308923 o308923-d o309076 o309151 o309152 o309156 o309157 o309158 o309185 o309190 o309277 o309303 o309303-d o309304 o309304-d o309306 o309306-d o311453 o311453-d o311454 o311454-d o311455 o311455-d','Chennai':'h2601 o301153 o301545 o311680 o478880 o478881','Hyderabad':'h2808 h2827 h2829 h2861 h2866','Delhi':'h734 h735 h739 h761 h765 o306770 o306790 o306791 o306792 o306803 o306874 o306876 o306877 o306878 o306952 o306952-m o306971 o306971-m o307028 o307030 o307031 o307031-m o307032 o307032-m o307033 o307033-m o307107 o307108 o307111'};
 const PART={};
 for(const c in AREAS){const [roads,list]=AREAS[c];for(const a in list)PART[a+', '+c]={city:c,area:a,add:Object.fromEntries(roads.map((r,i)=>[r,list[a].slice(2*i,2*i+2)]))}}
 for(const h of Object.values(HOME))for(const r in h)h[r]=Object.fromEntries(h[r].split(' ').filter(Boolean).map(e=>{const [id,...v]=e.split(',');return [id,v.map(x=>x===''?99:+x)]}));
@@ -899,12 +1089,12 @@ const cityOf=n=>PART[n]?.city||n,more=(n,road)=>PART[n]?.add[road]||[0,0];
 // State for each town, so Google Maps finds the right one
 const STATE={};
 for(const st in PLACES)for(const n of PLACES[st])STATE[n]=st;
-Object.entries({'Maharashtra':'Panvel, Ahilyanagar, Naldurg, Umarga, Akkalkot, Hinganghat, Pandharkawada, Ajara','Karnataka':'Nipani, Gundlupet, Chitradurga, Tumakuru, Kadur, Hassan, Jamboti, Humnabad, Zalaki, Mulbagal, Kolar, Hoskote, Bagepalli, Chikkaballapur, Karwar, Dharwad, Alnavar, Ballari, Gangavathi, Sindhanur, Manvi, Raichur, Virajpet',
+Object.entries({'Rajasthan':'Bandikui, Dausa','Uttar Pradesh':'Mathura','Maharashtra':'Panvel, Ahilyanagar, Naldurg, Umarga, Akkalkot, Hinganghat, Pandharkawada, Ajara','Karnataka':'Nipani, Gundlupet, Chitradurga, Tumakuru, Kadur, Hassan, Jamboti, Humnabad, Zalaki, Mulbagal, Kolar, Hoskote, Bagepalli, Chikkaballapur, Karwar, Dharwad, Alnavar, Ballari, Gangavathi, Sindhanur, Manvi, Raichur, Virajpet',
  'Goa':'Mapusa, Sanquelim, Margao, Mollem, Ponda','Telangana':'Armoor, Suryapet, Zaheerabad, Sangareddy, Adilabad, Neredigonda, Nirmal, Kodad, Miryalaguda, Nalgonda, Choutuppal, Shadnagar, Jadcherla, Makthal, Mahabubnagar, Sathupalli','Andhra Pradesh':'Ongole, Naidupeta, Addanki, Piduguralla, Sullurpeta, Chittoor, Palamaner, Penukonda, Uravakonda, Jangareddygudem',
  'Tamil Nadu':'Krishnagiri, Villupuram, Ulundurpet, Gummidipoondi, Tiruvallur, Hosur, Mahabalipuram, Marakkanam, Cuddalore, Chidambaram, Kumbakonam, Valliyur, Nagercoil, Theni, Bodinayakanur, Udumalaipettai, Pollachi','Kerala':'Palakkad, Neyyattinkara, Sultan Bathery, Iritty, Payyanur, Kanhangad, Kasaragod, Walayar, Marayoor'})
  .forEach(([st,l])=>l.split(', ').forEach(n=>STATE[n]=st));
 // Names that repeat, or that Google Maps knows differently
-const FULL={'Goa (Panaji)':'Panaji, Goa','South Mumbai, Mumbai':'Fort, Mumbai, Maharashtra','Thane, Mumbai':'Thane, Maharashtra','Vashi, Mumbai':'Vashi, Navi Mumbai, Maharashtra','Kharghar, Mumbai':'Kharghar, Navi Mumbai, Maharashtra','Pimpri-Chinchwad, Pune':'Pimpri-Chinchwad, Maharashtra','Coorg (Madikeri)':'Madikeri, Karnataka','Wayanad (Kalpetta)':'Kalpetta, Kerala','Puttur (Karnataka)':'Puttur, Dakshina Kannada, Karnataka','Puttur':'Puttur, Tirupati district, Andhra Pradesh','Amboli':'Amboli, Sindhudurg, Maharashtra','Gudalur':'Gudalur, Nilgiris, Tamil Nadu','Kudal':'Kudal, Sindhudurg, Maharashtra','Sawantwadi':'Sawantwadi, Sindhudurg, Maharashtra','Kankavli':'Kankavli, Sindhudurg, Maharashtra','Rajapur':'Rajapur, Ratnagiri, Maharashtra','Pali':'Pali, Ratnagiri, Maharashtra','Pen':'Pen, Raigad, Maharashtra','Mangaon':'Mangaon, Raigad, Maharashtra','Indapur':'Indapur, Pune, Maharashtra','Shirur':'Shirur, Pune, Maharashtra','Yavat':'Yavat, Pune, Maharashtra','Talegaon':'Talegaon Dabhade, Maharashtra','Islampur':'Islampur, Sangli, Maharashtra','Washi':'Washi, Dharashiv, Maharashtra','Malegaon':'Malegaon, Washim, Maharashtra','Karanja':'Karanja Lad, Washim, Maharashtra','Shivni':'Shivni Rasulapur, Amravati, Maharashtra','Dhamangaon':'Dhamangaon Railway, Maharashtra','Kothakota':'Kothakota, Wanaparthy, Telangana','Alampur':'Alampur, Jogulamba Gadwal, Telangana','Nandigama':'Nandigama, NTR district, Andhra Pradesh','Kodur':'Railway Koduru, Andhra Pradesh','Sagara':'Sagara, Shivamogga, Karnataka','Bilagi':'Bilagi, Bagalkot, Karnataka','Attur':'Attur, Salem, Tamil Nadu','Bhavani':'Bhavani, Erode, Tamil Nadu','Melur':'Melur, Madurai, Tamil Nadu'};
+const FULL={'Delhi':'New Delhi','Dwarka, Delhi':'Dwarka, New Delhi','Rohini, Delhi':'Rohini, New Delhi','Saket, Delhi':'Saket, New Delhi','Laxmi Nagar, Delhi':'Laxmi Nagar, New Delhi','Gurugram, Delhi':'Gurugram, Haryana','Noida, Delhi':'Noida, Uttar Pradesh','Greater Noida, Delhi':'Greater Noida, Uttar Pradesh','Ghaziabad, Delhi':'Ghaziabad, Uttar Pradesh','Faridabad, Delhi':'Faridabad, Haryana','Goa (Panaji)':'Panaji, Goa','South Mumbai, Mumbai':'Fort, Mumbai, Maharashtra','Thane, Mumbai':'Thane, Maharashtra','Vashi, Mumbai':'Vashi, Navi Mumbai, Maharashtra','Kharghar, Mumbai':'Kharghar, Navi Mumbai, Maharashtra','Pimpri-Chinchwad, Pune':'Pimpri-Chinchwad, Maharashtra','Coorg (Madikeri)':'Madikeri, Karnataka','Wayanad (Kalpetta)':'Kalpetta, Kerala','Puttur (Karnataka)':'Puttur, Dakshina Kannada, Karnataka','Puttur':'Puttur, Tirupati district, Andhra Pradesh','Amboli':'Amboli, Sindhudurg, Maharashtra','Gudalur':'Gudalur, Nilgiris, Tamil Nadu','Kudal':'Kudal, Sindhudurg, Maharashtra','Sawantwadi':'Sawantwadi, Sindhudurg, Maharashtra','Kankavli':'Kankavli, Sindhudurg, Maharashtra','Rajapur':'Rajapur, Ratnagiri, Maharashtra','Pali':'Pali, Ratnagiri, Maharashtra','Pen':'Pen, Raigad, Maharashtra','Mangaon':'Mangaon, Raigad, Maharashtra','Indapur':'Indapur, Pune, Maharashtra','Shirur':'Shirur, Pune, Maharashtra','Yavat':'Yavat, Pune, Maharashtra','Talegaon':'Talegaon Dabhade, Maharashtra','Islampur':'Islampur, Sangli, Maharashtra','Washi':'Washi, Dharashiv, Maharashtra','Malegaon':'Malegaon, Washim, Maharashtra','Karanja':'Karanja Lad, Washim, Maharashtra','Shivni':'Shivni Rasulapur, Amravati, Maharashtra','Dhamangaon':'Dhamangaon Railway, Maharashtra','Kothakota':'Kothakota, Wanaparthy, Telangana','Alampur':'Alampur, Jogulamba Gadwal, Telangana','Nandigama':'Nandigama, NTR district, Andhra Pradesh','Kodur':'Railway Koduru, Andhra Pradesh','Sagara':'Sagara, Shivamogga, Karnataka','Bilagi':'Bilagi, Bagalkot, Karnataka','Attur':'Attur, Salem, Tamil Nadu','Bhavani':'Bhavani, Erode, Tamil Nadu','Melur':'Melur, Madurai, Tamil Nadu'};
 for(const n in PART)STATE[n]=STATE[PART[n].city];
 ROADS.forEach(([a,b,,,t])=>t&&t.split(', ').forEach(x=>{const n=x.replace(/ \d+$/,'');STATE[n]??=STATE[a]===STATE[b]?STATE[a]:undefined}));
 const addr=n=>FULL[n]||n+', '+(STATE[n]||'India');
@@ -930,7 +1120,7 @@ const seeUrl=c=>/^[\d.,]+$/.test(c.q)?'https://www.google.com/maps/search/EV+cha
 
 // Tolls. Rough estimate: Rs 1.3 per km on faster main roads. Known cases are set by hand:
 // EVs go free on the Mumbai-Pune and Samruddhi expressways; Bengaluru-Mysuru is Rs 370 for a car since 21 July 2026.
-const TOLL={'Panvel>Lonavala':0,'Lonavala>Pune':0,'Chhatrapati Sambhajinagar>Nagpur':0,'Bengaluru>Mysuru':370,'Bengaluru>Salem':240,'Vellore>Chennai':180};
+const TOLL={'Panvel>Lonavala':0,'Lonavala>Pune':0,'Chhatrapati Sambhajinagar>Nagpur':0,'Bengaluru>Mysuru':370,'Bengaluru>Salem':240,'Vellore>Chennai':180,'Delhi>Jaipur':450,'Delhi>Bandikui':480,'Bandikui>Jaipur':180,'Bandikui>Dausa':20,'Dausa>Jaipur':90,'Delhi>Agra':485,'Delhi>Mathura':190,'Mathura>Agra':80};
 const tollOf=r=>TOLL[r[0]+'>'+r[1]]??(r[3]>=60?Math.round(r[2]*1.3/5)*5:0);
 
 // Ways between two places, each as one line with chargers, time, climb and tolls along it
@@ -940,7 +1130,7 @@ ROADS.forEach((r,i)=>{(NEAR[r[0]]??=[]).push([r[1],i]);(NEAR[r[1]]??=[]).push([r
 const sample=name=>{let h=7;for(const c of name)h=(h*31+c.charCodeAt(0))%9973;const rel=64+h%34;const kw=h%7<5?60:h%7===5?50:30;return {kw,price:(kw===60?22:kw===50?20:18)+h%(kw===60?6:3),rel,days:rel>=90?1+h%2:rel>=75?3+h%4:8+h%6}};
 // How much longer a road takes than its free-flowing time, by clock time. Set so that whole trips
 // match the typical times Google Maps gave for eleven routes at several leaving times.
-const METRO=new Set(['Mumbai','Pune','Bengaluru','Hyderabad','Chennai','Kochi','Nagpur','Coimbatore']);
+const METRO=new Set(['Delhi','Jaipur','Mumbai','Pune','Bengaluru','Hyderabad','Chennai','Kochi','Nagpur','Coimbatore']);
 function traffic(min,city){
  const h=min/60%24;
  if(h>=22||h<5)return 1.09;
@@ -966,6 +1156,7 @@ function path(a,b,cost){
   const x=[...open].reduce((p,q)=>T[q]<T[p]?q:p);open.delete(x);if(x===b)break;
   for(const [y,i] of NEAR[x]){const t=T[x]+cost(i);if(!(y in T)||t<T[y]){T[y]=t;prev[y]=[x,i];open.add(y)}}
  }
+ if(!(b in T))return null;
  const legs=[];for(let x=b;x!==a;x=prev[x][0])legs.unshift([prev[x][0],x,prev[x][1]]);
  return legs;
 }
@@ -974,12 +1165,13 @@ const cache={};
 function roadsOf(a,b){
  const key=a+'>'+b;if(cache[key])return cache[key];
  // Minutes for a road. Where you are in the city can change which road is quickest.
- const A=cityOf(a),B=cityOf(b),mins=i=>{const [x,y,km,v]=ROADS[i];return km/v*60+(x===A||y===A?more(a,x===A?y:x)[1]:0)+(x===B||y===B?more(b,x===B?y:x)[1]:0)},used={},mark=l=>l.forEach(x=>used[x[2]]=(used[x[2]]||1)*1.6);
- const list=[path(A,B,mins)];mark(list[0]);
+ const A=cityOf(a),B=cityOf(b),mins=i=>{const [x,y,km,v]=ROADS[i];if(x==='Bandikui'&&y==='Dausa'&&A!=='Delhi'&&B!=='Delhi')return 1e6;return km/v*60+(x===A||y===A?more(a,x===A?y:x)[1]:0)+(x===B||y===B?more(b,x===B?y:x)[1]:0)},used={},mark=l=>l.forEach(x=>used[x[2]]=(used[x[2]]||1)*1.6);
+ const first=path(A,B,mins);if(!first)return cache[key]=[]; // no roads between them on this site yet
+ const list=[first];mark(first);
  list.push(path(A,B,i=>mins(i)+tollOf(ROADS[i])*.8));
  for(let n=0;n<3;n++){const l=path(A,B,i=>mins(i)*(used[i]||1));list.push(l);mark(l)}
  const seen=new Set(),out=[];
- for(const l of list){const k=l.map(x=>x[2]).join();if(seen.has(k))continue;seen.add(k);const R=build(l,a,b);if(!out.length||R.time(R.D)<=out[0].time(out[0].D)*1.4)out.push(R)}
+ for(const l of list){const k=l.map(x=>x[2]).join();if(seen.has(k))continue;seen.add(k);const R=build(l,a,b);if(!out.length||R.time(R.D)<=out[0].time(out[0].D)*(out[0].by.some(x=>FEW.includes(x))?1.5:1.4))out.push(R)}
  return cache[key]=out;
 }
 const routeOf=(a,b,n=0)=>roadsOf(a,b)[n];
@@ -1031,7 +1223,7 @@ function build(legs,a,b){
  // How many other chargers are close behind each real one. More of them makes a safer stop.
  for(const c of ch)if(c.real){c.near=ch.filter(y=>y.real&&y.x<=NEARBY&&y.d>c.d&&y.d<=c.d+15).length;c.rel=64+6*Math.min(5,c.near)+(c.check?6:0)}
  const at=(k,f)=>{let i=1;while(i<pts.length-1&&pts[i].d<k)i++;const p=pts[i-1],q=pts[i];return p[f]+(q[f]-p[f])*(k-p.d)/(q.d-p.d)};
- return {D:d,pts,forest,toll:legs.reduce((t,l)=>t+tollOf(ROADS[l[2]]),0),chargers:ch,gud,left:left.filter(c=>c.x<=NEARBY),via:legs.slice(0,-1).map(l=>l[1]),time:k=>at(k,'t'),up:k=>at(k,'up')};
+ return {D:d,pts,forest,toll:legs.reduce((t,l)=>t+tollOf(ROADS[l[2]]),0),chargers:ch,gud,left:left.filter(c=>c.x<=NEARBY),via:legs.slice(0,-1).map(l=>l[1]),by:legs.flatMap(([x,y],n)=>[NAMED[x+'>'+y]||NAMED[y+'>'+x],n<legs.length-1&&!(y==='Bandikui')&&y].filter(Boolean)),time:k=>at(k,'t'),up:k=>at(k,'up')};
 }
 const STOP=10; // minutes to park, plug in and pay
 // What each kind of plan cares about: minutes, rupees, charger trust, number of stops,
@@ -1106,11 +1298,11 @@ function trip(o,evs){
   let p=null;const ev=evs[n];
   for(const far of n?[NEARBY,FAR]:[NEARBY]){const near=live.filter(x=>!(x.x>far)),wide=live.filter(x=>!(x.x>FAR));for(const end of n?[o.end,5,3]:[o.end])for(const mode of [0,1,2,3,4])if(!p){
    p=plan(cur,mode===4?wide:near,D,end,c,use,mode,g);
-   // If staying that safe means stopping with a nearly full battery, weigh the risk instead
-   if(p&&mode<4&&live.every(x=>x.real)&&p.stops.some(s=>!s.here&&s.arr>=75))p=plan(cur,wide,D,end,c,use,4,g)||p}}
+   // If staying that safe means stopping with a nearly full battery, or pulling in with under 10%, weigh the risk instead
+   if(p&&mode<4&&live.every(x=>x.real)&&p.stops.some(s=>!s.here&&(s.arr>=75||!n&&s.arr<10)))p=plan(cur,wide,D,end,c,use,4,g)||p}}
   if(!p){// Can't finish the trip. Is any charger still in reach?
    let near=null;for(const x of live)if(x.d>cur.d&&x.d<D){const arr=cur.soc-Math.ceil(use(x.d)-use(cur.d)+((cur.x||0)+(x.x||0))/2*use.km);if(arr>=3&&(!near||x.x<=NEARBY&&near.c.x>NEARBY))near={c:x,arr}}
-   return {D,via:R.via,items,fail:cur,near,f}}
+   return {D,via:R.via,by:R.by,items,fail:cur,near,f}}
   let hit=false;
   const road=to=>!hit&&ev?.bat!=null&&!ev.id&&ev.d>=cur.d&&ev.d<to; // a reading taken before the next place
   const onRoad=()=>{const dm=driveMin(R,cur.d,ev.d,start+cur.t)+off(cur);drive+=dm;hit=true;
@@ -1125,7 +1317,7 @@ function trip(o,evs){
    items.push({...s,d:s.c.d,at,min,rs});cur={d:s.c.d,x:s.c.x,soc:s.dep,t:at+STOP+min};
   }
   if(road(D))onRoad();
-  if(!hit){const dm=driveMin(R,cur.d,D,start+cur.t)+off(cur);drive+=dm;return {D,via:R.via,items,arr:p.arr,drive,t:cur.t+dm,charge:paid,toll:R.toll,cost:paid+R.toll,f}}
+  if(!hit){const dm=driveMin(R,cur.d,D,start+cur.t)+off(cur);drive+=dm;return {D,via:R.via,by:R.by,items,arr:p.arr,drive,t:cur.t+dm,charge:paid,toll:R.toll,cost:paid+R.toll,f}}
  }
 }
 
@@ -1145,7 +1337,11 @@ function choices(all,lim,bud){
  const pick=(tag,l,f,near)=>{if(!l.length)return;const b=best(l,f),e=out.find(p=>l.includes(p)&&near(p,b));if(e)e.tags.push(tag);else out.push(Object.assign(b,{tags:[tag]}))};
  const score=p=>p.t+p.cost/5+(100-p.low)*.8;
  if(lim||bud)pick('Best within your limits',all.filter(p=>p.fits),score,()=>false);
- else pick('Recommended',all.filter(p=>!p.road&&p.goal==='balance'),score,()=>false);
+ else{
+  // On the quickest road. But if a stop on a new expressway has no safe backup, take another road where every stop has one, up to an hour longer.
+  // And if the battery can't make it on the quickest road at all, take the best other one.
+  const l=all.filter(p=>p.goal==='balance'),top=l.find(p=>!p.road),ok=p=>p.r.items.every(i=>i.safe),other=!top?l.some(ok)?l.filter(ok):l:!ok(top)&&top.r.by.some(x=>FEW.includes(x))?l.filter(p=>p.road&&ok(p)&&p.t<=top.t+60):[];
+  pick('Recommended',other.length?other:l.filter(p=>!p.road),score,()=>false)}
  pick('Fastest',all,p=>p.t,(p,b)=>p.t<b.t+.5);
  pick('Cheapest',all,p=>p.cost+p.t/1000,(p,b)=>p.cost<b.cost+.5);
  const real=all.filter(p=>p.n&&p.real===p.n); // where there are real chargers, count backups only among those
@@ -1183,7 +1379,7 @@ const place=id=>{const c=$(id).value,a=$(id+'A').value;return a?a+', '+c:c};
 
 // Search boxes for the car, start and destination. Every word typed must start a word in the name (or in
 // another name for it), or the letters must run together in it, like "xuv3xo". Four letters also find a state.
-const AKA={'Bengaluru':'Bangalore','Mysuru':'Mysore','Mangaluru':'Mangalore','Belagavi':'Belgaum','Hubballi':'Hubli','Kalaburagi':'Gulbarga','Shivamogga':'Shimoga','Vijayapura':'Bijapur','Chikkamagaluru':'Chikmagalur','Mumbai':'Bombay','Pune':'Poona','Chhatrapati Sambhajinagar':'Aurangabad','Chennai':'Madras','Tiruchirappalli':'Trichy','Thanjavur':'Tanjore','Tirunelveli':'Nellai','Coimbatore':'Kovai','Kanyakumari':'Cape Comorin','Ooty':'Udhagamandalam','Puducherry':'Pondicherry Pondy','Kochi':'Cochin Ernakulam','Kozhikode':'Calicut','Alappuzha':'Alleppey','Kannur':'Cannanore','Thiruvananthapuram':'Trivandrum','Thrissur':'Trichur','Visakhapatnam':'Vizag Vishakhapatnam','Rajahmundry':'Rajamahendravaram','Goa (Panaji)':'Panjim'};
+const AKA={'Delhi':'New Dilli NCR','Jaipur':'Pink City','Agra':'Taj Mahal','Bengaluru':'Bangalore','Mysuru':'Mysore','Mangaluru':'Mangalore','Belagavi':'Belgaum','Hubballi':'Hubli','Kalaburagi':'Gulbarga','Shivamogga':'Shimoga','Vijayapura':'Bijapur','Chikkamagaluru':'Chikmagalur','Mumbai':'Bombay','Pune':'Poona','Chhatrapati Sambhajinagar':'Aurangabad','Chennai':'Madras','Tiruchirappalli':'Trichy','Thanjavur':'Tanjore','Tirunelveli':'Nellai','Coimbatore':'Kovai','Kanyakumari':'Cape Comorin','Ooty':'Udhagamandalam','Puducherry':'Pondicherry Pondy','Kochi':'Cochin Ernakulam','Kozhikode':'Calicut','Alappuzha':'Alleppey','Kannur':'Cannanore','Thiruvananthapuram':'Trivandrum','Thrissur':'Trichur','Visakhapatnam':'Vizag Vishakhapatnam','Rajahmundry':'Rajamahendravaram','Goa (Panaji)':'Panjim'};
 const flat=t=>t.toLowerCase().replace(/[^a-z0-9]/g,''),words=t=>t.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
 const find=(items,t)=>{const w=words(t),f=flat(t);if(!f)return items;
  const lead=i=>flat(i.n).startsWith(f)?0:1,by=l=>l.sort((a,b)=>lead(a)-lead(b));
@@ -1214,11 +1410,11 @@ const search=(id,items,none,extra=[])=>{const q=$(id+'Q'),L=$(id+'L'),S=$(id);le
 const PL=Object.entries(PLACES).flatMap(([s,l])=>l.map(n=>({n,s:n.startsWith(s)?'':s})));
 // Typing the name of an area finds it too
 const PARTS=Object.entries(PART).map(([n,p])=>({n,s:STATE[p.city]}));
-Object.assign(AKA,{'South Mumbai, Mumbai':'Colaba Fort Churchgate CST','Vashi, Mumbai':'Navi','Kharghar, Mumbai':'Navi','Pimpri-Chinchwad, Pune':'PCMC','HITEC City, Hyderabad':'Hitech Madhapur','Sholinganallur, Chennai':'OMR'});
+Object.assign(AKA,{'South Mumbai, Mumbai':'Colaba Fort Churchgate CST','Vashi, Mumbai':'Navi','Kharghar, Mumbai':'Navi','Pimpri-Chinchwad, Pune':'PCMC','HITEC City, Hyderabad':'Hitech Madhapur','Sholinganallur, Chennai':'OMR','Gurugram, Delhi':'Gurgaon NCR','Noida, Delhi':'NCR','Greater Noida, Delhi':'NCR','Ghaziabad, Delhi':'NCR','Faridabad, Delhi':'NCR','Saket, Delhi':'South','Laxmi Nagar, Delhi':'East'});
 for(const {n} of PARTS)AKA[n]=(AKA[n]||'')+' '+(AKA[PART[n].city]||'');
 search('car',Object.keys(MODELS).map(n=>({n,s:''})),'No match. We cover 20 popular EVs, so try another name.');
-search('from',PL,'No match. We cover 59 places from Maharashtra down, so try one nearby.',PARTS);
-search('to',PL,'No match. We cover 59 places from Maharashtra down, so try one nearby.',PARTS);
+search('from',PL,'No match. We cover 62 places: Maharashtra, the south, and Delhi, Jaipur and Agra. Try one nearby.',PARTS);
+search('to',PL,'No match. We cover 62 places: Maharashtra, the south, and Delhi, Jaipur and Agra. Try one nearby.',PARTS);
 
 // One tap fills in the whole form, so a first-time visitor can see a plan straight away
 const SAMPLE={car:'Tata Nexon EV',ver:0,age:1,from:'Mumbai',to:'Kolhapur',dep:'07:00',ppl:4,bag:30,soc:90,end:20};
@@ -1264,7 +1460,7 @@ function go(){
  const v=$('dep').value,w=new Date();o.start=v==='now'?w.getHours()*60+w.getMinutes():v?+v.slice(0,2)*60+ +v.slice(3):420;
  const sp=$('car').value&&ready('ver')&&ready('age')?o.spec=specOf($('car').value,o.ver,o.age):null;$('spec').hidden=!sp;
  if(sp)$('spec').innerHTML=`<b>About ${Math.round(100/useOf({...o,ppl:o.ppl||1})/5)*5} km</b> on a full charge at highway speeds. Fast charges at about ${sp.kw} kW${o.age?`. The battery holds about ${Math.round(sp.health*100)}% of what it did when new`:''}. Range is ${sp.tested?'from a road test':'an estimate'}.`;
- const both=o.from&&o.to,one=cityOf(o.from)===cityOf(o.to),dest=o.to?short(cityOf(o.to)):'Where to?',km=both?one?0:routeOf(o.from,o.to).D:'?';
+ const both=o.from&&o.to,one=cityOf(o.from)===cityOf(o.to),far=both&&!one&&!roadsOf(o.from,o.to).length,dest=o.to?short(cityOf(o.to)):'Where to?',km=both&&!far?one?0:routeOf(o.from,o.to).D:'?';
  $('msTo').textContent=dest;$('msTo').setAttribute('font-size',Math.min(22,155/dest.length));
  $('msKm').textContent=km.toLocaleString('en-IN');$('msKm').setAttribute('font-size',km>999?35:42);
  const msg=$('msg');msg.innerHTML='';
@@ -1274,7 +1470,8 @@ function go(){
  if(miss.length){
   $('out').hidden=true;lim=bud=0;for(const i of ['lim','bud']){$(i).innerHTML='<option value="0">No limit</option>';$(i).disabled=true}
   const l=miss.map(i=>NEED[i]);$('needs').textContent=(miss.length>6?'Fill in the details above, and we\'ll plan your charging stops, backups, time and cost.':`Still needed: ${l.length>1?l.slice(0,-1).join(', ')+' and '+l.at(-1):l[0]}.`);return}
- if(one){$('out').hidden=true;msg.innerHTML=`<p>${o.from===o.to?'Pick two different places to plan a trip.':`Both places are in ${cityOf(o.to)}. Plan B is for longer trips, so pick another town for one of them.`}</p>`;return}
+ if(one){$('out').hidden=true;msg.innerHTML=`<p>${o.from===o.to?'Pick two different places to plan a trip.':`Both places are in ${cityOf(o.to)==='Delhi'?'Delhi NCR':cityOf(o.to)}. Plan B is for longer trips, so pick another town for one of them.`}</p>`;return}
+ if(far){$('out').hidden=true;msg.innerHTML=`<p><b>We don't have the roads from ${cityOf(o.from)} to ${cityOf(o.to)} yet.</b> For now, Delhi, Jaipur and Agra only link up with each other.</p>`;return}
  if(!evs.length){
   all=allPlans(o);note='';
   // A new trip can make an old limit impossible, so drop it and say why
@@ -1299,7 +1496,7 @@ function go(){
    if(le.down)msg.innerHTML=`<p><b>${le.c.name} is down. You're rerouted.</b> ${nx?`Go to ${nx.c.name}, ${kmTo(le,nx)}. You'll get there with ${nx.arr}%.`:'You have enough battery to finish the trip.'} ${diff>0?`Adds ${diff} min.`:'No time lost.'}${low}</p>${undo}`;
    else{const gap=le.want-le.arr;msg.className='ok';
     msg.innerHTML=`<p><b>Plan updated from ${le.arr}%.</b> ${gap?`That's ${Math.abs(gap)}% ${gap>0?'less':'more'} than we expected`:"That's what we expected"}${Math.abs(le.more)>2?`. Your car is using about ${Math.abs(le.more)}% ${le.more>0?'more':'less'} battery than planned, so we've counted that in from here.`:'.'} ${nx?nx.here?`Charge here to ${nx.dep}%.`:`Your next stop is ${nx.c.name}, ${kmTo(le,nx)}. You'll get there with ${nx.arr}%.`:'You have enough battery to finish the trip.'} ${diff>0?`Adds ${diff} min.`:diff<0?`Saves ${-diff} min.`:'No time lost.'}${low}</p>${undo}`}}
-  $('via').textContent=`${r.D.toLocaleString('en-IN')} km from ${o.from} to ${o.to}${r.via.length?', via '+r.via.join(', '):''}`;
+  $('msKm').textContent=r.D.toLocaleString('en-IN');$('via').textContent=`${r.D.toLocaleString('en-IN')} km from ${o.from} to ${o.to}${r.by.length?', via '+r.by.join(', '):''}`;
   const st=r.items.filter(i=>!i.down&&!i.bat),real=st.filter(i=>i.c.real).length;
   const limited=o.lim||o.bud;
   if(evs.length&&limited){const w=[];if(o.lim&&r.t>o.lim)w.push(hm(r.t-o.lim)+' over your time limit');if(o.bud&&r.cost>o.bud)w.push(rs(r.cost-o.bud)+' over your budget');
@@ -1312,7 +1509,7 @@ function go(){
    const fits=opts.filter(p=>p.fits).length,fast=opts.reduce((a,b)=>b.t<a.t?b:a),cheap=opts.reduce((a,b)=>b.cost<a.cost?b:a);
    $('fit').textContent=note+(limited?`${fits} of ${opts.length} plans ${fits===1?'fits':'fit'} your limits. To see more limits to choose from, set one of them back to "No limit".`:cheap.cost?`This trip takes at least ${hm(fast.t)} and costs at least ${rs(cheap.cost)}, so the limits you can pick start there.`:`This trip takes at least ${hm(fast.t)}, and there's nothing to pay on the way.`);
    $('cards').innerHTML=opts.map((p,i)=>`<button type="button" data-opt="${i}" aria-pressed="${i===chosen}"><span class="tg">${p.tags.join(', ')}</span><b>${hm(p.t)}, ${rs(p.cost)}</b>
-   <span>${p.n?`${p.n} stop${p.n===1?'':'s'}, ${kind(p)}`:'No charging needed'}</span><span>${p.r.via.length?'Via '+p.r.via.map(short).join(', '):'Direct road'}</span>
+   <span>${p.n?`${p.n} stop${p.n===1?'':'s'}, ${kind(p)}`:'No charging needed'}</span><span>${p.r.by.length?'Via '+p.r.by.map(short).join(', '):'Direct road'}</span>
    ${shut(p.r,p.road)?'<span class="no">Reaches Bandipur when it\'s closed</span>':''}${limited?p.fits?'<span class="tg">Fits your limits</span>':`<span class="no">Over by ${[p.late&&hm(p.late),p.over&&rs(p.over)].filter(Boolean).join(' and ')}</span>`:''}</button>`).join('')}
   if(!evs.length){
    // Google Maps link set to leave at the chosen time, today or tomorrow

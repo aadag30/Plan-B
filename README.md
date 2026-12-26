@@ -1,8 +1,8 @@
 # Plan B
 
-An EV trip planner for South India, Goa and Maharashtra that gives every charging stop a backup. If a charger is down when you arrive, it reroutes you.
+An EV trip planner for South India, Goa and Maharashtra, and between Delhi, Jaipur and Agra, that gives every charging stop a backup. If a charger is down when you arrive, it reroutes you.
 
-**It uses 456 real chargers on eight highways: Bengaluru to Mumbai (through Hubballi, Kolhapur and Pune), to Chennai (through Krishnagiri and Vellore), to Hyderabad (through Anantapur and Kurnool), to Ooty (through Mysuru and Gudalur), to Coorg (through Mysuru) and to Kochi (through Salem, Coimbatore and Thrissur), Kochi to Thiruvananthapuram (through Alappuzha and Kollam), and Mumbai to Goa (through Ratnagiri, or through Kolhapur and Amboli).** We haven't confirmed yet that they work, so please don't rely on it alone for a real drive. Everywhere else, charger names, trust scores and speeds are still sample data.
+**It uses 595 real chargers on twelve highways: Bengaluru to Mumbai (through Hubballi, Kolhapur and Pune), to Chennai (through Krishnagiri and Vellore), to Hyderabad (through Anantapur and Kurnool), to Ooty (through Mysuru and Gudalur), to Coorg (through Mysuru), to Kochi (through Salem, Coimbatore and Thrissur) and to Kanyakumari and Thiruvananthapuram (through Salem, Madurai and Tirunelveli), Kochi to Thiruvananthapuram (through Alappuzha and Kollam), Mumbai to Goa (through Ratnagiri, or through Kolhapur and Amboli), Delhi to Jaipur (the Delhi-Mumbai Expressway, or NH 48), Delhi to Agra (the Yamuna Expressway, or NH 44 through Mathura) and Agra to Jaipur (through Bharatpur and Dausa).** We haven't confirmed yet that they work, so please don't rely on it alone for a real drive. Everywhere else, charger names, trust scores and speeds are still sample data.
 
 ## Try it
 
@@ -10,7 +10,7 @@ An EV trip planner for South India, Goa and Maharashtra that gives every chargin
 
 It works in any browser. There is nothing to install.
 
-1. Pick one of 20 cars, its version and age, then your start, destination, battery level and load. In Mumbai, Pune, Bengaluru, Hyderabad and Chennai you can also say which part of the city you're in.
+1. Pick one of 20 cars, its version and age, then your start, destination, battery level and load. In Mumbai, Pune, Bengaluru, Hyderabad, Chennai and Delhi you can also say which part of the city you're in.
 2. Set a time limit or budget if you have one, then choose a plan, such as fastest, cheapest or most backups nearby.
 3. Check the stops: how long to charge, what percentage to charge to, and the backups.
 4. Tap **It's down** on any stop to see the trip reroute.
@@ -19,15 +19,16 @@ It works in any browser. There is nothing to install.
 
 ## How it works
 
-- **Real chargers:** taken from Open Charge Map, the station lists of HP, ChargeZone and Jio-bp, and company news. Each one shows where it's listed and when that was last checked. ChargeZone and Jio-bp don't list the power, so there it's our own careful guess, and the app says so. They have no trust score, because we haven't confirmed them yet.
+- **Real chargers:** taken from Open Charge Map, the station lists of HP, ChargeZone and Jio-bp, and company news, mainly Tata Power's. Each one shows where it's listed and when that was last checked. ChargeZone and Jio-bp don't list the power, so there it's our own careful guess, and the app says so. They have no trust score, because we haven't confirmed them yet.
 - **Side of the highway:** each real charger has the extra distance to reach it, worked out separately for each direction.
-- **Parts of a city:** 49 areas in five cities, each with its own distance and time to every road out of the city.
+- **Parts of a city:** 58 areas in six cities, each with its own distance and time to every road out of the city.
 - **Range:** uses Autocar India road-test range where available, or an estimate from the maker's claimed range. It then cuts 10% for highway driving and adjusts for passengers and luggage.
 - **Battery age:** assumes 2.3% of capacity is lost each year, the average in Geotab's 2026 study.
 - **Cars:** based on the 20 best-selling electric cars of October 2026. The MG Comet is swapped for the MG ZS EV because the Comet can't use DC fast chargers.
-- **Driving time:** changes with the leaving time. Road speeds and time-of-day traffic were set against typical weekday times on Google Maps for eleven routes. Bengaluru to Coimbatore and Bengaluru to Kochi were checked in December 2026. These are estimates, not live traffic, so each plan links to Google Maps to check.
-- **Roads:** 59 places linked by a network of main roads. Distances and speeds are approximate, and it picks the quickest way through. Where the highway goes around a town, such as Thrissur, driving straight past counts as shorter.
+- **Driving time:** changes with the leaving time. Road speeds and time-of-day traffic were set against typical weekday times on Google Maps for eleven routes. The roads from Bengaluru to Coimbatore, Kochi, Kanyakumari and Thiruvananthapuram, and between Delhi, Jaipur and Agra, were set the same way in December 2026. These are estimates, not live traffic, so each plan links to Google Maps to check.
+- **Roads:** 62 places on a network of main roads. Delhi, Jaipur and Agra only link up with each other so far, not with the south. Distances and speeds are approximate, and it picks the quickest way through. Where the highway goes around a town, such as Thrissur, driving straight past counts as shorter.
 - **Salem:** trips from Bengaluru use the newer highway from Hosur to Dharmapuri, about 20 km shorter than going through Krishnagiri. None of the lists we use has a charger on about 80 km of it, so the planner also tries the way through Krishnagiri.
+- **Delhi to Jaipur and Agra:** a new expressway with few chargers runs next to an older highway with many. If a stop on the expressway has no safe backup, the recommended plan uses the older highway, as long as that takes at most an hour longer. The quicker plan is still there to pick.
 - **Ooty:** trips from Mysuru go through Gudalur. The shorter Kalhatti road past Masinagudi is closed or limited for tourist cars, and Google Maps may still suggest it, so the app says so and its links go through Gudalur.
 - **Climbs:** adds battery for the height difference between places, such as the climb to Ooty or Munnar.
 - **Stops:** compares combinations of chargers and charge levels, and picks the best mix of time and charger trust.
@@ -40,6 +41,7 @@ It works in any browser. There is nothing to install.
 ## Not included yet
 
 - Real chargers on the other roads, live charger data and driver reports
+- The roads between Maharashtra and the north, so a trip such as Mumbai to Delhi can't be planned yet
 - The new Bengaluru-Chennai expressway (NE 7). Trips to Chennai use the older highway through Krishnagiri and Vellore, where these chargers are
 - More chargers on the coast road to Goa (NH 66). There are few in the lists we use, so a car with a small battery often can't keep two backups in reach there
 - Live traffic, weather, every small hill, and rest breaks
@@ -49,7 +51,7 @@ It works in any browser. There is nothing to install.
 
 ## Data credits
 
-- Charger details: [Open Charge Map](https://openchargemap.org) contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [HP's charger list](https://www.hindustanpetroleum.com/pages/ev-charging), and the station lists of [ChargeZone](https://ev-stations.chargezone.co.in/location/maharashtra) and [Jio-bp](https://pulse.jiobp.com/location/maharashtra), read on 25 December 2026
+- Charger details: [Open Charge Map](https://openchargemap.org) contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [HP's charger list](https://www.hindustanpetroleum.com/pages/ev-charging), and the station lists of [ChargeZone](https://ev-stations.chargezone.co.in/location/maharashtra) and [Jio-bp](https://pulse.jiobp.com/location/maharashtra), read on 25 and 26 December 2026, and Tata Power's [news of 20 May 2026](https://www.tatapower.com/news-and-media/media-releases/ultra-fast-ev-charging-network) and [September 2026](https://www.tatapower.com/news-and-media/media-releases/tata-power-and-tata-passenger-electric-mobility-ltd-expand-fast--charging-footprint-across-10-locations-in-india-clock-70000--charging-sessions)
 - Road distances: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, measured with [OSRM](https://project-osrm.org)
 
 ## Built with
