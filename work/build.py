@@ -27,9 +27,9 @@ r4=lambda v:[round(x,4) for x in v]
 where={k:r4(v) for k,v in {**P['T'],**P['P']}.items() if v}
 where.update({'Panvel':[18.9894,73.1175],'Krishnagiri':[12.53,78.21],'Suryapet':[17.14,79.62],'Ambala':[30.378,76.777],'Mathura':[27.49,77.67],'Akola':[20.70,77.01],'Amravati':[20.93,77.75],'Tumakuru':[13.34,77.10],'Chitradurga':[14.23,76.40],'Hassan':[13.00,76.10],'Gundlupet':[11.81,76.69],'Palakkad':[10.78,76.65],'Villupuram':[11.94,79.49],'Jalna':[19.84,75.88],'Ongole':[15.50,80.05],'Ahilyanagar':[19.09,74.74],'Kharagpur':[22.33,87.32],'Roorkee':[29.87,77.89],'Nipani':[16.40,74.38],'Gudalur':[11.503,76.492]})
 # Points on the main roads inside India, near the corners of the border: from the route service's own lines (28 Dec 2026). The number is the direction of the road, None on hill roads
-GATES=[[26.4521,84.4605,115],[26.2918,85.1404,155],[25.8104,87.6223,76],[26.0483,87.8943,43],[26.2893,88.2338,58],[26.6269,84.9165,17],[23.4943,88.4505,10],[24.6906,87.9225,177],[25.1245,88.1511,25],[25.6711,88.0800,149],
+GATES=[[26.4521,84.4605,115],[26.2918,85.1404,155],[25.8104,87.6223,76],[26.0483,87.8943,43],[26.2893,88.2338,58],[26.4504,88.1270,160],[26.2241,87.8008,45],[23.4943,88.4505,10],[24.6906,87.9225,177],[25.1245,88.1511,25],[25.6711,88.0800,149],
  [26.5658,88.9294,59],[26.4763,89.4133,110],[26.4728,89.7966,96],[26.5573,90.3071,98],[26.4166,90.9738,169],[25.9287,91.8741,158],[25.4793,92.2182,None],[24.9266,92.6501,None],[24.5139,92.3264,None],[24.1105,91.8722,None],[24.4346,92.7339,None],[26.1068,90.5722,None],[25.3999,88.4396,None],
- [28.6178,79.7993,18],[27.1084,80.3840,125],[26.7976,82.4645,90],[26.8253,82.8313,88],[26.7361,83.6393,90],[24.7856,93.6976,None],[24.3381,93.6888,None],[23.9356,93.2129,None],[23.6658,92.9716,None]]
+ [28.8138,79.8856,None],[26.7976,82.4645,90],[26.8253,82.8313,88],[26.7361,83.6393,90],[24.7856,93.6976,None],[24.3381,93.6888,None],[23.9356,93.2129,None],[23.6658,92.9716,None]]
 core=r'''
 // ---------- Any start and end ----------
 // SPOT: places the driver searched for. WHERE: the places and areas we already know. AT: chargers whose link goes to an address
@@ -124,7 +124,7 @@ const plain=(p,q)=>{const n=Math.ceil(gap(p,q)/8);let out=0;for(let i=1;i<n;i++)
 // The shortest way from p to q past those points, with every hop inside India
 function gates(p,q){const N=[p,...GATES,q],Z=N.length-1,cost=N.map(()=>1e9),way=[],done=[];cost[0]=0;
  for(;;){let i=-1;for(let j=0;j<=Z;j++)if(!done[j]&&cost[j]<1e9&&(i<0||cost[j]<cost[i]))i=j;if(i<0)return [];if(i===Z)break;done[i]=1;
-  for(let j=1;j<=Z;j++){const v=cost[i]+gap(N[i],N[j])+5;if(!done[j]&&v<cost[j]&&!SHUT.has(hopOf(N[i],N[j]))&&plain(N[i],N[j])){cost[j]=v;way[j]=i}}}
+  for(let j=1;j<=Z;j++){const v=cost[i]+gap(N[i],N[j])+40;if(!done[j]&&v<cost[j]&&!SHUT.has(hopOf(N[i],N[j]))&&plain(N[i],N[j])){cost[j]=v;way[j]=i}}}
  const l=[];for(let j=way[Z];j>0;j=way[j])l.unshift(N[j]);return l}
 const OSRM='https://routing.openstreetmap.de/routed-car/';let turnAt=0;
 // The route service allows one question a second

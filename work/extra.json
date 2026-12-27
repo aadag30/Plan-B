@@ -1,5 +1,18 @@
 [
 {
+"id": "tsc",
+"name": "TATA.ev MegaCharger, Select City Walk",
+"area": "Nexus Select City Walk mall, Saket, Delhi",
+"co": "Tata.ev",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.52902,77.21913",
+"src": "t",
+"seen": "27 Dec 2026"
+},
+{
 "id": "vau",
 "name": "Voltran Aushapur",
 "area": "near Ghatkesar, on NH 163",
@@ -37788,6 +37801,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j15224",
+"name": "Jio-bp Miramar",
+"area": "Panaji",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Kamat Kinara, Miramar, Panaji, Goa 403002",
+"p": "15.48000,73.81000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j15252",
 "name": "Jio-bp Veldurthi",
 "area": "near Kurnool, on NH 44",
@@ -47313,6 +47340,19 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Nehru Place, New Delhi",
 "p": "28.55000,77.25000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j86957",
+"name": "Jio-bp Bambolim",
+"area": "on MDR 3",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "15.46437,73.85698",
 "src": "j",
 "seen": "27 Dec 2026"
 },
