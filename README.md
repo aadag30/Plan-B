@@ -17,7 +17,7 @@ We haven't confirmed yet that they work, so please don't rely on it alone for a 
 
 It works in any browser. There is nothing to install.
 
-1. Pick one of 20 cars, its version and age, then your start, destination, battery level and load. In Mumbai, Pune, Bengaluru, Hyderabad, Chennai, Delhi and Kolkata you can also say which part of the city you're in.
+1. Pick one of 20 cars, its version and age, then your start, destination, battery level and load. You can type an address, area, landmark or village anywhere in India, or use your location. In Mumbai, Pune, Bengaluru, Hyderabad, Chennai, Delhi and Kolkata you can also say which part of the city you're in.
 2. Set a time limit or budget if you have one, then choose a plan, such as fastest, cheapest or most backups nearby.
 3. Check the stops: how long to charge, what percentage to charge to, and the backups.
 4. Tap **It's down** on any stop to see the trip reroute.
@@ -33,6 +33,7 @@ It works in any browser. There is nothing to install.
 - **Battery age:** assumes 2.3% of capacity is lost each year, the average in Geotab's 2026 study.
 - **Cars:** based on the 20 best-selling electric cars of October 2026. The MG Comet is swapped for the MG ZS EV because the Comet can't use DC fast chargers.
 - **Driving time:** changes with the leaving time. Road speeds and time-of-day traffic were set against typical weekday times on Google Maps, for eleven routes at first and then, in December 2026, for the highways added since. These are estimates, not live traffic, so each plan links to Google Maps to check.
+- **Any start and end:** the page asks a free route service for the real road, compares it with our own highways, and picks chargers close to it. Where it follows our highways, it uses our own times, climbs and tolls. Elsewhere those are rougher. Only real chargers are used, so where our lists have too few, it says so instead of making a plan. The free services only suit light use.
 - **Roads:** 98 places on a network of main roads. Distances and speeds are approximate, and it picks the quickest way through. Where the highway goes around a town, such as Thrissur or Surat, driving straight past counts as shorter.
 - **North to south:** the two are linked by NH 48, through Mumbai, Ahmedabad, Udaipur and Jaipur, and by NH 44, through Hyderabad, Nagpur, Jhansi and Agra. We compared every such trip with the quickest road there (OSRM). Where that uses a road we don't have yet, the app says so, and where ours would be a long way round, such as Nashik to Delhi, it doesn't offer the trip.
 - **Salem:** trips from Bengaluru use the newer highway from Hosur to Dharmapuri, about 20 km shorter than going through Krishnagiri. None of the lists we use has a charger on about 80 km of it, so the planner also tries the way through Krishnagiri.
@@ -73,7 +74,8 @@ It works in any browser. There is nothing to install.
 ## Data credits
 
 - Charger details: [Open Charge Map](https://openchargemap.org) contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [HP's charger list](https://www.hindustanpetroleum.com/pages/ev-charging), and the station lists of [ChargeZone](https://ev-stations.chargezone.co.in/location/maharashtra) and [Jio-bp](https://pulse.jiobp.com/location/maharashtra), read on 25 to 27 December 2026, those of [Voltran](https://www.voltran.in/) and [Tata Motors](https://ev.tata.cars/tata-ev-mega-chargers.html), read on 27 December 2026, Tata Power's news of [March 2026](https://www.pv-magazine-india.com/press-releases/tata-power-accelerates-intercity-e-mobility-with-180-kw-fast-charger-on-mumbai-ahmedabad-highway), [May 2026](https://www.tatapower.com/news-and-media/media-releases/ultra-fast-ev-charging-network), [July 2026](https://www.tatapower.com/news-and-media/media-releases/ev-charging-telangana), [September 2026](https://www.tatapower.com/news-and-media/media-releases/tata-power-and-tata-passenger-electric-mobility-ltd-expand-fast--charging-footprint-across-10-locations-in-india-clock-70000--charging-sessions) and [December 2026](https://www.uniindia.com/north-india/transport-haryana-ev-charging-station/283191), and Tata.ev's [news of May 2025](https://www.automotiveworld.com/news-releases/tata-ev-accelerates-indias-ev-journey-with-launch-of-10-tata-ev-megachargers/) and [November 2025](https://www.electrive.com/2025/11/15/india-tata-motors-opens-manned-public-charging-stations-in-india). One charger, on the Agra-Lucknow Expressway, is only on [Mappls](https://www.mappls.com/8pb7ko) and [CarDekho](https://www.cardekho.com/electric-charging-station/mainpuri), without a date
-- Road distances: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, measured with [OSRM](https://project-osrm.org)
+- Road distances: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, measured with [OSRM](https://project-osrm.org). Routes between typed addresses come from the [FOSSGIS route service](https://routing.openstreetmap.de/about.html)
+- Address search: [Photon by komoot](https://github.com/komoot/photon) and [Open-Meteo](https://open-meteo.com), which also gives the heights. Town names: [GeoNames](https://www.geonames.org), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Built with
 
