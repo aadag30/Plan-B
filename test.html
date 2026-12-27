@@ -2402,7 +2402,7 @@ function shape(g,a,b,known){
  for(const c of ch){c.near=ch.filter(y=>y.x<=NEARBY&&y.d>c.d&&y.d<=c.d+15).length;c.rel=64+6*Math.min(5,c.near)+(c.check?6:0)}
  const f=(k,z)=>{let i=1;while(i<pts.length-1&&pts[i].d<k)i++;const p=pts[i-1],q=pts[i];return p[z]+(q[z]-p[z])*(k-p.d)/(q.d-p.d||1)};
  const big=[['the Samruddhi Expressway',/Samruddhi/i],['the Yamuna Expressway',/Yamuna/i],['the Agra-Lucknow Expressway',/Agra.*Lucknow.*Exp/i],['the Delhi-Dehradun Expressway',/Delhi.*Dehradun.*Exp/i],['the Delhi-Mumbai Expressway',/(Delhi|Vadodara).*Mumbai.*Exp|Mumbai.*Vadodara.*Exp/i],['the Ganga Expressway',/Ganga Exp/i],['the Purvanchal Expressway',/Purvanchal/i]]
-  .map(([n,r])=>{const l=legs.filter(l=>r.test(l.n));return l.reduce((q,l)=>q+l.b-l.a,0)>20&&{n,d:l[0].a}}).filter(Boolean);
+  .map(([n,r])=>{const l=legs.filter(l=>r.test(l.n));return l.reduce((q,l)=>q+l.b-l.a,0)>60&&{n,d:l[0].a}}).filter(Boolean);
  let seen=[...towns.filter(w=>!JOINS.includes(w.n)&&w.d>12&&w.d<D-12),...big].sort((x,y)=>x.d-y.d).map(w=>w.n);if(seen.length>7){const m=big.map(x=>x.n),o=seen.filter(n=>!m.includes(n)),z=Math.max(1,7-m.length),k=o.filter((_,i)=>[...Array(z)].some((_,q)=>Math.round((q+.5)*o.length/z-.5)===i));seen=seen.filter(n=>m.includes(n)||k.includes(n))}
  const near2=(p,r)=>{const q=nearest(L,at,p,r);return q.off<r?q.d:null},band=near2([11.70,76.62],4),gud=near2([11.503,76.492],3),oot=near2(WHERE.Ooty,8);
  const toll=legs.reduce((q,l)=>q+(l.b-l.a)*(/Samruddhi|Mumbai.*Pune.*Exp|Yashwantrao/i.test(l.n)?0:l.e?2.2:/\bNH/.test(l.n)&&l.m&&(l.b-l.a)/l.m*60>=70?1.3:0),0);
@@ -2416,11 +2416,12 @@ const ll=p=>p[1].toFixed(5)+','+p[0].toFixed(5);
 const roadLine=r=>{const L=line(r.geometry),km=r.distance/1000,at=walk(L,km);return {L,km,at,steps:r.legs.flatMap(l=>l.steps).filter(s=>s.distance>0).map(s=>[s.distance/1000,s.duration/60,(s.ref||'')+' '+(s.name||'')])}};
 const heights=async g=>{const n=Math.min(100,Math.max(12,Math.round(g.km/2))),l=[...Array(n)].map((_,i)=>spotAt(g.L,g.at,g.km*i/(n-1)));
  try{const c=new AbortController(),k=setTimeout(()=>c.abort(),9000),r=await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${l.map(p=>p[0].toFixed(3))}&longitude=${l.map(p=>p[1].toFixed(3))}`,{signal:c.signal});clearTimeout(k);const j=await r.json();if(j.elevation?.length===n)g.h=j.elevation}catch{}
+ if(!g.h)try{const c=new AbortController(),k=setTimeout(()=>c.abort(),9000),r=await fetch('https://valhalla1.openstreetmap.de/height?json='+encodeURIComponent(JSON.stringify({shape:l.map(p=>({lat:+p[0].toFixed(4),lon:+p[1].toFixed(4)}))})),{signal:c.signal});clearTimeout(k);const j=await r.json();if(j.height?.length===n&&j.height.every(x=>x!=null))g.h=j.height}catch{}
  return g};
 const flipped=g=>({L:[...g.L].reverse(),km:g.km,at:g.at.map(x=>g.km-x).reverse(),steps:[...g.steps].reverse(),h:g.h&&[...g.h].reverse()});
 // How far is it really to chargers we haven't measured for this road? One question for up to 30 of them
-const measure=async(g,ask)=>{const l=[...ask].sort((x,y)=>x.off-y.off).slice(0,30).sort((x,y)=>x.d-y.d);if(!l.length)return {};const out={},pts=l.flatMap(x=>[spotAt(g.L,g.at,Math.max(0,x.d-12)),x.p,spotAt(g.L,g.at,Math.min(g.km,x.d+12))]);
- try{const j=await askRoad(`table/v1/driving/${pts.map(ll).join(';')}?annotations=distance`);l.forEach((x,i)=>{const a=j.distances[3*i][3*i+1],b=j.distances[3*i+1][3*i+2];if(a!=null&&b!=null)out[x.id]=Math.max(.2,(a+b)/1000-(Math.min(g.km,x.d+12)-Math.max(0,x.d-12)))})}catch{}
+const measure=async(g,ask)=>{const g0=g.km;const l=[...ask].sort((x,y)=>x.off-y.off).slice(0,30).sort((x,y)=>x.d-y.d);if(!l.length)return {};const out={},pts=l.flatMap(x=>[spotAt(g.L,g.at,Math.max(0,x.d-12)),x.p,spotAt(g.L,g.at,Math.min(g.km,x.d+12))]);
+ try{const j=await askRoad(`route/v1/driving/${pts.map(ll).join(';')}?overview=false`),g=j.routes[0].legs;l.forEach((x,i)=>{out[x.id]=Math.max(.2,(g[3*i].distance+g[3*i+1].distance)/1000-(Math.min(g0,x.d+12)-Math.max(0,x.d-12)))})}catch{}
  return out};
 const pending={};
 // Look up the real roads between two places and keep them, so the planner can use them like our own
@@ -2432,22 +2433,31 @@ async function findRoads(a,b){
   // The Kalhatti road to Ooty past Masinagudi is closed or limited for tourist cars, so go through Gudalur
   if(gs.some(g=>nearest(g.L,g.at,[11.568,76.640],2).off<2&&nearest(g.L,g.at,WHERE.Ooty,8).off<8))gs=await get([WHERE.Gudalur]);
   gs=gs.filter((g,i)=>!i||g.km<=gs[0].km*1.3);
-  const done=async g=>{await heights(g);let R=shape(g,a,b);if(R.ask.length){g.known=await measure(g,R.ask);R=shape(g,a,b,g.known)}return R};
-  const out=[];for(const g of gs)out.push(await done(g));
-  const keep=()=>{cache[key]=out;cache[b+'>'+a]=out.map(R=>shape(flipped(R.g),b,a,R.g.known||{}))};
-  keep();return out}finally{delete pending[key]}})();
+  gs=gs.slice(0,2);const mid=ownWay(a,b);if(mid.length&&!gs.some(g=>passes(g,mid)))try{gs.push(await via(a,b,mid))}catch{}
+  const out=await Promise.all(gs.map(g=>cook(g,a,b)));
+  return store(a,b,out)}finally{delete pending[key]}})();
 }
-// If the quickest road has long gaps, also try the way one of our own highways goes, by passing a few of its chargers
+// The way one of our own highways goes, by passing a few of its chargers. The map service doesn't know about traffic or slow hills, so its quickest road isn't always the one people take
+const ownWay=(a,b,ok=()=>true)=>{const A=xyOf(a),B=xyOf(b),all=Object.values(PLACES).flat().filter(x=>WHERE[x]),by=P=>all.map(x=>({x,k:gap(WHERE[x],P)})).filter(y=>y.k<130).sort((p,q)=>p.k-q.k).slice(0,4),spot=c=>/^[\d.]+,[\d.]+$/.test(c.q)?c.q.split(',').map(Number):AT[idOf(c)],full=gap(A,B),L=[];
+ if(full<60)return [];
+ for(const p of by(A))for(const q of by(B))if(p.x!==q.x&&p.k+q.k<full)for(const R of roadsOf(p.x,q.x)){if(R.chargers.some(c=>!c.real)||!ok(p.x,q.x,R))continue;L.push({R,t:R.time(R.D)+(p.k+q.k)*1.35*1.3})}
+ L.sort((x,y)=>x.t-y.t);
+ for(const {R} of L.slice(0,6)){const l=R.chargers.filter(c=>c.x<=.6&&spot(c)).map(c=>({c,p:spot(c)})).filter(({p})=>{const u=gap(A,p),v=gap(p,B);return u>25&&v>25&&u+v<full*1.35}),n=Math.min(8,Math.max(2,Math.round(R.D/110))),mid=[];
+  for(let i=0;i<n;i++){const d=R.D*(i+.5)/n,m=l.reduce((m,c)=>!m||Math.abs(c.c.d-d)<Math.abs(m.c.d-d)?c:m,null);if(m&&!mid.includes(m))mid.push(m)}
+  // They must lie in order, without going back
+  let back=0,z=A;for(const m of mid.sort((x,y)=>x.c.d-y.c.d)){if(gap(m.p,B)>gap(z,B)+30)back=1;z=m.p}
+  if(mid.length&&!back)return mid.map(m=>m.p)}
+ return []};
+const passes=(g,mid)=>mid.every(p=>nearest(g.L,g.at,p,1).off<.6);
+const cook=async(g,a,b)=>{await heights(g);let R=shape(g,a,b);g.known={};if(R.ask.length){g.known=await measure(g,R.ask);R=shape(g,a,b,g.known)}return R};
+const via=async(a,b,mid)=>roadLine((await askRoad(`route/v1/driving/${[xyOf(a),...mid,xyOf(b)].map(ll).join(';')}?overview=full&geometries=polyline&steps=true`)).routes[0]);
+const store=(a,b,l)=>{const t=R=>R.time(R.D);l.sort((x,y)=>t(x)-t(y));l=l.filter(R=>t(R)<=t(l[0])*1.45&&R.D<=l[0].D*1.5).slice(0,4);l.tried=cache[a+'>'+b]?.tried;cache[a+'>'+b]=l;cache[b+'>'+a]=l.map(R=>shape(flipped(R.g),b,a,R.g.known));return l};
+// Still a stop without a backup? Then look once for one of our highways where every stop has one
 async function safer(a,b,ok){
  const key=a+'>'+b,out=cache[key];if(!out||out.tried)return false;out.tried=1;
- const near=n=>Object.values(PLACES).flat().filter(x=>WHERE[x]).map(x=>({x,k:gap(WHERE[x],xyOf(n))})).sort((p,q)=>p.k-q.k)[0],p=near(a),q=near(b);if(p.x===q.x||p.k>60||q.k>60)return false;
- for(const R of roadsOf(p.x,q.x)){if(R.chargers.some(c=>!c.real)||!ok(p.x,q.x,R))continue;
-  const spot=c=>/^[\d.]+,[\d.]+$/.test(c.q)?c.q.split(',').map(Number):AT[idOf(c)],l=R.chargers.filter(c=>c.x<=.6&&spot(c)&&c.d>R.D*.1&&c.d<R.D*.9),mid=[.2,.4,.6,.8].map(f=>l.reduce((m,c)=>!m||Math.abs(c.d-R.D*f)<Math.abs(m.d-R.D*f)?c:m,null)).filter((c,i,m)=>c&&m.indexOf(c)===i);
-  if(!mid.length||mid.every(c=>nearest(out[0].g.L,out[0].g.at,spot(c),1).off<.4))continue;
-  try{const j=await askRoad(`route/v1/driving/${[xyOf(a),...mid.map(spot),xyOf(b)].map(ll).join(';')}?overview=full&geometries=polyline&steps=true`),g=await heights(roadLine(j.routes[0]));
-   if(g.km>out[0].D*1.6)continue;g.known={};const N=shape(g,a,b);if(N.ask.length)g.known=await measure(g,N.ask);out.push(shape(g,a,b,g.known));cache[b+'>'+a].push(shape(flipped(g),b,a,g.known));return true}catch{return false}}
- return false}
-globalThis.planB={findRoads,safer,SPOT,WHERE,REAL,CHECKS,PART,cityOf,HOME,THRU,plan,GOALS,chargeMin,driveMin,trip,allPlans,choices,timeList,costList,roadsOf,tollOf,MODELS,specOf,agesOf,useOf,PLACES,ROADS,routeOf,addr,STATE,mapsParts};
+ const mid=ownWay(a,b,ok);if(!mid.length||out.some(R=>passes(R.g,mid)))return false;
+ try{store(a,b,[...out,await cook(await via(a,b,mid),a,b)]);return cache[key].length>out.length}catch{return false}}
+globalThis.planB={findRoads,safer,ownWay,webFind:t=>webFind(t),addSpot:x=>addSpot(x),SPOT,WHERE,REAL,CHECKS,PART,cityOf,HOME,THRU,plan,GOALS,chargeMin,driveMin,trip,allPlans,choices,timeList,costList,roadsOf,tollOf,MODELS,specOf,agesOf,useOf,PLACES,ROADS,routeOf,addr,STATE,mapsParts};
 
 if(typeof document!=='undefined'){
 const $=i=>document.getElementById(i),ids=['car','ver','age','from','fromA','to','toA','dep','soc','end','ppl','bag','lim','bud'];
