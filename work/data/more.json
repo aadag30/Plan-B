@@ -414,5 +414,128 @@
 ],
 "src": "t",
 "seen": "27 Dec 2026"
+},
+{
+"id": "vdy",
+"name": "VDYUT Sinnar",
+"area": "Hotel SiyaRam, Gonde, on the Nashik-Pune highway",
+"co": "VDYUT",
+"kw": 40,
+"plugs": 4,
+"price": 25.96,
+"guess": false,
+"p": [
+19.786388,
+74.070314
+],
+"src": "w",
+"seen": "28 Dec 2026",
+"state": "Maharashtra"
+},
+{
+"id": "agt",
+"name": "A Plus Charge Agartala",
+"area": "Power House campus, Banamalipur",
+"co": "A Plus Charge",
+"kw": 30,
+"plugs": 1,
+"p": [
+23.837286,
+91.286836
+],
+"src": "r",
+"seen": "23 Jun 2026",
+"state": "Tripura"
+},
+{
+"id": "gtk",
+"name": "Tata Power Gangtok",
+"area": "RP Alley Complex, Adampool, on the Rumtek road",
+"co": "Tata Power",
+"kw": 30,
+"plugs": 1,
+"p": [
+27.305201,
+88.576686
+],
+"src": "s",
+"seen": "28 Dec 2026",
+"state": "Sikkim",
+"assumed": true
+},
+{
+"id": "tlm",
+"name": "Tata Power, The Leela",
+"area": "The Leela hotel, near the airport, Mumbai",
+"co": "Tata Power",
+"kw": 30,
+"plugs": 16,
+"p": [
+19.109243,
+72.873758
+],
+"src": "n",
+"seen": "10 Sep 2026",
+"state": "Maharashtra"
+},
+{
+"id": "til",
+"name": "Tata Power iLabs",
+"area": "iLabs Centre, Madhapur, Hyderabad",
+"co": "Tata Power",
+"kw": 60,
+"plugs": 6,
+"p": [
+17.432452,
+78.3872
+],
+"src": "n",
+"seen": "10 Sep 2026",
+"state": "Telangana"
+},
+{
+"id": "tsi",
+"name": "Tata Power, Sai International",
+"area": "Hotel Sai International, on NH 48, Sangli district",
+"co": "Tata Power",
+"kw": 60,
+"plugs": 4,
+"p": [
+16.953619,
+74.275225
+],
+"src": "n",
+"seen": "10 Sep 2026",
+"state": "Maharashtra"
+},
+{
+"id": "ttg",
+"name": "TATA.ev MegaCharger, Taksh Galaxy Mall",
+"area": "Waghodia Road, Vadodara, on NH 48",
+"co": "Tata.ev",
+"kw": 60,
+"plugs": 0,
+"p": [
+22.298764,
+73.254125
+],
+"src": "t",
+"seen": "27 Dec 2026",
+"state": "Gujarat"
+},
+{
+"id": "tss",
+"name": "TATA.ev MegaCharger, SS Plaza",
+"area": "Sector 47, Gurugram",
+"co": "Tata.ev",
+"kw": 60,
+"plugs": 0,
+"p": [
+28.426893,
+77.056969
+],
+"src": "t",
+"seen": "27 Dec 2026",
+"state": "Haryana"
 }
 ]

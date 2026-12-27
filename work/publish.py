@@ -4,7 +4,7 @@ T=sys.argv[1];K='/home/claude/plan-b/work/'
 site=json.load(open(K+'data/site.json'));ex=json.load(open(K+'extra.json',encoding='utf8'))
 c=collections.Counter([v['src'] for v in site.values()]+[e['src'] for e in ex]);n=sum(c.values())
 rest=n-c['h']-c['o']-c['j']-c['c'];f=lambda x:f'{x:,}'
-mix=f"{f(c['h'])} come from HP's list, {f(c['o'])} from Open Charge Map, {f(c['j'])} from Jio-bp's list, {f(c['c'])} from ChargeZone's and {rest} from Voltran, Tata Motors, the governments of Uttarakhand and Ladakh, and company news."
+mix=f"{f(c['h'])} come from HP's list, {f(c['o'])} from Open Charge Map, {f(c['j'])} from Jio-bp's list, {f(c['c'])} from ChargeZone's and {rest} from Voltran, Tata Motors, VDYUT, the governments of Uttarakhand and Ladakh, a guide, and the news."
 s=open(K+'README.tpl.md',encoding='utf8').read().replace('@N@',f(n)).replace('@MIX@',mix).replace('@GAPS@',open(K+'gaps.md',encoding='utf8').read().strip())
 assert '@' not in re.sub(r'https?://\S+','',s),'a gap in the README is not filled in'
 open(T+'/README.md','w',encoding='utf8').write(s)

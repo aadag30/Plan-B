@@ -41,7 +41,7 @@ if os.path.exists(D+'more.json'):
         e=dict(e);e['p']=tuple(e['p']);e.setdefault('q','');e.setdefault('state',here(*e['p']));e.setdefault('price',24);e.setdefault('guess',True);all_.append(e)
 print('collected',len(all_),collections.Counter(e['src'] for e in all_));print('in the wrong state, left out:',wrong)
 # --- the same charger on two lists, or already on the site, counts once. Best details first
-rank={'t':0,'v':0,'n':0,'g':1,'o':1,'h':2,'c':3,'j':4}
+rank={'t':0,'v':0,'n':0,'w':0,'g':1,'r':1,'s':1,'o':1,'h':2,'c':3,'j':4}
 firm=lambda c:{'ChargeZone and Tata.ev':['ChargeZone'],'Statiq and Jio-bp':['Statiq','Jio-bp']}.get(c,[c])
 G=collections.defaultdict(list);cell=lambda p:(int(p[0]*20),int(p[1]*20))
 def close(p,co,r):

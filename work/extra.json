@@ -1,5 +1,31 @@
 [
 {
+"id": "til",
+"name": "Tata Power iLabs",
+"area": "iLabs Centre, Madhapur, Hyderabad",
+"co": "Tata Power",
+"kw": 60,
+"plugs": 6,
+"price": 24,
+"guess": true,
+"q": "17.43245,78.38720",
+"src": "n",
+"seen": "10 Sep 2026"
+},
+{
+"id": "tlm",
+"name": "Tata Power, The Leela",
+"area": "The Leela hotel, near the airport, Mumbai",
+"co": "Tata Power",
+"kw": 30,
+"plugs": 16,
+"price": 24,
+"guess": true,
+"q": "19.10924,72.87376",
+"src": "n",
+"seen": "10 Sep 2026"
+},
+{
 "id": "tsc",
 "name": "TATA.ev MegaCharger, Select City Walk",
 "area": "Nexus Select City Walk mall, Saket, Delhi",
@@ -9,6 +35,45 @@
 "price": 24,
 "guess": true,
 "q": "28.52902,77.21913",
+"src": "t",
+"seen": "27 Dec 2026"
+},
+{
+"id": "tsi",
+"name": "Tata Power, Sai International",
+"area": "Hotel Sai International, on NH 48, Sangli district",
+"co": "Tata Power",
+"kw": 60,
+"plugs": 4,
+"price": 24,
+"guess": true,
+"q": "16.95362,74.27523",
+"src": "n",
+"seen": "10 Sep 2026"
+},
+{
+"id": "tss",
+"name": "TATA.ev MegaCharger, SS Plaza",
+"area": "Sector 47, Gurugram",
+"co": "Tata.ev",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.42689,77.05697",
+"src": "t",
+"seen": "27 Dec 2026"
+},
+{
+"id": "ttg",
+"name": "TATA.ev MegaCharger, Taksh Galaxy Mall",
+"area": "Waghodia Road, Vadodara, on NH 48",
+"co": "Tata.ev",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "22.29876,73.25413",
 "src": "t",
 "seen": "27 Dec 2026"
 },
@@ -24,6 +89,19 @@
 "q": "17.46401,78.74414",
 "src": "v",
 "seen": "27 Dec 2026"
+},
+{
+"id": "vdy",
+"name": "VDYUT Sinnar",
+"area": "Hotel SiyaRam, Gonde, on the Nashik-Pune highway",
+"co": "VDYUT",
+"kw": 40,
+"plugs": 4,
+"price": 25.96,
+"guess": false,
+"q": "19.78639,74.07031",
+"src": "w",
+"seen": "28 Dec 2026"
 },
 {
 "id": "vma",
@@ -115,6 +193,19 @@
 "q": "17.25784,78.37633",
 "src": "v",
 "seen": "27 Dec 2026"
+},
+{
+"id": "agt",
+"name": "A Plus Charge Agartala",
+"area": "Power House campus, Banamalipur",
+"co": "A Plus Charge",
+"kw": 30,
+"plugs": 1,
+"price": 24,
+"guess": true,
+"q": "23.83729,91.28684",
+"src": "r",
+"seen": "23 Jun 2026"
 },
 {
 "id": "gau",
@@ -325,6 +416,20 @@
 "p": "30.22222,78.78120",
 "src": "g",
 "seen": "17 May 2025"
+},
+{
+"id": "gtk",
+"name": "Tata Power Gangtok",
+"area": "RP Alley Complex, Adampool, on the Rumtek road",
+"co": "Tata Power",
+"kw": 30,
+"plugs": 1,
+"price": 24,
+"guess": true,
+"q": "27.30520,88.57669",
+"as": 1,
+"src": "s",
+"seen": "28 Dec 2026"
 },
 {
 "id": "guk",
