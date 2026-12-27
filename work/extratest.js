@@ -7,6 +7,6 @@ globalThis.fetch=async u=>({status:200,json:async()=>{if(u.includes('elevation')
  return {code:'Ok',routes:[{distance:t*1e3,duration:t*50,geometry:enc(line),legs}]}}});
 (async()=>{const A=[12.97,77.59],Z=[13.34,74.75];for(const add of [0,1]){
  const X=add?[...Array(6)].map((_,i)=>{const f=(i+1)/7;return {id:'z'+i,name:'Test '+i,area:'x',co:'',kw:30,plugs:2,price:24,guess:true,q:[0,1].map(k=>(A[k]+(Z[k]-A[k])*f+.004).toFixed(5)).join(','),src:'o',seen:'27 Dec 2026'}}):[];
- fs.writeFileSync('/tmp/x.html',src.replace(/const EXTRA=\[.*?\];/,()=>'const EXTRA='+JSON.stringify(X)+';'));const B=load('/tmp/x.html');B.SPOT.S=A;B.SPOT.E=Z;await B.findRoads('S','E');
+ fs.writeFileSync('/tmp/x.html',src);const B=load('/tmp/x.html',{co:[''],seen:['27 Dec 2026'],rows:X.map(e=>[e.id,e.name,e.area,0,e.kw,e.plugs,0,...e.q.split(',').map(Number),'o',0])});B.SPOT.S=A;B.SPOT.E=Z;await B.findRoads('S','E');
  const all=B.allPlans({from:'S',to:'E',soc:90,end:20,ppl:2,bag:30,start:420,spec:B.specOf('Tata Tiago EV',0,0)});const c=all.length?B.choices(all,0,0)[0]:null;
  console.log(add?'with extra chargers:':'without:',c?c.r.D+' km, stops '+c.r.items.map(i=>i.c.name+' '+i.arr+'>'+i.dep).join('; '):'no plan')}})();

@@ -1,7 +1,7 @@
 # The new search box with a pretend internet: real reply formats, slow or broken services, odd names
 import json,re,sys
 from playwright.sync_api import sync_playwright
-F='file:///home/claude/build/out/test.html';ok=0;bad=[]
+F='file://'+__import__('os').path.abspath(sys.argv[1] if len(sys.argv)>1 else 'out/test.html');ok=0;bad=[]
 def t(n,c,i=''):
     global ok
     if c:ok+=1

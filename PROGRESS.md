@@ -1,37 +1,50 @@
 # Plan B charger work: progress
 
-Branch: `charger-work`. Live site: `main` (index.html, test.html, README.md). Working files: `work/` on this branch, copied from the kit.
+Branch: `charger-work`. Live site: `main` (index.html, chargers.js, map.html, test.html, README.md). Working files: `work/` on this branch, copied from the kit.
 The task: finish the charger locations for all of India, following the handoff PDF of 27 December 2026 (attached in the chat).
 
 ## How to restart
-1. Read this file. If `/home/claude/build` is gone, copy `work/` from this branch to `/home/claude/build`.
+1. Read this file. The working copy is this branch, folder `work/` (`/home/claude/plan-b/work`). `git worktree` of main: `/home/claude/plan-b-main`.
+   The scripts in `work/tools` also need `/home/claude/build` (the unzipped kit, for notes/) and `/home/claude/src/ref` (GeoNames IN.txt PIN codes, DataMeet state and 2011 district outlines).
 2. Carry on from **Exact next step** below.
 3. Top the check-ins back up to 10 (see **Check-ins**).
 
+## Status, 27 December 2026, 19:00 IST
+First full version is **live**: 4,473 chargers (2,597 HP, 1,339 Open Charge Map, 453 Jio-bp, 65 ChargeZone, 19 others), any trip on real roads, clear answers, map page, no samples. All tests of section 8 passed on it.
+
+| Area | HP | Open Charge Map | Jio-bp (500 of 1,112) | ChargeZone | Checked | Live |
+|---|---|---|---|---|---|---|
+| 1. Coastal Karnataka and Kerala | yes | yes | yes | no | yes | yes |
+| 2. Rest of the south | yes | yes | yes | no | yes | yes |
+| 3. Maharashtra, Goa, Gujarat | yes | yes | yes | no | yes | yes |
+| 4. Rajasthan and the centre | yes | yes | yes | started | yes | yes |
+| 5. North | yes | yes | yes | no | yes | yes |
+| 6. East | yes | yes | yes | no | yes | yes |
+| 7. Northeast and Sikkim | yes | yes | yes | no | yes | yes |
+
 ## Exact next step
-Read base.html's code, then collect all sources in bulk (Open Charge Map export, HP, Jio-bp, ChargeZone, Tata, Voltran, news, and new ones whose terms allow it).
+Fill the gaps with ChargeZone (and Tata, Voltran, Tata Power news). ChargeZone's state pages (https://ev-stations.chargezone.co.in/location/<state>) list every station with its page address. Each station page has the exact spot in a meta tag (`geo.position`). WebFetch only, at most 20 web calls in a reply or 100 in a check-in, so take the ones on highways and near the gaps first.
+Add them to `work/data/cz_a.txt` (one a line: `id lat,lon ST Name, area`), then: `cd work/tools && python3 merge.py && cd .. && python3 build.py test && python3 build.py live`, run the tests, `python3 publish.py /home/claude/plan-b-main`, commit and push main.
+Then plan the listed routes again (`python3 probe2.py 0 31`, push, open `https://raw.githack.com/aadag30/Plan-B/<commit>/work/run/probe.html` in the cloud browser at 500 x 600, wait for FINISHED, take a png screenshot, `python3 /home/claude/unclip.py work/data/roads/a.json`; the same with `31 63` for b.json), update `work/gaps.md`, and send the last message.
 
-## Areas
-| Area | Chargers collected | Checked | Live |
-|---|---|---|---|
-| 1. Coastal Karnataka and Kerala | no | no | no |
-| 2. Rest of the south | no | no | no |
-| 3. Maharashtra, Goa, Gujarat | no | no | no |
-| 4. Rajasthan and the centre | no | no | no |
-| 5. North | no | no | no |
-| 6. East | no | no | no |
-| 7. Northeast and Sikkim | no | no | no |
+## Tests (section 8)
+`node a5.js out/index.html 9 ./ref.html`, `node big.js out/index.html 47 1500`, `node backtest.js out/index.html 11 1500`, `node extratest.js out/index.html`, `python3 run_ui.py out/test.html` (1,011 checks, 5 minutes), `python3 ui_any.py out/test.html`, and `node offline.js out/test.html` (the listed routes on saved roads).
+Spot against address: HP by PIN code and district (all), Open Charge Map by PIN, district and town (all), Jio-bp by place names near the spot (all). What didn't fit was read by hand, and left out if it stayed unclear.
 
-## Code changes
-- [ ] Trips between our own 98 places use the real-road path too (35 measured highways stay as they are)
-- [ ] measure() checks every charger that matters, in batches
-- [ ] Skip chargers far from the route; separate data file if the page gets heavy
-- [ ] Clear answer at the top: possible, risky, not possible with the chargers we know
-- [ ] Map page with every charger
-- [ ] Wording: no samples, no "35 highways"
+## Sources read
+- HP: whole list, rows 1 to 3,442 (row 2,740 missing). Only 30, 60 and 120 kW rows with a CCS2 plug
+- Open Charge Map export of 27 Dec 2026: all 2,020 entries. Left out: 370 with a Google Place ID, closed, planned, private, no CCS2, spot and address in different places
+- Jio-bp https://pulse.jiobp.com/llms.txt: page 1 of 3 (500 stations). Pages 2 and 3 can't be opened (?page=2 gives page 1 again). The state pages show 6 stations at a time, without spots
+- ChargeZone: Kerala and Madhya Pradesh lists read (names and addresses), one station page
+- Tata and Voltran pages: WebFetch wants them found by a search first
+
+## Small decisions (for the last message)
+- Only CCS2 chargers. HP's 15 kW units have the older Bharat DC-001 plug, so they're out
+- A trip that our own measured highways don't cover from end to end goes to the route service. The measured highways themselves are unchanged (test a5: 1,410 trips the same, 0 different)
+- Pumps right beside a divided road count as 8 km of detour at most, because the route service overstates it
+- "Possible" means enough battery for two other chargers (or one and the destination) at every stop, and at least 15%. "Risky" is less than that
+- The map page uses its own outline of India (DataMeet), not OpenStreetMap's map, because the borders of Jammu and Kashmir differ there
+- V-Green, dealers for one brand (BMW, Audi, Mercedes) and fleet chargers are left out
 
 ## Check-ins
 Only 10 can be scheduled at once. Wanted: every 3 hours for 2 days from 27 Dec 2026 16:00 IST, then one a day for 10 days (to 8 Jan 2027). Top up to 10 at every restart, and cancel what's left when finished.
-
-## Decisions so far
-(none yet)

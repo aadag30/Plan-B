@@ -177,7 +177,7 @@ const called=c=>c.name+(c.area?' ('+c.area+')':'');
 function verdict(o,r,opts){
  const R=routeOf(o.from,o.to,o.road||0),st=r.items,bad=st.filter(i=>!i.safe),n=st.length,far=Math.round(gaps(R)),long=far>=40?` The longest stretch without a charger we know of is ${far} km.`:'';
  if(!n)return {k:'yes',h:'Yes, it\'s possible without charging on the way',t:`You'd arrive with about ${r.arr}%.`};
- if(!bad.length)return {k:'yes',h:'Yes, it\'s possible',t:`${n===1?'The stop is':`All ${n} stops are`} at ${n===1?'a real charger':'real chargers'} from public lists, with enough battery to try others if one is down.${long}`};
+ if(!bad.length)return {k:'yes',h:'Yes, it\'s possible',t:`${n===1?'The stop is':n===2?'Both stops are':`All ${n} stops are`} at ${n===1?'a real charger':'real chargers'} from public lists, with enough battery to try others if one is down.${long}`};
  const good=opts.find(p=>p.r.items.every(i=>i.safe)),i=bad.reduce((a,b)=>b.arr<a.arr||b.arr===a.arr&&!b.one&&a.one?b:a),k=Math.round((i.back.dest?R.D:i.back.d)-i.d);
  return {k:'risk',h:'Possible, but risky',t:`Every stop is a real charger from a public list. But at ${n===1?'the only stop':bad.length===1?'1 of the '+n+' stops':bad.length===n?(n===2?'both':'all '+n)+' stops':bad.length+' of the '+n+' stops'} you'd have ${bad.every(i=>i.one)?'only just enough battery for one other charger':'too little battery to reach another one'} if it's down. The hardest is ${called(i.c)}, where you'd arrive with ${i.arr}% and ${i.back.dest?`there's no charger we know of in the last ${k} km`:`the next charger is ${k<1?'less than 1':k} km further`}.${long} ${good?'The plan "'+good.tags[0]+'" below is safer.':'Call the chargers before you leave.'}`}}
 // Why it doesn't work: the stretches that this car can't cross, on the road where they are shortest
@@ -197,7 +197,8 @@ function whyNot(o){
  if(full.length)return {h:`Not possible if you start with ${o.soc}%`,t:`The chargers are too far apart for that. It works if you start with a full battery.${o.soc<need?` The closest charger we know of needs at least ${need}%.`:''}`};
  if(low.length)return {h:`Not possible if you want to arrive with ${o.end}%`,t:`The last charger we know of is ${Math.round(R.D-N[Z-1].d)} km before ${o.to}. It works if you can arrive with 10%.`};
  if(allPlans({...o,soc:100,end:10}).length)return {h:'Not possible with these battery levels',t:`The chargers are far apart on this road. It works if you start with a full battery and can arrive with 10%.`};
- return {h:'Not possible with the chargers we know',t:'They\'re too far apart for this car, even with a full battery at the start. Another app may show one that we don\'t have.'}}
+ const ok=new Set([0]);for(let i=0;i<Z;i++)if(ok.has(i))for(let j=i+1;j<Z;j++)if(use(i,j)<=97)ok.add(j);const last=[...ok].reduce((p,i)=>use(i,Z)<use(p,Z)?i:p),km=Math.round(R.D-N[last].d);
+ return {h:'Not possible with the chargers we know',t:`${last?`After ${name(N[last])}, there's`:'There\'s'} no charger we know of for the last ${km} km. Even from a full battery, this car would arrive with about ${Math.max(0,100-use(last,Z))}%, which is too close to empty. Another app may show a charger that we don't have.`,cuts:[{a:N[last],b:N[Z],km}]}}
 // Still a stop without a backup? Then look once for one of our highways where every stop has one
 async function safer(a,b,ok){
  const key=a+'>'+b,out=cache[key];if(!out||out.tried)return false;out.tried=1;

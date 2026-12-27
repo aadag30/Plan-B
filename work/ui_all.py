@@ -55,7 +55,7 @@ with sync_playwright() as p:
         t(tag+' cards without samples','sample' not in g.inner_text('#cards') and 'backups' in g.inner_text('#cards'),g.inner_text('#cards'));t(tag+' answer on top',g.locator('#ans').is_visible() and re.match('✓ Yes, it.s possible|! Possible, but risky',g.inner_text('#ans')) is not None,g.inner_text('#ans'))
         # a trip off the highway must read the same as on the live site
         lv=cx.new_page();lv.goto(L,wait_until='domcontentloaded')
-        for q in(g,lv):fill(q,car='nexon',ver='0',age='1',**{'from':'belagavi','to':'chitradurga'},dep='07:00',ppl='4',bag='30',soc='90',end='20')
+        for q in(g,lv):fill(q,car='nexon',ver='0',age='1',**{'from':'satara','to':'hubballi'},dep='07:00',ppl='4',bag='30',soc='90',end='20')
         for s in('#cards','#sum','#list','#fit','#spec','#via','#maps','#legList','#chk'):t(tag+' same as live '+s,g.inner_text(s)==lv.inner_text(s),(g.inner_text(s)[:120],lv.inner_text(s)[:120]))
         t(tag+' same links',g.eval_on_selector_all('#out a','l=>l.map(a=>a.href)')==lv.eval_on_selector_all('#out a','l=>l.map(a=>a.href)'))
         for q in(g,lv):q.locator('#list button').first.click()
