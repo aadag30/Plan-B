@@ -182,7 +182,7 @@ async function settle(o){
    if(w&&more<4)l.push(...spread(R.ask.filter(x=>!ids.has(x.id)),Math.max(0,30-l.length)));if(l.length)jobs.push([R,l.slice(0,30)])});
   if(w)more++;
   if(jobs.length){try{for(const [R,l] of jobs)Object.assign(R.g.known,await measure(R.g,l))}catch{break}again(a,b);continue}
-  if(!w||!await safer(a,b,(x,y,R)=>{const t=trip({...o,from:x,to:y,R,goal:'balance'},[]);return !t.fail&&t.items.filter(i=>!i.safe).length<(opts[0]?.r.items.filter(i=>!i.safe).length??9)})&&!(roads++<3&&await along(o,opts.length)))break;
+  if(!w||!await safer(a,b,(x,y,R)=>{const t=trip({...o,from:x,to:y,R,goal:'balance'},[]);return !t.fail&&t.items.filter(i=>!i.safe).length<(opts[0]?.r.items.filter(i=>!i.safe).length??9)})&&!(roads++<3&&await along(o,opts.length))&&!(!opts.length&&await topUp(o)))break;
   await warm(a,b)}
  return {all,opts,part:missed>open}}
 // New expressways often have no chargers where the old highway has plenty. So if there's no good plan on the quickest roads, look for a line of chargers
@@ -200,6 +200,12 @@ function chain(o,calm){
   if(km<=full*(share>.7?1.5:1.35)+40&&!asked.has(o.from+'>'+o.to+l.map(x=>x.id)))return l}
  return []}
 const asked=new Set();
+// It would work with a full battery? Then go past a charger close to the start and fill up there first
+async function topUp(o){
+ const a=o.from,b=o.to,key=a+'>'+b,out=cache[key];if(!out||asked.has('full '+key)||!allPlans({...o,soc:100}).length)return false;asked.add('full '+key);
+ const A=xyOf(a),B=xyOf(b),l=sites().map(z=>({z,k:gap(A,z.p),far:gap(A,z.p)+gap(z.p,B)-gap(A,B)})).filter(y=>y.k<15&&CHECKS[idOf(y.z.c)]?.[0]!=='down').sort((x,y)=>x.k+x.far-y.k-y.far)[0];
+ if(!l)return false;
+ try{const g=await via(a,b,[l.z.p],1);g.keep=1;store(a,b,[...out,await cook(g,a,b)]);return true}catch{return false}}
 async function along(o,calm){
  const a=o.from,b=o.to,key=a+'>'+b,out=cache[key];let l;if(!out)return false;
  do{l=chain(o,calm);if(!l.length)return false;asked.add(key+l.map(x=>x.id))}while(out.some(R=>passes(R.g,l.map(x=>x.p))));
