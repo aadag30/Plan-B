@@ -9,7 +9,7 @@ The task: finish the charger locations for all of India, following the handoff P
 2. Carry on from **Exact next step** below.
 3. No check-ins any more (see **Check-ins**).
 
-## Status, 28 December 2026, 02:10 IST
+## Status, 28 December 2026, 02:25 IST
 Live: 4,612 chargers (2,597 HP, 1,338 Open Charge Map, 503 Jio-bp, 129 ChargeZone, 16 of the Uttarakhand government, 2 of the Ladakh government, 27 others). Any trip on real roads, clear answers, map page, no samples. All tests of section 8 passed on it. The 57 routes were planned again with these chargers (`work/data/roads/all.json`, `python3 table.py`).
 He got the full table on 27 December. What's left is only reading more station pages, about 20 per message.
 
@@ -65,7 +65,7 @@ Spot against address: HP by PIN code and district (all), Open Charge Map by PIN,
 - "Possible" means enough battery for two other chargers (or one and the destination) at every stop, and at least 15%. "Risky" is less than that
 - If the quickest roads have no safe plan, the page looks for a line of chargers that the car can follow, and asks for the road along it (at most three more roads). Roads over a much higher pass are left out. The answer says when a plan takes a longer road
 - If a car can't do a trip on our own measured highways, other roads are tried before the site says it's not possible. If it's risky there, a button looks for a road with more chargers
-- The route service sometimes misses a question. The page now asks up to three times (`askRoad` in build.py). If a question still stays open, the answer says that it isn't sure, with a button "Check again" (`recheck`). Before 28 Dec it could say "not possible" just because one question failed (Dehradun - Uttarkashi)
+- The route service sometimes misses a question. The page now asks up to three times (`askRoad` in build.py). If a question still stays open, the answer says that it isn't sure, with a button "Check again" (`recheck`). If the trip only works with a full battery, the page goes past a charger within 15 km of the start to fill up there (`topUp`). And on roads from the map service, "Recommended" is a plan with backups at every stop when there is one, up to a quarter longer (28 Dec; before, it could recommend a risky plan and name the safe one only below it)
 - The map page uses its own outline of India (DataMeet), not OpenStreetMap's map, because the borders of Jammu and Kashmir differ there
 - The note about the road between Jammu and Srinagar now takes the stretch without a charger from the road on the screen (it was a fixed 140 km)
 - Left out because the address and the spot don't fit: Jio-bp 72156, 17797, 45800 (Gowraram), 95950 (East Champaran), 68018 (Toopran), 56020 (Majalgaon, spot in Latur)
