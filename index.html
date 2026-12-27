@@ -2525,6 +2525,8 @@ async function along(o,calm){
 // The answer at the top. kmOf: the longest stretch without a charger we can use
 const gaps=R=>{const l=[0,...R.chargers.filter(c=>c.x<=FAR).map(c=>c.d),R.D];return Math.max(...l.slice(1).map((d,i)=>d-l[i]))};
 const called=c=>c.name+(c.area?' ('+c.area+')':'');
+// Where that stretch begins, for the note about the road between Jammu and Srinagar
+const bare=R=>{const l=[...R.chargers.filter(c=>c.x<=FAR),{d:R.D}],k=l.slice(1).map((c,i)=>c.d-l[i].d),i=k.indexOf(Math.max(...k));return k[i]>=80?` We know of no charger you can use for about ${Math.round(k[i])} km after ${called(l[i])}.`:''};
 function verdict(o,r,opts){
  const R=routeOf(o.from,o.to,o.road||0),st=r.items,bad=st.filter(i=>!i.safe),n=st.length,far=Math.round(gaps(R)),q=routeOf(o.from,o.to,0),
   long=(far>=40?` The longest stretch without a charger we know of is ${far} km.`:'')+(o.road&&R.any&&!opts.some(p=>!p.road)?` This isn't the quickest road. That one is ${q.D} km, but this car can't do it, with up to ${Math.round(gaps(q))} km without a charger we know of.`:'');
@@ -2746,7 +2748,7 @@ function go(){
   else if(jal>0&&at.includes('Akola'))$('via').insertAdjacentHTML('beforeend','<span class="note">The Samruddhi Expressway is 4 to 5 hours quicker, but in this direction its chargers are over 130 km apart. So this takes the old highway through Amravati and Akola, which has more of them.</span>');
   // The hills of Kashmir: the road can be shut, and it has one long stretch with no chargers
   const ja=at.indexOf('Jammu'),sr=at.indexOf('Srinagar');
-  if(ja>=0&&sr>=0)$('via').insertAdjacentHTML('beforeend',`<span class="note">The highway between Jammu and Srinagar can close after snow or a landslide, so check that it's open before you leave. We know of no charger you can use for about ${sr>ja?'140 km after Tikri, near Udhampur':'105 km after Mir Bazar, near Anantnag'}.</span>`);
+  if(ja>=0&&sr>=0)$('via').insertAdjacentHTML('beforeend',`<span class="note">The highway between Jammu and Srinagar can close after snow or a landslide, so check that it's open before you leave.${bare(routeOf(o.from,o.to,o.road||0))}</span>`);
   if(any)$('via').insertAdjacentHTML('beforeend','<span class="note">This road comes from open map data, so times and tolls are rougher than on our own highways. Google Maps will show you the exact way.</span>');
   const sh=shut(r,o.road);if(sh)$('via').insertAdjacentHTML('beforeend',`<span class="warn">You'd be on the Bandipur forest road around ${sh}. It's closed from 9 pm to 6 am, so change your leaving time or pick another road.</span>`);
   const gd=routeOf(o.from,o.to,o.road||0),down=gd.gud!=null&&gd.gud<gd.pts.find(p=>p.at==='Gundlupet')?.d;
