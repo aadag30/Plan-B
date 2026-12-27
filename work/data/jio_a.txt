@@ -1,0 +1,384 @@
+19025 9.71,76.9 KL Vagamon|Tharayamkanam, Vagamon
+37718 25.22,80.89 UP Chak Mali|Chitrakoot Atarra Road, near km stone 279, Chak Mali
+44245 31.393604,77.595997 HP Nirsu, Rampur Bushahr
+75006 24.55,74.79 MP Jawad|SH 52, Chittorgarh Road, Jawad, Kesharpura, Neemuch
+33381 19.06,72.85 MH Bandra Kurla Complex|E Block, Bandra Kurla Complex, Mumbai
+55870 18.9115678,72.8232333 MH Colaba, Azad Nagar
+16192 19.1,72.85 MH Vile Parle|Western Express Highway, Navpada, Vile Parle, Mumbai
+72194 28.68,76.9 HR Bahadurgarh|Omaxe Galleria Market, Jhajjar Road, Bahadurgarh
+38673 27.85,77.41 UP Kotwan|NH 19, Kotwan
+55993 26.45,80.2 UP Bhauti Pratappur|Janta Dhaba, Bhauti Pratappur
+81988 19.18,72.84 MH Mindspace Malad|Mindspace, Malad West, Mumbai
+24033 12.83,80.25 TN Muthukadu|State Highway 49, Muthukadu
+59231 25.9415154,75.6224906 RJ Jooniya
+60054 23.370654,73.026518 GJ Harsol
+50968 23.38,77.17 MP Sehore|Kh No 57/3/58, Sehore
+86136 28.64,77.3 DL Preet Vihar|C Block, Preet Vihar, Delhi
+52986 19.08,72.9 MH Vidyavihar|Kirol Road, Vidyavihar, Ghatkopar, Mumbai
+11197 28.4095,77.0427 HR Omaxe Wedding Mall, Sector 48
+21936 17.3,74.17 MH Gote|NH 48, Gote, Mundhe, Karad, Satara
+35936 28.46,77.1 HR DLF Phase 5|Sector 43, DLF Phase 5, Gurugram
+51049 17.42,78.35 TG Financial District|Sattva Knowledge City, Financial District, Nanakramguda, Hyderabad
+46935 23.0762,78.54344 MP Udaipura
+17158 23.01,72.51 GJ Prahlad Nagar|100 Feet Road, Prahlad Nagar, Ahmedabad
+66605 22.59,72.96 GJ Samarkha|Hotel Foun 10, NH 48, Samarkha, Anand
+11321 17.9,73.97 MH Joshi Vihir|Joshi Vihir, NH 48, Satara
+64819 18.5978219,73.7255354 MH Citroen, Hinjewadi
+54019 20.57407,72.99815 GJ Dharampur Road, Valsad
+81496 28.62,77.37 UP Noida Sector 62|Sector 62, Rasoolpur Nawada, Noida
+85834 26.249595,73.145439 RJ Nandara Kalan
+53293 17.38,78.51 TG Kothapet|Kothapet, Saroornagar, Hyderabad
+23579 19.04,72.84 MH Mahim West|Home Sweet Home, Mori Road, Mahim West, Mumbai
+44626 24.186713,72.387811 GJ Chadotar, Palanpur
+33208 15.47,73.86 GA Curca|FV96+CMW, Kujra Velem Bhat, Goa
+35743 21.400001,72.960001 GJ Kim Char Rasta|Palod, Kim Char Rasta, Surat
+15223 19.139705,73.122753 MH Hotel Jagdamb, Taloja
+55403 21.97,76.73 MP Manjadhad|XP8M+PM4, Manjadhad
+99364 31.48,75.38 PB Bajola|NH 3, near km stone 404, Bajola
+32226 15.28,76.39 KA Hosapete|Station Road, Hosapete
+37326 19.26,72.87 MH Dahisar|Dahisar Bus Station, Ketkipada, Dahisar East, Mumbai
+39867 19.030901,73.066738 MH Little World Mall, Kharghar
+80785 28.628799,79.158367 UP Milak
+31244 21.13874,79.080464 MH Yashwant Stadium, Nagpur
+39259 8.195139,77.419507 TN Vettunimadam, Nagercoil
+39078 13.0009375,77.6325625 KA Orion Mall, Banaswadi
+66399 19.440001,72.790001 MH Bolinj|Stephen Menezes Marg, Bolinj, Virar West
+35695 15.56,73.78 GA Candolim|Aguada Road, Candolim, North Goa
+71762 18.66,78.11 TG Nizamabad|Vinayak Nagar, Nizamabad
+32822 14.0773523,77.6100476 AP N Grand Convention Hall, Penukonda
+73142 28.718055,77.706203 UP Anwarpur
+50728 16.93536,75.73882 KA Kannal, on NH 52
+83310 13.55,78.46 AP Vempalli|742, Vempalli, Andhra Pradesh
+54420 27.36,77.72 UP Barari|Agra Delhi Road, NH 19, Barari, Mathura
+42912 12.51321,74.98237 KL Kasaragod
+15367 24.31118,74.97433 MP Mundi, Neemuch bypass
+30174 16.82,74.29 MH Peth Vadgaon|NH 48, Peth Vadgaon, Kolhapur
+76430 26.79,75.84 RJ Sitapura|Sitapura Industrial Area, Jaipur
+82527 19.1157499,72.9097603 MH Hiranandani, Powai
+79890 28.610805,77.108544 DL Nangal Raya, Janakpuri
+84752 19.87,75.35 MH Garkheda|Gajanan Maharaj Mandir Road, Garkheda, Chhatrapati Sambhajinagar
+66964 10.773765,76.664845 KL Ajmal Bismi, Palakkad
+83773 28.504978,77.088172 HR Udyog Vihar Phase II
+65871 21.13335,79.073087 MH Ramdaspeth, Nagpur
+75534 16.13,73.7 MH Oras|Kharyewadi, Oras, Sindhudurg
+85152 19.9111278,83.1275548 OD Bhawanipatna
+21631 18.63,73.75 MH Tathawade|Newale Wasti, Tathawade, Pimpri-Chinchwad
+13794 21.13,79 MH Hingna|MIDC, Hingna Main Road, Nagpur
+46346 26.3585079,76.2506344 RJ Expressway rest stop, Bonli
+89201 19.275965,72.958167 MH Owale, Thane
+44527 13.2485012,77.224235 KA Nijagal, Dobbaspet
+92016 23.559612,72.95322 GJ Himmatnagar
+67690 19.15,76.23 MH Majalgaon|Bahir Petroleum, NH 61, Majalgaon - Parbhani Road
+44548 9.28,77.91 TN Peddureddipatti|NH 44, Peddureddipatti
+83194 23.33386,77.35958 MP Bhopal bypass
+64157 21.18,72.93 GJ Antroli|Antroli, Surat
+54691 26.7800502,80.8900219 UP Transport Nagar, Lucknow
+46744 22.559581,75.497674 MP Lebad - Manpur highway
+37750 19.21,72.83 MH Kandivali West|Industrial Estate, Kandivali West, Mumbai
+49295 19.17,72.94 MH Mulund West|Piramal Revanta, Goregaon Mulund Link Road, Mulund West, Mumbai
+42598 18.9215333,72.8306239 MH Colaba Bus Depot
+47055 18.55,73.77 MH Baner|Tierra Viva Society, Mohan Nagar, Baner, Pune
+21093 28.5012143,77.4117436 UP Noida Sector 142
+63677 19.087131,73.079669 MH Rohinjan, on the old Mumbai road
+70276 12.72,78.67 TN Minnur|Minnur, near Ambur
+31811 12.94,77.69 KA Kadubeesanahalli|Outer Ring Road, Kadubeesanahalli, Bengaluru
+16178 30.115875,75.818091 PB Sunam
+51854 28.89,79.25 UP Parewa|NH 9, stone 28, Parewa
+14422 28.71,77.76 UP Sabli|Hapur Bypass Road, Sabli, Hapur
+62974 13.18,77.66 KA Huskur|Huskur, Jala Hobli, Bengaluru North
+16656 26.3047625,87.2484219 BR Forbesganj
+63123 18.62,73.92 MH Charholi Budruk|Pride World City Road, Charholi Budruk, Pune
+39966 14.7,77.59 AP Anantapur|Bypass Road, NH 44, Narayanapuram, Anantapur
+38262 24,73.24 GJ Vijaynagar|Polo Main Road, Abhapur, Vijaynagar, Sabarkantha
+87899 27.152702,80.865362 UP Atariya
+89923 22.835281,72.605217 GJ Bidaj, Kheda
+40578 23.98,72.37 GJ Dharewada|State Highway 41, Dharewada, near Sidhpur
+50819 23.0397681,72.5299934 GJ Nexus Ahmedabad One mall, Vastrapur
+72834 28.65,77.13 DL Naraina|Phase 1, Naraina Industrial Area, New Delhi
+65579 22.97,75.84 MP Sanwer Road|SH 27, opposite Ankur Rehab Hospital, Indore - Ujjain road
+97628 18.550942,73.939102 MH RR Mall, Kharadi
+64926 20.07478,74.27225 MH Bharwas
+82483 11.21,78.13 TN Pappinaickenpatti|Pappinaickenpatti, Namakkal
+68994 28.6303081,77.3021062 DL IP Extension
+33692 22.58,88.46 WB Wonderland Park|Wonderland Park, Street Number 106, Kolkata
+63953 26.7897588,94.3000332 AS Lahdoigarh, near Teok
+16538 28.5902384,77.3005445 DL New Ashok Nagar
+65781 19.0542919,72.8501813 MH Bandra Kurla Complex, B Block
+79318 22.396385,69.869142 GJ Meghpar
+64187 13.63,74.7 KA Kundapura|NH 66, Kundapura
+55260 16.423916,77.939967 TG Nandika Restaurant, Palem
+54762 17.45,78.37 TG Gachibowli|Phoenix Infocity, Gachibowli, Hyderabad
+91609 12.937478,77.6926571 KA Marathahalli - Sarjapur ring road
+37963 21.17329,79.06134 MH Katol Road, Nagpur
+43540 28.438675,77.59074 UP Eastern Peripheral Expressway rest stop
+55748 18.9060331,72.8098889 MH Navy Nagar, Colaba
+75334 21.2,81.69 CG Dumartarai|Logistic and Corporate Park, Dumartarai, Raipur
+78123 31.68,74.83 PB Kambo|Airport Road, near Meera Kot Chowk, Amritsar
+39638 11.39669,76.702236 TN Fern Hill, Ooty
+21468 19.223903,72.850053 MH D'Victoria Mall, Borivali West
+22422 26.974661,78.806169 UP Kathphori, on NH 19
+56421 11.16,76.08 KL Chengara|Areekode - Manjeri Road, Chengara
+11277 28.5344522,77.3473774 UP Noida Sector 127
+39373 26.942028,77.841963 UP Kheragarh
+11488 12.84,80.23 TN Navalur|Pacifica Tech Park, Navalur, Chennai
+95328 24.201672,83.959347 JH Kadhwan
+49829 28.124969,76.63526 HR Deodhai, on NH 48
+16886 19.12,72.92 MH Vikhroli West|LBS Marg, Chandan Nagar, Vikhroli West, Mumbai
+34468 19.134051,72.848231 MH Jogeshwari
+86953 28.55,77.25 DL Nehru Place|Nehru Place, New Delhi
+25478 17.43,78.35 TG Manikonda|Manikonda, Hyderabad
+52687 22.29,73.13 GJ Bhayli|Bhayli, Vadodara
+76929 30.9,75.83 PB Gurdev Nagar|Gurdev Nagar, Ludhiana
+30667 13.0620625,77.6352969 KA Thanisandra EV hub
+88447 20.41044,74.16411 MH Rameshwar, Deola
+33889 18.2857,73.8752 MH Kelawde, on NH 48
+54225 25.35,81.9 UP Rehi|Rehi, Purwa Khurd, Prayagraj
+90833 28.5501004,77.2629414 DL Kalkaji
+45234 20.79,78.96 MH Sonegaon Lodhi|Sonegaon Lodhi, Maharashtra
+19166 21.255651,72.935616 GJ Laskana
+37238 27.336874,77.566394 UP Rasulpur, near Mathura
+94815 26.977092,75.666445 RJ Ansal Sushant City, Kalwar Road
+69532 31.183064,75.501414 PB Gohir, near Nakodar
+60962 28.72,79.08 UP Opal Premier|Opal Premier, Bareilly Road, Daniyapur Shankarpur, Rampur
+52420 15.5,73.83 GA Panaji, Ozari|Ozari, Panaji, Goa
+20068 21.33,72.96 GJ Navi Pardi|NH 48, Navi Pardi, Kamrej, Surat
+84629 19.12,72.93 MH Vikhroli East|Tagore Nagar, Vikhroli East, Mumbai
+17783 18.594395,73.7252948 MH Hinjewadi Phase 1
+58646 13.014627,77.555282 KA Metro Cash and Carry, Yeshwanthpur
+53279 27.24,75.95 RJ Chandwaji|NH 48, Chandwaji
+10227 15.772308,78.027414 AP Hyderabad Chefs, Dinnedevarapadu
+98994 15.989139,76.099917 KA Tondihal, near Ilkal
+50306 22.87,75.86 MP Fly Food Park|Fly Food Park, Jaitpura, Indore
+73592 17.81,78.66 TG 7 Hills Restaurant|7 Hills Restaurant, Wargal mandal, Gajwel
+42275 13.07,77.44 KA Nagarur|Nagarur Colony, Bengaluru
+48113 27.93,76.33 RJ Hamjapur|NH 48, Hamjapur, Behror
+55066 22.26,70.8 GJ Gondal Road, Rajkot|Beside BMW showroom, Gondal Road, Rajkot
+61110 19.26,73.04 MH Bhiwandi|Kailashnagar, Bhiwandi, Thane
+91910 31.637612,77.210322 HP Bung, Bali Chowki
+40656 28.3755001,76.898001 HR Aarone Cyber Walk, IMT Manesar
+88832 15.49,73.83 GA Patto Centre|Patto Centre, Panaji, Goa
+66031 28.66,77.47 UP Shahpur Bamheta|Shahpur Bamheta, Ghaziabad
+92993 16.441668,80.590825 AP Atmakur, Mangalagiri
+71130 18.5954406,73.7875987 MH Pimple Saudagar
+30786 27.5770793,75.1941346 RJ Sikar, on NH 52
+22058 25.5240392,74.589217 RJ Balesariya, Ajmer Road
+52582 30.34,76.39 PB Patiala|Mall Road, Baradari, Patiala
+74560 28.5,77.43 UP Noida Sector 144|Tower A, Plot 7, Sector 144, Noida
+39387 19.05,72.91 MH Govandi East|Best Colony, Govandi East, Mumbai
+96174 21.397601,72.961501 GJ Palod, near Kim Char Rasta
+47486 21.926946,78.90881 MP Sillewani, near Chhindwara
+41120 18.56,73.92 MH Trion Business Park|Trion Business Park, Nagar Road, Wadgaon Sheri, Pune
+77734 20.85068,78.86233 MH Wadgaon, on NH 44
+14805 31.356313,75.591948 PB Industrial Development Colony, Jalandhar
+53532 19.26,72.98 MH Hiranandani Estate|Hiranandani Estate Road, Thane West
+51263 13,76.14 KA Kattihalli|NH 75, B Kattihalli, Hassan
+68268 22.3252119,69.9236049 GJ Pipali, near Jamnagar
+68005 17.429289,78.450195 TG L&T Mall, Punjagutta
+59367 19.183241,73.219568 MH Dattanagar, Ambernath
+50797 29.3979078,79.0810406 UK Jhirna Road, Ramnagar
+38661 18.63,73.8 MH Pimpri MIDC|MIDC, Pimpri Colony, Pimpri-Chinchwad
+91915 22.44,88.29 WB Pailan|Pailan, Kolkata
+42673 18.5344358,73.8275294 MH The Pavillion Mall, Shivaji Nagar
+92210 9.9915653,76.5893677 KL Ajmal Bismi, Muvattupuzha
+58704 17.4844864,78.3896944 TG Forum Sujana Mall, Kukatpally
+15790 30.742842,76.78513 CH TDI Mall, Sector 17
+92032 21.214736,79.661908 MH Shukrawari, Bhandara
+98589 32.24,76.3 HP McLeod Ganj|McLeod Ganj, Dharamshala
+83325 17.7732,78.4701 TG NH 44, north of Medchal
+60112 18.5556953,73.9545341 MH Gera Commerzone, Kharadi
+31320 12.981807,77.563579 KA Lulu Mall, Rajajinagar
+24317 19.1895191,73.0943799 MH Sonar Pada, Dombivli East
+44765 12.871553,79.640196 TN Hotel Shri Ramanaas, Kanchipuram
+15723 10.99,76.23 KL Perinthalmanna|Near HP Petrol Pump, Perinthalmanna
+76828 27.34,75.6 RJ Jalalpur|NH 52, Jalalpur, Rajasthan
+69591 13.03,80.24 TN Mylapore|Dr Radhakrishnan Salai, Loganathan Colony, Mylapore, Chennai
+70416 15.37,73.95 GA Verna|Verna Industrial Estate, Verna, Goa
+12511 13.83944,76.73986 KA Javagondanahalli, on NH 48
+64587 23.7327787,77.0814858 MP Raghunathpura, on NH 46
+37402 28.61,77.3 DL Mayur Vihar|Trilokpuri Road, Mayur Vihar Phase I, Delhi
+14136 23.02,72.54 GJ Venus Amadeus|Venus Amadeus, Jodhpur Cross Road, Ahmedabad
+68938 22.57,72 GJ Kanpar|NH 47, Kanpar, Gujarat
+14923 25.479874,84.421383 BR Jagdishpur
+46127 28.55,77.12 DL Aerocity|IGI Road, Aerocity, New Delhi
+46312 21.162752,73.547267 GJ Songadh, on NH 53
+24598 28.97047,77.65609 UP Rishi Nagar, Meerut
+54272 19.05,72.84 MH Bandra Bus Station|Bandra Bus Station, Bandra West, Mumbai
+36873 18.6288711,73.7841655 MH Elpro City Square mall, Chinchwad
+20170 13.12,80.09 TN Avadi|Gandhi Nagar, Avadi, Chennai
+53032 15.5,73.82 GA Altinho|Dr Wolfgango Silva Road, Altinho, Panaji, Goa
+18840 24.61,74.18 RJ Dhundiya|Dhundiya, Amarpura, Mavli, Udaipur
+20194 26.62,79.23 UP Indrapur|Indrapur Choraha, Uttar Pradesh
+94304 15.50191,73.87495 GA Ribandar
+76342 27.2,78.38 UP Firozabad|New Bypass Road, Baindi, Firozabad
+37682 27.02518,77.968529 UP Saiyan, near Agra
+41219 12.99,77.72 KA Seetharampalya|Hoodi Road, Seetharampalya, Bengaluru
+16550 24.4976625,84.2421406 JH Hariharganj
+50461 24.02,84.97 JH Murue|M/s Sudhir Kumar Singh, Khata 35, Plot 206, Murue
+55423 17.4208,78.455389 TG L&T Mall, Irrum Manzil
+13838 13.05,80.24 TN T Nagar|37 GN Chetty Road, T Nagar, Chennai
+43559 28.01,79.01 UP Ujhani|NH 21, Ujhani
+55311 12.8749955,80.1994392 TN Riane Foodie Find, Nookampalayam
+34559 18.59,73.7 MH Hinjewadi Phase 2|Plot 28, Hinjawadi Phase 2 Road, Pimpri-Chinchwad
+98620 10.685973,79.8339465 TN Arch, Velankanni
+26937 18.762037,73.611062 MH Khadkale, near Kamshet
+67042 28.4261013,77.0575001 HR Baani Square, Sector 50
+62358 17.44,78.38 TG Software Units Layout|TSIIC Software Units Layout, HITEC City, Hyderabad
+33593 11.93,76.93 KA Chamarajanagar|Sy No 685, Chamarajanagar
+55577 24.61,74.24 RJ Mangalwad|Mangalwad, Narayanpura, Udaipur - Chittorgarh road
+97457 21.15,72.87 GJ Dindoli|Royal Star Township, Dindoli, Surat
+51845 21.5866,72.9968 GJ Kapodra, Ankleshwar
+42594 30.82,76.73 PB Omaxe The Lake|Omaxe The Lake, New Chandigarh, Mohali
+27609 19.09,72.89 MH Kamani Junction|Kamani Junction, Kurla, Mumbai
+48017 21.67,87.71 WB Mandarmani|Bombay Beach Resort, Dadanpatrabar, Mandarmani
+20326 15.49964,73.83374 GA Fontainhas, Panaji
+54045 30.81,76.7 PB Omaxe Silver Birch|Omaxe Silver Birch, New Chandigarh, Mohali
+36034 28.630242,77.0822 DL Janakpuri District Centre
+53535 12.99327,77.70055 KA Garudachar Palya, Mahadevapura
+63681 22.86,70.95 GJ Nichi Mandal|Survey No 213, Nichimandal, Morbi
+27726 17.3883721,78.1813365 TG Pragati Resort, Shankarpally
+78635 28.837684,78.3175705 UP Baldana Asgar Ali Khan, on NH 9
+87415 18.95,72.8 MH Malabar Hill|Walkeshwar, Malabar Hill, Mumbai
+43964 24.01442,76.405441 MP Jirapur bypass
+27341 29.386786,79.493641 UK Nainital - Bhowali Road
+29361 12.8630327,77.6592566 KA Citroen, Hosur Road
+18875 27.874367,76.273988 RJ Hotel Highway Xpress, Behror
+69139 23.54,77.84 MP Vidisha|Sagar Road, Mirzapur, Vidisha
+92541 24.5092045,73.6585926 RJ Sethji Ki Kundal, on NH 48
+26620 14.53,79.99 AP Yellayapalem|Guntur - Chennai Highway, Yellayapalem
+74054 26.47,79.49 UP Samrathpur|Etawah Kanpur Highway, Samrathpur
+24715 26.53,75.95 RJ Mannat Resort|Mannat Resort and Restaurant, Jaipur - Kota highway, Mahachandpura
+22252 17.4,78.55 TG DSL Virtue Mall|DSL Virtue Mall, Warangal Highway, Uppal, Hyderabad
+76102 23.065254,76.128537 MP Pipalya, near Maksi
+64065 28.67902,77.381919 UP World Square Mall, Sahibabad
+42646 17.4342882,78.3863528 TG Mindspace, Madhapur
+56800 19.12,72.89 MH Chandivali|Tunga Village, Chandivali, Powai, Mumbai
+38268 15.4900009,73.8200328 GA Madhuban Circle, St Inez
+30480 28.86,77.09 DL Narela|Sector G8, Narela, New Delhi
+69023 22.57,88.52 WB Patharghata|Patharghata, New Town, West Bengal
+83465 15.4,73.81 GA Vasco da Gama|Swatantra Path, Vaddem, Vasco da Gama, Goa
+20718 24.59,72.73 RJ Sterling, Mount Abu|Sterling Mount Abu, Neelkanth Road, Mount Abu
+85399 18.9697094,72.8153493 MH Tardeo
+32334 27.22,78.28 UP Tundla toll plaza|Toll Plaza, NH 19, Tundla
+38689 18.5699256,73.7216691 MH Marunji, Hinjewadi
+46723 15.97,75.01 KA Yaragatti|SH 20, Bagalkote Belagavi Road, Yaragatti
+23371 27.134096,77.6151 UP Kiraoli
+13970 23,71.12 GJ Halvad|Halvad Bypass, Halvad
+29071 19.2768188,72.8889954 MH Kashimira, Mira Road East
+25743 15.47972,73.8082 GA Miramar Beach
+92380 20.46,72.85 DD Marwad, Daman|Marwad, Daman
+63601 27.2283125,78.1396875 UP Kuberpur bus hub, Etmadpur
+66298 18.9059062,72.8117665 MH Sports Complex, Navy Nagar
+61325 15.93,73.88 MH Madkhol|Madkhol, Sawantwadi
+22996 12.54,78.27 TN Sundanapalli|Sundanapalli, Krishnagiri
+19874 22.75,88.38 WB Sodepur|3395 BT Road, Sukchar, Sodepur, North 24 Parganas
+47050 19.21,72.85 MH Poisar|Swami Vivekananda Road, Poisar, Borivali, Mumbai
+18115 21.2055375,86.1211406 OD Anandapur
+84757 19.088741,72.837293 MH Reliance Mall, SV Road
+83580 28.48,76.97 HR Ocus Medley|Ocus Medley Mall, Dwarka Expressway, Sector 99, Gurugram
+38842 22.381282,73.153208 GJ Karachiya, Vadodara
+31223 17.9374648,73.6985046 MH Brightland Resort, Mahabaleshwar
+81213 26.415571,80.09728 UP Village Da Dhaba, Rania
+74984 28.58,77.06 DL Dwarka Sector 10|District Centre, Sector 10, Dwarka, New Delhi
+13270 19.094969,72.883607 MH Jarimari, Sakinaka
+26153 19.18,72.86 MH Dindoshi|Suchi Dham, Dindoshi, Malad East, Mumbai
+50873 18.93,72.83 MH Kala Ghoda|Mahatma Gandhi Road, Kala Ghoda, Mumbai
+77696 13.12,80.2 TN Korattur|TVS Nagar, Korattur, Chennai
+23762 24.612566,73.702437 RJ Nexus Celebration Mall, Udaipur
+92732 19,72.84 MH Parel|Vitthal Chavan Marg, Krishna Nagar, Parel, Mumbai
+77508 30.36,76.8 HR Ambala|Model Town, Ambala
+90379 26.876148,80.937609 UP Nirala Nagar, Lucknow
+68203 28.5,76.76 HR Aurangpur|Aurangpur, Jhajjar, Haryana
+91775 13.388755,80.134749 TN Paleswarankandigai
+37639 21.872775,76.189637 MP Bhojakhedi, on NH 347
+71140 30.86,75.8 PB Thakarwal|Pakhowal Road, Thakarwal, Ludhiana
+57395 31.07,76.6 PB Bharatgarh|877/2, Allowal, Bharatgarh, Ropar
+84142 18.211391,73.306628 MH Hotel Anand Bhuvan, Mangaon
+93123 26.94,80.09 UP Expressway, Bhikharipur Patsia|Agra - Lucknow Expressway, Bhikharipur Patsia
+92223 28.46167,77.06877 HR Trillium Avenue, Sector 29
+98954 20.25,85.82 OD Aerodrome Area|Aerodrome Area, Bhubaneswar
+34596 22.53224,71.412135 GJ Gosal, near Sayla
+24524 13.03,77.54 KA Yeshwanthpur|Raja Industrial Estate, Yeshwanthpur, Bengaluru
+61675 19.1201568,73.0171781 MH Reliance Corporate Park, Ghansoli
+74360 13.61,77.79 KA Yalagalahalli|Hyderabad - Bangalore Highway, Yalagalahalli
+86835 28.42,77 HR Gurugram Sector 35|C292, Sector 35, Gurugram
+41554 29.299653,79.238276 UK Chunakhan, near Kaladhungi
+42665 15.87,74.51 KA Alarwad|Ayodhya Nagar, Alarwad, Belagavi
+55595 28.39,77.03 HR Gurugram Sector 70|Reach 3 Roads, Sector 70, Gurugram
+50448 14.57,75.69 KA Ranebennur|NH 48, Ranebennur
+53790 26.72,79.13 UP Maniya Mau|NH 19, Maniya Mau
+90569 20.97238,81.86545 CG Rajim
+25115 20.608281,79.836463 MH Delanwadi, Bramhapuri
+79356 12.99,77.73 KA Thigalarapalya|Whitefield Main Road, Thigalarapalya, Bengaluru
+14871 31.353896,76.29067 HP Tahliwal, Haroli
+32999 25.5266375,87.0328281 BR Chausa, Udakishanganj
+55996 18.7,73.7 MH Talegaon Dabhade|Talegaon Dabhade, Pune
+30510 18.5048394,73.8338663 MH Erandwane, Pune
+41179 12.18,75.91 KA Gonikoppa|Kaikeri, Gonikoppa, Kodagu
+34799 18.9951174,73.412136 MH Montage Greens, Karjat - Murbad road
+75163 19.14,72.81 MH Versova|Jai Prakash Road, Versova, Andheri West, Mumbai
+90186 18.9099541,72.8167165 MH Backbay Bus Depot, Colaba
+98658 25.430386,81.741238 UP Prayagraj Airport
+65289 17.39,78.56 TG Uppal Khalsa|Uppal Khalsa, Hyderabad
+88152 27.846932,76.138367 HR Nangal Chaudhary
+44488 21.131249,79.076763 MH Rahate Colony, Nagpur
+19191 11.0802085,77.1178726 TN Arasur, Avinashi Road
+91033 19.05,72.92 MH Deonar|Tridhaatu Morya, Deonar Road, Mumbai
+70307 18.9817521,73.1158132 MH Vishrali Naka, Panvel
+62859 22.5815099,88.4935403 WB Centrus Mall, New Town
+21603 12.9347697,77.611527 KA Nexus Mall, Koramangala
+85908 25.02,74.64 RJ Shivpura|2J8Q+JW5, Shivpura, Rajasthan
+98241 18.56,73.96 MH Upper Kharadi|Upper Kharadi Main Road, Ubale Nagar, Wagholi, Pune
+49075 19.47,72.8 MH Global City, Virar West|Evershine Global City, Dongarpada, Virar West
+74212 22.8,78.36 MP Dhandiya|Shree Batter Petroleum, Dhandiya, Madhya Pradesh
+59418 28.49,77.06 HR IFFCO Road|77B, IFFCO Road, Gurugram
+96563 19.049996,73.0200442 MH Nerul, Navi Mumbai
+77195 24.87,73.77 RJ Nathdwara|NH 58, Lal Madri, Nathdwara, Rajsamand
+79555 11.61025,78.594976 TN Salem Road, Attur
+70689 29.97,75.38 PB Mansa|Sirsa Road, Mansa
+77509 22.69,75.63 MP Betma|NH 47, Dhar Road, Kalasura Phata, Betma, Indore
+41743 28.429703,79.476701 UP Radisson, Bareilly Airport
+88563 10.230499,77.481452 TN Lake Road, Kodaikanal
+28774 19.06,72.84 MH Anant Kanekar Marg|Anant Kanekar Marg, Bandra East, Mumbai
+53972 10.7619094,79.1216983 TN Thanjavur
+86982 12.6392115,77.1402128 KA Mudagere, near Channapatna
+32726 16.11492,73.70818 MH Siddhi Cinema, Oras
+96436 26.949656,77.66886 UP Sarendhi
+94395 22.32,73.17 GJ Gorwa|Gorwa, Vadodara
+35395 25.145831,76.936295 RJ Unee, Shahbad
+97160 18.55,73.96 MH KRC Kharadi|KRC building R4, Kharadi, Pune
+33458 26.84,78.94 UP Jaswantnagar|NH 19, Jaswantnagar
+52127 19.1100271,72.8300815 MH Juhu
+92629 28.0314773,77.6180594 UP Tappal, Yamuna Expressway
+44332 30.310499,75.566728 PB Sangrur Road, near Foji Dhaba
+22749 16.625819,73.5381524 MH Hativale, on NH 66
+70897 18.14348,73.84776 MH Bhor
+37286 20.55,85.77 OD Gurudijhatia|NH 55, Gurudijhatia, Athagarh, Cuttack
+77644 24.115867,71.819295 GJ Diyodar
+26728 12.9,77.64 KA Hosapalya|Hosapalya Main Road, Bengaluru
+16736 12.914915,80.191927 TN Ms Food Street, Medavakkam
+55362 20.065017,74.474661 MH Yeola, on NH 752G
+41410 23.63,75.15 MP Lalakheda|Sanwer Main Choraha, Lala Kheda, Madhya Pradesh
+53806 17.26,78.38 TG Shamshabad|794J+363, Shamshabad, Hyderabad
+88800 13.07,77.75 KA Bendiganahalli|Bendiganahalli, near Hoskote, Karnataka
+89137 17.014575,73.405509 MH Hotel Alankar Deluxe, Hathkhamba
+77036 22.97,88.48 WB Kalyani|WBSEDCL, Kalyani
+20235 15.49,73.82 GA Santa Inez|Santa Inez, Panaji, Goa
+70772 12.772324,77.755384 KA Anekal road
+81783 23.1143198,72.6607739 GJ Nana Chiloda, Ahmedabad
+88948 20.230001,72.880001 GJ Nandigam|NH 48, beside Jain Mandir, Nandigam, Valsad
+23218 26.45,74.79 RJ Shrinagar, Ajmer|Shrinagar, near Ajmer, Rajasthan
+44114 15.49,73.82 GA Paulanro Building|Paulanro Building, Panaji, Goa
+87993 26.9,80.01 UP Bilhaur|Survey No 217, Gujepur, Bilhaur, Kanpur Nagar
+73806 26.24,73.02 RJ Jodhpur|Pali Road, Saraswati Nagar, Jodhpur
+28361 24.531807,72.338953 GJ Panthawada
+63647 19.11,73.01 MH DAKC, Kopar Khairane|DAKC, MIDC, Kopar Khairane, Navi Mumbai
+17054 19.1,72.89 MH Saki Naka|Safed Pul, Saki Naka, Mumbai
+64581 30.7232522,76.6856088 PB Airport Road, Mohali
+28621 31,77.09 HP Waknaghat|Waknaghat, Himachal Pradesh
+40394 28.67,77.1 DL Paschim Vihar|A 2B Block, Paschim Vihar, Delhi
+14407 28.4091513,77.0705671 HR Suncity Success Tower, Sector 65
+71481 19.01,72.82 MH Worli|Municipal Colony, Worli, Mumbai
+30309 26.42,80.38 UP Phuphuwar Suithok|Kanpur - Allahabad Highway, Phuphuwar Suithok
+73654 12.9332483,76.4026202 KA Belasinda
+10882 30.64,76.82 PB Zirakpur|NH 152, Zirakpur
+81621 28.45,77.1 HR South Point Mall|South Point Mall, Golf Course Road, Gurugram
