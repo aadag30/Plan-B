@@ -38,7 +38,7 @@
 29689 32.53,75.98 HP Dalhousie|near Panjpulla, Dalhousie
 85326 29.151384,79.476847 UK Haripur Sukha, near Haldwani|Jio-bp Mobility Station, Haldwani exit, Rudrapur road, Haripur Sukha
 70039 19.779462,85.212172 OD Kotari, on NH 16|Kotari
-# left out: 71933 (Gorreghat) and 50038 (Sainsarwal), both closed for good. The spot and the address are in different places: 34764 (Kuwali near Indore, spot near Khatauli in UP), 43751 (Ghaghsa near Chittorgarh, spot near Chaksu), 55622 (Perkit in Armoor, spot west of Nizamabad), 92200 (Sendhwa in one line, Dewas in another), 46534 (Pillala Marri in Suryapet, spot near Kodad), 94312 (Nanekarwadi near Chakan, spot 48 km away in Mulshi), 20273 (Gadab Karav near Pen, spot near Bengaluru), 68007 (Nasirabad, spot near Beawar), 81522 (Sitarganj in one line, Bareilly in another), 29267 (Gurugram, spot in Pune), 12881 (Gurugram, spot in Panaji), 56020 (Devkheda near Majalgaon, spot in Latur), 45800 (Gowraram, spot in Hyderabad), 95950 (Pipra Pakri in East Champaran, spot in Gopalganj), 68018 (Toopran in Telangana, spot near Jaipur), 72156 (Dehri on Sone, spot near Patna), 17797 (NH 31 in Katihar, spot across the Ganga near Kahalgaon)
+# left out: 71933 (Gorreghat) and 50038 (Sainsarwal), both closed for good. The spot and the address are in different places: 34764 (Kuwali near Indore, spot near Khatauli in UP), 43751 (Ghaghsa near Chittorgarh, spot near Chaksu), 55622 (Perkit in Armoor, spot west of Nizamabad), 92200 (Sendhwa in one line, Dewas in another), 46534 (Pillala Marri in Suryapet, spot near Kodad), 94312 (Nanekarwadi near Chakan, spot 48 km away in Mulshi), 20273 (Gadab Karav near Pen, spot near Bengaluru), 68007 (Nasirabad, spot near Beawar), 81522 (Sitarganj in one line, Bareilly in another), 29267 (Gurugram, spot in Pune), 12881 (Gurugram, spot in Panaji), 10655 (Muzaffarnagar, spot near Lakhnadon in MP), 64700 (Bhawanigarh in Punjab, spot near Nagpur), 34100 (Bagguana in Sangrur, spot in Mansa), 56020 (Devkheda near Majalgaon, spot in Latur), 45800 (Gowraram, spot in Hyderabad), 95950 (Pipra Pakri in East Champaran, spot in Gopalganj), 68018 (Toopran in Telangana, spot near Jaipur), 72156 (Dehri on Sone, spot near Patna), 17797 (NH 31 in Katihar, spot across the Ganga near Kahalgaon)
 56211 30.996995,76.738925 HP Between Baddi and Nalagarh|Jio-bp Mobility Station, Baddi - Nalagarh road, Baddi
 14812 21.443388,83.901234 OD Burla bypass, Sambalpur|Hotel Honeycomb Retreat, Burla
 44424 22.396416,87.499764 WB Kharagpur II, near Balichak|Jio-bp Mobility Station, Kharagpur II
@@ -214,3 +214,22 @@
 68698 30.67849,76.668482 PB Sector 111, Mohali|Sector 111, Sahibzada Ajit Singh Nagar
 46431 30.7,76.69 PB Sector 75, Mohali|Industrial Area, Sector 75, Sahibzada Ajit Singh Nagar
 81051 22.67,88.4 WB Nimta, North Dumdum, Kolkata|Lichubagan, Nimta, North Dumdum
+86105 25.34,74.63 RJ Hameergarh Road, Bhilwara|Hameergarh Road, Suzuki Colony, Bhilwara
+49113 29.13,75.95 HR Alipur, near Hansi, on the Delhi - Hisar road|Delhi - Hisar Highway, Alipur, Hisar
+51859 31.5,75.32 PB Midway Premium Outlets, Dhilwan, between Jalandhar and Amritsar|Midway Premium Outlets, Dhilwan, Kapurthala
+77014 22.476764,88.029632 WB Kulgachia, near Uluberia, on NH 16|Kulgachia, Howrah
+68002 22.62,88.29 WB NH 16, Howrah|NH 6, Howrah
+61093 27.37,80.15 UP Industrial Area, Hardoi|Industrial Area, Hardoi
+75018 30.74,76.68 PB Sunny Enclave, Kharar|Sunny Enclave, Kharar
+96986 28.769096,77.510011 UP Muradnagar, on the Delhi - Meerut road|GT Road, Muradnagar
+11295 29.201935,77.022613 HR Pattikalyana, near Samalkha, on NH 44|Jio-bp Mobility Station, Pattikalyana, Samalkha
+37394 15.14236,76.28435 KA Papinayakanahalli, near Hosapete, on NH 67|Jio-bp Mobility Station, Papinayakanahalli, Hosapete
+67052 26.255776,82.036192 UP Amhat, Sultanpur|Amhat, Sultanpur
+89578 29.387196,79.447974 UK Ayar Jungle Resort, Nainital|Ayar Jungle Resort, Mallital, Nainital
+64731 29.35,79.55 UK June Estate, Bhimtal|June Estate, Bhimtal
+27335 24.62014,73.890078 RJ Dabok, near Udaipur airport|NH 76, Dabok, Udaipur
+13692 21.246811,81.605219 CG NIT Raipur|NIT Raipur, Raipur
+93914 21.21082,81.66672 CG Lalpur, Raipur|NH 43, Deopuri, Lalpur, Raipur
+76767 12.36,76.6 KA Hebbal Industrial Estate, Mysuru|Hebbal Industrial Estate, Hebbal, Mysuru
+68631 12.35,76.63 KA Metagalli, Mysuru|Metagalli, Hebbal Industrial Estate, Mysuru
+24806 19.27,73.08 MH Themghar, Bhiwandi|Themghar, Bhiwandi
