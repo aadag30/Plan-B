@@ -1,0 +1,27 @@
+156 13.19372274,79.03699102 60 517422 Vijaya Fuel Station, Mordhanapalli
+158 13.19407789,78.55865659 60 517408 Vivekananda Filling Station, Alkuppam
+444 28.59951443,77.19578986 30 110021 Auto Care Center, Niti Marg
+445 28.672802,77.25278 30 110031 Kundanlal Service Station, Shastri Park
+618 20.9133099,73.25170468 60 394248 Bajarang Petroleum, Valwada
+619 22.872482,73.335519 60 388235 Shiv Petroleum
+3028 26.927592,80.90239 60 226021 G. S. Filling Station
+3030 26.4953422,82.6816551 60 224190 Yogita Filling Station
+3031 26.44447,82.007532 60 228121 Purvanchal HP, on the Purvanchal Expressway
+3250 29.6801486,78.00607955 60 247663 Sri Sai Filling Station, Khanpur
+3253 28.9828832,79.36023474 60 263153 SPT Filling Station, Danpur
+3254 29.1584951,79.06186581 60 262123 Anand Filling Station, Sultanpur Patti
+3255 28.934139,79.46906805 60 263148 Vijay Filling Station, Lalpur
+3256 28.8801534,79.51938629 60 263148 Rajsheela Filling Station, Sathuiya
+3258 28.8509888,79.91008759 60 262308 Siddhnath Filling Station
+3259 29.796785,80.040551 60 262531 Bajrang Filling Station, Berinag
+3260 29.744278,78.019493 60 247663 Lakshmi Filling Station, Laksar
+3261 29.1308334,79.13310125 60 262401 Shaheed Bishan Singh Fuels, Bazpur
+3262 28.93132,79.51205 60 263148 K. Bindra Filling Station, Kichha
+3263 28.99762,79.32069 60 263153 Chawla Agro Centre, Jafarpur
+3264 29.238,78.900954 60 244713 Shantiram Filling Station
+3265 29.2263173,78.96469738 60 244713 Divya Raj Filling Station
+3267 29.801794,78.13635 60 247663 Capital Petroleum, near Bhogpur
+3268 29.91712,78.09032 60 249407 Jagat Petroleum, Jwalapur
+3269 29.7939,78.24879 60 246749 Kuldeep Filling Station, Gaindikhata
+3270 29.817365,78.131152 60 247663 Abhi Service Station, Bhawanipur
+3271 29.115749,79.519406 60 262402 Shaheed Chandan Filling Station, Haldwani
