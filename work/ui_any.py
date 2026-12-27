@@ -62,5 +62,26 @@ with sync_playwright() as p:
         st.update(photon=1,meteo=1,osrm=0);typ('from','krishna hos');g.wait_for_timeout(900);typ('to','satara');g.press('#toQ','Enter');typ('from','krishna hos');g.wait_for_timeout(900);g.locator('#fromL li',has_text='Krishna Hospital').click();g.wait_for_timeout(1500)
         t('road service down',"couldn't get the road" in g.inner_text('#msg'),g.inner_text('#msg'));st['osrm']=1;g.click('#again');g.wait_for_selector('#out:not([hidden])',timeout=30000);t('try again works','to Satara' in g.inner_text('#via'))
         n0=st['n'];typ('from','pune');g.press('#fromQ','Enter');typ('to','kolhapur');g.press('#toQ','Enter');t('known towns as before','from Pune to Kolhapur' in g.inner_text('#via') and 'open map data' not in g.inner_text('#via'),g.inner_text('#via'))
+        # a small car on our own highways: other roads are tried before it says no, and if that service is down the answer from our own highways stays
+        g.reload(wait_until='domcontentloaded')
+        def car(n):
+            g.click('#carQ');g.fill('#carQ',n);g.press('#carQ','Enter')
+            for k,v in dict(ver='0',age='1',dep='07:00',ppl='2',bag='30',soc='90',end='20').items():
+                if g.locator('#'+k).is_visible():g.select_option('#'+k,v)
+        car('tiago')
+        st['osrm']=0;typ('from','jammu');g.press('#fromQ','Enter');typ('to','srinagar');g.press('#toQ','Enter');g.wait_for_timeout(1500);y=g.inner_text('#msg');t('no road service: our own answer','Not possible' in y and "couldn't" not in y,y)
+        g.reload(wait_until='domcontentloaded');st['osrm']=1;car('tiago')
+        typ('from','jammu');g.press('#fromQ','Enter');typ('to','srinagar');g.press('#toQ','Enter');y=g.inner_text('#msg');t('looks at other roads',"Finding the real road" in y,y)
+        g.wait_for_function("!/Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=60000);y=g.inner_text('#msg')+g.inner_text('#via');t('then answers','Not possible' in y or 'open map data' in y,y)
+        t('no sideways scroll on that answer',g.evaluate('document.documentElement.scrollWidth')==w)
+        # risky on our own highways: a button to look further
+        r=g.evaluate("""()=>{const l=[];for(const a of ['Mumbai','Nagpur','Jaipur','Udaipur','Hyderabad','Lucknow','Delhi','Kolkata','Ranchi','Chennai'])for(const b of ['Nagpur','Mumbai','Udaipur','Ahmedabad','Indore','Delhi','Varanasi','Ranchi','Kolkata','Hyderabad']){if(a===b||!planB.STATE[a]||!planB.STATE[b]||!planB.ownRoads(a,b)[0]?.own)continue;const o={from:a,to:b,soc:90,end:20,ppl:2,bag:30,start:420,lim:0,bud:0,spec:planB.specOf('Tata Tiago EV',0,1)},all=planB.allPlans(o);if(all.length){const p=planB.choices(all,0,0)[0];o.road=p.road;if(p.r.items.some(i=>!i.safe))l.push([a,b])}}return l}""");t('some are risky',len(r)>0,r)
+        if r:
+            g.reload(wait_until='domcontentloaded');car('tiago')
+            typ('from',r[0][0]);g.press('#fromQ','Enter');typ('to',r[0][1]);g.press('#toQ','Enter');g.wait_for_timeout(300)
+            if g.locator('#fromA').is_visible():g.select_option('#fromA','')
+            t('button to look further',g.locator('#more').count()==1,(r[0],g.inner_text('#ans')));
+            if g.locator('#more').count():
+                g.click('#more');t('it looks further','Finding the real road' in g.inner_text('#msg'),g.inner_text('#msg'));g.wait_for_function("!/Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=60000);y=g.inner_text('#msg')+g.inner_text('#via');t('and answers','Not possible' in y or 'open map data' in y,y)
         t('no errors',not er,er);cx.close()
 print(ok,'passed',len(bad),'failed');[print(x) for x in bad]

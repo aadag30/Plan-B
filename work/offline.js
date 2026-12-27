@@ -2,6 +2,8 @@
 const fs=require('fs'),B=require('./load.js')(process.argv[2]),want=(process.argv[3]||'').replace('-v',''),verb=process.argv.includes('-v');
 const {execSync}=require('child_process'),[R,SP]=JSON.parse(execSync('python3 -c "import json;from routes import R,SPOTS;print(json.dumps([R,SPOTS]))"').toString());
 for(const n in SP)if(!B.WHERE[n]||!B.STATE[n]){B.SPOT[n]=SP[n];B.STATE[n]??='India'}
+// the towns are in the part of the page that isn't loaded here
+{const m=fs.readFileSync(process.argv[2],'utf8').match(/const TOWNLIST=Object\.entries\((\{.*?\})\)\.flatMap/);if(m)B.setTowns(Object.entries(JSON.parse(m[1])).flatMap(([s,l])=>l.split(';').map((x,r)=>{const [n,a,b]=x.split('|');return {n,s,r,p:[+a,+b]}})))}
 const raw={};for(const f of fs.readdirSync('data/roads').sort())if(f.endsWith('.json'))Object.assign(raw,JSON.parse(fs.readFileSync('data/roads/'+f)).raw);
 const CARS=[['N','Tata Nexon EV',0],['T','Tata Tiago EV',0]],out=[];let ms=0;
 for(const [ar,a,mid,b] of R){const head=ar+' '+[a,...mid,b].join('-');if(want&&!head.includes(want))continue;const k=a+'>'+b,z=b+'>'+a;

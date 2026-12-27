@@ -17,7 +17,7 @@ window.addEventListener('load',async()=>{for(const n in SP)if(!B.WHERE[n]||!B.ST
  for(const [ar,a,mid,b] of L){const head=ar+' '+[a,...mid,b].join('-');try{const t0=Date.now();
   if(mid.length){const g=await B.via(a,b,mid.map(m=>B.SPOT[m]||B.WHERE[m]));B.store(a,b,[await B.cook(g,a,b)])}
   const out=[];for(const [x,y] of [[a,b],[b,a]])for(const [c,m,v] of CARS){const q={from:x,to:y,soc:90,end:20,ppl:2,bag:30,start:420,lim:0,bud:0,spec:B.specOf(m,v,1)};let all,opts;
-   if(B.looked(x,y)||mid.length){const r=await B.settle(q);all=r.all}else all=B.allPlans(q);opts=B.choices(all,0,0);const w=c+(x===a?'>':'<');
+   if(B.looked(x,y)||mid.length){const r=await B.settle(q);all=r.all}else{all=B.allPlans(q);if(!all.length&&B.wider(x,y)){const r=await B.settle(q);all=r.all}}opts=B.choices(all,0,0);const w=c+(x===a?'>':'<');
    if(opts.length){const p=opts[0],R=B.routeOf(x,y,p.road);q.road=p.road;q.goal=p.goal;const V=B.verdict(q,p.r,opts);out.push(w+V.k+' '+p.n+'st '+p.r.items.map(i=>i.arr+(i.safe?'':'!')).join(',')+' g'+Math.round(B.gaps(R)))}
    else{const V=B.whyNot(q);out.push(w+'NO '+(V.cuts?V.cuts.map(k=>k.km+'km@'+Math.round(k.a.d)).join(','):V.h.slice(13)))}}
   const rs=B.cache[a+'>'+b]||[];o.push(head+' '+(rs.length?rs.map(R=>R.D+'km c'+R.chargers.filter(c=>c.x<=5).length+'/'+(R.ask||[]).length).join('|'):'OWN')+' | '+out.join(' | ')+' '+Math.round((Date.now()-t0)/1000)+'s');

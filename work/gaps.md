@@ -1,14 +1,14 @@
-We planned 57 routes both ways on 27 December 2026, with a Tata Nexon EV (45 kWh) and a Tata Tiago EV (24 kWh), from 90% to 20%. These are the longest stretches where we know of no fast charger:
+We planned 57 routes both ways on 27 December 2026, with a Tata Nexon EV (45 kWh) and a Tata Tiago EV (24 kWh), from 90% to 20%. If the quickest road has too few chargers, the site also looks for a road that has more. These are the longest stretches where we know of no fast charger, on the best road we found:
 
 - **Rishikesh to Joshimath:** none on the whole road, about 250 km
-- **Jaipur to Indore through Kota:** about 230 km south of Kota
-- **Bhopal to Jhansi:** about 220 km between Vidisha and Talbehat
-- **Nagpur to Prayagraj:** about 185 km north of Jabalpur
-- **Udaipur to Jodhpur:** about 150 km
-- **Hyderabad to Srisailam:** the last 145 km
-- **Raipur to Visakhapatnam:** about 140 km, starting 60 km after Raipur
-- **Jammu to Srinagar:** about 140 km going up, and 105 km coming down
-- **Patna to Siliguri:** about 140 km, or 165 km on the quickest road
-- **Varanasi to Patna:** about 130 km
-- **Mandi to Manali, Guwahati to Dibrugarh, Sambalpur to Bhubaneswar and Siliguri to Guwahati:** 110 to 120 km each
+- **Mumbai to Nagpur:** about 140 km, between Bhiwandi and Sinnar on the new expressway, or between Jalna and Khamgaon on the old road
+- **Jammu to Srinagar:** about 140 km going up from Udhampur, and 105 km coming down
+- **Sambalpur to Kharagpur (for Kolkata):** about 130 km, between Keonjhar and Baharagora
 - **Siliguri to Gangtok:** none on the road after Siliguri, about 115 km
+- **Jodhpur to Jaisalmer:** about 110 km
+- **Raipur to Visakhapatnam:** about 110 km, between Charama and Kondagaon
+- **Bhopal to Jhansi:** about 110 km, between Khurai and Talbehat
+- **Guwahati to Dibrugarh:** about 110 km, between Nagaon and Bokakhat
+- **Nagpur to Raipur:** about 105 km, between Sadak Arjuni and Rajnandgaon
+
+On the quickest road the gap is longer on Patna to Siliguri (165 km), Udaipur to Jodhpur (150 km), Hyderabad to Srisailam (145 km), Jaipur to Indore through Kota (140 km) and Varanasi to Patna (130 km).

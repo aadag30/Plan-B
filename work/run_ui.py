@@ -3,6 +3,8 @@ import ast,sys,re,math,time
 src=open('ui_all.py',encoding='utf8').read();any_=open('ui_any.py',encoding='utf8').read();ns={'__name__':'x'};sys.argv=['ui_all.py']+sys.argv[1:]
 only=sys.argv[2] if len(sys.argv)>2 else ''
 exec(any_[any_.index('def enc(L)'):any_.index('with sync_playwright()')],ns)
+# These steps check our own highways, so the page shouldn't look at other roads when a car can't do a trip on them (ui_any.py checks that part)
+src=src.replace("g.goto(F,wait_until='domcontentloaded')","(g.goto(F,wait_until='domcontentloaded'),g.evaluate('planB.WIDE.off={has:()=>true,add(){}}'))")
 T=ast.parse(src);W=[n for n in T.body if isinstance(n,ast.With)][0];F=[n for n in W.body if isinstance(n,ast.For)][0]
 for n in T.body:
     if n is W: break

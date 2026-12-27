@@ -9,8 +9,8 @@ The task: finish the charger locations for all of India, following the handoff P
 2. Carry on from **Exact next step** below.
 3. Top the check-ins back up to 10 (see **Check-ins**).
 
-## Status, 27 December 2026, 20:00 IST
-Live: @LIVE@. Any trip on real roads, clear answers, map page, no samples. All tests of section 8 passed on it.
+## Status, 27 December 2026, 20:40 IST
+Live: 4,525 chargers (2,597 HP, 1,339 Open Charge Map, 485 Jio-bp, 85 ChargeZone, 19 others). Any trip on real roads, clear answers, map page, no samples. All tests of section 8 passed on it.
 
 | Area | HP | Open Charge Map | Jio-bp | ChargeZone | Checked | Live |
 |---|---|---|---|---|---|---|
@@ -31,11 +31,11 @@ A check-in run may use at most 100 web calls (WebFetch + WebSearch), a normal re
 3. **Tata MegaChargers, Voltran, Tata Power hubs** (Suryapet, Narketpalle, Sangli, Yamuna Expressway were named in the news of 2026), **and GO EC, ChargeMOD, Zeon, KSEB, BPCL, Indian Oil, government lists:** find them with a search first (WebFetch asks for that), read the terms, take what fits the gaps. Single ones go to `work/data/more.json`.
 4. Check the spots: `cd work/tools && python3 chk_jio.py jio_b.txt` and `python3 chk_jio.py 'cz_*.txt'` show addresses that don't name a place near the spot.
 5. Build: `python3 merge.py && cd .. && python3 build.py test && python3 build.py live`, run the tests, `python3 publish.py /home/claude/plan-b-main`, commit and push main.
-6. Plan the listed routes again: `python3 probe3.py` (starts from the saved roads, only measures new chargers), push the branch, open `https://raw.githack.com/aadag30/Plan-B/<full commit>/work/run/probe.html` in the cloud browser at 500 x 600, wait for FINISHED, take a png screenshot, `python3 work/tools/unclip.py <picture> work/data/roads/all.json`. Update `work/gaps.md`, publish again.
+6. Plan the listed routes again: `python3 probe3.py` (starts from the saved roads, only measures new chargers), push the branch, open `https://raw.githack.com/aadag30/Plan-B/<full commit>/work/run/probe.html` in the cloud browser at 500 x 600, wait for FINISHED (4 to 6 minutes), take a png screenshot right after it, then in work/: `python3 tools/unclip.py data/roads/all.json` (reads the newest png). `python3 table.py` prints the table for the last message, `node gapends.js out/test.html 90` where the longest gaps are. Update `work/gaps.md`, publish again.
 7. When everything is read: the last message with the table (what he wants in it is in the handoff and the chat), then cancel the check-ins that are left.
 
 ## Tests (section 8)
-`node a5.js out/index.html 9 ./ref.html`, `node big.js out/index.html 47 1500`, `node backtest.js out/index.html 11 1500`, `node extratest.js out/index.html`, `python3 run_ui.py out/test.html` (1,011 checks, 5 minutes), `python3 ui_any.py out/test.html`, and `node offline.js out/test.html` (the listed routes on saved roads).
+`node a5.js out/index.html 9 ./ref.html`, `node big.js out/index.html 47 1500`, `node backtest.js out/index.html 11 1500`, `node extratest.js out/index.html`, `python3 run_ui.py out/test.html` (1,011 checks, 5 minutes), `python3 ui_any.py out/test.html` (60 checks), and `node offline.js out/test.html` (the listed routes on saved roads).
 Spot against address: HP by PIN code and district (all), Open Charge Map by PIN, district and town (all), Jio-bp by place names near the spot (all). What didn't fit was read by hand, and left out if it stayed unclear.
 
 ## Sources read
@@ -50,6 +50,8 @@ Spot against address: HP by PIN code and district (all), Open Charge Map by PIN,
 - A trip that our own measured highways don't cover from end to end goes to the route service. The measured highways themselves are unchanged (test a5: 1,410 trips the same, 0 different)
 - Pumps right beside a divided road count as 8 km of detour at most, because the route service overstates it
 - "Possible" means enough battery for two other chargers (or one and the destination) at every stop, and at least 15%. "Risky" is less than that
+- If the quickest roads have no safe plan, the page looks for a line of chargers that the car can follow, and asks for the road along it (at most three more roads). Roads over a much higher pass are left out. The answer says when a plan takes a longer road
+- If a car can't do a trip on our own measured highways, other roads are tried before the site says it's not possible. If it's risky there, a button looks for a road with more chargers
 - The map page uses its own outline of India (DataMeet), not OpenStreetMap's map, because the borders of Jammu and Kashmir differ there
 - V-Green, dealers for one brand (BMW, Audi, Mercedes) and fleet chargers are left out
 
