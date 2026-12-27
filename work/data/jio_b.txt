@@ -561,3 +561,4 @@
 55466 12.86,77.67 KA Doddanagamangala, Electronic City, Bengaluru|Doddanagamangala, Electronic City, Bengaluru
 39802 12.83,77.66 KA Shikaripalya Main Road, Electronic City, Bengaluru|Shikaripalya Main Road, Electronic City, Bengaluru
 75381 12.8,77.41 KA Bidadi, on the Bengaluru - Mysuru highway|Bengaluru - Mysuru Highway, Bidadi Industrial Area
+49123 12.79,77.73 KA Neralur, near Attibele, on NH 44|Survey 73, Neraluru, Anekal, Bengaluru
