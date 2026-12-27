@@ -1,0 +1,184 @@
+4|13.68269492,79.5760413|120|517501|Sri Hari|Peddanjimedu
+5|13.5227,79.222627|120|517112|Sai Sadguru Fuel Station|Kalroadpalli
+26|14.518046,79.987949|30|524137|Chowdary Brothers|Kovvur
+29|13.63307391,79.4846678|30|517506|Teja Service Station|Renigunta
+33|13.631832,79.412084|30|517501|HP Auto Care Centre|Tirupati
+34|13.57884155,79.311173|30|517101|Tirupathi Filling Station|Chandragiri
+35|13.20165917,78.95466814|30|517425|Lucas and Co|Nalagampalli
+36|14.3473952,78.00016405|30|515511|Naguri Fuel Supplies|Mudigubba
+39|15.053437,79.942691|30|523281|Auto Care Center|Gudluru
+40|17.3510966,82.5868246|30|531126|AMR Filling Station|Payakaraopeta
+42|16.93895,81.25331|30|534426|Sri Srinivasa Service Station|Dwaraka Tirumala
+49|17.01162819,82.24886624|30|533005|APSP Fuel Station|Kakinada
+51|17.14423514,82.27731911|30|533445|Usha Agencies|Gollaprolu
+53|13.9006926,79.91120499|30|524126|SKLS Filling Station|Naidupeta
+55|15.29270067,80.02775349|30|523103|Quality Fuel Point|Singarayakonda
+96|13.677364,79.353767|60|517504|Sri Venkateswara HP|Tirupati
+100|16.42827435,81.01896359|60|521301|Sha Gulabchand Jivavat|Gudivada
+101|16.481049,80.397422|60|522016|Amrutha Enterprises|Lemalle, near Amaravati
+102|16.653903,80.731131|60|521211|Sri Tarakaramanjaneya|Adavinekkalam, near Agiripalli
+103|16.651116,80.563903|60|521228|Sanjana Filling Station|Kattubadipalem, G. Konduru
+105|16.46856218,79.43172322|60|522426|Balasai Filling Station|Macherla
+107|16.57839,81.36472|60|534235|Sri Dhanalakshmi Oil Company|Akividu
+108|16.55679,81.50413|60|534202|Pushpa Service Station|Bhimavaram
+109|16.890241,81.330059|60|534426|Venkata Durga Filling Station|Lakshmi Nagaram, near Dwaraka Tirumala
+113|18.3068297,82.89974716|60|531151|ITDA Araku|Araku Valley
+114|18.078208,82.7865465|60|531024|ITDA Paderu|Paderu
+115|18.319826,82.88257567|60|531149|GCC Araku|Araku Valley
+116|17.655833,81.004696|60|533352|Sriram Quality Fuels|Nellipaka, near Bhadrachalam
+117|17.7521608,81.4066717|60|533347|GCC Chinturu|Chintur
+118|17.6760019,83.0948413|60|530044|Sri Dattathreya Filling Station|Pedagantyada, near Visakhapatnam
+119|17.66713731,82.61071769|60|531116|GCC Narsipatnam|Narsipatnam
+123|17.17864929,82.30402438|60|533449|Sri Arunachala Filling Station|Chebrolu
+127|16.74727341,81.85158538|60|533238|Sri Radha Petro Fill|Ravulapalem
+132|17.90344925,83.44384594|60|531163|Mahalakshmi Fuels|Bheemunipatnam
+133|17.8252406,83.20426874|60|530047|Srinivasa Petroleum|Pendurthi
+134|17.82600485,83.21449159|60|531173|Visalakshi Filling Station|Pendurthi
+135|18.5557973,83.33440751|60|535558|Seetarama Fuels|Bobbili
+136|18.03939497,83.14885765|60|535161|Sri Lakshmi Narasimha|Lakkavarapukota
+139|18.1630367,83.12925163|60|535145|Sri Srinivasa Agencies|Srungavarapukota
+140|18.57692645,83.3487922|60|535532|J. C. Filling Station|Bobbili
+141|18.11951894,83.38812682|60|535003|Sai Balaji Enterprises|Vizianagaram
+146|17.62481669,83.08675073|60|531021|Sri Hari Priya Filling Station|Parawada
+150|18.7689917,83.42183596|60|535501|ITDA Parvathipuram|Parvathipuram
+152|18.05353998,83.40066612|60|535005|APSP 5th Battalion|near Vizianagaram
+153|18.77097815,83.422381|60|535501|Police Welfare Petrol Station|Parvathipuram
+154|17.56124382,82.97457971|60|531011|Sree Kali Prasad Agencies|Atchutapuram
+155|13.39598168,79.09856965|60|517201|Sri Chakra Fuel Station|P. Kothakota, near Chittoor
+165|15.41150234,79.49744693|60|523230|Rishidar Filling Station|Kanigiri
+166|15.903599,79.309708|60|523330|Raja Rajeswari Petroleums|Kunta Junction, near Dornala
+167|15.90722753,79.09860137|60|523331|Sri Udaya Bhaskara Filling Station|Dornala
+173|13.70666537,79.62336159|60|517619|Padmavathi Petro Park|Merlapaka, near Yerpedu
+175|13.934588,79.591027|60|524132|Srinivasulu Filling Station|Venkatagiri
+176|13.61681885,79.49196683|60|517520|Harshini Petro Park|Thukivakam, near Renigunta
+177|13.56319444,79.51655556|60|517551|Durga Filling Station|Vadamalapeta
+178|13.38764952,79.56814484|60|517422|Laya Fuel Filling Station|Nagari
+179|14.5479554,79.8507142|60|524306|Chaitanya Rakesh Filling Station|Duvvuru
+181|15.83578,80.398016|60|523166|Anusha Enterprises|Epurupalem, near Chirala
+183|13.64279573,79.5129726|60|517501|Vijaya Service Station|Renigunta
+184|13.47852569,79.18855987|60|517502|Tirumala Petro Hub|Pakalavaripalli, near Pakala
+185|13.77576185,79.73056697|60|517642|Sri Venkateswara Filling Station|Peddakanali, near Srikalahasti
+188|14.2006132,79.16125776|60|516115|Sri Sai Tirumala Fuels|Rajampet
+189|14.0937385,78.75616864|60|516269|Siva Sai Petro Hub|Rayachoti
+192|15.487094,78.423138|60|518502|Swetha Fuel Station|Udumalapuram, near Nandyal
+193|14.7021843,78.74203841|60|516172|Ramisetty Filling Station|Mydukur
+196|14.8340742,78.66488414|60|516175|Sree Veerabhadra Filling Station|Duvvur
+198|15.5514334,78.21552157|60|518112|Sri Raja Rajeswari Filling Station|Thamarajupalle, near Panyam
+199|15.1033933,78.51312041|60|518543|Adithya Fuels|Kotakandukur, near Allagadda
+200|15.1707877,78.5014531|60|518543|Sri Lakshmi Narasimha Filling Station|Allagadda
+201|13.545021,78.53052022|60|517325|P. S. N. Reddy Filling Station|Basinikonda, Madanapalle
+203|15.7952942,78.06166628|60|518003|K. V. R. Petromart|Kurnool
+206|15.713004,78.114531|60|518010|Afnan Khan Quality Fuels|Nannur, near Kurnool
+207|14.14603968,78.14913547|60|515591|Balaji Enterprises|Kadiri
+208|13.61495705,78.48838806|60|517325|Sony Fuel Bay|Angallu, near Madanapalle
+209|13.82427642,78.79012048|60|517236|Ramakrishna Filling Centre|Kalakada
+210|15.418229,78.50966|60|518502|S. K. F. Filling Station|Chabolu, near Nandyal
+211|13.200251,78.725768|60|517408|M. S. Reddy|Palamaner
+212|13.615718,79.311269|60|517502|Shobha Quality Fuels|Cherlopalli, Tirupati
+213|18.545573,84.174961|60|532195|Jagannadha Fuel Station|Kotabommali
+214|17.0405677,81.2309193|60|534449|Omkar Pavana Sai Balaji Fuels|Uppalapadu, Kamavarapukota
+215|17.12286645,81.32611251|60|534312|Friends Filling Station|Bayyanagudem
+216|16.2383,80.043|60|522601|Vijay Oil|Narasaraopet
+218|16.1123,79.8225|60|522646|MPR Oil Filling Station|Savalyapuram
+229|24.793565,93.024248|60|788106|Baldev Fuel Station|Fulertal, Lakhipur, Cachar
+230|27.2420253,94.1173178|60|787001|Bibhuti Babul Filling Station|North Lakhimpur
+231|27.20143691,94.90548649|60|785675|HP Moran|Moran, near Dibrugarh
+235|26.3084654,92.6910544|60|782101|HP Deodhar|Ranthali, near Nagaon
+238|26.05138983,92.9068966|60|782445|Swapan Service Station|Nilbagan, Hojai
+240|26.7056972,93.9656838|60|785614|Roji HP Fuel Centre|Dergaon
+241|24.78623,92.37501|60|788711|Fulfill Service Station|Suprakandi, Karimganj
+243|27.234183,94.071389|60|787031|Doni HP Service Center|Lakhimpur bypass, on NH 15
+245|26.4946959,92.09661841|60|784146|Upkaar Filling Station|Thekerabari, Darrang
+246|27.1685007,94.0080967|60|787023|HMB Automobiles|Nowboicha, near Lakhimpur
+247|24.86228742,92.5403953|60|788806|HP Badarpur|Badarpur
+248|27.48625899,95.41933894|60|786146|Parijat HP|Makum, near Tinsukia
+249|26.359722,92.648888|60|782002|Bajrang Energy Station|Kawaimari, near Nagaon
+251|26.15417,92.21226|60|782410|Dharamnath Filling Station|Jagiroad
+253|26.209459,92.739446|60|782427|Bodulal Gordhandas|Kathiatoli, near Nagaon
+254|26.63776835,93.62437248|60|785612|Balaji Energy Station|Bokakhat
+256|26.3204511,91.7157178|60|781101|HP Deuduar|Deudar, near Baihata
+257|26.1786711,91.81998805|60|781020|Manash Service Station|Zoo-Narengi Road, Guwahati
+258|27.3008838,94.9018424|60|785675|JG Energy Station|Padmoni Gaon, near Dibrugarh
+259|24.79633797,85.08644178|30|823003|Vidya HP|Budhgere, near Gaya
+261|25.03533832,85.41820768|30|803116|Sudama HP|Rajgir
+263|24.82161,85.012074|30|823001|Ramshila HP|Kandi Nawada, Gaya
+264|26.0881932,87.2467509|60|854334|Rampur Fuel Centre|Raniganj, near Araria
+268|26.0600771,87.4870303|60|854311|Gaurav HP|Rampur Kodarkatti, near Araria
+273|26.35254593,84.86958593|60|845424|Shivam Raj HP|Kesaria
+275|26.440686,85.0327729|60|845412|Chandan HP Fuels Mart|Chakia
+281|25.50557853,86.56399087|60|851214|Maa Katyayani HP|Mansi, near Khagaria
+286|26.257071,86.235833|60|847404|Om Petroleum|Bali, near Jhanjharpur
+289|26.126772,85.646115|60|843118|Satnam Services Fuel Station|Jarang, near Muzaffarpur
+290|25.811707,87.630639|60|854326|Apna Highway Service|Dagarua, near Purnia
+291|25.93797834,87.53910542|60|854327|Kisan Fuel Centre|Jalalgarh, near Purnia
+292|26.64796578,85.61522129|60|843331|Shahid Manoj HP|Sursand
+293|26.336902,86.609775|60|847452|Harsh HP|Hariyahi, near Supaul
+294|26.312585,86.818638|60|852111|Koshi Petroleum|Raghopur
+298|25.04096,83.5923|60|821101|Badri Bhawani Automobiles|Bhabua
+303|25.4791591,85.3644401|60|803202|Maa Sati Kunwari HP|near Khusrupur, Patna
+307|25.0353383,85.41820768|60|803116|Sudama HP|Rajgir
+308|25.4822478,84.9363384|60|801109|Abhyanand Padmnabh HP|Naubatpur, near Patna
+310|25.149536,84.985321|60|804427|Radha Krishna HP|Niyazipur, near Jehanabad
+311|25.035566,85.291383|60|803116|Pragati Fuel Center|near Rajgir
+312|25.71912,85.20596313|60|844101|Arunniv Petroleum|Chandralaya, Hajipur
+314|25.329354,83.707471|60|802132|Shree Sai Filling Station|Nuaon
+317|26.4311375,84.49889417|60|841427|Baliram Fuels|Manjha Garh, near Gopalganj
+318|24.82161,85.012074|60|823001|Ramshila HP|Kandi Nawada, Gaya
+320|24.8897,86.93165|60|813102|Kaliram Dokania|Banka
+321|26.20247,84.46665|60|841241|Parwez Agro Fuels|Nathanpura, near Siwan
+323|24.910571,84.98823|60|804404|Parth Sarthi HP|Chakand, near Gaya
+324|24.9262721,86.21757636|60|811307|Ajay Bijay Fuel Centre|Jamui
+325|26.2259683,84.2510733|60|841245|Sankalp Petroleum|near Siwan
+326|25.4059916,86.94732881|60|853201|Divya Shanti Fuel Station|near Naugachhia
+327|25.3364,86.54993|60|811211|Anandi and Ghanshyam Fuels|Munger
+329|25.3595394,87.0944183|60|854102|Radha Bhupendra HP|
+330|26.014591,85.485905|60|843139|Smart Fuel Service Point|Muzaffarpur
+331|30.71804,76.77623|30|160020|Rockrose|Chandigarh
+332|30.74112941,76.72425545|60|160117|Amar Service Station|Chandigarh
+333|30.70538,76.78731|60|160031|Vishal Service Station|Chandigarh
+334|30.71024,76.82918|60|160101|Manimajra Service Centre|Manimajra, Chandigarh
+361|21.09199,80.97579|30|491441|Eighth Battalion CAF|G. E. Road, Rajnandgaon
+362|19.02993761,81.92664242|30|494442|Khanda Mudia Fuels|Jagdalpur
+374|23.023674,83.377925|60|497001|Shree Ram Belkota Service Centre|Surguja
+375|21.954182,82.0273412|60|495222|Mooni Fuels|near Bilaspur
+376|23.7713,83.68595|60|497220|Kismat Fuels|near Balrampur
+377|21.9315339,82.3377633|60|495663|Ashirvad Service Station|near Janjgir
+378|21.96286773,82.42736489|60|495553|Tiwari Petroleum|near Janjgir
+380|21.90719331,81.99119176|60|495224|Bharti Fuels|near Mungeli
+381|21.82419926,83.35432256|60|496001|Singh Petrol Pump|Raigarh
+382|23.164997,83.23332|60|497001|Mahadev Fuels|Ambikapur
+383|23.05422542,83.09954489|60|497117|Sita Fuels|Surguja
+384|22.740572,83.47763|60|497114|Jai Ambey Petroleum|Surguja
+385|22.98588,83.40399|60|497001|Samrat Petrol Pump|Surguja
+386|23.209813,82.204338|60|497442|Shree Ram Fuels|Korea
+387|22.65977979,83.497559|60|496118|Teg Fuels|Jashpur
+388|21.859813,81.929373|60|495335|R. D. Petroleum|Daruankapa
+389|22.2774865,82.27501238|60|495449|Babloo Petroleum Point|near Bilaspur
+390|21.62188,82.950691|60|493559|Saumitra Fuels|Baloda Bazar
+391|19.08677316,82.04350422|60|494001|Sugan Petroleum|Pakhanguda, near Jagdalpur
+392|19.07547558,82.09616454|60|494001|Parte Highway Services|near Jagdalpur
+393|18.97468,81.39984|60|494441|Bhadawar Fuels|Dantewada
+394|19.89701326,82.6523464|60|493890|Unnati Fuels|Deobhog
+395|20.49737734,81.36719697|60|494334|Mehta Fuels|Charama
+396|21.36495562,81.665177|60|493111|Guru Fuels|Raipur
+397|18.41924728,81.67397762|60|494111|J. M. R. Fuels|Sukma
+398|21.234707,81.728671|60|492101|Aaditya Fuels|Chherikhedi, Raipur
+399|21.746697,81.528584|60|491335|Amba Fuels|Bemetara
+401|21.374,81.6662|60|493111|Vishwa Bharti Fuels|Raipur
+402|21.304624,81.594872|60|493221|Mahamaya Fuels|Raipur
+403|21.215123,81.843587|60|492001|Mohnot Fuels|Raipur
+404|19.18927642,81.94916232|60|494223|S. G. Automotive|near Jagdalpur
+405|19.59165,81.66242|60|494226|Jyoti Petroleum Company|Kondagaon
+406|21.80108505,81.86207056|60|491338|Satyanarayan Petroleum|Navagarh
+407|21.243908,81.58008|60|492001|Shri Thakur Singh Fuels|Raipur
+408|20.7358837,81.56857842|60|493773|Shri Balaji Fuels|Dhamtari
+409|19.644446,81.661585|60|494226|Agrawal Petroleum|Kondagaon
+410|21.0893,80.9381|60||Highway Fuels|Tumdibod, near Rajnandgaon
+411|21.210799,81.259921|60|491001|Bafna Earth Movers|Durg
+412|20.68139841,81.50943518|60|491227|Nirmal Fuels|Gurur
+413|21.9819573,81.30573094|60|491995|Tilak Filling Station|Kawardha
+414|21.11334341,81.09945064|60||Kankaria Fuels|Rajnandgaon
+416|20.16076357,73.03009893|30|396230|Shubham Petroleum|Khadoli, Silvassa
+417|20.28099,72.92298|30|396235|Prathmesh Agencies|Naroli, Silvassa
+418|20.453806,72.876527|30|396210|Shree Gaurinandan Petroleum|Bhimpore, Daman
+419|20.41113011,72.89464155|30|396210|C. D. Patel Petroleum|Dabhel, Daman
