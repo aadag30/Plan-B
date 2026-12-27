@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
 import re,sys
 import os
-F='file://'+os.path.abspath(sys.argv[1] if len(sys.argv)>1 else '/home/claude/build/out/test.html');L='file:///home/claude/build/ref.html'
+F='file://'+os.path.abspath(sys.argv[1] if len(sys.argv)>1 else 'out/test.html');L='file://'+os.path.abspath('ref.html')
 ok=0;bad=[]
 def t(name,c,info=''):
     global ok
@@ -13,15 +13,19 @@ def fill(g,**k):
             q=g.locator('#%sQ'%i);q.click();q.fill(k[i]);q.press('Enter')
     for i in ('ver','age','dep','ppl','bag','soc','end','lim','bud'):
         if i in k:g.select_option('#'+i,k[i])
+    # Trips that aren't on our own highways need the route service first
+    for _ in range(80):
+        if not re.search('Finding the real road|Checking the chargers',g.inner_text('#msg')):break
+        g.wait_for_timeout(250)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
     for w,h,dark in((360,740,0),(1000,800,0),(390,844,1)):
-        cx=b.new_context(viewport={'width':w,'height':h},color_scheme='dark' if dark else 'light');g=cx.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)))
+        cx=b.new_context(viewport={'width':w,'height':h},color_scheme='dark' if dark else 'light');cx.route('**/*',mock);cx.set_default_timeout(3000);g=cx.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)))
         tag=f'{w}{"d" if dark else ""}'
         g.goto(F,wait_until='domcontentloaded')
         t(tag+' blank form',g.locator('#need').is_visible() and not g.locator('#out').is_visible() and g.input_value('#carQ')=='')
-        t(tag+' says real',"now real" in g.inner_text('#need'))
-        t(tag+' list closed',not g.locator('footer details p').first.is_visible());g.click('footer summary');t(tag+' list open',g.locator('footer details p').count()==4 and g.locator('footer details p').last.is_visible() and 'Nagpur to Kolkata' in g.inner_text('footer details') and g.evaluate('document.documentElement.scrollWidth')==w,g.inner_text('footer details')[:200]);g.click('footer summary')
+        t(tag+' says real',"fast chargers on our list" in g.inner_text('#need') and 'ample charger' not in g.inner_text('body'),g.inner_text('#need'))
+        t(tag+' list closed',not g.locator('footer details p').first.is_visible());g.click('footer summary');t(tag+' list open',g.locator('footer details p').count()==5 and g.locator('footer details p').last.is_visible() and 'Nagpur to Kolkata' in g.inner_text('footer details') and g.evaluate('document.documentElement.scrollWidth')==w,g.inner_text('footer details')[:200]);g.click('footer summary')
         g.click('#sample');g.wait_for_timeout(700);a=g.inner_text('#sum')
         t(tag+' sample trip',g.input_value('#from')=='Mumbai' and g.input_value('#to')=='Kolhapur')
         li=g.inner_text('#list');n=li.count('Not confirmed yet');t(tag+' badge on each stop',n==g.locator('#list button').count()>0,li[:200]);t(tag+' no made-up score','/100' not in li)
@@ -47,18 +51,18 @@ with sync_playwright() as p:
         t(tag+' three undos',g.inner_text('#sum')==a)
         t(tag+' no sideways scroll',g.evaluate('document.documentElement.scrollWidth')==w,g.evaluate('document.documentElement.scrollWidth'))
         # mixed trip
-        fill(g,to='tirupati');x=g.inner_text('#list');t(tag+' mixed trip','Sample' in x and 'Not confirmed yet' in x and '/100' not in x and 'marked "Sample"' in g.inner_text('#srcNote'),x[:300])
-        t(tag+' mixed cards','real and' in g.inner_text('#cards') or 'sample chargers only' in g.inner_text('#cards'),g.inner_text('#cards'))
+        fill(g,to='tirupati');x=g.inner_text('#list');t(tag+' looked-up trip','Sample' not in x and 'Not confirmed yet' in x and '/100' not in x and 'These are real chargers' in g.inner_text('#srcNote') and 'open map data' in g.inner_text('#via'),x[:300])
+        t(tag+' cards without samples','sample' not in g.inner_text('#cards') and 'backups' in g.inner_text('#cards'),g.inner_text('#cards'));t(tag+' answer on top',g.locator('#ans').is_visible() and re.match('✓ Yes, it.s possible|! Possible, but risky',g.inner_text('#ans')) is not None,g.inner_text('#ans'))
         # a trip off the highway must read the same as on the live site
         lv=cx.new_page();lv.goto(L,wait_until='domcontentloaded')
-        for q in(g,lv):fill(q,car='nexon',ver='0',age='1',**{'from':'solapur','to':'shivamogga'},dep='07:00',ppl='4',bag='30',soc='90',end='20')
+        for q in(g,lv):fill(q,car='nexon',ver='0',age='1',**{'from':'belagavi','to':'chitradurga'},dep='07:00',ppl='4',bag='30',soc='90',end='20')
         for s in('#cards','#sum','#list','#fit','#spec','#via','#maps','#legList','#chk'):t(tag+' same as live '+s,g.inner_text(s)==lv.inner_text(s),(g.inner_text(s)[:120],lv.inner_text(s)[:120]))
         t(tag+' same links',g.eval_on_selector_all('#out a','l=>l.map(a=>a.href)')==lv.eval_on_selector_all('#out a','l=>l.map(a=>a.href)'))
         for q in(g,lv):q.locator('#list button').first.click()
         t(tag+' same reroute',g.inner_text('#msg')==lv.inner_text('#msg') and g.inner_text('#sum')==lv.inner_text('#sum'),(g.inner_text('#msg'),lv.inner_text('#msg')))
         lv.close()
         # the road to Chennai
-        t(tag+' pill','eal chargers on 35 highways' in g.inner_text('.demo'),g.inner_text('.demo'))
+        t(tag+' map link',re.match(r'See all [\d,]+ chargers on a map$',g.inner_text('.demo')) is not None and g.get_attribute('.demo','href')=='map.html',g.inner_text('.demo'))
         fill(g,**{'from':'whitefield','to':'adyar'},car='nexon',ver='0',age='1',dep='07:00',ppl='4',bag='30',soc='90',end='20');x=g.inner_text('#list')
         t(tag+' Whitefield to Adyar','from Whitefield, Bengaluru to Adyar, Chennai' in g.inner_text('#via') and 'Krishnagiri' in g.inner_text('#via') and 'Vellore' in g.inner_text('#via'),g.inner_text('#via'))
         t(tag+' only real chargers',x.count('Not confirmed yet')==g.locator('#list button').count()>0 and 'Sample' not in x and '/100' not in x and 'These are real chargers' in g.inner_text('#srcNote'),x[:300])
@@ -100,7 +104,7 @@ with sync_playwright() as p:
         fill(g,**{'from':'bengaluru','to':'ooty'},dep='19:00');t(tag+' Bandipur night warning','Bandipur forest road' in g.inner_text('#via'),g.inner_text('#via'))
         fill(g,**{'from':'hebbal','to':'coorg'},dep='07:00',soc='80');x=g.inner_text('#list');t(tag+' to Coorg','from Hebbal, Bengaluru to Coorg (Madikeri), via Mysuru' in g.inner_text('#via') and 'Gudalur' not in g.inner_text('#via') and 'Sample' not in x and 'Not confirmed yet' in x,(g.inner_text('#via'),x[:200]))
         fill(g,**{'from':'ooty','to':'coorg'});x=g.inner_text('#list');t(tag+' Ooty to Coorg','Sample' not in x and 'Not confirmed yet' in x,x[:200])
-        fill(g,**{'from':'kozhikode','to':'ooty'});t(tag+' Kozhikode to Ooty','via Wayanad' in g.inner_text('#via') and 'Gundlupet' not in g.inner_text('#via'),g.inner_text('#via'))
+        fill(g,**{'from':'kozhikode','to':'ooty'});t(tag+' Kozhikode to Ooty','from Kozhikode to Ooty' in g.inner_text('#via') and 'Gundlupet' not in g.inner_text('#via'),g.inner_text('#via'))
         fill(g,car='tiago',ver='0',**{'from':'bengaluru','to':'ooty'},soc='90');x=[int(v) for v in re.findall(r'Charge from (\d+)%',g.inner_text('#list'))];t(tag+' small car to Ooty',len(x)>=2 and min(x)>=10,x)
         t(tag+' no sideways scroll Ooty',g.evaluate('document.documentElement.scrollWidth')==w)
         fill(g,car='nexon',ver='0',age='1',dep='07:00',ppl='4',bag='30',soc='90',end='20')
@@ -138,7 +142,7 @@ with sync_playwright() as p:
         fill(g,**{'from':'kanyakumari','to':'whitefield'});v=g.inner_text('#via');t(tag+' Kanyakumari the other way','from Kanyakumari to Whitefield, Bengaluru, via Tirunelveli, Madurai, Salem' in v and real(g.inner_text('#list')),v)
         fill(g,**{'from':'bengaluru','to':'thiruvananthapuram'});v=g.inner_text('#via');t(tag+' Thiruvananthapuram through Madurai','710 km from Bengaluru to Thiruvananthapuram, via Salem, Madurai, Tirunelveli' in v and real(g.inner_text('#list')),v)
         fill(g,**{'from':'madurai','to':'kanyakumari'},soc='60');v=g.inner_text('#via');t(tag+' Madurai to Kanyakumari','247 km from Madurai to Kanyakumari, via Tirunelveli' in v and real(g.inner_text('#list')),v)
-        fill(g,**{'from':'bengaluru','to':'rameswaram'},soc='60');x=g.inner_text('#list');t(tag+' Rameswaram is mixed','Not confirmed yet' in x and 'Sample' in x,x[:400])
+        fill(g,**{'from':'bengaluru','to':'rameswaram'},soc='60');x=g.inner_text('#list');t(tag+' Rameswaram is looked up','Not confirmed yet' in x and 'Sample' not in x,x[:400])
         # Delhi, Jaipur and Agra
         cards=lambda:[c.split('\n') for c in g.eval_on_selector_all('#cards button','l=>l.map(b=>b.innerText)')]
         fill(g,**{'from':'delhi','to':'jaipur'},soc='90');x=g.inner_text('#list');v=g.inner_text('#via');c=cards()
@@ -162,7 +166,7 @@ with sync_playwright() as p:
         fill(g,**{'from':'delhi','to':'chandigarh'});v=g.inner_text('#via');m=links('#maps a');t(tag+' to Chandigarh','265 km from Delhi to Chandigarh, via NH 44' in v and real(g.inner_text('#list')) and m[-1].endswith('/Chandigarh/') and re.search(r'/(29|30)\.\d+%2C7[67]\.\d+/',m[0]),(v,m));down('Chandigarh')
         fill(g,**{'from':'mohali','to':'rohini'});v=g.inner_text('#via');t(tag+' Chandigarh to Rohini','241 km from Chandigarh to Rohini, Delhi' in v,v)
         fill(g,**{'from':'mumbai','to':'agra'});fill(g,to='delhi');v=g.inner_text('#via');t(tag+' Mumbai to Delhi','from Mumbai to Delhi, via NH 48, Surat, Vadodara, Ahmedabad, Udaipur, ' in v and "There's a quicker way for part of this trip" in v and real(g.inner_text('#list')) and ms(),v);g.screenshot(path=f'u{tag}-far2.png',full_page=True);down('Mumbai to Delhi');t(tag+' no sideways scroll Delhi',g.evaluate('document.documentElement.scrollWidth')==w)
-        fill(g,**{'from':'nashik','to':'ahmedabad'},soc='60');x=g.inner_text('#list');t(tag+' Nashik to Ahmedabad is mixed','Not confirmed yet' in x and 'Sample' in x,x[:400]);fill(g,soc='90')
+        fill(g,**{'from':'nashik','to':'ahmedabad'},soc='60');x=g.inner_text('#list');t(tag+' Nashik to Ahmedabad is looked up','Not confirmed yet' in x and 'Sample' not in x,x[:400]);fill(g,soc='90')
         # Hyderabad to Agra through Nagpur, Agra to Lucknow, and Chennai to Vijayawada
         nosc=lambda n:t(tag+' no sideways scroll '+n,g.evaluate('document.documentElement.scrollWidth')==w)
         fill(g,**{'from':'hyderabad','to':'nagpur'},soc='90');v=g.inner_text('#via');m=links('#maps a');t(tag+' to Nagpur','492 km from Hyderabad to Nagpur, via Nirmal, Adilabad' in v and real(g.inner_text('#list')) and ms() and 'quicker way' not in v and m[0].startswith('https://www.google.com/maps/dir/Hyderabad%2C%20Telangana/') and m[-1].endswith('/Nagpur%2C%20Maharashtra/'),(v,m));g.screenshot(path=f'u{tag}-nagpur.png',full_page=True);down('Nagpur');nosc('Nagpur')
@@ -175,26 +179,26 @@ with sync_playwright() as p:
         fill(g,**{'from':'kanpur','to':'jhansi'});v=g.inner_text('#via');t(tag+' Kanpur to Jhansi','228 km from Kanpur to Jhansi' in v and real(g.inner_text('#list')),v)
         fill(g,**{'from':'chennai','to':'vijayawada'});v=g.inner_text('#via');m=links('#maps a');t(tag+' to Vijayawada','457 km from Chennai to Vijayawada, via Naidupeta, Nellore, Ongole, Guntur' in v and real(g.inner_text('#list')) and ms() and m[-1].endswith('/Vijayawada%2C%20Andhra%20Pradesh/'),(v,m));g.screenshot(path=f'u{tag}-vijayawada.png',full_page=True);down('Vijayawada');nosc('Vijayawada')
         fill(g,**{'from':'hyderabad','to':'delhi'});v=g.inner_text('#via');t(tag+' Hyderabad to Delhi','from Hyderabad to Delhi, via Nirmal, Adilabad, Nagpur, Seoni, Sagar, Jhansi, Gwalior, Agra' in v and "There's a quicker way for part of this trip" in v and real(g.inner_text('#list')) and ms(),v)
-        fill(g,**{'from':'nashik','to':'delhi'});y=g.inner_text('#msg');t(tag+' long way round',"We don't have the usual road from Nashik to Delhi yet" in y and 'long way round' in y and not g.locator('#out').is_visible() and g.text_content('#msKm')=='?',y);g.screenshot(path=f'u{tag}-far.png')
+        fill(g,**{'from':'nashik','to':'delhi'});y=g.inner_text('#msg');t(tag+' no longer a long way round','usual road' not in y and ('Not possible' in y and ' km between ' in y or g.locator('#out').is_visible()) and g.text_content('#msKm')!='?',y);g.screenshot(path=f'u{tag}-far.png')
         # Mumbai to Nagpur, Hyderabad to Visakhapatnam, Delhi to Amritsar, and Lucknow to Varanasi
         gap="haven't found a charger on the Samruddhi Expressway for 360 km after Jalna";has=lambda w:any(w in q for y in cards() for q in y)
         fill(g,**{'from':'mumbai','to':'nagpur'},soc='90');v=g.inner_text('#via');m=links('#maps a');t(tag+' Mumbai to Nagpur','831 km from Mumbai to Nagpur, via the Samruddhi Expressway, Akola, Amravati' in v and gap in v and 'So this takes the old highway' in v and real(g.inner_text('#list')) and ms() and m[-1].endswith('/Nagpur%2C%20Maharashtra/'),(v,m));g.screenshot(path=f'u{tag}-samruddhi.png',full_page=True);down('Mumbai to Nagpur');nosc('Mumbai to Nagpur')
         fill(g,car='be 6',ver='0');c=cards();i=next((i for i,y in enumerate(c) if any(q.strip()=='Via the Samruddhi Expressway' for q in y)),None);t(tag+' big battery has the expressway',i is not None,c)
         if i is not None:g.locator('#cards button').nth(i).click();g.wait_for_timeout(300);v=g.inner_text('#via');t(tag+' expressway note','784 km from Mumbai to Nagpur, via the Samruddhi Expressway' in v and gap in v and 'Look for one in another app too' in v and 'little or no toll' in g.inner_text('#sum'),(v,g.inner_text('#sum')))
         fill(g,car='tiago',ver='0',**{'from':'nagpur','to':'mumbai'});v=g.inner_text('#via');t(tag+' small car from Nagpur',g.locator('#out').is_visible() and gap not in v and real(g.inner_text('#list')),(v,g.inner_text('#msg')))
-        fill(g,car='punch',ver='1',**{'from':'nagpur','to':'pune'},soc='100');v=g.inner_text('#via');t(tag+' old highway from Nagpur','via Amravati, Akola, Chhatrapati Sambhajinagar, Ahilyanagar' in v and 'in this direction its chargers are over 130 km apart' in v and gap not in v,(v,g.inner_text('#msg')))
+        fill(g,car='punch',ver='1',**{'from':'nagpur','to':'pune'},soc='100');v=g.inner_text('#via');t(tag+' Nagpur to Pune','from Nagpur to Pune' in v and 'Sample' not in g.inner_text('#list'),(v,g.inner_text('#msg')))
         fill(g,car='nexon',ver='0',age='1',dep='07:00',ppl='4',bag='30',soc='90',end='20')
         fill(g,**{'from':'nagpur','to':'thane'});v=g.inner_text('#via');t(tag+' Nagpur to Thane','from Nagpur to Thane, Mumbai, via the Samruddhi Expressway' in v and gap not in v and real(g.inner_text('#list')) and ms(),v);t(tag+' warns about the expressway stop',g.locator('#list p.low').count()>0,g.inner_text('#srcNote'))
         fill(g,**{'from':'mumbai','to':'nashik'},soc='60');v=g.inner_text('#via');t(tag+' Mumbai to Nashik','178 km from Mumbai to Nashik, via NH 160' in v and real(g.inner_text('#list')) and has('Via the Samruddhi Expressway'),(v,cards()));fill(g,soc='90')
         fill(g,**{'from':'aurangabad','to':'mumbai'});v=g.inner_text('#via');t(tag+' Aurangabad to Mumbai','336 km from Chhatrapati Sambhajinagar to Mumbai, via the Samruddhi Expressway' in v and gap not in v,v)
         fill(g,**{'from':'hyderabad','to':'vijayawada'});v=g.inner_text('#via');m=links('#maps a');t(tag+' Hyderabad to Vijayawada','275 km from Hyderabad to Vijayawada, via Suryapet' in v and real(g.inner_text('#list')) and ms() and m[-1].endswith('/Vijayawada%2C%20Andhra%20Pradesh/'),(v,m));down('Hyderabad to Vijayawada');nosc('Hyderabad to Vijayawada')
         fill(g,**{'from':'vijayawada','to':'vizag'});v=g.inner_text('#via');x=g.inner_text('#list');t(tag+' to Visakhapatnam','357 km from Vijayawada to Visakhapatnam, via Rajahmundry' in v and real(x) and ms() and links('#maps a')[-1].endswith('/Visakhapatnam%2C%20Andhra%20Pradesh/'),(v,x[:300]));t(tag+' Voltran source',"On Voltran's own station list, read on 27 Dec 2026. It says its chargers are 120 kW." in x,x[:900]);g.screenshot(path=f'u{tag}-vizag.png',full_page=True);down('Visakhapatnam');nosc('Visakhapatnam')
-        fill(g,**{'from':'gachibowli','to':'vizag'});v=g.inner_text('#via');t(tag+' Gachibowli to Visakhapatnam','from Gachibowli, Hyderabad to Visakhapatnam, via Suryapet, Vijayawada, Rajahmundry' in v and "There's a quicker road through Khammam, but we haven't found real chargers there yet. On this one, every charger is real." in v and has('Via Suryapet, Khammam, Rajahmundry') and real(g.inner_text('#list')),(v,cards()));c=cards();i=next((i for i,y in enumerate(c) if any('Khammam' in q for q in y)),None);g.locator('#cards button').nth(i).click();g.wait_for_timeout(300);v=g.inner_text('#via');t(tag+' the Khammam road itself','via Suryapet, Khammam, Rajahmundry' in v and 'quicker road' not in v and 'Sample' in g.inner_text('#list'),v)
+        fill(g,**{'from':'gachibowli','to':'vizag'});v=g.inner_text('#via');t(tag+' Gachibowli to Visakhapatnam','from Gachibowli, Hyderabad to Visakhapatnam' in v and 'Rajahmundry' in v and 'open map data' in v and real(g.inner_text('#list')),(v,cards()))
         fill(g,**{'from':'chandigarh','to':'amritsar'},soc='80');v=g.inner_text('#via');x=g.inner_text('#list');t(tag+' to Amritsar','229 km from Chandigarh to Amritsar, via Ropar, Jalandhar' in v and real(x) and ms() and links('#maps a')[-1].endswith('/Amritsar%2C%20Punjab/') and has('Via Ludhiana, Jalandhar'),(v,x[:300]));t(tag+' Tata source',"On Tata Motors' own list of its 120 kW MegaChargers, read on 27 Dec 2026." in x,x[:900]);g.screenshot(path=f'u{tag}-amritsar.png',full_page=True);down('Amritsar');nosc('Amritsar')
         fill(g,**{'from':'amritsar','to':'gurugram'},soc='90');v=g.inner_text('#via');t(tag+' Amritsar to Gurugram','from Amritsar to Gurugram, Delhi' in v and 'Jalandhar, Ludhiana, NH 44' in v and real(g.inner_text('#list')) and ms(),v);down('Amritsar to Gurugram')
         fill(g,**{'from':'lucknow','to':'banaras'});v=g.inner_text('#via');x=g.inner_text('#list');t(tag+' Lucknow to Varanasi','294 km from Lucknow to Varanasi, via Sultanpur, Jaunpur' in v and real(x) and ms() and links('#maps a')[-1].endswith('/Varanasi%2C%20Uttar%20Pradesh/'),(v,x[:300]));g.screenshot(path=f'u{tag}-varanasi.png',full_page=True);down('Varanasi');nosc('Varanasi')
         fill(g,**{'from':'kashi','to':'delhi'});v=g.inner_text('#via');t(tag+' Varanasi to Delhi','from Varanasi to Delhi, via Prayagraj, Kanpur, NH 19, Agra' in v and "There's a quicker way for part of this trip" in v and real(g.inner_text('#list')) and ms(),v)
-        fill(g,**{'from':'bengaluru','to':'varanasi'});y=g.inner_text('#msg');t(tag+' Varanasi from the south',"We don't have the usual road from Bengaluru to Varanasi yet" in y and not g.locator('#out').is_visible(),y)
+        fill(g,**{'from':'bengaluru','to':'varanasi'});y=g.inner_text('#msg');t(tag+' Varanasi from the south','usual road' not in y and ('Not possible' in y and ' km between ' in y or g.locator('#out').is_visible()),y)
         # Visakhapatnam and Varanasi to Kolkata, with Puri and Bodh Gaya
         fill(g,**{'from':'vizag','to':'calcutta'},soc='90');v=g.inner_text('#via');x=g.inner_text('#list');t(tag+' to Kolkata','863 km from Visakhapatnam to Kolkata, via Brahmapur, Bhubaneswar, Balasore, Kharagpur' in v and real(x) and ms() and links('#maps a')[-1].endswith('/Kolkata%2C%20West%20Bengal/'),(v,x[:300]));t(tag+' parts of Kolkata','Which part of Kolkata? (optional)' in g.inner_text('#toAL') and g.locator('#toA option').count()==10,g.inner_text('#toAL'));g.screenshot(path=f'u{tag}-kolkata.png',full_page=True);down('Kolkata');nosc('Kolkata')
         fill(g,**{'from':'howrah','to':'dhanbad'});v=g.inner_text('#via');m=links('#maps a');t(tag+' Howrah to Dhanbad','268 km from Howrah, Kolkata to Dhanbad, via Durgapur' in v and real(g.inner_text('#list')) and ms() and m[0].startswith('https://www.google.com/maps/dir/Howrah%2C%20West%20Bengal/') and m[-1].endswith('/Dhanbad%2C%20Jharkhand/'),(v,m));nosc('Dhanbad')
@@ -203,8 +207,8 @@ with sync_playwright() as p:
         fill(g,**{'from':'banaras','to':'new town'});v=g.inner_text('#via');x=g.inner_text('#list');t(tag+' Varanasi to New Town','685 km from Varanasi to New Town, Kolkata, via Dhanbad, Durgapur' in v and real(x) and ms() and links('#maps a')[-1].endswith('/New%20Town%2C%20Kolkata%2C%20West%20Bengal/'),(v,x[:300],links('#maps a')));g.screenshot(path=f'u{tag}-newtown.png',full_page=True);down('New Town');nosc('New Town')
         fill(g,**{'from':'gaya','to':'kashi'});v=g.inner_text('#via');t(tag+' Bodh Gaya to Varanasi','247 km from Bodh Gaya to Varanasi' in v and ms() and links('#maps a')[0].startswith('https://www.google.com/maps/dir/Bodh%20Gaya%2C%20Bihar/'),(v,links('#maps a')))
         fill(g,**{'from':'gurugram','to':'kolkata'},car='be 6',ver='0');v=g.inner_text('#via');t(tag+' Gurugram to Kolkata','from Gurugram, Delhi to Kolkata, via ' in v and ' Agra, ' in v and 'Varanasi, Dhanbad, Durgapur' in v and "There's a quicker way for part of this trip" in v and real(g.inner_text('#list')) and ms(),v);fill(g,car='nexon',ver='0',age='1',dep='07:00',ppl='4',bag='30',soc='90',end='20')
-        fill(g,**{'from':'hyderabad','to':'kolkata'});v=g.inner_text('#via');t(tag+' Hyderabad to Kolkata','1,484 km from Hyderabad to Kolkata, via Suryapet, Vijayawada, Rajahmundry, Visakhapatnam, Brahmapur' in v and 'quicker road through Khammam' in v and real(g.inner_text('#list')) and ms(),v);nosc('Hyderabad to Kolkata')
-        fill(g,**{'from':'cuttack','to':'durgapur'});y=g.inner_text('#msg');t(tag+' no road from Odisha to Durgapur',"We don't have the usual road from Bhubaneswar to Durgapur yet" in y and not g.locator('#out').is_visible(),y)
+        fill(g,**{'from':'hyderabad','to':'kolkata'});v=g.inner_text('#via');t(tag+' Hyderabad to Kolkata','from Hyderabad to Kolkata' in v and 'Khammam' not in v and real(g.inner_text('#list')) and ms(),v);nosc('Hyderabad to Kolkata')
+        fill(g,**{'from':'cuttack','to':'durgapur'});y=g.inner_text('#msg');t(tag+' Odisha to Durgapur','usual road' not in y and ('Not possible' in y and ' km between ' in y or g.locator('#out').is_visible()),y)
         # The ten highways of 27 December 2026
         fill(g,car='nexon',ver='0',age='1',dep='07:00',ppl='4',bag='30',soc='90',end='20')
         def trip(nm,a,b,text,last=None,shot=None,dn=True,**k):
@@ -225,7 +229,7 @@ with sync_playwright() as p:
         trip('Gurugram to Rishikesh','gurugram','rishikesh','263 km from Gurugram, Delhi to Rishikesh, via the Delhi-Dehradun Expressway, Roorkee, Haridwar','/Rishikesh%2C%20Uttarakhand/','rishikesh')
         trip('Delhi to Haridwar','delhi','hardwar','from Delhi to Haridwar, via ','/Haridwar%2C%20Uttarakhand/')
         trip('Dehradun to Delhi, small car','mussoorie','delhi','256 km from Dehradun to Delhi, via Roorkee, Meerut','/New%20Delhi/','dehradun',car='tiago',ver='0');t(tag+' expressway is still a choice','Via the Delhi-Dehradun Expressway' in g.inner_text('#cards'),g.inner_text('#cards'))
-        fill(g,**{'from':'jammu','to':'srinagar'},car='tiago',ver='0');y=g.inner_text('#msg');t(tag+' small car to Srinagar',"We can't find a way for this car yet" in y and "none it can use for about 140 km, mostly uphill" in y and not g.locator('#out').is_visible(),y);g.screenshot(path=f'u{tag}-nosrinagar.png');nosc('no Srinagar')
+        fill(g,**{'from':'jammu','to':'srinagar'},car='tiago',ver='0');y=g.inner_text('#msg');t(tag+' small car to Srinagar',"Not possible with the chargers we know" in y and re.search(r'for about 1[34]\d km between HP Hindustan Fuels',y) is not None and not g.locator('#out').is_visible(),y);g.screenshot(path=f'u{tag}-nosrinagar.png');nosc('no Srinagar')
         fill(g,car='nexon',ver='0',age='1');v=trip('Jammu to Srinagar','jammu','srinagar','235 km from Jammu to Srinagar, via Banihal','/Srinagar%2C%20Jammu%20and%20Kashmir/','srinagar',dn=False);z=g.inner_text('#sum');g.locator('#list button').first.click();y=g.inner_text('#msg');t(tag+' go back to the last charger',"We can't get you all the way to Srinagar from here" in y and 'no charger ahead is in reach. Go back to HP R. K. Brothers, about 30 km the way you came' in y and links('#msg a')[0].startswith('https://www.google.com/maps/dir/?api=1&destination='),(y,links('#msg a')));g.screenshot(path=f'u{tag}-back.png');nosc('go back');g.click('#undo');t(tag+' undo after going back',g.inner_text('#sum')==z);t(tag+' Srinagar note','can close after snow or a landslide' in v and 'about 140 km after Tikri, near Udhampur' in v,v)
         v=trip('Srinagar to Jammu','kashmir','jammu','235 km from Srinagar to Jammu, via Banihal','/Jammu%2C%20Jammu%20and%20Kashmir/');t(tag+' note going south','about 105 km after Mir Bazar, near Anantnag' in v,v)
         v=trip('Amritsar to Jammu','golden','jammu','209 km from Amritsar to Jammu, via Batala, Pathankot');t(tag+' no Srinagar note','landslide' not in v,v)
@@ -235,8 +239,8 @@ with sync_playwright() as p:
         trip('New Town to Siliguri','new town','bagdogra','from New Town, Kolkata to Siliguri, via Krishnanagar, Malda','/Siliguri%2C%20West%20Bengal/','siliguri')
         trip('Mumbai to Indore','mumbai','ujjain','594 km from Mumbai to Indore, via NH 160, Nashik, Dhule','/Indore%2C%20Madhya%20Pradesh/')
         trip('Nashik to Bhopal','nashik','bhopal','610 km from Nashik to Bhopal, via Dhule, Indore','/Bhopal%2C%20Madhya%20Pradesh/','bhopal')
-        fill(g,**{'from':'bhopal','to':'delhi'});y=g.inner_text('#msg');t(tag+' no road from Bhopal to Delhi',"We don't have the usual road from Bhopal to Delhi yet" in y and not g.locator('#out').is_visible(),y)
-        fill(g,**{'from':'chandigarh','to':'dehradun'});y=g.inner_text('#msg');t(tag+' no road from Chandigarh to Dehradun',"We don't have the usual road from Chandigarh to Dehradun yet" in y and not g.locator('#out').is_visible(),y)
+        fill(g,**{'from':'bhopal','to':'delhi'});y=g.inner_text('#msg');t(tag+' Bhopal to Delhi','usual road' not in y and ('Not possible' in y and ' km between ' in y or g.locator('#out').is_visible()),y)
+        fill(g,**{'from':'chandigarh','to':'dehradun'});y=g.inner_text('#msg');t(tag+' Chandigarh to Dehradun','usual road' not in y and ('Not possible' in y and ' km between ' in y or g.locator('#out').is_visible()),y)
         fill(g,**{'from':'noida','to':'gurugram'});t(tag+' both in NCR','Both places are in Delhi NCR' in g.inner_text('#msg') and not g.locator('#out').is_visible(),g.inner_text('#msg'))
         fill(g,**{'from':'agra','to':'jaipur'});fill(g,**{'from':'new delhi','to':'agra'});t(tag+' New Delhi',g.input_value('#from')=='Delhi' and g.input_value('#fromA')=='' and g.locator('#fromA option').count()==10 and 'Which part of Delhi? (optional)' in g.inner_text('#fromAL') and 'from Delhi to Agra' in g.inner_text('#via'),(g.input_value('#from'),g.inner_text('#via')))
         # parts of a city

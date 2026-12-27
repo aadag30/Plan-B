@@ -4,6 +4,8 @@
 import json,sys,os
 KIT=os.path.dirname(os.path.abspath(__file__));LIVE=sys.argv[1:]==['live'];SRC=KIT+'/base.html';OUT=KIT+('/out/index.html' if LIVE else '/out/test.html')
 s=open(SRC,encoding='utf8').read();P=json.load(open(KIT+'/pos14.json'))
+# Fourteen chargers on our own highways that only had a km number. These spots come from that number and the ones on either side, or from the town in the address, so they are right to a kilometre or so
+P['C'].update({'c5PP4Ix':[17.1981,79.2210],'t7m':[17.1502,79.5771],'mnr':[19.6891,72.9087],'j28345':[23.2830,72.7591],'x1':[18.8109,73.2821],'mur':[29.0327,77.0721],'ale':[27.02,78.95],'x2':[18.7014,73.6880],'c3sMUgI':[27.2010,78.0060],'gbr':[19.298,72.893],'h3221':[26.06,82.30],'c5lnz3l':[17.1505,79.5840],'j17651':[15.812,73.868],'tvv':[17.2076,79.1931]})
 def rep(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:90]);s=s.replace(a,b)
@@ -219,7 +221,14 @@ rep(" return {D:d,pts,forest,toll:legs"," return {D:d,own:legs.every(l=>base(l[2
 i=s.index("// Sample speed, trust score");j=s.index("// How much longer a road takes than its free-flowing time");s=s[:i]+s[j:]
 rep("return {D,via:R.via,by:R.by,items,fail:cur","return {D,any:R.any,via:R.via,by:R.by,items,fail:cur");rep("return {D,via:R.via,by:R.by,items,arr:p.arr","return {D,any:R.any,via:R.via,by:R.by,items,arr:p.arr")
 # ---------- the search boxes ----------
-TOWNLIST=open(KIT+'/towns.json',encoding='utf8').read()
+# Old names from GeoNames get today's names, and two places that it calls the biggest of their state go last
+NEW={'Seven Pagodas':'Mahabalipuram','Negapatam':'Nagapattinam','Dohad':'Dahod','Belgaum':'Belagavi','Mysore':'Mysuru','Gulbarga':'Kalaburagi','Bellary':'Ballari','Shimoga':'Shivamogga','Tumkur':'Tumakuru','Hospet':'Hosapete','Hubli':'Hubballi','Mangalore':'Mangaluru','Chikmagalur':'Chikkamagaluru','Allahabad':'Prayagraj','Ahmadnagar':'Ahilyanagar','Osmanabad':'Dharashiv','Palghat':'Palakkad','Amarnath':'Ambarnath','Adur':'Adoor','Kalpatta':'Kalpetta','Vadigenhalli':'Vijayapura (Devanahalli)','Devanhalli':'Devanahalli','Dehra Dun':'Dehradun','Raj-Nandgaon':'Rajnandgaon','Cuddapah':'Kadapa','Dhulia':'Dhule','Chittaurgarh':'Chittorgarh','Gurgaon':'Gurugram','Bhubaneshwar':'Bhubaneswar','Haora':'Howrah','Barddhaman':'Bardhaman','Darjiling':'Darjeeling','Cochin':'Kochi','Savantvadi':'Sawantwadi','Teni':'Theni','Raurkela':'Rourkela','Nowrangapur':'Nabarangpur','Panjim':'Panaji'}
+TOWNS_=json.load(open(KIT+'/towns.json',encoding='utf8'))
+for st,l in TOWNS_.items():
+    x=[t.split('|') for t in l.split(';')]
+    for t in x: t[0]=('Chhatrapati Sambhajinagar' if t[0]=='Aurangabad' and st=='Maharashtra' else 'Vijayapura' if t[0]=='Bijapur' and st=='Karnataka' else NEW.get(t[0],t[0]))
+    late={'Haryana':'Gorakhpur','Odisha':'Nabarangpur'}.get(st);x.sort(key=lambda t:t[0]==late);TOWNS_[st]=';'.join('|'.join(t) for t in x)
+TOWNLIST=json.dumps(TOWNS_,ensure_ascii=False,separators=(',',':'))
 rep("const search=(id,items,none,extra=[])=>{","// About 3,500 Indian towns from GeoNames (CC BY 4.0), so towns work without the address search. By state, the biggest first\nconst TOWNLIST=Object.entries("+TOWNLIST+").flatMap(([s,l])=>l.split(';').map(x=>{const [n,a,b]=x.split('|');return {n,s,p:[+a,+b]}})).filter(x=>!(STATE[x.n]&&WHERE[x.n]&&gap(WHERE[x.n],x.p)<12));\n"+"""// Address search. Photon knows areas, landmarks and streets. If it doesn't answer, Open-Meteo still knows towns and villages
 const clean=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[<>&"'`]/g,'').trim();
 const webFind=async t=>{const go=async u=>{const c=new AbortController(),k=setTimeout(()=>c.abort(),7000);try{return await(await fetch(u,{signal:c.signal})).json()}finally{clearTimeout(k)}},v=encodeURIComponent(t);
@@ -311,6 +320,6 @@ if os.path.exists(KIT+'/map.html'):
         if l[0] in own or not p: continue
         own[l[0]]=[*l[:7],*[round(x,5) for x in p],l[8],l[9],'' if re.match(r'^[\d.]+,[\d.]+$',l[7]) else l[7]]
     lost=[i for i in {i for i,_ in rows} if i not in own];print('chargers without a spot for the map:',lost)
-    m=open(KIT+'/map.html',encoding='utf8').read();m=m.replace('@OWN@',json.dumps(list(own.values()),ensure_ascii=False,separators=(',',':'))).replace('@VER@',VER).replace('@N@',NN)
+    m=open(KIT+'/map.html',encoding='utf8').read();m=m.replace('@OWN@',json.dumps(list(own.values()),ensure_ascii=False,separators=(',',':'))).replace('@VER@',VER).replace('@N@',NN).replace('@STATES@',open(KIT+'/states.json').read()).replace('@TOWNS@',TOWNLIST)
     open(KIT+'/out/map.html','w',encoding='utf8').write(m)
 print(OUT,len(s.encode()),'chargers.js',len(CJS.encode()),'chargers',N)

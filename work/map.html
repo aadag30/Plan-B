@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every charger on Plan B's map</title>
+<meta name="description" content="A map of India with the @N@ real fast chargers that the Plan B trip planner knows, by company.">
+<meta property="og:title" content="Every charger on Plan B's map">
+<meta property="og:description" content="A map of India with the @N@ real fast chargers that the Plan B trip planner knows, by company.">
+<meta name="theme-color" content="#ffd021">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd021'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-8z' fill='%2317171a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#222226);--ink:light-dark(#17171a,#f6f4ec);--soft:light-dark(#5d5b52,#b9b6aa);--line:light-dark(#dedbd0,#45454c);--sea:light-dark(#e9edf0,#17181b);--land:light-dark(#fbf9f2,#2d2d33);--edge:light-dark(#bdb8a8,#5c5c66);--dot:light-dark(#1d5fd1,#7db0ff);--dim:light-dark(#c9c5b8,#54545c);--pick:light-dark(#c4201d,#ffd021);--y:#ffd021}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1000px;margin:auto;padding:0 16px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,6vw,40px);line-height:1.05;font-weight:800}h2{font-size:22px;line-height:1.2;font-weight:800}h3{font-size:18px;line-height:1.25;font-weight:800}
+:focus-visible{outline:3px solid #2467d6;outline-offset:2px}a{color:inherit}
+header{background:var(--y);color:#17171a;padding:18px 0 14px}header a{font-weight:600;display:inline-block;padding:8px 0}header p{font-size:17px;line-height:1.35;max-width:60ch;margin-top:4px}
+.bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 16px;padding:14px 0}label{font-weight:600;font-size:15px;display:block}
+select,input{display:block;width:100%;height:48px;margin-top:5px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:#17171a;font:600 16px Overpass,system-ui,sans-serif;padding:0 12px;color-scheme:light}
+#box{position:relative;background:var(--sea);border-radius:12px;overflow:hidden;border:1px solid var(--line)}#m{display:block;width:100%;height:min(66dvh,720px);min-height:380px;touch-action:none;cursor:grab}#m:active{cursor:grabbing}
+.z{position:absolute;right:10px;top:10px;display:grid;gap:8px}.z button{width:46px;height:46px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:800 22px Overpass,system-ui,sans-serif;cursor:pointer;padding:2px 0 0}.z #all{font-size:13px;line-height:1.05}
+#info{border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}#info[hidden]{display:none}ul{list-style:none;margin:8px 0 0;padding:0}li{padding:12px 0;border-top:1px solid var(--line)}li p{font-size:15px;color:var(--soft)}li a{font-weight:600;color:var(--ink);display:inline-block;padding:6px 0}
+#now{margin:14px 0 4px;color:var(--soft);font-size:15px}footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0 32px;color:var(--soft);font-size:15px}footer p{max-width:75ch;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="./">← Plan a trip</a><h1>Every charger we know</h1><p>@N@ real fast chargers in India, from public lists. We haven't confirmed that they work, so check before you count on one.</p></div></header>
+<main class="w">
+<div class="bar"><label>Company<select id="co"></select></label><label>Go to a town<input id="town" list="towns" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Type a town"><datalist id="towns"></datalist></label></div>
+<div id="box"><canvas id="m" role="img" aria-label="Map of India with a dot for each charger. The list below the map shows the ones in view."></canvas>
+<div class="z"><button type="button" id="in" aria-label="Zoom in">+</button><button type="button" id="out" aria-label="Zoom out">−</button><button type="button" id="all" aria-label="Show all of India">All India</button></div></div>
+<p id="now" role="status"></p>
+<section id="info" aria-live="polite" hidden></section>
+<section><h2 id="lh">Chargers in view</h2><ul id="list"></ul></section>
+</main>
+<footer><div class="w"><p>The chargers come from <a href="https://openchargemap.org" target="_blank" rel="noopener">Open Charge Map</a> contributors (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), the station lists of <a href="https://www.hindustanpetroleum.com/pages/ev-charging" target="_blank" rel="noopener">HP</a>, <a href="https://pulse.jiobp.com/" target="_blank" rel="noopener">Jio-bp</a>, <a href="https://ev-stations.chargezone.co.in/location/maharashtra" target="_blank" rel="noopener">ChargeZone</a>, <a href="https://www.voltran.in/" target="_blank" rel="noopener">Voltran</a> and <a href="https://ev.tata.cars/tata-ev-mega-chargers.html" target="_blank" rel="noopener">Tata Motors</a>, and company news, on the dates shown.</p><p>State outlines: <a href="https://projects.datameet.org/maps/" target="_blank" rel="noopener">DataMeet</a> (CC BY 4.0), simplified. Town names: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0).</p></div></footer>
+<script src="chargers.js?v=@VER@"></script>
+<script>
+// The chargers on our own 35 measured highways: id, name, area, company, kW per plug, plugs, price (0 = our guess), latitude, longitude, source, date, address if the spot is rough
+const OWN=@OWN@;
+const STATES=@STATES@,TOWNS=@TOWNS@;
+const X=globalThis.CHARGERS||{co:[],seen:[],rows:[]},C=[...OWN,...X.rows.map(r=>[r[0],r[1],r[2],X.co[r[3]],...r.slice(4,10),X.seen[r[10]],r[11]||'',r[12]])].map(([id,name,area,co,kw,plugs,price,a,b,src,seen,q,as])=>({id,name,area,co:co||'Company not listed',kw,plugs,price,a,b,src,seen,q,as}));
+const $=i=>document.getElementById(i),E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Mercator: x and y from 0 to 1 over the world
+const px=b=>(b+180)/360,py=a=>{const s=Math.sin(a*Math.PI/180);return .5-Math.log((1+s)/(1-s))/(4*Math.PI)};
+const open=t=>{const o=[];let i=0,a=0,b=0;while(i<t.length){for(const k of [0,1]){let c,s=0,v=0;do{c=t.charCodeAt(i++)-63;v|=(c&31)<<s;s+=5}while(c>=32);v=v&1?~(v>>1):v>>1;k?b+=v:a+=v}o.push([px(b/1e3),py(a/1e3)])}return o};
+const LAND=STATES.map(open);for(const c of C){c.x=px(c.b);c.y=py(c.a)}
+const T=Object.entries(TOWNS).flatMap(([s,l])=>l.split(';').map((t,i)=>{const [n,a,b]=t.split('|');return {n,s,r:i,x:px(+b),y:py(+a)}})).sort((p,q)=>p.r-q.r);
+$('towns').innerHTML=T.slice().sort((p,q)=>p.n<q.n?-1:1).map(t=>`<option value="${E(t.n)}, ${E(t.s)}">`).join('');
+const n={};for(const c of C)n[c.co]=(n[c.co]||0)+1;
+$('co').innerHTML=`<option value="">All companies (${C.length.toLocaleString('en-IN')})</option>`+Object.entries(n).sort((p,q)=>q[1]-p[1]).map(([k,v])=>`<option value="${E(k)}">${E(k)} (${v.toLocaleString('en-IN')})</option>`).join('');
+const cv=$('m'),g=cv.getContext('2d');let W=0,H=0,D=1,k=1,ox=0,oy=0,who='',sel=[];const x0=px(68),x1=px(97.5),y0=py(37.2),y1=py(7.9);
+const fit=()=>{k=Math.min((W-20)/(x1-x0),(H-20)/(y1-y0));ox=W/2-(x0+x1)/2*k;oy=H/2-(y0+y1)/2*k},kMin=()=>Math.min(W/(x1-x0),H/(y1-y0))*.8,css=v=>getComputedStyle(document.documentElement).getPropertyValue(v);
+// light-dark() has to be read through an element
+const pen={};const pens=()=>{const e=document.createElement('i');document.body.append(e);for(const c of ['ink','soft','land','edge','dot','dim','pick','bg']){e.style.color=`var(--${c})`;pen[c]=getComputedStyle(e).color}e.remove()};
+let due=0;const draw=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;paint()})};
+function paint(){
+ g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);const X=x=>x*k+ox,Y=y=>y*k+oy;
+ g.beginPath();for(const r of LAND){r.forEach(([x,y],i)=>i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y)));g.closePath()}g.fillStyle=pen.land;g.fill();g.strokeStyle=pen.edge;g.lineWidth=1;g.stroke();
+ const z=Math.log2(k/kMin()),r=Math.max(1.7,Math.min(7,1.5+z*.75)),ring=z>3;
+ const dots=(l,c,R=r)=>{g.fillStyle=c;for(const d of l){const x=X(d.x),y=Y(d.y);if(x<-9||y<-9||x>W+9||y>H+9)continue;g.beginPath();g.arc(x,y,R,0,7);g.fill();if(ring){g.strokeStyle=pen.bg;g.lineWidth=1.5;g.stroke()}}};
+ if(who){dots(C.filter(c=>c.co!==who),pen.dim,Math.max(1.2,r*.7));dots(C.filter(c=>c.co===who),pen.dot)}else dots(C,pen.dot);
+ // Towns: the biggest of each state first, more of them as you zoom in, and never on top of each other
+ const max=z<1?1:z<2?3:z<3?8:z<4?20:z<5?60:999,put=[];g.font='600 13px Overpass,system-ui,sans-serif';g.lineJoin='round';
+ for(const t of T){if(t.r>=max)break;const x=X(t.x),y=Y(t.y);if(x<0||y<0||x>W||y>H)continue;const w=g.measureText(t.n).width,b=[x+6,y-8,x+10+w,y+8];if(b[2]>W-60&&y<170||put.some(p=>b[0]<p[2]&&b[2]>p[0]&&b[1]<p[3]&&b[3]>p[1]))continue;put.push(b);
+  g.strokeStyle=pen.bg;g.lineWidth=3.5;g.strokeText(t.n,x+7,y+4);g.fillStyle=pen.soft;g.fillText(t.n,x+7,y+4);g.fillRect(x-1.5,y-1.5,3,3)}
+ for(const d of sel){g.beginPath();g.arc(X(d.x),Y(d.y),r+4,0,7);g.strokeStyle=pen.pick;g.lineWidth=3;g.stroke()}
+}
+const says=c=>c.src==='o'?`On Open Charge Map, last checked by a volunteer on ${c.seen}`:c.src==='h'?`On HP's own charger list, read on ${c.seen}`:c.src==='c'||c.src==='j'?`On ${c.src==='c'?'ChargeZone':'Jio-bp'}'s own station list, read on ${c.seen}`:c.src==='v'?`On Voltran's own station list, read on ${c.seen}`:c.src==='t'?`On Tata Motors' own list, read on ${c.seen}`:c.src==='m'?'Only on map websites, without a date':`From company news, ${c.seen}`;
+const item=c=>`<li><h3>${E(c.name)}</h3><p>${E([c.co,c.area].filter(Boolean).join(', '))}. ${c.src==='j'||c.src==='c'||c.as?'Power not listed, so we assume '+(c.kw===30?'60 kW, or 30 kW a plug':c.kw+' kW'):c.kw+' kW'+(c.plugs>1?' a plug, '+c.plugs+' plugs':'')}. ${c.price?'₹'+c.price+' a unit':'Price not listed'}. ${says(c)}.</p><a href="${c.q?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.q):`https://www.google.com/maps/search/EV+charging+station/@${c.a},${c.b},17z`}" target="_blank" rel="noopener">See it on Google Maps</a>${c.q?' <span style="font-size:15px;color:var(--soft)">by its address, because its list only gives a rough spot</span>':''}</li>`;
+let slow=0;const after=()=>{clearTimeout(slow);slow=setTimeout(()=>{const l=C.filter(c=>{if(who&&c.co!==who)return false;const x=c.x*k+ox,y=c.y*k+oy;return x>=0&&y>=0&&x<=W&&y<=H}),cx=(W/2-ox)/k,cy=(H/2-oy)/k,d=c=>(c.x-cx)**2+(c.y-cy)**2;l.sort((p,q)=>d(p)-d(q));
+ $('now').textContent=`${l.length.toLocaleString('en-IN')} charger${l.length===1?'':'s'} in view${who?' from '+who:''}. Tap a dot to see what it is.`;$('lh').textContent=l.length>30?'The 30 closest to the middle of the map':'Chargers in view';$('list').innerHTML=l.slice(0,30).map(item).join('')||'<li><p>None here. Move the map or zoom out.</p></li>'},250)};
+const move=()=>{const m=60;ox=Math.min(W-m-x0*k,Math.max(m-x1*k,ox));oy=Math.min(H-m-y0*k,Math.max(m-y1*k,oy));draw();after()};
+const zoom=(f,x=W/2,y=H/2)=>{const n=Math.min(kMin()*2**11,Math.max(kMin(),k*f));ox=x-(x-ox)*n/k;oy=y-(y-oy)*n/k;k=n;move()};
+const size=()=>{const r=cv.getBoundingClientRect(),first=!W,cx=(W/2-ox)/k,cy=(H/2-oy)/k;W=r.width;H=r.height;D=Math.min(3,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;if(first)fit();else{ox=W/2-cx*k;oy=H/2-cy*k}move()};
+const tap=(x,y)=>{const d=c=>Math.hypot(c.x*k+ox-x,c.y*k+oy-y),l=C.filter(c=>(!who||c.co===who)&&d(c)<16).sort((p,q)=>d(p)-d(q));sel=l.slice(0,8);const i=$('info');i.hidden=!sel.length;i.innerHTML=sel.length?`<h2>${l.length===1?'This charger':l.length+' chargers here'}</h2><ul>${sel.map(item).join('')}</ul>${l.length>8?'<p>Zoom in to tell the others apart.</p>':''}`:'';draw()};
+const P=new Map();let moved=0,gap0=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.offsetX,e.offsetY]);if(P.size===1)moved=0});
+cv.addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return;const p=[e.offsetX,e.offsetY];if(P.size===1){ox+=p[0]-o[0];oy+=p[1]-o[1];moved+=Math.hypot(p[0]-o[0],p[1]-o[1]);P.set(e.pointerId,p);move()}
+ else{const q=[...P].find(([i])=>i!==e.pointerId)[1],d0=Math.hypot(o[0]-q[0],o[1]-q[1]),d1=Math.hypot(p[0]-q[0],p[1]-q[1]);moved=99;ox+=(p[0]-o[0])/2;oy+=(p[1]-o[1])/2;P.set(e.pointerId,p);if(d0>5)zoom(d1/d0,(p[0]+q[0])/2,(p[1]+q[1])/2)}});
+for(const t of ['pointerup','pointercancel'])cv.addEventListener(t,e=>{if(P.delete(e.pointerId)&&!P.size&&moved<7&&t==='pointerup')tap(e.offsetX,e.offsetY)});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0018)),e.offsetX,e.offsetY)},{passive:false});
+cv.addEventListener('dblclick',e=>zoom(2,e.offsetX,e.offsetY));
+$('in').onclick=()=>zoom(1.8);$('out').onclick=()=>zoom(1/1.8);$('all').onclick=()=>{fit();move()};
+$('co').onchange=e=>{who=e.target.value;sel=[];$('info').hidden=true;move()};
+$('town').addEventListener('change',e=>{const v=e.target.value.toLowerCase().trim(),t=v&&(T.find(t=>`${t.n}, ${t.s}`.toLowerCase()===v)||T.find(t=>t.n.toLowerCase()===v.split(',')[0])||T.find(t=>t.n.toLowerCase().startsWith(v)));if(!t)return;k=kMin()*2**6;ox=W/2-t.x*k;oy=H/2-t.y*k;move();e.target.blur()});
+pens();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{pens();draw()});new ResizeObserver(size).observe(cv);document.fonts?.ready.then(draw);
+</script>
+</body>
+</html>

@@ -20,7 +20,7 @@ window.addEventListener('load',async()=>{for(const n in SP)if(!B.WHERE[n]||!B.ST
    if(B.looked(x,y)||mid.length){const r=await B.settle(q);all=r.all}else all=B.allPlans(q);opts=B.choices(all,0,0);const w=c+(x===a?'>':'<');
    if(opts.length){const p=opts[0],R=B.routeOf(x,y,p.road);q.road=p.road;q.goal=p.goal;const V=B.verdict(q,p.r,opts);out.push(w+V.k+' '+p.n+'st '+p.r.items.map(i=>i.arr+(i.safe?'':'!')).join(',')+' g'+Math.round(B.gaps(R)))}
    else{const V=B.whyNot(q);out.push(w+'NO '+(V.cuts?V.cuts.map(k=>k.km+'km@'+Math.round(k.a.d)).join(','):V.h.slice(13)))}}
-  const rs=B.cache[a+'>'+b]||[];o.push(head+' '+(rs.length?rs.map(R=>R.D+'km c'+R.chargers.filter(c=>c.x<=5).length+'/'+R.ask.length).join('|'):'OWN')+' | '+out.join(' | ')+' '+Math.round((Date.now()-t0)/1000)+'s');
+  const rs=B.cache[a+'>'+b]||[];o.push(head+' '+(rs.length?rs.map(R=>R.D+'km c'+R.chargers.filter(c=>c.x<=5).length+'/'+(R.ask||[]).length).join('|'):'OWN')+' | '+out.join(' | ')+' '+Math.round((Date.now()-t0)/1000)+'s');
   for(const [x,y] of [[a,b],[b,a]]){const l=B.cache[x+'>'+y];if(l?.[0]?.g)RAW[x+'>'+y]=l.map(R=>x===a?{km:R.g.km,s:enc(thin(R.g.L)),t:R.g.steps.map(s=>[+s[0].toFixed(3),+s[1].toFixed(2),s[2]]),h:R.g.h||null,k:R.g.known}:{k:R.g.known})}
  }catch(e){o.push(head+' ERROR '+(e.stack||e).slice(0,200))}pp.textContent=o.length+' of '+L.length+' done, '+calls+' questions'}
  const text=JSON.stringify({made:new Date().toISOString(),lines:o,raw:RAW}),s=new Blob([text]).stream().pipeThrough(new CompressionStream('deflate-raw'));Z=new Uint8Array(await new Response(s).arrayBuffer());draw();
