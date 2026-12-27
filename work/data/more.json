@@ -122,7 +122,7 @@
 30.22222,
 78.7812
 ],
-"q": "GMVN Tourist Rest House, Srinagar, Uttarakhand",
+"q": "GMVN Alaknanda Tourist Complex, Srinagar, Uttarakhand",
 "src": "g",
 "seen": "17 May 2025",
 "state": "Uttarakhand"
@@ -135,8 +135,8 @@
 "kw": 30,
 "plugs": 2,
 "p": [
-30.28618,
-79.14528
+30.28941,
+79.1514
 ],
 "q": "GMVN Tourist Rest House, Gauchar, Uttarakhand",
 "src": "g",
@@ -170,7 +170,7 @@
 30.3276,
 79.32149
 ],
-"q": "GMVN Tourist Rest House, Nandprayag, Uttarakhand",
+"q": "GMVN Nanda Tourist Complex, Nandprayag, Uttarakhand",
 "src": "g",
 "seen": "17 May 2025",
 "state": "Uttarakhand"
@@ -270,5 +270,135 @@
 "src": "g",
 "seen": "17 May 2025",
 "state": "Uttarakhand"
+},
+{
+"id": "gkd",
+"name": "GMVN Kaudiyala",
+"area": "state tourist rest house, between Rishikesh and Devprayag, on NH 7",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"p": [
+30.06253,
+78.50184
+],
+"q": "GMVN Kaudiyala Resort, NH 7, Kaudiyala, Uttarakhand 249192",
+"src": "g",
+"seen": "17 May 2025",
+"state": "Uttarakhand"
+},
+{
+"id": "gsk",
+"name": "GMVN Srikot",
+"area": "state tourist rest house, near Srinagar (Garhwal), on NH 7",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"p": [
+30.2277,
+78.8225
+],
+"q": "GMVN Tourist Rest House, Srikot, Uttarakhand",
+"src": "g",
+"seen": "17 May 2025",
+"state": "Uttarakhand"
+},
+{
+"id": "ggk",
+"name": "GMVN Guptkashi",
+"area": "state tourist rest house, on the way to Kedarnath",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"p": [
+30.52496,
+79.07711
+],
+"q": "GMVN Chaukhamba Tourist Complex, Guptkashi, Uttarakhand",
+"src": "g",
+"seen": "17 May 2025",
+"state": "Uttarakhand"
+},
+{
+"id": "gso",
+"name": "GMVN Sonprayag",
+"area": "state tourist rest house, near the end of the road to Kedarnath",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"p": [
+30.632,
+78.9985
+],
+"q": "GMVN Tourist Rest House, Sonprayag, Uttarakhand",
+"src": "g",
+"seen": "17 May 2025",
+"state": "Uttarakhand"
+},
+{
+"id": "ggs",
+"name": "GMVN Gairsain",
+"area": "state tourist rest house, between Karnaprayag and Ranikhet",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"p": [
+30.05592,
+79.28967
+],
+"q": "GMVN Tourist Rest House, Gairsain, Uttarakhand",
+"src": "g",
+"seen": "17 May 2025",
+"state": "Uttarakhand"
+},
+{
+"id": "gbd",
+"name": "GMVN Badrinath",
+"area": "state tourist rest house, closed in winter",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"p": [
+30.74,
+79.4938
+],
+"q": "GMVN Tourist Rest House, Badrinath, Uttarakhand",
+"src": "g",
+"seen": "17 May 2025",
+"state": "Uttarakhand"
+},
+{
+"id": "llb",
+"name": "Leh main bus stand",
+"area": "Leh",
+"co": "Ladakh government",
+"kw": 30,
+"plugs": 2,
+"p": [
+34.157,
+77.582
+],
+"q": "Main Bus Stand, Leh, Ladakh",
+"src": "g",
+"seen": "10 Jul 2026",
+"state": "Ladakh",
+"assumed": true
+},
+{
+"id": "lkh",
+"name": "Khaltsi charging station",
+"area": "Khaltsi, between Kargil and Leh, on NH 1",
+"co": "Ladakh government",
+"kw": 30,
+"plugs": 2,
+"p": [
+34.32008,
+76.8793
+],
+"q": "EV charging station, Khaltsi, Ladakh",
+"src": "g",
+"seen": "10 Jul 2026",
+"state": "Ladakh",
+"assumed": true
 }
 ]

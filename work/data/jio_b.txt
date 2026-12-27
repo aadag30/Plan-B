@@ -50,3 +50,4 @@
 79240 24.02,75.28 MP Bilantri, between Mandsaur and Sitamau|On SH 14, near milestone 21, Bilantri
 33533 17.64595,77.827093 TG Budhera, on NH 65|Food Pyramid, NH 65, Budhera
 71946 21.07,86.5 OD Bhadrak|Gabasahi, Bhadrak
+33083 31.33284,76.29361 HP Haroli, near Una|Jio-bp Mobility Station, Barsar, Haroli, Una

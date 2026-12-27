@@ -118,6 +118,20 @@
 "seen": "17 May 2025"
 },
 {
+"id": "gbd",
+"name": "GMVN Badrinath",
+"area": "state tourist rest house, closed in winter",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "GMVN Tourist Rest House, Badrinath, Uttarakhand",
+"p": "30.74000,79.49380",
+"src": "g",
+"seen": "17 May 2025"
+},
+{
 "id": "gbk",
 "name": "GMVN Barkot",
 "area": "state tourist rest house, on the way to Yamunotri",
@@ -141,7 +155,7 @@
 "price": 24,
 "guess": true,
 "q": "GMVN Tourist Rest House, Gauchar, Uttarakhand",
-"p": "30.28618,79.14528",
+"p": "30.28941,79.15140",
 "src": "g",
 "seen": "17 May 2025"
 },
@@ -156,6 +170,48 @@
 "guess": true,
 "q": "GMVN Tourist Rest House, Ghansali, Uttarakhand",
 "p": "30.43255,78.65485",
+"src": "g",
+"seen": "17 May 2025"
+},
+{
+"id": "ggk",
+"name": "GMVN Guptkashi",
+"area": "state tourist rest house, on the way to Kedarnath",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "GMVN Chaukhamba Tourist Complex, Guptkashi, Uttarakhand",
+"p": "30.52496,79.07711",
+"src": "g",
+"seen": "17 May 2025"
+},
+{
+"id": "ggs",
+"name": "GMVN Gairsain",
+"area": "state tourist rest house, between Karnaprayag and Ranikhet",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "GMVN Tourist Rest House, Gairsain, Uttarakhand",
+"p": "30.05592,79.28967",
+"src": "g",
+"seen": "17 May 2025"
+},
+{
+"id": "gkd",
+"name": "GMVN Kaudiyala",
+"area": "state tourist rest house, between Rishikesh and Devprayag, on NH 7",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "GMVN Kaudiyala Resort, NH 7, Kaudiyala, Uttarakhand 249192",
+"p": "30.06253,78.50184",
 "src": "g",
 "seen": "17 May 2025"
 },
@@ -182,7 +238,7 @@
 "plugs": 2,
 "price": 24,
 "guess": true,
-"q": "GMVN Tourist Rest House, Nandprayag, Uttarakhand",
+"q": "GMVN Nanda Tourist Complex, Nandprayag, Uttarakhand",
 "p": "30.32760,79.32149",
 "src": "g",
 "seen": "17 May 2025"
@@ -216,6 +272,34 @@
 "seen": "17 May 2025"
 },
 {
+"id": "gsk",
+"name": "GMVN Srikot",
+"area": "state tourist rest house, near Srinagar (Garhwal), on NH 7",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "GMVN Tourist Rest House, Srikot, Uttarakhand",
+"p": "30.22770,78.82250",
+"src": "g",
+"seen": "17 May 2025"
+},
+{
+"id": "gso",
+"name": "GMVN Sonprayag",
+"area": "state tourist rest house, near the end of the road to Kedarnath",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "GMVN Tourist Rest House, Sonprayag, Uttarakhand",
+"p": "30.63200,78.99850",
+"src": "g",
+"seen": "17 May 2025"
+},
+{
 "id": "gsr",
 "name": "GMVN Srinagar",
 "area": "state tourist rest house, Garhwal, on NH 7",
@@ -224,7 +308,7 @@
 "plugs": 2,
 "price": 24,
 "guess": true,
-"q": "GMVN Tourist Rest House, Srinagar, Uttarakhand",
+"q": "GMVN Alaknanda Tourist Complex, Srinagar, Uttarakhand",
 "p": "30.22222,78.78120",
 "src": "g",
 "seen": "17 May 2025"
@@ -242,6 +326,36 @@
 "p": "30.72986,78.44342",
 "src": "g",
 "seen": "17 May 2025"
+},
+{
+"id": "lkh",
+"name": "Khaltsi charging station",
+"area": "Khaltsi, between Kargil and Leh, on NH 1",
+"co": "Ladakh government",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "EV charging station, Khaltsi, Ladakh",
+"p": "34.32008,76.87930",
+"as": 1,
+"src": "g",
+"seen": "10 Jul 2026"
+},
+{
+"id": "llb",
+"name": "Leh main bus stand",
+"area": "Leh",
+"co": "Ladakh government",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "Main Bus Stand, Leh, Ladakh",
+"p": "34.15700,77.58200",
+"as": 1,
+"src": "g",
+"seen": "10 Jul 2026"
 },
 {
 "id": "o149524",
@@ -36053,6 +36167,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c1P61BD",
+"name": "ChargeZone Balgarden",
+"area": "Srinagar",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "34.07507,74.79639",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
 "id": "c1pqG9D",
 "name": "TATA.ev MegaCharger, Gowravaram",
 "area": "near Kavali, on NH 16",
@@ -36183,6 +36310,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c2useze",
+"name": "ChargeZone Sankagiri",
+"area": "between Salem and Erode, on NH 544",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "11.49430,77.87880",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
 "id": "c2yG6xY",
 "name": "ChargeZone Reengus",
 "area": "on NH 52",
@@ -36192,6 +36332,32 @@
 "price": 24,
 "guess": true,
 "q": "27.34181,75.60391",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "c30YVGg",
+"name": "ChargeZone Adarsh Nagar",
+"area": "Bathinda",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.26475,74.93593",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "c3Rz2T4",
+"name": "ChargeZone Kammo Majra",
+"area": "near Sangrur",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.20619,75.86822",
 "src": "c",
 "seen": "27 Dec 2026"
 },
@@ -36222,6 +36388,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c419gnk",
+"name": "ChargeZone Mangasandra",
+"area": "between Chikkaballapur and Bagepalli, on NH 44",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "13.71608,77.78518",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
 "id": "c47Rfaz",
 "name": "ChargeZone Khambhaliya",
 "area": "near Jamnagar",
@@ -36231,6 +36410,19 @@
 "price": 24,
 "guess": true,
 "q": "22.24474,69.68220",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "c49h3jt",
+"name": "ChargeZone Baliyasan",
+"area": "between Ahmedabad and Mehsana",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "23.44649,72.39374",
 "src": "c",
 "seen": "27 Dec 2026"
 },
@@ -36257,6 +36449,19 @@
 "price": 24,
 "guess": true,
 "q": "15.25682,76.41840",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "c4IfrSC",
+"name": "ChargeZone Bharwain Road",
+"area": "Hoshiarpur",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "31.57662,75.94854",
 "src": "c",
 "seen": "27 Dec 2026"
 },
@@ -36309,6 +36514,19 @@
 "price": 24,
 "guess": true,
 "q": "28.80191,78.21162",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "c4eVonC",
+"name": "ChargeZone Komadavole",
+"area": "Eluru",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "16.74000,81.10136",
 "src": "c",
 "seen": "27 Dec 2026"
 },
@@ -37948,6 +38166,19 @@
 "price": 24,
 "guess": true,
 "q": "25.52664,87.03283",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j33083",
+"name": "Jio-bp Haroli",
+"area": "near Una",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "31.33284,76.29361",
 "src": "j",
 "seen": "27 Dec 2026"
 },
