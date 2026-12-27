@@ -452,3 +452,112 @@
 12072 23.03,72.47 GJ Rajyash City, Bopal, Ahmedabad|Rajyash City, Ghuma Road, Bopal, Ahmedabad
 98147 22.95,72.49 GJ Fatehwadi, Sarkhej side, Ahmedabad|Alvish Motors, Survey 154, Fatehwadi, Ahmedabad
 50526 22.92,72.44 GJ Moraiya, Changodar, on NH 47|Sarkhej - Bavla Highway, Moraiya, Changodar, Ahmedabad
+58245 19.33,73.81 MH between Otur and Malshej Ghat, on NH 61|Gat 158/1/2, near Jio Tower, Junnar, Pune 412409
+65287 19.1524337,74.037072 MH Kandali, near Narayangaon, on NH 60|Pune - Nashik Highway, Kandali, Narayangaon
+41427 18.72,73.85 MH Kuruli, near Chakan, on NH 60|Nashik - Pune Highway, Kuruli, Khed
+91163 18.76,73.4 MH Old Mumbai - Pune Highway, Lonavala|Old Mumbai - Pune Highway, Lonavala
+80241 18.5779,73.90763 MH Aero Mall, Pune Airport|Aero Mall, Lohgaon, Viman Nagar, Pune
+98403 18.4870279,74.2167873 MH Kamatwadi, near Yavat, on NH 65|NH 9, Kamatwadi, Daund, Pune
+18791 18.5481001,73.9299172 MH Trion Business Park, Nagar Road, Wadgaon Sheri, Pune|Trion Business Park, Nagar Road, Wadgaon Sheri, Pune
+29136 18.56,73.88 MH Commerzone IT Park, Yerawada, Pune|Commerzone IT Park, Airport Road, Yerawada, Pune
+47060 18.6,73.72 MH Hinjawadi Phase 1, Pune|Plot 1, Phase 1, Hinjewadi, Pune
+67342 18.6,73.72 MH Rajiv Gandhi Infotech Park, Hinjawadi Phase 2, Pune|Plot 1, Rajiv Gandhi Infotech Park, Phase 2, Hinjawadi, Pune
+34565 18.5634788,73.8071774 MH RR Mall, New DP Road, Aundh, Pune|RR Mall, New DP Road, Aundh, Pune
+44380 18.5616176,73.8069184 MH Nexus Westend Mall, Aundh, Pune|Westend Mall, New DP Road, Aundh, Pune
+66159 18.56,73.78 MH Veerbhadra Nagar, Baner, Pune|Veerbhadra Nagar, Baner, Pune
+52335 18.52,73.94 MH Amanora Park Town, Hadapsar, Pune|Amanora Park Town, Magarpatta Road, Hadapsar, Pune
+32349 18.52,73.94 MH Amanora Park Town, Hadapsar, Pune|Amanora Park Town, Magarpatta Road, Hadapsar, Pune
+31676 18.49,73.97 MH Manjari Budruk, Pune|Manjari Budruk, Pune
+26896 18.479972,73.8899956 MH Fakhri Hills, Kondhwa, Pune|Fakhri Hills, Kondhwa, Pune
+67746 26.3589244,76.2493421 RJ Thadi, near Bonli, on the Delhi - Mumbai Expressway|Delhi - Mumbai Expressway, Thadi, Bonli, Rajasthan
+74137 17.67,78.59 TG Turkapally, Rajiv Rahadari, near Hyderabad|Rajiv Rahadari Road, Turkapally, Hyderabad
+76698 17.47,78.37 TG Kondapur, Hyderabad|Kondapur, Hyderabad
+74550 17.45,78.38 TG HUDA Techno Enclave, near Cyber Towers, Hyderabad|Plot 3/2, Sector II, HUDA Techno Enclave, Hyderabad
+47781 17.4482367,78.384291 TG E Galleria Mall, HITEC City metro station, Hyderabad|E Galleria Mall, HITEC City Metro, Hyderabad
+83726 17.463301,78.560771 TG Ideal Mall, Moula Ali, Hyderabad|Ideal Mall, Trimulgherry - ECIL Road, Moula Ali, Hyderabad
+99529 17.44,78.38 TG Hitech City Road, Hyderabad|Hitech City Road, Hyderabad 500032
+11555 17.44,78.38 TG HUDA Techno Enclave, HITEC City, Hyderabad|HUDA Techno Enclave, HITEC City, Hyderabad
+59619 17.4345331,78.386598 TG Mindspace, Inorbit Mall Road, Madhapur, Hyderabad|Mindspace, Inorbit Mall Road, Madhapur, Hyderabad
+16070 17.4293877,78.4501636 TG Next Galleria Mall, Punjagutta, Hyderabad|L&T Mall, Punjagutta Road, Nagarjuna Hills, Hyderabad
+36729 17.420001,78.460001 TG L&T Mall, Irrum Manzil, Hyderabad|L&T Mall, Irram Manzil Colony, Punjagutta, Hyderabad
+40577 17.370001,78.510001 TG Next Galleria Mall, Moosarambagh, Hyderabad|Next Galleria Mall, Moosarambagh, Hyderabad
+96376 17.29,78.42 TG Umda Nagar, near Shamshabad, Hyderabad|Umda Nagar, Hyderabad 500052
+11329 19.17,72.99 MH MSEB Staff Colony, Airoli, Navi Mumbai|MSEB Staff Colony, Airoli, Navi Mumbai
+99272 19.1624,73.000741 MH Mindspace, Airoli East, Navi Mumbai|Mindspace Airoli East, Digha, Navi Mumbai
+53310 19.16,73.0 MH MIDC Industrial Area, Airoli, Navi Mumbai|MIDC Industrial Area, Airoli, Navi Mumbai
+18728 19.08,73.08 MH Sector 37, Kharghar, Navi Mumbai|Sector 37, Kharghar, Navi Mumbai
+40613 19.08,73.02 MH Sector 19F, Vashi, Navi Mumbai|Sector 19F, Vashi, Navi Mumbai
+55521 19.073988,73.017435 MH The Fern Residency, Turbhe, Navi Mumbai|The Fern Residency, Sector 20, Turbhe, Navi Mumbai
+96889 19.05,73.06 MH Sector 6, Kharghar, Navi Mumbai|Plot 10, Sector 6, Kharghar, Navi Mumbai 410210
+38371 19.06,73.01 MH Palm Beach Road, Sanpada, Navi Mumbai|Plot 7, Palm Beach Road, Sector 18, Sanpada, Navi Mumbai
+71738 18.93,73.18 MH Poyanje, near Panvel|Thombrewadi, Poyanje, Panvel
+58226 18.9065482,72.8165607 MH Afghan Church, Colaba, Mumbai|Afghan Church, Navy Nagar, Colaba, Mumbai
+42520 19.22,72.87 MH Magathane bus depot, Borivali East, Mumbai|Magathane Bus Depot, Borivali East, Mumbai
+98174 19.22,72.86 MH Khande Rao Dongari, Borivali East, Mumbai|Khande Rao Dongari, Borivali East, Mumbai
+49662 19.23,72.83 MH Gorai 3, Borivali West, Mumbai|Gorai 3, Borivali West, Mumbai
+54322 19.183265,72.953656 MH Mulund Check Naka bus station, Mumbai|Mulund Check Naka Bus Station, Mumbai
+74166 19.22,72.83 MH Charkop Sector 4, Kandivali West, Mumbai|Charkop Sector 4, Kandivali West, Mumbai
+46053 19.2,72.88 MH Kandivali East bus depot, Mumbai|Kandivali East Bus Depot, Govind Dalvi Nagar, Mumbai
+11301 19.1791325,72.8722501 MH Film City Road, Malad East, Mumbai|Film City Road, near Riddhi Gardens, Malad East, Mumbai
+94803 19.17,72.86 MH Yashodham, Goregaon East, Mumbai|Yashodham, Goregaon East, Mumbai
+87003 19.18,72.82 MH Malvani, Malad West, Mumbai|Abdul Hamid Marg, Malvani, Malad West, Mumbai
+96949 19.17288,72.8359 MH Inorbit Mall, Malad West, Mumbai|Inorbit Mall, Link Road, Malad West, Mumbai
+74644 19.12,72.94 MH Kannamwar Nagar, Vikhroli East, Mumbai|Kannamwar Nagar 2, Vikhroli East, Mumbai
+54453 19.1417957,72.8663468 MH Prisma by Oberoi Realty, Jogeshwari East, Mumbai|Prisma by Oberoi Realty, Andheri East, Mumbai
+37000 19.15,72.84 MH BEST Nagar, Goregaon West, Mumbai|BEST Nagar, Goregaon West, Mumbai
+27613 19.139448,72.867165 MH Kalpataru Estate, JVLR, Andheri East, Mumbai|Kalpataru Estate, JVLR, Andheri East, Mumbai
+27060 19.1391538,72.8654307 MH Shyam Nagar, Jogeshwari East, Mumbai|Shyam Nagar, Jogeshwari East, Mumbai
+92634 19.12,72.91 MH MHADA Colony 20, Powai, Mumbai|MHADA Colony 20, Jalvayu Vihar, Powai, Mumbai
+83399 19.11,72.93 MH Vikhroli East, Mumbai|Kala Ghoda, Vikhroli East, Mumbai
+75998 19.12,72.88 MH Marol, Andheri East, Mumbai|Road No 16, Shivaji Nagar, Marol, Andheri East, Mumbai
+82809 19.1300114,72.8200144 MH Seven Bungalows, Andheri West, Mumbai|Seven Bungalows, Model Town, Andheri West, Mumbai
+64703 19.09,72.92 MH BEST Colony, Ghatkopar - Mankhurd Link Road, Mumbai|East Link Road, BEST Colony, Mumbai 400075
+95989 19.12,72.83 MH Kapaswadi, Andheri West, Mumbai|Kapaswadi, Andheri West, Mumbai
+82668 19.07,72.93 MH Nirankar Nagar, Govandi, Mumbai|Nirankar Nagar, Mumbai 400043
+13488 19.0915848,72.8382391 MH SB Patil Road, Santacruz West, Mumbai|SB Patil Road, Mumbai 400054
+77496 19.0754,72.8761 MH Kurla West, Mumbai|Kurla West, Mumbai
+27527 19.0220095,73.0170295 MH Nexus Seawoods Grand Central mall, Navi Mumbai|Seawoods Grand Central Mall, Sector 40, Nerul, Navi Mumbai
+24192 19.07,72.87 MH Bandra Kurla Complex, Mumbai|Bandra Kurla Complex, Bandra East, Mumbai
+17276 19.0676407,72.8689983 MH G Block, Bandra Kurla Complex, Mumbai|G Block BKC, Bandra East, Mumbai
+37673 19.05,72.92 MH Govandi bus station, Deonar, Mumbai|Govandi Bus Station, Deonar, Mumbai
+94986 19.05,72.89 MH Mahul Road, Chembur, Mumbai|Mahul Road, Chembur, Mumbai 400071
+74910 19.06,72.85 MH Government Colony, Bandra East, Mumbai|Government Colony, Bandra East, Mumbai
+60672 19.05,72.86 MH Dharavi bus depot, Mumbai|Dharavi Bus Depot, Kala Qila, Dharavi, Mumbai
+16284 19.04,72.88 MH Municipal Kamgar Vasahat, Sion East, Mumbai|Municipal Kamgar Vasahat, Sion East, Mumbai
+18077 19.05,72.83 MH Bandra Reclamation, Mumbai|Reclamation, Bandra West, Mumbai
+56538 19.03,72.87 MH Dosti Acres, Antop Hill, Wadala East, Mumbai|Dosti Acres, Antop Hill, Wadala East, Mumbai
+83331 19.03,72.86 MH Matunga East, Mumbai|Matunga East, Mumbai
+59022 19.0142703,72.8528028 MH Wadala bus depot, Mumbai|Wadala Bus Depot, Tilak Road, Wadala, Mumbai
+51494 19.0,72.85 MH Prabodhan Thackeray Udyan bus station, Sewri, Mumbai|Prabodhan Thackeray Udyan Bus Station, Sewri, Mumbai
+50999 19.0,72.83 MH Railway Colony, Lower Parel, Mumbai|Railway Colony, Lower Parel, Mumbai
+43992 18.9868064,72.8142901 MH Lotus Colony, Worli, Mumbai|Lotus Colony, near NSCI bus stand, Worli, Mumbai
+21695 18.982304,72.826491 MH Shanti Nagar, Lower Parel, Mumbai|Shanti Nagar, Lower Parel, Mumbai 400011
+89669 18.9684733,72.824152 MH Central Depot, Mumbai Central, Mumbai|Central Depot, Mumbai Central, Mumbai
+59824 18.9646579,72.8214944 MH RS Nimkar Marg, Grant Road East, Mumbai|RS Nimkar Marg, Grant Road East, Mumbai
+74106 18.96,72.82 MH Khetwadi, Girgaon, Mumbai|Khetwadi, Girgaon, Mumbai
+67265 18.9277902,72.8268663 MH Jamshedji Tata Road, Churchgate, Mumbai|Jamshedji Tata Road, Nariman Point, Mumbai
+54719 18.92,72.82 MH Jamnalal Bajaj Marg, Nariman Point, Mumbai|223 Jamnalal Bajaj Marg, Nariman Point, Mumbai
+53245 13.16,77.63 KA Bettahalasuru, Bellary Road, on NH 44|Bellary Road, Bettahalasuru, Kadiganahalli, Bengaluru
+75405 13.1104625,77.6033454 KA Venkatala, Yelahanka, Bengaluru|Chowdeshwari Layout, Venkatala, Bengaluru 560064
+95717 13.09,77.41 KA Arasinakunte, Nelamangala, on NH 48|National Highway 4, Arasinakunte, Nelamangala
+79776 13.06,77.16 KA Marur, near Kudur, on NH 75|NH 75, Marur, Kudur
+32254 13.0554719,77.7637779 KA Orion Uptown Mall, Old Madras Road, Bengaluru|Orion Uptown Mall, Old Madras Road, Bengaluru
+13827 13.04,77.62 KA Vyalikaval Layout, Nagavara, Bengaluru|Vyalikaval HBCS Layout, Nagavara, Bengaluru
+37109 13.011053,77.554939 KA Orion Mall, Brigade Gateway, Rajajinagar, Bengaluru|Orion Mall, Brigade Gateway, Rajajinagar, Bengaluru
+93819 13.0,77.48 KA D Group Employees Layout, Bengaluru|D Group Employees Layout, Bengaluru 560091
+51992 12.99,77.5 KA Sunkadakatte, Bengaluru|Sunkadakatte, Bengaluru
+32894 12.97,77.59 KA Richmond Road, Bengaluru|Richmond Road, Bengaluru 560027
+32603 12.97,77.6 KA Shanthala Nagar, Bengaluru|KG Halli, Shanthala Nagar, Bengaluru 560001
+59463 12.97,77.72 KA Prestige Technostar, Brookefield, Bengaluru|Prestige Technostar, Brookefield, Bengaluru
+17705 12.96,77.73 KA Brookefield, Bengaluru|Brookefield, Bengaluru
+53144 12.9596622,77.7479528 KA Nexus Whitefield mall, Bengaluru|Nexus Whitefield, Whitefield Main Road, Bengaluru
+23727 12.9513098,77.7008099 KA MSR Layout, Marathahalli, Bengaluru|MSR Layout, Marathahalli, Bengaluru
+76255 12.91148,77.64899 KA HSR Layout Sector 2, Bengaluru|Garden Layout, Sector 2, HSR Layout, Bengaluru
+20285 12.91,77.69 KA Ambalipura - Sarjapur Road, Bengaluru|116/9, Ambalipura - Sarjapur Road, Bengaluru
+22364 12.9,77.63 KA Hosur Road, Bommanahalli, Bengaluru|Hosur Road, Bengaluru 560068
+86189 12.89282,77.56672 KA Mango Garden Layout, Bikasipura, Bengaluru|Mango Garden Layout, Bikasipura, Bengaluru
+76544 12.89,77.65 KA Kudlu Road, Somasundarapalya, Bengaluru|58/5, Kudlu Road, Somasundarapalya, Bengaluru
+65664 12.86,77.58 KA Gottigere, Bengaluru|Uttarahalli Hobli, Gottigere, Bengaluru
+55466 12.86,77.67 KA Doddanagamangala, Electronic City, Bengaluru|Doddanagamangala, Electronic City, Bengaluru
+39802 12.83,77.66 KA Shikaripalya Main Road, Electronic City, Bengaluru|Shikaripalya Main Road, Electronic City, Bengaluru
+75381 12.8,77.41 KA Bidadi, on the Bengaluru - Mysuru highway|Bengaluru - Mysuru Highway, Bidadi Industrial Area

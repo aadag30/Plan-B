@@ -37181,6 +37181,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j10519",
+"name": "Jio-bp Gumtala",
+"area": "Amritsar",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Gumtala, Amritsar, Punjab",
+"p": "31.68000,74.83000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j10882",
 "name": "Jio-bp Zirakpur",
 "area": "near Panchkula",
@@ -37288,6 +37302,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j11654",
+"name": "Jio-bp Hoshangabad Road",
+"area": "Bawadiya Kalan, Bhopal",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Hoshangabad Road, Bawadiya Kalan, Bhopal, Madhya Pradesh",
+"p": "23.17000,77.46000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j12056",
 "name": "Jio-bp Gopalmath",
 "area": "Durgapur, on NH 19",
@@ -37297,6 +37325,20 @@
 "price": 24,
 "guess": true,
 "q": "23.58253,87.22389",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j12072",
+"name": "Jio-bp Rajyash City",
+"area": "Bopal, Ahmedabad",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Rajyash City, Ghuma Road, Bopal, Ahmedabad, Gujarat",
+"p": "23.03000,72.47000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -37559,6 +37601,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j14725",
+"name": "Jio-bp Wadi Naka",
+"area": "Amravati Road, Nagpur",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "21.15404,79.01298",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j14871",
 "name": "Jio-bp Tahliwal",
 "area": "Haroli",
@@ -37741,6 +37796,19 @@
 "price": 24,
 "guess": true,
 "q": "30.74284,76.78513",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j15867",
+"name": "Jio-bp Pazhaveedu",
+"area": "Alappuzha",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "9.44790,76.34266",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -37949,6 +38017,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j16894",
+"name": "Jio-bp Sector 132",
+"area": "Noida",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Block B, Sector 132, Noida, Uttar Pradesh",
+"p": "28.52000,77.38000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j17054",
 "name": "Jio-bp Saki Naka",
 "area": "Mumbai",
@@ -37973,6 +38055,19 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, 100 Feet Road, Prahlad Nagar, Ahmedabad, Gujarat",
 "p": "23.01000,72.51000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j17233",
+"name": "Jio-bp Enrise by Sayaji",
+"area": "Nashik",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "19.97834,73.78506",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -38412,6 +38507,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j21802",
+"name": "Jio-bp BG Block",
+"area": "Action Area 1, New Town, Kolkata",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "22.58153,88.46135",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j22058",
 "name": "Jio-bp Balesariya",
 "area": "Ajmer Road",
@@ -38505,6 +38613,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j22881",
+"name": "Jio-bp Guldhar",
+"area": "Meerut Road Industrial Area, Ghaziabad",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Plot 117A, Guldhar, Sector 23, Meerut Road Industrial Area, Ghaziabad, Uttar Pradesh",
+"p": "28.71000,77.45000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j22996",
 "name": "Jio-bp Sundanapalli",
 "area": "near Krishnagiri",
@@ -38515,6 +38637,19 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Sundanapalli, Krishnagiri, Tamil Nadu",
 "p": "12.54000,78.27000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j23140",
+"name": "Jio-bp Ganda",
+"area": "between Rajpura and Ambala, on NH 44",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.45700,76.64680",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -38614,6 +38749,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j24294",
+"name": "Jio-bp The Fern Residency",
+"area": "Bhiwandi, on NH 160",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "19.26111,73.07176",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j24317",
 "name": "Jio-bp Sonar Pada",
 "area": "Dombivli East",
@@ -38637,6 +38785,20 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Raja Industrial Estate, Yeshwanthpur, Bengaluru, Karnataka",
 "p": "13.03000,77.54000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j24576",
+"name": "Jio-bp Aakriti Ecocity",
+"area": "Salaiya, Bhopal",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Aakriti Ecocity, Salaiya, Bhopal, Madhya Pradesh",
+"p": "23.17000,77.44000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -38760,6 +38922,20 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Glass Factory Layout, Electronic City, Bengaluru, Karnataka",
 "p": "12.83000,77.70000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j25634",
+"name": "Jio-bp Bampakuda",
+"area": "Nuahata, Cuttack",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Bampakuda, Nuahata, Cuttack, Odisha",
+"p": "20.38000,85.89000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -38926,6 +39102,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j27476",
+"name": "Jio-bp Veetraj City",
+"area": "Jaisalmer Bypass Road, Jodhpur",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Veetraj City, Jaisalmer Bypass Road, Jodhpur, Rajasthan",
+"p": "26.24000,72.95000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j27572",
 "name": "Jio-bp Dhanipur",
 "area": "Aligarh",
@@ -39016,6 +39206,19 @@
 "price": 24,
 "guess": true,
 "q": "24.53181,72.33895",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j28365",
+"name": "Jio-bp Nexus Treasure Island mall",
+"area": "MG Road, Indore",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "22.72121,75.87861",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -39156,6 +39359,33 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j29875",
+"name": "Jio-bp Nandigam",
+"area": "near Umbergaon, on NH 48",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "20.23090,72.88420",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j29903",
+"name": "Jio-bp Bapunagar",
+"area": "Vadodara",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Bapunagar, Vadodara 390022, Gujarat",
+"p": "22.32000,73.22000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j29922",
 "name": "Jio-bp Gausganj Sarai",
 "area": "south of Bareilly, on NH 30",
@@ -39207,6 +39437,32 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Kanpur - Allahabad Highway, Phuphuwar Suithok, Uttar Pradesh",
 "p": "26.42000,80.38000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j30436",
+"name": "Jio-bp Andarsul",
+"area": "near Yeola, on NH 752H",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "19.98229,74.62564",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j30453",
+"name": "Jio-bp Chikhalhol",
+"area": "near Malegaon, on NH 60",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "20.62385,74.61798",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -39343,6 +39599,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j31301",
+"name": "Jio-bp Rahu Khedi",
+"area": "near Indore, on the Dewas road",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "22.84179,75.94354",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j31320",
 "name": "Jio-bp Lulu Mall",
 "area": "Rajajinagar",
@@ -39369,6 +39638,47 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j31360",
+"name": "Jio-bp Sikar Road",
+"area": "Ashok Vihar, Jaipur",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Sikar Road, Ashok Vihar, Jaipur, Rajasthan",
+"p": "26.94000,75.78000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j31371",
+"name": "Jio-bp Sitapura Industrial Area",
+"area": "Jaipur",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Sitapura Industrial Area, Jaipur, Rajasthan",
+"p": "26.78000,75.86000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j31685",
+"name": "Jio-bp Khodiyar Nagar",
+"area": "Vadodara",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "22.32994,73.23710",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j31811",
 "name": "Jio-bp Kadubeesanahalli",
 "area": "near Bengaluru",
@@ -39379,6 +39689,20 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Outer Ring Road, Kadubeesanahalli, Bengaluru, Karnataka",
 "p": "12.94000,77.69000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j31851",
+"name": "Jio-bp Bhopura",
+"area": "Ghaziabad",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Krishna Vihar, Bhopura, Ghaziabad, Uttar Pradesh",
+"p": "28.72000,77.33000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -39651,6 +39975,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j33659",
+"name": "Jio-bp Avadi",
+"area": "Chennai",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "13.09503,80.10822",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j33692",
 "name": "Jio-bp Wonderland Park",
 "area": "near Dam Dam",
@@ -39679,6 +40016,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j33897",
+"name": "Jio-bp Kathu Nangal",
+"area": "between Amritsar and Batala, on NH 54",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Amritsar - Pathankot Highway, Kathu Nangal, Amritsar, Punjab",
+"p": "31.74000,75.05000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j33905",
 "name": "Jio-bp Chikalthana",
 "area": "Chhatrapati Sambhajinagar",
@@ -39689,6 +40040,20 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Chikalthana, Chhatrapati Sambhajinagar, Maharashtra",
 "p": "19.87000,75.40000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j34315",
+"name": "Jio-bp Jalvayu Towers",
+"area": "Action Area 1, New Town, Kolkata",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Jalvayu Towers, Action Area 1, New Town, Kolkata, West Bengal",
+"p": "22.57000,88.47000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -39798,6 +40163,19 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Yamuna Expressway, Vrindavan, Uttar Pradesh",
 "p": "27.55000,77.76000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j35376",
+"name": "Jio-bp Advance Mill Compound",
+"area": "Shahibaug, Ahmedabad",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "23.04396,72.58873",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -39937,6 +40315,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j36880",
+"name": "Jio-bp Chitrakoot",
+"area": "Vaishali Nagar, Jaipur",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, A245, Chitrakoot, Vaishali Nagar, Jaipur, Rajasthan",
+"p": "26.90000,75.73000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j37238",
 "name": "Jio-bp Rasulpur",
 "area": "near Mathura",
@@ -40015,6 +40407,20 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Trilokpuri Road, Mayur Vihar Phase I, Delhi",
 "p": "28.61000,77.30000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j37464",
+"name": "Jio-bp Kapurhol",
+"area": "near Nasrapur, on NH 48",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, National Highway 48, Kapurhol, Pune, Maharashtra",
+"p": "18.23000,73.92000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -40100,6 +40506,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j38265",
+"name": "Jio-bp Jai Ambey Colony",
+"area": "Civil Lines, Jaipur",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Jai Ambey Colony, Jaipur 302006, Rajasthan",
+"p": "26.91000,75.78000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j38268",
 "name": "Jio-bp Madhuban Circle",
 "area": "St Inez",
@@ -40109,6 +40529,20 @@
 "price": 24,
 "guess": true,
 "q": "15.49000,73.82003",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j38574",
+"name": "Jio-bp Eravukadu",
+"area": "Alappuzha",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Eravukadu, Alappuzha, Kerala",
+"p": "9.47000,76.34000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -40259,6 +40693,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j39848",
+"name": "Jio-bp Bhankrota",
+"area": "Jaipur, on NH 48",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Bhankrota, Jaipur, Rajasthan",
+"p": "26.87000,75.69000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j39867",
 "name": "Jio-bp Little World Mall",
 "area": "Kharghar",
@@ -40341,6 +40789,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j40976",
+"name": "Jio-bp Athal",
+"area": "near Silvassa",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, State Highway 8, Athal, Silvassa, Dadra and Nagar Haveli and Daman and Diu",
+"p": "20.27000,72.98000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j41120",
 "name": "Jio-bp Trion Business Park",
 "area": "near Khadki",
@@ -40351,6 +40813,19 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Trion Business Park, Nagar Road, Wadgaon Sheri, Pune, Maharashtra",
 "p": "18.56000,73.92000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j41354",
+"name": "Jio-bp Metro Cash and Carry",
+"area": "EM Bypass, Kolkata",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "22.49627,88.39905",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -40382,6 +40857,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j41688",
+"name": "Jio-bp Chinchpada",
+"area": "Kalyan",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Chinchpada Gaon, Kalyan, Maharashtra",
+"p": "19.22000,73.13000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j41743",
 "name": "Jio-bp Radisson",
 "area": "Bareilly Airport",
@@ -40409,6 +40898,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j42014",
+"name": "Jio-bp Mangadu",
+"area": "Chennai",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Mangadu, Chennai 600069, Tamil Nadu",
+"p": "13.00000,80.10000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j42134",
 "name": "Jio-bp Manali",
 "area": "near Manali",
@@ -40432,6 +40935,20 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Nagarur Colony, Bengaluru, Karnataka",
 "p": "13.07000,77.44000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j42292",
+"name": "Jio-bp Taloja",
+"area": "near Panvel",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Mahanagar, Taloja, Panvel, Maharashtra",
+"p": "19.07000,73.13000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -40531,6 +41048,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j42651",
+"name": "Jio-bp Sector 6",
+"area": "Kharghar, Navi Mumbai",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Sector 6, Kharghar, Navi Mumbai, Maharashtra",
+"p": "19.05000,73.06000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j42673",
 "name": "Jio-bp The Pavillion Mall",
 "area": "Shivaji Nagar",
@@ -40540,6 +41071,20 @@
 "price": 24,
 "guess": true,
 "q": "18.53444,73.82753",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j42698",
+"name": "Jio-bp Pardi",
+"area": "Nagpur",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Pardi, Nagpur, Maharashtra",
+"p": "21.15000,79.16000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -40878,6 +41423,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j45710",
+"name": "Jio-bp Arulmurugan Nagar",
+"area": "Pallavaram, Chennai",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "12.95667,80.16306",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j45886",
 "name": "Jio-bp Kamaluaganja",
 "area": "Haldwani",
@@ -40955,6 +41513,19 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Mukesh Filling Station, Alloy Road, Mandi Gobindgarh, Punjab",
 "p": "30.65000,76.28000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j46369",
+"name": "Jio-bp Sherpur",
+"area": "Ludhiana",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.88539,75.88788",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -41039,6 +41610,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j47771",
+"name": "Jio-bp Ved Arcade Mall",
+"area": "SP Ring Road, Vastral, Ahmedabad",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "23.00056,72.66582",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j48017",
 "name": "Jio-bp Mandarmani",
 "area": "near Contai",
@@ -41077,6 +41661,19 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, NH 48, Hamjapur, Behror, Rajasthan",
 "p": "27.93000,76.33000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j48140",
+"name": "Jio-bp Sector 121",
+"area": "Noida",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.59951,77.39938",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -41149,6 +41746,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j49101",
+"name": "Jio-bp MDC Sector 4",
+"area": "Panchkula",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.72191,76.85241",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j49113",
 "name": "Jio-bp Alipur",
 "area": "near Hansi, on the Delhi - Hisar road",
@@ -41204,6 +41814,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j49565",
+"name": "Jio-bp Hiranandani Estate",
+"area": "Thane",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Hiranandani Estate, Thane West, Maharashtra",
+"p": "19.25000,72.98000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j49829",
 "name": "Jio-bp Deodhai",
 "area": "on NH 48",
@@ -41244,6 +41868,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j50281",
+"name": "Jio-bp Ajmer Road",
+"area": "Sodala, Jaipur",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Ajmer Road, Shyam Nagar, Sodala, Jaipur, Rajasthan",
+"p": "26.90000,75.77000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j50306",
 "name": "Jio-bp Fly Food Park",
 "area": "near Sanwer",
@@ -41254,6 +41892,20 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Fly Food Park, Jaitpura, Indore, Madhya Pradesh",
 "p": "22.87000,75.86000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j50411",
+"name": "Jio-bp Hotel Navjivan",
+"area": "near Karjan, on NH 48",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, The Hotel Navijivan, NH 48, Vadava, Karjan, Gujarat",
+"p": "22.01000,73.11000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -41281,6 +41933,20 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, M/s Sudhir Kumar Singh, Khata 35, Plot 206, Murue, Jharkhand",
 "p": "24.02000,84.97000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j50526",
+"name": "Jio-bp Moraiya",
+"area": "Changodar, on NH 47",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Sarkhej - Bavla Highway, Moraiya, Changodar, Ahmedabad, Gujarat",
+"p": "22.92000,72.44000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -41362,6 +42028,19 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Kh No 57/3/58, Sehore, Madhya Pradesh",
 "p": "23.38000,77.17000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j51031",
+"name": "Jio-bp Athseni",
+"area": "near Garhmukteshwar, on NH 9",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.77419,78.02964",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -41461,6 +42140,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j51964",
+"name": "Jio-bp Budhwari Bazar",
+"area": "Reshimbagh, Nagpur",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "21.12881,79.10729",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j52127",
 "name": "Jio-bp Juhu",
 "area": "near Mumbai",
@@ -41470,6 +42162,20 @@
 "price": 24,
 "guess": true,
 "q": "19.11003,72.83008",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j52293",
+"name": "Jio-bp Krishna Nagar",
+"area": "Kanpur",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Krishna Nagar, Kanpur, Uttar Pradesh",
+"p": "26.42000,80.38000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -41908,6 +42614,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j55382",
+"name": "Jio-bp Vastral",
+"area": "Ahmedabad",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, FP 149, TPS 113, Vastral, Ahmedabad, Gujarat",
+"p": "23.00000,72.67000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j55403",
 "name": "Jio-bp Manjadhad",
 "area": "14 km from Harsud",
@@ -42126,6 +42846,33 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j57831",
+"name": "Jio-bp Haibatpur",
+"area": "Greater Noida West",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.60759,77.43684",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j57844",
+"name": "Jio-bp Kidwai Nagar",
+"area": "Kanpur",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Kidwai Nagar, Kanpur, Uttar Pradesh",
+"p": "26.43000,80.33000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j57860",
 "name": "Jio-bp Sundar Nagar",
 "area": "near Sundarnagar",
@@ -42312,6 +43059,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j60103",
+"name": "Jio-bp 200 Feet Radial Road",
+"area": "Zamin Pallavaram, Chennai",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "12.95316,80.16338",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j60112",
 "name": "Jio-bp Gera Commerzone",
 "area": "Kharadi",
@@ -42339,6 +43099,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j60452",
+"name": "Jio-bp Authpur",
+"area": "Shyamnagar, Bhatpara",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Authpur, Shyamnagar, Bhatpara, West Bengal",
+"p": "22.85000,88.38000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j60583",
 "name": "Jio-bp Bakarabad",
 "area": "near Jaunpur, on NH 31",
@@ -42362,6 +43136,19 @@
 "price": 24,
 "guess": true,
 "q": "17.92323,73.66743",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j60920",
+"name": "Jio-bp Manjalpur",
+"area": "Vadodara",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "22.27345,73.18877",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -42435,6 +43222,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j61379",
+"name": "Jio-bp Trimbak Road",
+"area": "Nashik",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Trimbak Road, Nashik, Maharashtra",
+"p": "19.96000,73.61000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j61675",
 "name": "Jio-bp Reliance Corporate Park",
 "area": "Ghansoli",
@@ -42471,6 +43272,19 @@
 "price": 24,
 "guess": true,
 "q": "10.86759,76.88276",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j61856",
+"name": "Jio-bp Narmadapuram Road",
+"area": "Misrod, Bhopal",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "23.15365,77.47598",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -42512,6 +43326,33 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, TSIIC Software Units Layout, HITEC City, Hyderabad, Telangana",
 "p": "17.44000,78.38000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j62599",
+"name": "Jio-bp Pratham Fuels",
+"area": "Muradpur, between Patiala and Rajpura, on NH 7",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.40141,76.50847",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j62714",
+"name": "Jio-bp Solaris Business Hub",
+"area": "Bhuyangdev, Ahmedabad",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Solaris Business Hub, Sola Road, Bhuyangdev, Ahmedabad, Gujarat",
+"p": "23.06000,72.54000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -42566,6 +43407,19 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Huskur, Jala Hobli, Bengaluru North, Karnataka",
 "p": "13.18000,77.66000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j62984",
+"name": "Jio-bp Venus Stratum",
+"area": "Nehru Nagar, Ahmedabad",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "23.02185,72.53793",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -42881,6 +43735,33 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j65346",
+"name": "Jio-bp Pathardi Phata",
+"area": "Nashik",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "19.95539,73.75793",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j65410",
+"name": "Jio-bp Danilimda",
+"area": "Ahmedabad",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Danilimda, Ahmedabad, Gujarat",
+"p": "23.00000,72.59000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j65579",
 "name": "Jio-bp Sanwer Road",
 "area": "Sanwer",
@@ -42905,6 +43786,19 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Suncity Heights, Ladhaut Road, Sector 36A, Rohtak, Haryana",
 "p": "28.92000,76.61000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j65722",
+"name": "Jio-bp Sector 3",
+"area": "Panchkula",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.69117,76.87155",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -43031,6 +43925,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j66952",
+"name": "Jio-bp Phulnakhara",
+"area": "between Cuttack and Bhubaneswar, on NH 16",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Cuttack - Bhubaneswar Road, Phulnakhara, Cuttack, Odisha",
+"p": "20.38000,85.89000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j66964",
 "name": "Jio-bp Ajmal Bismi",
 "area": "Palakkad",
@@ -43040,6 +43948,20 @@
 "price": 24,
 "guess": true,
 "q": "10.77376,76.66484",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j67006",
+"name": "Jio-bp Vayusena Nagar",
+"area": "Nagpur",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Vayusena Nagar, Nagpur, Maharashtra",
+"p": "21.16000,79.03000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -43408,6 +44330,47 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j69604",
+"name": "Jio-bp Old Mumbai - Agra Road",
+"area": "Balkum Naka, Thane",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "19.22346,72.99019",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j69867",
+"name": "Jio-bp Bothli",
+"area": "near Butibori, on NH 44",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, NH 7, Wardha Road, Bothli, Butibori, Nagpur, Maharashtra",
+"p": "20.97000,79.02000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j69977",
+"name": "Jio-bp Spring Fields Colony",
+"area": "Jeedimetla, Hyderabad",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Spring Fields Colony, Jeedimetla, Secunderabad, Telangana",
+"p": "17.51000,78.48000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j70276",
 "name": "Jio-bp Minnur",
 "area": "near Vaniyambadi",
@@ -43472,6 +44435,20 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Verna Industrial Estate, Verna, Goa",
 "p": "15.37000,73.95000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j70449",
+"name": "Jio-bp Sector 153",
+"area": "Noida",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Sector 153, Noida, Uttar Pradesh",
+"p": "28.45000,77.47000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -43747,6 +44724,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j72970",
+"name": "Jio-bp The Agora mall",
+"area": "SP Ring Road, Ahmedabad",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "23.11803,72.62451",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j73142",
 "name": "Jio-bp Anwarpur",
 "area": "near Hapur",
@@ -43824,6 +44814,20 @@
 "price": 24,
 "guess": true,
 "q": "19.15768,75.01912",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j73908",
+"name": "Jio-bp Action Area 3",
+"area": "New Town, Kolkata",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Action Area 3, New Town, Kolkata, West Bengal",
+"p": "22.56000,88.51000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -43907,6 +44911,19 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Shree Batter Petroleum, Dhandiya, Madhya Pradesh",
 "p": "22.80000,78.36000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j74276",
+"name": "Jio-bp Sirhind Road",
+"area": "Patiala",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.39869,76.40407",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -44062,6 +45079,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j76287",
+"name": "Jio-bp Grand Trunk Road",
+"area": "Jalandhar",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Grand Trunk Road, Jalandhar, Punjab",
+"p": "31.31000,75.60000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j76342",
 "name": "Jio-bp Firozabad",
 "area": "near Firozabad",
@@ -44159,6 +45190,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j76776",
+"name": "Jio-bp JMD Pacific Square",
+"area": "Sector 15, Gurugram",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.46407,77.04905",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j76828",
 "name": "Jio-bp Jalalpur",
 "area": "near Ringas",
@@ -44224,6 +45268,20 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, WBSEDCL, Kalyani, West Bengal",
 "p": "22.97000,88.48000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j77050",
+"name": "Jio-bp Barewal Awana",
+"area": "Ludhiana",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Barewal Awana, Ludhiana, Punjab",
+"p": "30.90000,75.77000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -44350,6 +45408,33 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j78068",
+"name": "Jio-bp Bais Godam",
+"area": "Jaipur",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "26.90324,75.79307",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j78106",
+"name": "Jio-bp Govindpura Industrial Area",
+"area": "Bhopal",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Govindpura Industrial Area, Bhopal, Madhya Pradesh",
+"p": "23.26000,77.46000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j78123",
 "name": "Jio-bp Kambo",
 "area": "near Amritsar",
@@ -44391,6 +45476,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j78932",
+"name": "Jio-bp Sector 35",
+"area": "Kharghar, Navi Mumbai",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Sector 35E, Kharghar, Navi Mumbai, Maharashtra",
+"p": "19.07000,73.08000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j79240",
 "name": "Jio-bp Bilantri",
 "area": "between Mandsaur and Sitamau",
@@ -44414,6 +45513,20 @@
 "price": 24,
 "guess": true,
 "q": "22.39638,69.86914",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j79493",
+"name": "Jio-bp Loganathan Colony",
+"area": "Mylapore, Chennai",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Loganathan Colony, Mylapore, Chennai, Tamil Nadu",
+"p": "13.06000,80.26000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -44453,6 +45566,32 @@
 "price": 24,
 "guess": true,
 "q": "28.61080,77.10854",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j80012",
+"name": "Jio-bp Kudasan",
+"area": "Gandhinagar",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "23.17600,72.62952",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j80100",
+"name": "Jio-bp Seasons Banquet",
+"area": "Chikhali, Pimpri-Chinchwad",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "18.67960,73.83299",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -44847,6 +45986,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j84230",
+"name": "Jio-bp Bhatkhedi",
+"area": "near Mhow, on NH 52",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "22.60650,75.71749",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j84319",
 "name": "Jio-bp Jharar",
 "area": "near Talbehat",
@@ -44870,6 +46022,20 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Nagoa, Saligao, Goa",
 "p": "15.53000,73.76000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j84551",
+"name": "Jio-bp NH 1",
+"area": "Amritsar",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, NH 1, Amritsar, Punjab",
+"p": "31.67000,74.88000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -44911,6 +46077,19 @@
 "price": 24,
 "guess": true,
 "q": "19.08874,72.83729",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j84894",
+"name": "Jio-bp Anjuman College",
+"area": "Sadar, Nagpur",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "21.16535,79.08088",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -44964,6 +46143,20 @@
 "price": 24,
 "guess": true,
 "q": "18.96971,72.81535",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j85449",
+"name": "Jio-bp Tugalpur",
+"area": "Greater Noida",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Tugalpur Village, Greater Noida, Uttar Pradesh",
+"p": "28.46000,77.51000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -45199,6 +46392,34 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j87759",
+"name": "Jio-bp Noida",
+"area": "near the Okhla side of the Yamuna",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Sarita Vihar side, Noida 201313, Uttar Pradesh",
+"p": "28.54000,77.33000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j87797",
+"name": "Jio-bp Bichun",
+"area": "on the Mokhampura - Phulera road",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Mokhampura - Phulera Road, Bichun, Jaipur, Rajasthan",
+"p": "26.79000,75.36000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j87899",
 "name": "Jio-bp Atariya",
 "area": "near Itaunja",
@@ -45400,6 +46621,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j89140",
+"name": "Jio-bp Hinjawadi Phase 2",
+"area": "Pune",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Plot 3A, Hinjawadi Phase 2 Road, Pune, Maharashtra",
+"p": "18.60000,73.72000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j89201",
 "name": "Jio-bp Owale",
 "area": "Thane",
@@ -45506,6 +46741,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j90398",
+"name": "Jio-bp Nexus Vijaya Mall",
+"area": "Vadapalani, Chennai",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "13.04990,80.20950",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j90569",
 "name": "Jio-bp Rajim",
 "area": "22 km from Kurud",
@@ -45595,6 +46843,20 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Tridhaatu Morya, Deonar Road, Mumbai, Maharashtra",
 "p": "19.05000,72.92000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j91109",
+"name": "Jio-bp Amarnath Colony",
+"area": "Bhopal",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Aamra Vihar, Amarnath Colony, Bhopal, Madhya Pradesh",
+"p": "23.18000,77.41000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -45882,6 +47144,34 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j93618",
+"name": "Jio-bp Harsh Nagar",
+"area": "Kanpur",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Harsh Nagar, Kanpur, Uttar Pradesh",
+"p": "26.48000,80.32000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j93644",
+"name": "Jio-bp Valad",
+"area": "near Gandhinagar, on NH 48",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, NH 8, Valad, Gandhinagar, Gujarat",
+"p": "23.14000,72.69000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j93914",
 "name": "Jio-bp Lalpur",
 "area": "Raipur",
@@ -46040,6 +47330,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j95606",
+"name": "Jio-bp Chhani Jakatnaka",
+"area": "Vadodara",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Chhani Jakatnaka, Navi Ashapuri, Vadodara, Gujarat",
+"p": "22.34000,73.17000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j96104",
 "name": "Jio-bp Salarpur",
 "area": "near Gajraula, on NH 9",
@@ -46063,6 +47367,20 @@
 "price": 24,
 "guess": true,
 "q": "21.39760,72.96150",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j96215",
+"name": "Jio-bp Pratap Nagar",
+"area": "Jaipur",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Sector 8, Pratap Nagar, Jaipur, Rajasthan",
+"p": "26.80000,75.82000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -46226,6 +47544,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j98147",
+"name": "Jio-bp Fatehwadi",
+"area": "Sarkhej side, Ahmedabad",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Alvish Motors, Survey 154, Fatehwadi, Ahmedabad, Gujarat",
+"p": "22.95000,72.49000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j98241",
 "name": "Jio-bp Upper Kharadi",
 "area": "near Lohogaon",
@@ -46236,6 +47568,20 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Upper Kharadi Main Road, Ubale Nagar, Wagholi, Pune, Maharashtra",
 "p": "18.56000,73.96000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j98282",
+"name": "Jio-bp Kolshet Industrial Area",
+"area": "Thane",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Kolshet Industrial Area, Thane West, Maharashtra",
+"p": "19.23000,72.99000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
