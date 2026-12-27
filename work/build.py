@@ -309,6 +309,10 @@ rep("pick(hits[li.dataset.i].n);q.blur()","{const h=hits[li.dataset.i];q.blur();
 rep("No match. We cover 98 places, from Srinagar and Siliguri down to Kanyakumari. Try a bigger town nearby.","Nothing found. Check the spelling, or try the area, a landmark or the nearest town.",2)
 rep('enterkeyhint="done" placeholder="Type or choose">','enterkeyhint="done" placeholder="Address, area or town">',2)
 # ---------- planning ----------
+rep("  pick('Recommended',other.length?other:l.filter(p=>!p.road),score,()=>false)}","""  let c=other.length?other:l.filter(p=>!p.road);
+  // On other roads: if each of those has a stop without a backup, but another kind of plan has none, recommend that one. Up to a quarter longer
+  if(c.length&&c[0].r.any&&c.every(risk)){const z=best(c,score).t*1.25+30,safe=all.filter(p=>!risk(p)&&p.t<=z);if(safe.length)c=safe}
+  pick('Recommended',c,score,()=>false)}""")
 rep(" const both=o.from&&o.to,one="," const both=o.from&&o.to,key=o.from+'>'+o.to,any=both&&cityOf(o.from)!==cityOf(o.to)&&looked(o.from,o.to),wait=any&&!cache[key]?.length;\n const one=")
 rep("far=both&&!one&&!roadsOf(o.from,o.to).length","far=both&&!one&&!any&&!roadsOf(o.from,o.to).length")
 rep("km=both&&!far?one?0:","km=both&&!far&&!wait?one?0:")
