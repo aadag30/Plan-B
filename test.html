@@ -2378,34 +2378,42 @@ function shape(g,a,b,known){
  const isExp=x=>legs.some(l=>l.e&&x>=l.a&&x<=l.b);
  const hts=g.h,hAt=x=>{if(!hts)return 0;const f=x/D*(hts.length-1),i=Math.min(hts.length-2,Math.floor(f));return hts[i]+(hts[i+1]-hts[i])*(f-i)};
  // Climb so far, leaving out bumps under 40 m
- const ups=[0];if(hts){let ref=hts[0],sum=0;for(let i=1;i<hts.length;i++){const z=hts[i];if(z>ref+40){sum+=z-ref;ref=z}else if(z<ref-40)ref=z;ups.push(sum)}}
+ const ups=[0];if(hts){let ref=hts[0],sum=0;const st=D/(hts.length-1)*45;for(let i=1;i<hts.length;i++){const z=Math.min(hts[i],ref+st);if(z>ref+40){sum+=z-ref;ref=z}else if(z<ref-40)ref=z;ups.push(sum)}}
  const upAt=x=>{if(!hts)return 0;const f=x/D*(ups.length-1),i=Math.min(ups.length-2,Math.floor(f));return ups[i]+(ups[i+1]-ups[i])*(f-i)};
- // The service's times are for an empty road. Set against our own highways, which follow Google Maps: 1.3 times as long, 1.1 on expressways, and more in the hills
- const marks=legs.map(l=>l.b);
- const cut=new Set([0,D]);for(const m of marks)if(m>1&&m<D-1)cut.add(m);for(let x=10;x<D-1;x+=10)cut.add(x);
- const towns=[];for(const n in WHERE){if(PART[n]||n===a||n===b)continue;const q=nearest(L,at,WHERE[n],7);if(q.off<7&&q.d>8&&q.d<D-8)towns.push({n,d:q.d})}
- towns.sort((x,y)=>x.d-y.d);for(const w of towns)cut.add(w.d);
- const ks=[...cut].sort((x,y)=>x-y).filter((x,i,l)=>!i||x-l[i-1]>.05),pts=[];let tm=0;
- const home=n=>{const p=xyOf(n);return PART[n]?.city||(WHERE[n]?n:[...METRO].find(c=>WHERE[c]&&gap(WHERE[c],p)<15))||n};
- ks.forEach((x,i)=>{if(i){const p=ks[i-1],mid=(p+x)/2,l=legs.find(l=>mid>=l.a&&mid<=l.b)||legs.at(-1),steep=hts?Math.abs(hAt(x)-hAt(p))/(x-p):0;tm+=(x-p)*l.m/Math.max(.01,l.b-l.a)*(l.e?1.1:1.3)*(steep>12&&x-p>2?1.35:1)}
-  pts.push({at:!i?home(a):i===ks.length-1?home(b):towns.find(w=>Math.abs(w.d-x)<.06)?.n||'',d:x,t:tm,up:upAt(x)})});
  // Chargers along it
- const best={};
+ const best={},runs={},own=[];
  for(const z of sites()){const id=idOf(z.c),q=best[id]?.q||nearest(L,at,z.p,6);if(q.off>6)continue;
   const e=isExp(q.d),p0=spotAt(L,at,Math.max(0,q.d-2)),p1=spotAt(L,at,Math.min(D,q.d+2)),v=[(p1[1]-p0[1])*Math.cos(p0[0]*rad),p1[0]-p0[0]],
    cos=z.dir?(v[0]*z.dir[0]+v[1]*z.dir[1])/(Math.hypot(...v)*Math.hypot(...z.dir)||1):0,m=cos>0?z.c.s:z.c.n,same=EITHER.includes(z.road)||e===OWNEXP.includes(z.road);
   // Our own measurement counts if the route really runs along that highway there
   const ok=Math.abs(cos)>.6&&same&&2*q.off<=m+1.5,x=ok?m:known?.[id]??(e?99:2.6*q.off+1);
-  if(!best[id]||ok&&!best[id].ok||ok===best[id].ok&&x<best[id].x)best[id]={q,ok,x,c:z.c,p:z.p}}
+  if(!best[id]||ok&&!best[id].ok||ok===best[id].ok&&x<best[id].x)best[id]={q,ok,x,c:z.c,p:z.p};
+  if(ok&&m<6)(runs[z.road+(cos>0?'+':'-')]??=[]).push([q.d,z.c.km])}
+ // Where the route runs along one of our own highways, we know the times, climbs and tolls better than the map service does
+ for(const k in runs){const flip=k.endsWith('-'),n=k.slice(0,-1),i=ROADS.findIndex(r=>r[0]+'>'+r[1]===n),[x,y,km]=ROADS[i],z=REALROADS[n],l=runs[k].map(([d,c])=>[d,flip?z+km-c:c-z]),[X,Y]=flip?[y,x]:[x,y];
+  for(const [t,u] of [[X,0],[Y,km]])if(WHERE[t]){const q=nearest(L,at,WHERE[t],4);if(q.off<4&&l.some(p=>Math.abs((p[0]-q.d)-(p[1]-u))<8))l.push([q.d,u])}
+  l.sort((p,q)=>p[0]-q[0]);const f=l[0],e=l.at(-1);if(e[0]-f[0]<15||Math.abs(e[1]-f[1]-e[0]+f[0])>4+.1*(e[0]-f[0]))continue;
+  own.push({a:f[0],b:e[0],R:build([[X,Y,i]],X,Y),u:f[1],v:e[1],toll:tollOf(ROADS[i])*(e[1]-f[1])/km})}
+ own.sort((p,q)=>p.a-q.a);for(let i=1;i<own.length;i++)if(own[i].a<own[i-1].b){const o=own[i],s0=(o.v-o.u)/(o.b-o.a);if(o.b<=own[i-1].b){own.splice(i--,1);continue}o.u+=(own[i-1].b-o.a)*s0;o.a=own[i-1].b}
+ const ours=x=>own.find(o=>x>o.a&&x<o.b),on=(o,x)=>o.u+(o.v-o.u)*(x-o.a)/(o.b-o.a);
+ // The service's times are for an empty road. Set against our own highways, which follow Google Maps: 1.3 times as long, 1.1 on expressways, and more in the hills
+ const marks=legs.map(l=>l.b);
+ const cut=new Set([0,D]);for(const m of marks)if(m>1&&m<D-1)cut.add(m);for(let x=10;x<D-1;x+=10)cut.add(x);
+ const towns=[];for(const n in WHERE){if(PART[n]||n===a||n===b)continue;const q=nearest(L,at,WHERE[n],7);if(q.off<7&&q.d>8&&q.d<D-8)towns.push({n,d:q.d})}
+ towns.sort((x,y)=>x.d-y.d);for(const w of towns)cut.add(w.d);for(const o of own){cut.add(o.a);cut.add(o.b)}
+ const ks=[...cut].sort((x,y)=>x-y).filter((x,i,l)=>!i||x-l[i-1]>.05),pts=[];let tm=0,um=0;
+ const home=n=>{const p=xyOf(n);return PART[n]?.city||(WHERE[n]?n:[...METRO].find(c=>WHERE[c]&&gap(WHERE[c],p)<15))||n};
+ ks.forEach((x,i)=>{if(i){const p=ks[i-1],mid=(p+x)/2,o=ours(mid);if(o){tm+=o.R.time(on(o,x))-o.R.time(on(o,p));um+=o.R.up(on(o,x))-o.R.up(on(o,p))}else{um+=upAt(x)-upAt(p);const l=legs.find(l=>mid>=l.a&&mid<=l.b)||legs.at(-1),steep=hts?Math.abs(hAt(x)-hAt(p))/(x-p):0;tm+=(x-p)*l.m/Math.max(.01,l.b-l.a)*(l.e?1.1:1.3)*(steep>12&&x-p>2?1.5:1)}}
+  pts.push({at:!i?home(a):i===ks.length-1?home(b):towns.find(w=>Math.abs(w.d-x)<.06)?.n||'',d:x,t:tm,up:um})});
  for(const id in best){const b0=best[id];if(!b0.ok&&!known&&b0.q.off<4)ask.push({id,p:b0.p,d:b0.q.d,off:b0.q.off});if(b0.x<=FAR&&CHECKS[id]?.[0]!=='down')ch.push({...b0.c,d:Math.round(Math.min(D-.2,Math.max(.2,b0.q.d))*10)/10,x:Math.round(b0.x*10)/10,check:CHECKS[id]})}
  ch.sort((x,y)=>x.d-y.d);ch.forEach((c,i)=>{if(i&&c.d<=ch[i-1].d)c.d=Math.round((ch[i-1].d+.1)*10)/10});
  for(const c of ch){c.near=ch.filter(y=>y.x<=NEARBY&&y.d>c.d&&y.d<=c.d+15).length;c.rel=64+6*Math.min(5,c.near)+(c.check?6:0)}
  const f=(k,z)=>{let i=1;while(i<pts.length-1&&pts[i].d<k)i++;const p=pts[i-1],q=pts[i];return p[z]+(q[z]-p[z])*(k-p.d)/(q.d-p.d||1)};
  const big=[['the Samruddhi Expressway',/Samruddhi/i],['the Yamuna Expressway',/Yamuna/i],['the Agra-Lucknow Expressway',/Agra.*Lucknow.*Exp/i],['the Delhi-Dehradun Expressway',/Delhi.*Dehradun.*Exp/i],['the Delhi-Mumbai Expressway',/(Delhi|Vadodara).*Mumbai.*Exp|Mumbai.*Vadodara.*Exp/i],['the Ganga Expressway',/Ganga Exp/i],['the Purvanchal Expressway',/Purvanchal/i]]
-  .map(([n,r])=>{const l=legs.filter(l=>r.test(l.n));return l.reduce((q,l)=>q+l.b-l.a,0)>60&&{n,d:l[0].a}}).filter(Boolean);
+  .map(([n,r])=>{const l=legs.filter(l=>r.test(l.n));return l.reduce((q,l)=>q+l.b-l.a,0)>({'the Yamuna Expressway':100,'the Delhi-Dehradun Expressway':110,'the Agra-Lucknow Expressway':200}[n]||60)&&{n,d:l[0].a}}).filter(Boolean);
  let seen=[...towns.filter(w=>!JOINS.includes(w.n)&&w.d>12&&w.d<D-12),...big].sort((x,y)=>x.d-y.d).map(w=>w.n);if(seen.length>7){const m=big.map(x=>x.n),o=seen.filter(n=>!m.includes(n)),z=Math.max(1,7-m.length),k=o.filter((_,i)=>[...Array(z)].some((_,q)=>Math.round((q+.5)*o.length/z-.5)===i));seen=seen.filter(n=>m.includes(n)||k.includes(n))}
  const near2=(p,r)=>{const q=nearest(L,at,p,r);return q.off<r?q.d:null},band=near2([11.70,76.62],4),gud=near2([11.503,76.492],3),oot=near2(WHERE.Ooty,8);
- const toll=legs.reduce((q,l)=>q+(l.b-l.a)*(/Samruddhi|Mumbai.*Pune.*Exp|Yashwantrao/i.test(l.n)?0:l.e?2.2:/\bNH/.test(l.n)&&l.m&&(l.b-l.a)/l.m*60>=70?1.3:0),0);
+ const toll=own.reduce((q,o)=>q+o.toll,0)+legs.reduce((q,l)=>q+(l.b-l.a-own.reduce((w,o)=>w+Math.max(0,Math.min(o.b,l.b)-Math.max(o.a,l.a)),0))*(/Samruddhi|Mumbai.*Pune.*Exp|Yashwantrao/i.test(l.n)?0:l.e?2.2:/\bNH/.test(l.n)&&l.m&&(l.b-l.a)/l.m*60>=70?1.3:0),0);
  return {D:Math.round(D),pts,forest:band==null?null:[Math.max(0,band-8),band+8],toll:Math.round(toll/5)*5,chargers:ch.filter(c=>c.d<Math.round(D)),gud:gud!=null&&oot!=null&&Math.min(oot,D-oot)<12?gud:null,left:[],via:towns.map(w=>w.n),by:seen,time:k=>f(k,'t'),up:k=>f(k,'up'),any:1,ask,g};
 }
 const OSRM='https://routing.openstreetmap.de/routed-car/';let turnAt=0;
@@ -2457,7 +2465,7 @@ async function safer(a,b,ok){
  const key=a+'>'+b,out=cache[key];if(!out||out.tried)return false;out.tried=1;
  const mid=ownWay(a,b,ok);if(!mid.length||out.some(R=>passes(R.g,mid)))return false;
  try{store(a,b,[...out,await cook(await via(a,b,mid),a,b)]);return cache[key].length>out.length}catch{return false}}
-globalThis.planB={findRoads,safer,ownWay,webFind:t=>webFind(t),addSpot:x=>addSpot(x),SPOT,WHERE,REAL,CHECKS,PART,cityOf,HOME,THRU,plan,GOALS,chargeMin,driveMin,trip,allPlans,choices,timeList,costList,roadsOf,tollOf,MODELS,specOf,agesOf,useOf,PLACES,ROADS,routeOf,addr,STATE,mapsParts};
+globalThis.planB={findRoads,safer,ownWay,SPOT,WHERE,REAL,CHECKS,PART,cityOf,HOME,THRU,plan,GOALS,chargeMin,driveMin,trip,allPlans,choices,timeList,costList,roadsOf,tollOf,MODELS,specOf,agesOf,useOf,PLACES,ROADS,routeOf,addr,STATE,mapsParts};
 
 if(typeof document!=='undefined'){
 const $=i=>document.getElementById(i),ids=['car','ver','age','from','fromA','to','toA','dep','soc','end','ppl','bag','lim','bud'];
@@ -2495,6 +2503,7 @@ const webFind=async t=>{const go=async u=>{const c=new AbortController(),k=setTi
  return l.filter((x,i,a)=>x.n&&a.findIndex(y=>y.n===x.n&&y.s===x.s)===i)};
 const addSpot=x=>{let n=x.n;if(!n.includes(',')&&x.s&&!/^(Your|Where)/.test(x.s))n+=', '+x.s;while(PLACES&&(STATE[n]&&!SPOT[n]||SPOT[n]&&gap(SPOT[n],x.p)>.3))n+=' ('+(x.s||'2')+')';SPOT[n]=x.p;STATE[n]=x.s;SHORT[n]=n.split(',')[0];FULL[n]=x.p.map(v=>v.toFixed(5)).join(',');
  for(const i of ['from','to'])if(![...$(i).options].some(o=>o.value===n))$(i).add(new Option(n,n));return n};
+Object.assign(globalThis.planB,{webFind,addSpot});
 const search=(id,items,none,extra=[])=>{const web=id!=='car';let ask=0,found={};const q=$(id+'Q'),L=$(id+'L'),S=$(id);let hits=[],on=-1;
  const mark=i=>{on=i;[...L.children].forEach((e,k)=>{e.classList.toggle('on',k===i);if(hits.length)e.setAttribute('aria-selected',k===i)});
   if(i<0)q.removeAttribute('aria-activedescendant');else{q.setAttribute('aria-activedescendant',id+'O'+i);const e=L.children[i];
