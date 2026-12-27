@@ -41,6 +41,7 @@ It works in any browser. There is nothing to install.
 - **Driving time:** changes with the leaving time. Road speeds and time-of-day traffic were set against typical weekday times on Google Maps, for eleven routes at first and then, in December 2026, for the highways added since. These are estimates, not live traffic, so each plan links to Google Maps to check.
 - **Any start and end:** for typed addresses, and for places that our thirty-five highways don't connect, the page asks a free route service for the real road, compares it with our own highways, and picks chargers within about 5.5 km of it. Where it follows our highways, it uses our own times, climbs and tolls. Elsewhere those are rougher. The free services only suit light use.
 - **Roads:** the thirty-five highways link the biggest of 98 places on a network of main roads. Distances and speeds are approximate, and it picks the quickest way through. Where the highway goes around a town, such as Thrissur or Surat, driving straight past counts as shorter.
+- **When the quickest road has too few chargers:** new expressways often have none where the old highway has plenty. So if there's no safe plan on the quickest roads, the page looks for a line of chargers from start to end that your car can follow, and asks for the road along it (up to three times). It leaves out ways over a much higher mountain pass, because many of those close in winter. If only a longer road works, the answer says so. The same happens when a car can't do a trip on our own highways.
 - **North to south:** the two are linked by NH 48, through Mumbai, Ahmedabad, Udaipur and Jaipur, and by NH 44, through Hyderabad, Nagpur, Jhansi and Agra. We compared every such trip with the quickest road there (OSRM). Where that uses a road we don't have yet, the app says so, and where ours would be a long way round, such as Nashik to Delhi, it uses the route service instead.
 - **Salem:** trips from Bengaluru use the newer highway from Hosur to Dharmapuri, about 20 km shorter than going through Krishnagiri. None of the lists we use has a charger on about 80 km of it, so the planner also tries the way through Krishnagiri.
 - **Delhi to Jaipur and Agra:** a new expressway with few chargers runs next to an older highway with many. If a stop on the expressway has no safe backup, the recommended plan uses the older highway, as long as that takes at most an hour longer, or a tenth of a long trip. The way from Udaipur to Jaipur works the same: there's a long stretch with few chargers after Nathdwara, so some cars are sent through Chittorgarh and Bhilwara instead. The quicker plan is still there to pick.
@@ -61,20 +62,20 @@ It works in any browser. There is nothing to install.
 
 ## Where the gaps still are
 
-We planned 57 routes both ways on 27 December 2026, with a Tata Nexon EV (45 kWh) and a Tata Tiago EV (24 kWh), from 90% to 20%. These are the longest stretches where we know of no fast charger:
+We planned 57 routes both ways on 27 December 2026, with a Tata Nexon EV (45 kWh) and a Tata Tiago EV (24 kWh), from 90% to 20%. If the quickest road has too few chargers, the site also looks for a road that has more. These are the longest stretches where we know of no fast charger, on the best road we found:
 
 - **Rishikesh to Joshimath:** none on the whole road, about 250 km
-- **Jaipur to Indore through Kota:** about 230 km south of Kota
-- **Bhopal to Jhansi:** about 220 km between Vidisha and Talbehat
-- **Nagpur to Prayagraj:** about 185 km north of Jabalpur
-- **Udaipur to Jodhpur:** about 150 km
-- **Hyderabad to Srisailam:** the last 145 km
-- **Raipur to Visakhapatnam:** about 140 km, starting 60 km after Raipur
-- **Jammu to Srinagar:** about 140 km going up, and 105 km coming down
-- **Patna to Siliguri:** about 140 km, or 165 km on the quickest road
-- **Varanasi to Patna:** about 130 km
-- **Mandi to Manali, Guwahati to Dibrugarh, Sambalpur to Bhubaneswar and Siliguri to Guwahati:** 110 to 120 km each
+- **Mumbai to Nagpur:** about 140 km, between Bhiwandi and Sinnar on the new expressway, or between Jalna and Khamgaon on the old road
+- **Jammu to Srinagar:** about 140 km going up from Udhampur, and 105 km coming down
+- **Sambalpur to Kharagpur (for Kolkata):** about 130 km, between Keonjhar and Baharagora
 - **Siliguri to Gangtok:** none on the road after Siliguri, about 115 km
+- **Jodhpur to Jaisalmer:** about 110 km
+- **Raipur to Visakhapatnam:** about 110 km, between Charama and Kondagaon
+- **Bhopal to Jhansi:** about 110 km, between Khurai and Talbehat
+- **Guwahati to Dibrugarh:** about 110 km, between Nagaon and Bokakhat
+- **Nagpur to Raipur:** about 105 km, between Sadak Arjuni and Rajnandgaon
+
+On the quickest road the gap is longer on Patna to Siliguri (165 km), Udaipur to Jodhpur (150 km), Hyderabad to Srisailam (145 km), Jaipur to Indore through Kota (140 km) and Varanasi to Patna (130 km).
 
 ## Not included yet
 
