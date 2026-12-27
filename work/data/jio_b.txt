@@ -242,3 +242,14 @@
 58091 21.207213,72.793919 GJ Reliance Mall, Adajan, Surat|Reliance Mall, Adajan, Surat
 71708 21.18207,72.831223 GJ Reliance Mall, Udhana Darwaza, Surat|Reliance Mall, Udhana Darwaza, Surat
 50457 21.149934,72.773686 GJ Reliance Mall, Vesu, Surat|Reliance Mall, Vesu Char Rasta, Surat
+65616 28.92,76.61 HR Sector 36A, Rohtak|Suncity Heights, Ladhaut Road, Sector 36A, Rohtak
+59510 30.71,74.81 PB Faridkot, on NH 54|NH 54, Faridkot
+62742 28.49,77.31 HR Mathura Road, Faridabad|Dove Infrastructure, Mathura Road, Faridabad
+16731 29.48,76.97 HR Kohand, near Gharaunda, on NH 44|GT Road, Kohand, Gharaunda, Karnal
+48887 29.48,76.97 HR Gharaunda, near Karnal, on NH 44|NH 1, Kohand, Gharaunda, Karnal
+43597 29.7382295,76.9740451 HR Grand Trunk Road, Karnal|132, Grand Trunk Road, Karnal
+34637 16.960694,74.272417 MH Walwa, near Islampur, on NH 48|NH 4, Bangalore Highway, Walwa, Sangli
+66759 28.48,78.55 UP Mundha Pande, near Moradabad, on NH 9|NH 24, Mundha Pande, Moradabad
+61141 22.616063,72.932258 GJ Boriavi, near Anand|Jio-bp Mobility Station, Boriavi, Anand
+29533 24.17538,72.45756 GJ Dhaniyana Chowkdi, Palanpur|Jio-bp Mobility Station, Dhaniyana Chowkdi, Palanpur
+11286 23.841897,73.714197 RJ Dungarpur|Jio-bp Mobility Station, Dungarpur
