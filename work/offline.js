@@ -5,7 +5,7 @@ for(const n in SP)if(!B.WHERE[n]||!B.STATE[n]){B.SPOT[n]=SP[n];B.STATE[n]??='Ind
 const raw={};for(const f of fs.readdirSync('data/roads').sort())if(f.endsWith('.json'))Object.assign(raw,JSON.parse(fs.readFileSync('data/roads/'+f)).raw);
 const CARS=[['N','Tata Nexon EV',0],['T','Tata Tiago EV',0]],out=[];let ms=0;
 for(const [ar,a,mid,b] of R){const head=ar+' '+[a,...mid,b].join('-');if(want&&!head.includes(want))continue;const k=a+'>'+b,z=b+'>'+a;
- if(raw[k]&&raw[k][0]?.s){const rs=raw[k].map((r,i)=>{const L=B.line(r.s);return {L,km:r.km,at:B.walk(L,r.km),steps:r.t,h:r.h||undefined,known:{...r.k},m:1}});
+ if(raw[k]&&raw[k][0]?.s){const rs=raw[k].map((r,i)=>{const L=B.line(r.s);return {L,km:r.km,at:B.walk(L,r.km),steps:r.t,h:r.h||undefined,known:{...r.k},m:1,keep:1}});
   B.store(a,b,rs.map(g=>B.shape(g,a,b,g.known)));B.cache[z]=B.cache[z].map((R,i)=>{Object.assign(R.g.known,raw[z]?.[i]?.k||{});return B.shape(R.g,b,a,R.g.known)})}
  const line=[];for(const [x,y] of [[a,b],[b,a]])for(const [c,m,v] of CARS){const q={from:x,to:y,soc:90,end:20,ppl:2,bag:30,start:420,lim:0,bud:0,spec:B.specOf(m,v,1)};const t0=Date.now(),all=B.allPlans(q),o=B.choices(all,0,0);ms+=Date.now()-t0;const w=c+(x===a?'>':'<');
   if(o.length){const p=o[0];q.road=p.road;q.goal=p.goal;const V=B.verdict(q,p.r,o);line.push(w+V.k+' '+p.n+'st '+p.r.items.map(i=>i.arr+(i.safe?'':'!')).join(',')+' g'+Math.round(B.gaps(B.routeOf(x,y,p.road))));

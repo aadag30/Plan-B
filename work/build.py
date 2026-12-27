@@ -161,15 +161,15 @@ const looked=(a,b)=>!!(SPOT[a]||SPOT[b]||!ownRoads(a,b)[0]?.own);
 // Plan a trip on roads from the route service. The chargers that a plan counts on (its stops and their backups) are measured first. If that changes the plan, we look again.
 // No plan yet, or a stop without a backup? Then more of the chargers along the road are measured, and once we also look at one of our own highways
 async function settle(o){
- const a=o.from,b=o.to,key=a+'>'+b;await findRoads(a,b);await warm(a,b);let all,opts,more=0;
+ const a=o.from,b=o.to,key=a+'>'+b;await findRoads(a,b);await warm(a,b);let all,opts,more=0,roads=0;
  const weak=()=>!opts.length||opts[0].r.items.some(i=>!i.safe),count=()=>{all=allPlans(o);opts=choices(all,0,0)};
- for(let n=0;n<10;n++){
+ for(let n=0;n<16;n++){
   count();const w=weak(),jobs=[];
   cache[key].forEach((R,road)=>{const ids=new Set(opts.filter(p=>p.road===road).flatMap(p=>p.r.items.flatMap(i=>[i.c,i.back,i.next])).filter(c=>c?.est).map(idOf)),l=R.ask.filter(x=>ids.has(x.id));
    if(w&&more<4)l.push(...spread(R.ask.filter(x=>!ids.has(x.id)),Math.max(0,30-l.length)));if(l.length)jobs.push([R,l.slice(0,30)])});
   if(w)more++;
   if(jobs.length){try{for(const [R,l] of jobs)Object.assign(R.g.known,await measure(R.g,l))}catch{break}again(a,b);continue}
-  if(!w||!await safer(a,b,(x,y,R)=>{const t=trip({...o,from:x,to:y,R,goal:'balance'},[]);return !t.fail&&t.items.filter(i=>!i.safe).length<(opts[0]?.r.items.filter(i=>!i.safe).length??9)})&&!await along(o,opts.length))break;
+  if(!w||!await safer(a,b,(x,y,R)=>{const t=trip({...o,from:x,to:y,R,goal:'balance'},[]);return !t.fail&&t.items.filter(i=>!i.safe).length<(opts[0]?.r.items.filter(i=>!i.safe).length??9)})&&!(roads++<3&&await along(o,opts.length)))break;
   await warm(a,b)}
  return {all,opts}}
 // New expressways often have no chargers where the old highway has plenty. So if there's no good plan on the quickest roads, look for a line of chargers
@@ -178,20 +178,20 @@ function chain(o,calm){
  const A=xyOf(o.from),B=xyOf(o.to),full=gap(A,B),u=useOf(o),c=Math.cos((A[0]+B[0])/2*rad)*111.19,xy=p=>[p[1]*c,p[0]*111.19],a=xy(A),b=xy(B),far=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),ids=new Set(),N=[{q:a}],room=Math.max(full*1.5,full+120);
  for(const z of sites()){const id=idOf(z.c);if(ids.has(id)||CHECKS[id]?.[0]==='down')continue;ids.add(id);const q=xy(z.p);if(far(a,q)+far(q,b)<=room&&far(a,q)>3&&far(q,b)>3)N.push({id,p:z.p,q})}
  N.push({q:b});const Z=N.length-1,near=N.map(x=>x.id?Math.min(3,N.reduce((n,y)=>n+(y.id&&y!==x&&far(x.q,y.q)<15?1:0),0)):3);
- for(const share of calm?[.45,.55]:[.5,.62,.74,.84]){
+ for(const share of calm?[.45,.55,.65]:[.5,.62,.74,.84]){
   const hop=share*100/u/1.3,cost=Array(Z+1).fill(1e9),way=Array(Z+1).fill(-1),done=Array(Z+1).fill(0);cost[0]=0;
   for(;;){let i=-1;for(let j=0;j<=Z;j++)if(!done[j]&&cost[j]<1e9&&(i<0||cost[j]+far(N[j].q,b)<cost[i]+far(N[i].q,b)))i=j;if(i<0||i===Z)break;done[i]=1;
    for(let j=1;j<=Z;j++)if(!done[j]){const k=far(N[i].q,N[j].q);if(k>hop*(i?1:(o.soc-12)/78)*(j<Z?1:(90-o.end)/78)||k<8&&j<Z)continue;const v=cost[i]+k+2+(3-near[j])*6;if(v<cost[j]){cost[j]=v;way[j]=i}}}
   if(way[Z]<0)continue;
   const l=[];let km=0;for(let j=Z;j>0;j=way[j]){km+=far(N[j].q,N[way[j]].q);if(way[j]>0)l.unshift(N[way[j]])}
-  if(km<=full*(share>.7?1.5:1.35)+40)return l}
+  if(km<=full*(share>.7?1.5:1.35)+40&&!asked.has(o.from+'>'+o.to+l.map(x=>x.id)))return l}
  return []}
 const asked=new Set();
 async function along(o,calm){
- const a=o.from,b=o.to,key=a+'>'+b,out=cache[key],l=out?chain(o,calm):[],sig=key+l.map(x=>x.id);if(!l.length||asked.has(sig))return false;asked.add(sig);
- if(out.some(R=>passes(R.g,l.map(x=>x.p))))return false;
+ const a=o.from,b=o.to,key=a+'>'+b,out=cache[key];let l;if(!out)return false;
+ do{l=chain(o,calm);if(!l.length)return false;asked.add(key+l.map(x=>x.id))}while(out.some(R=>passes(R.g,l.map(x=>x.p))));
  // A way over a much higher pass than the quickest road is left out: many of those are closed in winter
- try{const g=await via(a,b,l.map(x=>x.p),1);g.keep=calm?0:1;const R=await cook(g,a,b),top=g=>g.h?Math.max(...g.h):0;if(top(g)>1800&&top(g)>Math.min(...out.map(R=>top(R.g)||9e3))+400)return false;store(a,b,[...out,R]);return cache[key].includes(R)}catch{return false}}
+ try{const g=await via(a,b,l.map(x=>x.p),1);g.keep=calm?0:1;const R=await cook(g,a,b),top=g=>g.h?Math.max(...g.h):0;if(!(top(g)>1800&&top(g)>Math.min(...out.map(R=>top(R.g)||9e3))+400))store(a,b,[...out,R]);return true}catch{return false}}
 // The answer at the top. kmOf: the longest stretch without a charger we can use
 const gaps=R=>{const l=[0,...R.chargers.filter(c=>c.x<=FAR).map(c=>c.d),R.D];return Math.max(...l.slice(1).map((d,i)=>d-l[i]))};
 const called=c=>c.name+(c.area?' ('+c.area+')':'');
@@ -300,7 +300,7 @@ rep(" if(far){$('out').hidden=true;",""" if(wait){$('out').hidden=true;
   return}
  // On these roads, the chargers that the plan counts on are measured first
  const sig=any&&JSON.stringify([key,o.car,$('car').value,o.ver,o.age,o.soc,o.end,o.ppl,o.bag,o.start]);
- if(any&&!evs.length&&done.sig!==sig){$('out').hidden=true;msg.className='ok';msg.innerHTML='<p><b>Checking the chargers along the road…</b> This can take a few seconds.</p>';
+ if(any&&!evs.length&&done.sig!==sig){$('out').hidden=true;msg.className='ok';msg.innerHTML='<p><b>Checking the chargers along the road…</b> This can take 5 to 30 seconds.</p>';
   if(busy!==sig){busy=sig;const q={...o};settle(q).catch(()=>({all:allPlans(q)})).then(r=>{if(busy===sig){busy='';done={sig,all:r.all};go()}})}
   return}
  if(far){$('out').hidden=true;""")
