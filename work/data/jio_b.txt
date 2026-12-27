@@ -562,3 +562,6 @@
 39802 12.83,77.66 KA Shikaripalya Main Road, Electronic City, Bengaluru|Shikaripalya Main Road, Electronic City, Bengaluru
 75381 12.8,77.41 KA Bidadi, on the Bengaluru - Mysuru highway|Bengaluru - Mysuru Highway, Bidadi Industrial Area
 49123 12.79,77.73 KA Neralur, near Attibele, on NH 44|Survey 73, Neraluru, Anekal, Bengaluru
+15224 15.48,73.81 GA Miramar, Panaji|Kamat Kinara, Miramar, Panaji, Goa 403002
+86957 15.46437,73.85698 GA Bambolim, on MDR 3
+75136 15.32,73.9 GA Utorda, beach road|Utorda Beach Road, Utorda, Goa 403713

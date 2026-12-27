@@ -400,5 +400,19 @@
 "seen": "10 Jul 2026",
 "state": "Ladakh",
 "assumed": true
+},
+{
+"id": "tsc",
+"name": "TATA.ev MegaCharger, Select City Walk",
+"area": "Nexus Select City Walk mall, Saket, Delhi",
+"co": "Tata.ev",
+"kw": 60,
+"plugs": 0,
+"p": [
+28.529022,
+77.219133
+],
+"src": "t",
+"seen": "27 Dec 2026"
 }
 ]
