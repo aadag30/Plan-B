@@ -2,7 +2,7 @@
 
 An EV trip planner for India. Type any start and end, and it finds the real road, says whether the trip is possible, risky or not possible with the chargers it knows, and gives the stops, times, costs and backups. If a charger is down when you arrive, it reroutes you.
 
-**It uses 4,546 real fast chargers from public lists.** [See them all on a map](https://aadag30.github.io/Plan-B/map.html), by company. There are no sample chargers any more. 2,597 come from HP's list, 1,338 from Open Charge Map, 487 from Jio-bp's list, 97 from ChargeZone's and 27 from Tata Motors, Voltran and company news.
+**It uses 4,557 real fast chargers from public lists.** [See them all on a map](https://aadag30.github.io/Plan-B/map.html), by company. There are no sample chargers any more. 2,597 come from HP's list, 1,338 from Open Charge Map, 489 from Jio-bp's list, 106 from ChargeZone's and 27 from Tata Motors, Voltran and company news.
 
 We haven't confirmed yet that they work, and we don't know every charger in India, so please don't rely on it alone for a real drive.
 
@@ -65,8 +65,8 @@ It works in any browser. There is nothing to install.
 We planned 57 routes both ways on 27 December 2026, with a Tata Nexon EV (45 kWh) and a Tata Tiago EV (24 kWh), from 90% to 20%. If the quickest road has too few chargers, the site also looks for a road that has more. These are the longest stretches where we know of no fast charger, on the best road we found:
 
 - **Rishikesh to Joshimath:** none on the whole road, about 250 km
-- **Mumbai to Nagpur:** about 140 km, between Bhiwandi and Sinnar on the new expressway, or between Jalna and Khamgaon on the old road
-- **Jammu to Srinagar:** about 140 km going up from Udhampur, and 105 km coming down
+- **Mumbai to Nagpur:** about 140 km, between Bhiwandi and Sinnar on the new expressway, or between Jalna and Khamgaon on the old road. Through Jalgaon it's about 105 km, but that way is over 100 km longer
+- **Jammu to Srinagar:** about 140 km going up from Udhampur on the main road, and 105 km coming down
 - **Sambalpur to Kharagpur (for Kolkata):** about 130 km, between Keonjhar and Baharagora
 - **Siliguri to Gangtok:** none on the road after Siliguri, about 115 km
 - **Jodhpur to Jaisalmer:** about 110 km
