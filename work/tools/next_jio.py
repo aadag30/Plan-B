@@ -2,7 +2,7 @@
 import re,sys,json,collections
 D='/home/claude/plan-b/work/data/'
 have=set(re.findall(r'^(\d{5}) ',open(D+'jio_a.txt').read()+open(D+'jio_b.txt').read(),re.M))
-have|={'72156','17797','45800','95950','68018','56020','34764','71933','43751','55622','50038','92200','46534','94312'} # read, but left out
+have|={'72156','17797','45800','95950','68018','56020','34764','71933','43751','55622','50038','92200','46534','94312','20273','68007','81522','29267','12881'} # read, but left out
 have|={k[1:] for k in json.load(open(D+'site.json')) if re.match(r'j\d{5}$',k)} # on the site from the start
 rows=[]
 for l in open(D+'todo_jio.txt'):
