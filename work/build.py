@@ -111,7 +111,7 @@ const heights=async g=>{const n=Math.min(100,Math.max(12,Math.round(g.km/2))),l=
  try{const c=new AbortController(),k=setTimeout(()=>c.abort(),9000),r=await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${l.map(p=>p[0].toFixed(3))}&longitude=${l.map(p=>p[1].toFixed(3))}`,{signal:c.signal});clearTimeout(k);const j=await r.json();if(j.elevation?.length===n)g.h=j.elevation}catch{}
  if(!g.h)try{const c=new AbortController(),k=setTimeout(()=>c.abort(),9000),r=await fetch('https://valhalla1.openstreetmap.de/height?json='+encodeURIComponent(JSON.stringify({shape:l.map(p=>({lat:+p[0].toFixed(4),lon:+p[1].toFixed(4)}))})),{signal:c.signal});clearTimeout(k);const j=await r.json();if(j.height?.length===n&&j.height.every(x=>x!=null))g.h=j.height}catch{}
  return g};
-const flipped=g=>({L:[...g.L].reverse(),km:g.km,at:g.at.map(x=>g.km-x).reverse(),steps:[...g.steps].reverse(),h:g.h&&[...g.h].reverse(),known:{},S:g.S?.map(({z,id,q})=>({z,id,q:{d:g.km-q.d,off:q.off}}))});
+const flipped=g=>({F:g,keep:g.keep,L:[...g.L].reverse(),km:g.km,at:g.at.map(x=>g.km-x).reverse(),steps:[...g.steps].reverse(),h:g.h&&[...g.h].reverse(),known:{},S:g.S?.map(({z,id,q})=>({z,id,q:{d:g.km-q.d,off:q.off}}))});
 // How far is it really to chargers we haven't measured for this road? One question for up to 30 of them.
 // A pump right beside a divided road can come out too far, because the map often misses the gaps where people turn round. So those count as 8 km at most
 const measure=async(g,l)=>{l=[...l].sort((x,y)=>x.d-y.d);const out={};if(!l.length)return out;const pts=l.flatMap(x=>[spotAt(g.L,g.at,Math.max(0,x.d-12)),x.p,spotAt(g.L,g.at,Math.min(g.km,x.d+12))]);
@@ -151,8 +151,9 @@ const cook=async(g,a,b)=>{g.known={};await heights(g);return shape(g,a,b,g.known
 const warm=async(a,b)=>{let any=0;for(const R of cache[a+'>'+b]||[])if(!R.g.m){R.g.m=1;const l=spread(R.ask,Math.min(90,Math.max(30,Math.ceil(R.g.km/12))));
  try{for(let i=0;i<l.length;i+=30){Object.assign(R.g.known,await measure(R.g,l.slice(i,i+30)));any=1}}catch{break}}
  if(any)again(a,b)};
-const via=async(a,b,mid)=>roadLine((await askRoad(`route/v1/driving/${[xyOf(a),...mid,xyOf(b)].map(ll).join(';')}?overview=full&geometries=polyline&steps=true`)).routes[0]);
-const store=(a,b,l)=>{const t=R=>R.time(R.D);l.sort((x,y)=>t(x)-t(y));l=l.filter(R=>t(R)<=t(l[0])*1.45&&R.D<=l[0].D*1.5).slice(0,4);l.tried=cache[a+'>'+b]?.tried;cache[a+'>'+b]=l;cache[b+'>'+a]=l.map(R=>{const g=R.g.F??=flipped(R.g);return shape(g,b,a,g.known)});return l};
+const via=async(a,b,mid,side)=>{const l=[xyOf(a),...mid,xyOf(b)],turn=side?'&bearings='+l.map((p,i)=>{if(!i||i===l.length-1)return '';const x=l[i-1],y=l[i+1];return Math.round((Math.atan2((y[1]-x[1])*Math.cos(p[0]*rad),y[0]-x[0])/rad+360)%360)+',75'}).join(';'):'';
+ return roadLine((await askRoad(`route/v1/driving/${l.map(ll).join(';')}?overview=full&geometries=polyline&steps=true${turn}`)).routes[0])};
+const store=(a,b,l)=>{const t=R=>R.time(R.D);l.sort((x,y)=>t(x)-t(y));l=l.filter(R=>R.g.keep||t(R)<=t(l[0])*1.45&&R.D<=l[0].D*1.5).filter((R,i)=>i<4||R.g.keep);l.tried=cache[a+'>'+b]?.tried;cache[a+'>'+b]=l;cache[b+'>'+a]=l.map(R=>{const g=R.g.F??=flipped(R.g);return shape(g,b,a,g.known)});return l};
 // After measuring more: the same roads, with better distances. The way back is measured on its own, because a charger can be easy to reach from one side only
 const again=(a,b)=>{const k=a+'>'+b;cache[k]=Object.assign(cache[k].map(R=>shape(R.g,a,b,R.g.known)),{tried:cache[k].tried})};
 // Do we need the route service for this trip? Not if our own measured highways cover the whole way
@@ -168,14 +169,35 @@ async function settle(o){
    if(w&&more<4)l.push(...spread(R.ask.filter(x=>!ids.has(x.id)),Math.max(0,30-l.length)));if(l.length)jobs.push([R,l.slice(0,30)])});
   if(w)more++;
   if(jobs.length){try{for(const [R,l] of jobs)Object.assign(R.g.known,await measure(R.g,l))}catch{break}again(a,b);continue}
-  if(!w||!await safer(a,b,(x,y,R)=>{const t=trip({...o,from:x,to:y,R,goal:'balance'},[]);return !t.fail&&t.items.filter(i=>!i.safe).length<(opts[0]?.r.items.filter(i=>!i.safe).length??9)}))break;
+  if(!w||!await safer(a,b,(x,y,R)=>{const t=trip({...o,from:x,to:y,R,goal:'balance'},[]);return !t.fail&&t.items.filter(i=>!i.safe).length<(opts[0]?.r.items.filter(i=>!i.safe).length??9)})&&!await along(o,opts.length))break;
   await warm(a,b)}
  return {all,opts}}
+// New expressways often have no chargers where the old highway has plenty. So if there's no good plan on the quickest roads, look for a line of chargers
+// from start to end that this car can follow: hops of half a battery if we can, longer ones if we must, and not too far round
+function chain(o,calm){
+ const A=xyOf(o.from),B=xyOf(o.to),full=gap(A,B),u=useOf(o),c=Math.cos((A[0]+B[0])/2*rad)*111.19,xy=p=>[p[1]*c,p[0]*111.19],a=xy(A),b=xy(B),far=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),ids=new Set(),N=[{q:a}],room=Math.max(full*1.5,full+120);
+ for(const z of sites()){const id=idOf(z.c);if(ids.has(id)||CHECKS[id]?.[0]==='down')continue;ids.add(id);const q=xy(z.p);if(far(a,q)+far(q,b)<=room&&far(a,q)>3&&far(q,b)>3)N.push({id,p:z.p,q})}
+ N.push({q:b});const Z=N.length-1,near=N.map(x=>x.id?Math.min(3,N.reduce((n,y)=>n+(y.id&&y!==x&&far(x.q,y.q)<15?1:0),0)):3);
+ for(const share of calm?[.45,.55]:[.5,.62,.74,.84]){
+  const hop=share*100/u/1.3,cost=Array(Z+1).fill(1e9),way=Array(Z+1).fill(-1),done=Array(Z+1).fill(0);cost[0]=0;
+  for(;;){let i=-1;for(let j=0;j<=Z;j++)if(!done[j]&&cost[j]<1e9&&(i<0||cost[j]+far(N[j].q,b)<cost[i]+far(N[i].q,b)))i=j;if(i<0||i===Z)break;done[i]=1;
+   for(let j=1;j<=Z;j++)if(!done[j]){const k=far(N[i].q,N[j].q);if(k>hop*(i?1:(o.soc-12)/78)*(j<Z?1:(90-o.end)/78)||k<8&&j<Z)continue;const v=cost[i]+k+2+(3-near[j])*6;if(v<cost[j]){cost[j]=v;way[j]=i}}}
+  if(way[Z]<0)continue;
+  const l=[];let km=0;for(let j=Z;j>0;j=way[j]){km+=far(N[j].q,N[way[j]].q);if(way[j]>0)l.unshift(N[way[j]])}
+  if(km<=full*(share>.7?1.5:1.35)+40)return l}
+ return []}
+const asked=new Set();
+async function along(o,calm){
+ const a=o.from,b=o.to,key=a+'>'+b,out=cache[key],l=out?chain(o,calm):[],sig=key+l.map(x=>x.id);if(!l.length||asked.has(sig))return false;asked.add(sig);
+ if(out.some(R=>passes(R.g,l.map(x=>x.p))))return false;
+ // A way over a much higher pass than the quickest road is left out: many of those are closed in winter
+ try{const g=await via(a,b,l.map(x=>x.p),1);g.keep=calm?0:1;const R=await cook(g,a,b),top=g=>g.h?Math.max(...g.h):0;if(top(g)>1800&&top(g)>Math.min(...out.map(R=>top(R.g)||9e3))+400)return false;store(a,b,[...out,R]);return cache[key].includes(R)}catch{return false}}
 // The answer at the top. kmOf: the longest stretch without a charger we can use
 const gaps=R=>{const l=[0,...R.chargers.filter(c=>c.x<=FAR).map(c=>c.d),R.D];return Math.max(...l.slice(1).map((d,i)=>d-l[i]))};
 const called=c=>c.name+(c.area?' ('+c.area+')':'');
 function verdict(o,r,opts){
- const R=routeOf(o.from,o.to,o.road||0),st=r.items,bad=st.filter(i=>!i.safe),n=st.length,far=Math.round(gaps(R)),long=far>=40?` The longest stretch without a charger we know of is ${far} km.`:'';
+ const R=routeOf(o.from,o.to,o.road||0),st=r.items,bad=st.filter(i=>!i.safe),n=st.length,far=Math.round(gaps(R)),q=routeOf(o.from,o.to,0),
+  long=(far>=40?` The longest stretch without a charger we know of is ${far} km.`:'')+(o.road&&R.any&&!opts.some(p=>!p.road)?` This isn't the quickest road. That one is ${q.D} km, but this car can't do it, with up to ${Math.round(gaps(q))} km without a charger we know of.`:'');
  if(!n)return {k:'yes',h:'Yes, it\'s possible without charging on the way',t:`You'd arrive with about ${r.arr}%.`};
  if(!bad.length)return {k:'yes',h:'Yes, it\'s possible',t:`${n===1?'The stop is':n===2?'Both stops are':`All ${n} stops are`} at ${n===1?'a real charger':'real chargers'} from public lists, with enough battery to try others if one is down.${long}`};
  const good=opts.find(p=>p.r.items.every(i=>i.safe)),i=bad.reduce((a,b)=>b.arr<a.arr||b.arr===a.arr&&!b.one&&a.one?b:a),k=Math.round((i.back.dest?R.D:i.back.d)-i.d);
@@ -205,7 +227,7 @@ async function safer(a,b,ok){
  const mid=ownWay(a,b,ok);if(!mid.length||out.some(R=>passes(R.g,mid)))return false;
  try{store(a,b,[...out,await cook(await via(a,b,mid),a,b)]);return cache[key].length>out.length}catch{return false}}
 '''.replace('@WHERE@',json.dumps(where,ensure_ascii=False,separators=(',',':'))).replace('@AT@',json.dumps(bare,separators=(',',':')))
-rep("globalThis.planB={",core+"globalThis.planB={REALROADS,EXTRA,cook,via,store,warm,shape,line,walk,gap,gaps,beside,findRoads,safer,settle,looked,ownRoads,verdict,whyNot,cache,ownWay,SPOT,WHERE,")
+rep("globalThis.planB={",core+"globalThis.planB={REALROADS,EXTRA,cook,via,store,warm,shape,line,walk,gap,gaps,beside,chain,along,findRoads,safer,settle,looked,ownRoads,verdict,whyNot,cache,ownWay,SPOT,WHERE,")
 # Two of our own places: our measured highways if they cover the whole way, otherwise the route service, like for any address
 rep("const cache={};\n","""const cache={},OWN={};
 // The roads we offer between two places. Our own highways only count if every part of the quickest way is measured. Anything else comes from the route service, in findRoads
