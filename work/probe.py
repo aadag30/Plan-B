@@ -1,0 +1,12 @@
+import json,sys
+s=open('/home/claude/build/out/test.html',encoding='utf8').read()
+t=r'''<script>document.body.insertAdjacentHTML('beforebegin','<pre id=pp style="white-space:pre-wrap;font-size:12px;background:#fff;color:#000">working</pre>');(async()=>{const B=globalThis.planB,o=[],L=%s;const id=c=>c.id.split('-')[0];
+for(const s of L){try{let [a,b]=s.split('>'),K=null,A,Z;if(B.WHERE[a]&&B.WHERE[b]){A=a+' *';Z=b+' *';B.SPOT[A]=B.WHERE[a];B.SPOT[Z]=B.WHERE[b];K=B.STATE[a]&&B.STATE[b]?B.roadsOf(a,b)[0]:null}
+else{const f=async x=>{if(B.WHERE[x])return x;const l=await B.webFind(x);return l.length?B.addSpot(l[0]):null};A=await f(a);Z=await f(b);if(!A||!Z){o.push(s+' not found');continue}}
+const t0=Date.now(),l=await B.findRoads(A,Z),sec=((Date.now()-t0)/1000).toFixed(1);
+o.push(A+' > '+Z+' '+sec+'s'+(K?' OURS '+Math.round(K.D)+'km '+(K.time(K.D)/60).toFixed(1)+'h up'+Math.round(K.up(K.D))+' toll'+K.toll+' ch'+K.chargers.filter(c=>c.x<=5).length:'')+l.map(R=>{const m=K?new Map(K.chargers.map(c=>[id(c),c])):new Map(),sh=R.chargers.filter(c=>m.has(id(c))),dx=sh.filter(c=>Math.abs(c.x-m.get(id(c)).x)>3),lost=[...m.values()].filter(c=>c.x<=5&&!R.chargers.some(q=>id(q)===id(c)));
+return '\n   '+R.D+'km '+(R.time(R.D)/60).toFixed(1)+'h up'+Math.round(R.up(R.D))+' toll'+R.toll+' ch'+R.chargers.filter(c=>c.x<=5).length+(K?' shared'+sh.length+' xdiff '+dx.slice(0,4).map(c=>id(c)+':'+m.get(id(c)).x+'/'+c.x)+' lost '+lost.length+':'+lost.slice(0,3).map(id):'')+' via '+R.by.join(',')}).join(''));
+const good=(x,y,R)=>true;const ex=await B.safer(A,Z,(x,y,R)=>{const n=B.roadsOf(x,y).indexOf(R),t=B.trip({from:x,to:y,road:n,goal:'balance',soc:90,end:20,ppl:2,bag:30,start:420,spec:B.specOf('Tata Nexon EV',0,1)},[]);return !t.fail&&t.items.every(i=>i.safe)});if(ex)o.push('   + safer road found');const spec=B.specOf('Tata Nexon EV',0,1),q={from:A,to:Z,soc:90,end:20,ppl:2,bag:30,start:420,spec},all=B.allPlans(q),c=all.length?B.choices(all,0,0)[0]:null;o.push('   plan: '+(c?c.r.D+'km '+(c.t/60).toFixed(1)+'h '+c.r.items.map(i=>i.c.name.slice(0,18)+'@'+Math.round(i.c.d)+' '+i.arr+'>'+i.dep+(i.safe?'':'!')).join('; '):'none'))
+}catch(e){o.push(s+' '+(e.stack||e).slice(0,300))}pp.textContent=o.join('\n')}pp.textContent+='\nDONE'})()</script>'''
+i=s.rindex('</body>') if '</body>' in s else len(s)
+open('/home/claude/build/out/probe.html','w',encoding='utf8').write(s[:i]+t%json.dumps(sys.argv[1:],ensure_ascii=False)+s[i:])

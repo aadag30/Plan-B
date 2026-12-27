@@ -1,0 +1,20 @@
+// Every trip that doesn't use the new roads (the ten of 27 December 2026) must come out exactly the same as on the live page, also with a charger down or a real battery level
+const load=require('./load.js'),A=load(process.argv[4]||'/home/claude/plan-b/index.html'),B=load(process.argv[2]||'./stage1.html');
+const P=[...Object.values(A.PLACES).flat(),...Object.keys(A.PART)],NEW=new Set(['Pune>Solapur','Solapur>Hyderabad','Solapur>Humnabad','Humnabad>Hyderabad','Humnabad>Kalaburagi','Hyderabad>Kalaburagi','Chennai>Villupuram','Villupuram>Ulundurpet','Ulundurpet>Tiruchirappalli','Tiruchirappalli>Madurai','Ulundurpet>Salem','Bhubaneswar>Kolkata','Bhubaneswar>Kharagpur','Kharagpur>Kolkata','Nagpur>Raipur','Raipur>Sambalpur','Sambalpur>Kharagpur','Delhi>Rampur Maniharan','Rampur Maniharan>Dehradun','Rampur Maniharan>Roorkee','Delhi>Roorkee','Roorkee>Haridwar','Haridwar>Rishikesh','Roorkee>Dehradun','Haridwar>Dehradun','Rishikesh>Dehradun','Jalandhar>Pathankot','Amritsar>Pathankot','Pathankot>Jammu','Jammu>Srinagar','Kanpur>Prayagraj','Prayagraj>Varanasi','Lucknow>Ayodhya','Ayodhya>Gorakhpur','Kolkata>Malda','Malda>Siliguri','Nashik>Indore','Indore>Bhopal']);
+const off=new Set();let same=0,diff=0,skip=0,chg=0,gone=0,alt=0,ex=[],k=0;
+const strip=r=>r.fail?'fail '+JSON.stringify([r.fail.d,r.fail.soc,r.near?.c.id]):JSON.stringify([r.D,r.arr,r.t,r.cost,r.items.map(i=>[i.c?.id,i.d,i.arr,i.dep,i.at,i.back?.name,i.next?.name,!!i.safe,!!i.one,!!i.down,i.want])]);
+const step=+process.argv[3]||3,cars=[['Tata Nexon EV',0,1],['Tata Tiago EV',3,3],['Mahindra XEV 9e',0,0]];
+for(const a of P)for(const b of P)if(A.cityOf(a)!==A.cityOf(b)&&k++%step===0){
+ const [m,v,age]=cars[Math.floor(k/step)%3],o={from:a,to:b,soc:85,end:20,ppl:3,bag:30,start:420,spec:A.specOf(m,v,age)},ra=A.roadsOf(a,b),rb=B.roadsOf(a,b);
+ const isNew=R=>{const n=[A.cityOf(a),...R.via,A.cityOf(b)];return n.some((x,i)=>i&&(NEW.has(n[i-1]+'>'+x)||NEW.has(x+'>'+n[i-1])))};
+ if(!ra.length!==!rb.length){off.add(A.cityOf(a)+'>'+A.cityOf(b));continue}
+ if(JSON.stringify(ra.map(r=>[r.D,r.via]))!==JSON.stringify(rb.map(r=>[r.D,r.via]))){ // fine only if one of the choices is the new road, as its times changed for some areas
+  if(ra.some(isNew)||rb.some(isNew))chg++;else{ // the other changes: only the last choices, one more or one fewer
+   const f=l=>l.map(r=>r.via.join()),x=f(ra),y=f(rb),d=x.filter(v=>!y.includes(v)).length+y.filter(v=>!x.includes(v)).length;if(x[0]===y[0]&&d<=2)alt++;else{diff++;ex.push(['roads',a,b,x,y]);continue}}}
+ ra.forEach((R,road)=>{
+  const n=[A.cityOf(a),...R.via,A.cityOf(b)];if(n.some((x,i)=>i&&(NEW.has(n[i-1]+'>'+x)||NEW.has(x+'>'+n[i-1])))){skip++;return}
+  const r2=rb.findIndex(r=>r.D===R.D&&r.via.join()===R.via.join());if(r2<0){gone++;return}
+  const goal=['balance','time','cost','trust','stops'][(a.length+b.length+road)%5],q={...o,road,goal},q2={...o,road:r2,goal},x=A.trip(q,[]),y=B.trip(q2,[]);let ok=strip(x)===strip(y);
+  if(ok&&!x.fail&&x.items.length){const s=x.items[(a.length*7+b.length)%x.items.length];for(const e of [{id:s.c.id},{id:s.c.id,bat:Math.max(3,s.arr-7)}])ok=ok&&strip(A.trip(q,[e]))===strip(B.trip(q2,[e]))}
+  ok?same++:(diff++,ex.length<4&&ex.push([m,a,b,road,goal,strip(x).slice(0,300),strip(y).slice(0,300)]))})}
+console.log({places:P.length,same,diff,usesTheNewRoad:skip,otherChoicesBecauseOfIt:chg,noLongerOffered:gone,oneChoiceMoreOrFewer:alt});ex.slice(0,12).forEach(e=>console.log(JSON.stringify(e)));console.log('offered on only one of the two pages:',[...off].join(', '));

@@ -1,38 +1,37 @@
 # Plan B charger work: progress
 
-Started 27 December 2026. This branch holds the working files. The live site is `main`.
-Instructions: the Plan B handoff PDF (sections 1 to 8). Working folder: `/home/claude/build`, copied here as `kit/`.
+Branch: `charger-work`. Live site: `main` (index.html, test.html, README.md). Working files: `work/` on this branch, copied from the kit.
+The task: finish the charger locations for all of India, following the handoff PDF of 27 December 2026 (attached in the chat).
 
-## If you are starting again
-1. Clone the repo, check out `charger-work`, copy `kit/` to `/home/claude/build`.
-2. Read "Next step" below and carry on. Don't ask Aadi to confirm anything.
-3. Add check-ins (send_later) if fewer than 8 are left. Cancel the leftover ones when all is done.
+## How to restart
+1. Read this file. If `/home/claude/build` is gone, copy `work/` from this branch to `/home/claude/build`.
+2. Carry on from **Exact next step** below.
+3. Top the check-ins back up to 10 (see **Check-ins**).
 
-## Stages
-| Stage | Status |
-|---|---|
-| 0. Branch, progress file, check-ins | in progress |
-| 1. Read every allowed source for all of India (OCM, HP, Jio-bp, ChargeZone, Tata, Voltran, others) | not started |
-| 2. Clean, remove duplicates, check spots and states | not started |
-| 3. Planner code changes (section 5 of the PDF) | not started |
-| 4. Map page | not started |
-| 5. Areas 1 to 7: add chargers, test, push live | not started |
-| 6. Routes in section 7, tested both ways with both cars | not started |
-| 7. Wording, README, credits, final checks | not started |
+## Exact next step
+Read base.html's code, then collect all sources in bulk (Open Charge Map export, HP, Jio-bp, ChargeZone, Tata, Voltran, news, and new ones whose terms allow it).
 
 ## Areas
-| Area | Chargers added | Spots checked | Live | Routes tested |
-|---|---|---|---|---|
-| 1. Coastal Karnataka and Kerala | | | | |
-| 2. Rest of the south | | | | |
-| 3. Maharashtra, Goa, Gujarat | | | | |
-| 4. Rajasthan and the centre | | | | |
-| 5. North | | | | |
-| 6. East | | | | |
-| 7. Northeast and Sikkim | | | | |
+| Area | Chargers collected | Checked | Live |
+|---|---|---|---|
+| 1. Coastal Karnataka and Kerala | no | no | no |
+| 2. Rest of the south | no | no | no |
+| 3. Maharashtra, Goa, Gujarat | no | no | no |
+| 4. Rajasthan and the centre | no | no | no |
+| 5. North | no | no | no |
+| 6. East | no | no | no |
+| 7. Northeast and Sikkim | no | no | no |
 
-## Next step
-Schedule the check-ins, then read the sources.
+## Code changes
+- [ ] Trips between our own 98 places use the real-road path too (35 measured highways stay as they are)
+- [ ] measure() checks every charger that matters, in batches
+- [ ] Skip chargers far from the route; separate data file if the page gets heavy
+- [ ] Clear answer at the top: possible, risky, not possible with the chargers we know
+- [ ] Map page with every charger
+- [ ] Wording: no samples, no "35 highways"
 
-## Decisions made
+## Check-ins
+Only 10 can be scheduled at once. Wanted: every 3 hours for 2 days from 27 Dec 2026 16:00 IST, then one a day for 10 days (to 8 Jan 2027). Top up to 10 at every restart, and cancel what's left when finished.
+
+## Decisions so far
 (none yet)
