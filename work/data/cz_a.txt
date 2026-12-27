@@ -20,3 +20,15 @@ ESJqu2 23.126083,75.835776 MP Dewas Road, Ujjain
 nCgfrk 21.703821,70.574997 GJ Jetalsar, near Jetpur
 2RLJeK 18.078645,83.386208 AP Malicherla, Vizianagaram
 6LjDFW 26.184872,75.824195 RJ Tonk, on NH 52
+3z6qWd 24.602588,77.248981 MP TATA.ev MegaCharger Bamori Buzurg, Guna, on NH 46
+7i3nmb 23.403590,85.315330 JH TATA.ev MegaCharger Vidyapati Nagar, Kanke Road, Ranchi
+umrX4w 15.506486,78.372248 AP TATA.ev MegaCharger Balapanur, near Nandyal, on NH 40
+62flyJ 17.311133,82.451958 AP TATA.ev MegaCharger Tetagunta, near Tuni, on NH 16
+1pqG9D 14.811928,79.995091 AP TATA.ev MegaCharger Gowravaram, near Kavali, on NH 16
+2kqRVC 19.771761,74.473233 MH TATA.ev MegaCharger Shirdi, on the Manmad road
+4SnmnE 30.407087,76.785145 HR TATA.ev MegaCharger Kakru, Ambala
+5fTg2S 17.522891,78.923829 TG TATA.ev MegaCharger Bhuvanagiri, on NH 163
+2BAZBn 27.532450,72.517693 RJ Kansingh ki Seer, between Phalodi and Bikaner, on NH 11
+148500 26.125067,85.376449 BR Brahmapura, Muzaffarpur
+4JYlvg 22.345168,86.681487 JH Murakati, near Baharagora, on NH 18
+6LBLYs 25.527704,77.727874 MP Satanwada, near Shivpuri, on NH 46

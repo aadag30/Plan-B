@@ -9,8 +9,8 @@ The task: finish the charger locations for all of India, following the handoff P
 2. Carry on from **Exact next step** below.
 3. Top the check-ins back up to 10 (see **Check-ins**).
 
-## Status, 27 December 2026, 20:40 IST
-Live: 4,525 chargers (2,597 HP, 1,339 Open Charge Map, 485 Jio-bp, 85 ChargeZone, 19 others). Any trip on real roads, clear answers, map page, no samples. All tests of section 8 passed on it.
+## Status, 27 December 2026, 21:30 IST
+Live: 4,546 chargers (2,597 HP, 1,338 Open Charge Map, 487 Jio-bp, 97 ChargeZone, 27 others). Any trip on real roads, clear answers, map page, no samples. All tests of section 8 passed on it.
 
 | Area | HP | Open Charge Map | Jio-bp | ChargeZone | Checked | Live |
 |---|---|---|---|---|---|---|
@@ -26,9 +26,12 @@ Live: 4,525 chargers (2,597 HP, 1,339 Open Charge Map, 485 Jio-bp, 85 ChargeZone
 
 ## Exact next step
 A check-in run may use at most 100 web calls (WebFetch + WebSearch), a normal reply 20. The cloud browser isn't counted, but ChargeZone refuses it, so don't use it there. When WebFetch says a site is limited for now, go on with another site and try that page once more later. Batches of about 10 pages per site work.
-1. **ChargeZone, 236 stations left:** `python3 work/tools/next_cz.py 40` prints the next ones with the address of each page (gaps and highways first). WebFetch each one with: "Write only the value of the geo.position meta tag, exactly as written." Add to `work/data/cz_a.txt`: `code lat,lon ST Name, area` (a MegaCharger: `code lat,lon ST TATA.ev MegaCharger Place, area`). The state pages show about 25 stations each, so big states have more. https://ev-stations.chargezone.co.in/llms.txt (628,000 characters) lists them all, without spots.
+1. **ChargeZone, 224 stations left:** `python3 work/tools/next_cz.py 40` prints the next ones with the address of each page (gaps and highways first). WebFetch each one with: "Write only the value of the geo.position meta tag, exactly as written." Add to `work/data/cz_a.txt`: `code lat,lon ST Name, area` (a MegaCharger: `code lat,lon ST TATA.ev MegaCharger Place, area`). The state pages show about 25 stations each, so big states have more. https://ev-stations.chargezone.co.in/llms.txt (628,000 characters) lists them all, without spots.
 2. **Jio-bp:** `python3 work/tools/next_jio.py 40` prints the next pages (small places first, from the lists per state in `work/data/todo_jio.txt`). Prompt: "Write one line only: coordinates exactly as written|address." Add to `work/data/jio_b.txt`. Sitemaps of 15 states are still unread (listed at the top of that file).
-3. **Tata MegaChargers, Voltran, Tata Power hubs** (Suryapet, Narketpalle, Sangli, Yamuna Expressway were named in the news of 2026), **and GO EC, ChargeMOD, Zeon, KSEB, BPCL, Indian Oil, government lists:** find them with a search first (WebFetch asks for that), read the terms, take what fits the gaps. Single ones go to `work/data/more.json`.
+3. **Tata:** the whole list of 74 Mega Chargers is in `work/data/tata_list.txt` (names only, no spots; the page is https://ev.tata.cars/tata-ev-mega-chargers.html, the cloud browser can open it). Not on our list yet: Jayneela Sangola, Good Luck Kondhapuri, Burger King Channapatna, Bhure Da Dhaba Rupnagar, Anand Pure Veg and Sri Datta Digambar Ahilyanagar, Mashoor Chotiwala Meerut, Akash Misal House Rajgurunagar, SS Plaza Gurugram, Asli Pappu Behror (Hamzapur), Old Rao Kapriwas, Highway King Shahpura, VV Srini Chikkaballapur, Old Rao Garhmukteshwar, Mittran Da Dhaba Fatehgarh Sahib, ShivSurya Hassan, Elante Chandigarh, Celebration Mall Udaipur, Onyx Pune, Car Mall Nashik, Select Citywalk Delhi, Times Square and The Leela Mumbai, Whiteland Urban Cubes Bengaluru, Taksh Galaxy Vadodara, Avadh Food Mall Dwarka, NH-10 Factory Outlets Hansi. ChargeZone's own pages give some of them: 3iAenj (Dalvi Darbar, Shirol), 6cfs4K (FoodXpress, Navsari), 5V3Hmu (Ahmedabad). For the others, look the name up in OpenStreetMap: `https://photon.komoot.io/api/?q=<name town>&limit=3&lang=en&bbox=<west,south,east,north>` in the cloud browser, several in one batch. Photon didn't answer on 27 Dec at 21:00 IST. Nominatim refuses the cloud browser, so leave it. Only add one if the spot is clear; 60 kW a plug, src `t`, to `work/data/more.json`.
+   **Voltran:** the whole list is read (https://www.voltran.in/, cloud browser). In: those with a plus code (`work/tools/olc.py`). Still without a spot: Beechupalli (NH 44, next to Udupi Sri Vihar), Anantapur (Rudrampeta bypass, NH 44), Tirupati (Tirumala Bypass Road), Miryalaguda bypass, Kakinada (Achampeta Junction), Gollapudi (NH 65, Vijayawada), Chittoor (Gandlakothur, NH 4), Ramoji Film City (NH 65), Madhapur parking hub. Look them up with Photon too. Vizag, Khammam, Guntur, Dornala and Aziz Nagar are "coming soon", so they're out.
+   **Tata Power hubs** (their release of September 2026): Sai International Sangli, Retreat Restro on the Bengaluru - Tirupati road, iLabs Hyderabad, The Leela Mumbai. Without a spot yet.
+   **GO EC, ChargeMOD, Zeon, KSEB, Indian Oil:** find them with a search first (WebFetch asks for that), read the terms, take what fits the gaps. BPCL has no public list, only its app and news with the number of pumps.
    One search for each of the longest gaps in `work/gaps.md` too (for example "EV charging station Srinagar Garhwal Pipalkoti", "Ramban Banihal EV charging", "Sikkim EV charging Rangpo", "Keonjhar EV charging station"): news or a company page with the place is enough for `more.json`, if it says that it's open and fast (CCS2).
 4. Check the spots: `cd work/tools && python3 chk_jio.py jio_b.txt` and `python3 chk_jio.py 'cz_*.txt'` show addresses that don't name a place near the spot.
 5. Build: `python3 merge.py && cd .. && python3 build.py test && python3 build.py live`, run the tests, `python3 publish.py /home/claude/plan-b-main`, commit and push main.
@@ -43,8 +46,9 @@ Spot against address: HP by PIN code and district (all), Open Charge Map by PIN,
 - HP: whole list, rows 1 to 3,442 (row 2,740 missing). Only 30, 60 and 120 kW rows with a CCS2 plug
 - Open Charge Map export of 27 Dec 2026: all 2,020 entries. Left out: 370 with a Google Place ID, closed, planned, private, no CCS2, spot and address in different places
 - Jio-bp https://pulse.jiobp.com/llms.txt: page 1 of 3 (500 stations). Pages 2 and 3 can't be opened (?page=2, ?page_no=2 and ?p=2 give page 1 again). 11 of the 26 state sitemaps, and 32 station pages near the gaps
-- ChargeZone: all 23 state pages (names, addresses, no spots) and 23 station pages
-- Tata and Voltran pages: WebFetch wants them found by a search first. News of 2025 and 2026 found, not read yet: autocarpro.in (Tata Power hubs, 14 Voltran sites in Andhra Pradesh and Telangana)
+- ChargeZone: all 23 state pages (names, addresses, no spots) and 35 station pages
+- Voltran https://www.voltran.in/ (whole list) and Tata's Mega Charger page (74 names), both on 27 Dec 2026
+- BPCL: https://www.bharatpetroleum.in/our-businesses/fuels-and-services/edrive has no list of stations
 
 ## Small decisions (for the last message)
 - Only CCS2 chargers. HP's 15 kW units have the older Bharat DC-001 plug, so they're out

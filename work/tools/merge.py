@@ -46,12 +46,13 @@ firm=lambda c:{'ChargeZone and Tata.ev':['ChargeZone'],'Statiq and Jio-bp':['Sta
 G=collections.defaultdict(list);cell=lambda p:(int(p[0]*20),int(p[1]*20))
 def close(p,co,r):
     a,b=cell(p);return [x for i in range(a-1,a+2) for j in range(b-1,b+2) for x in G[(i,j)] if km(p,x['p'])<=r and set(firm(x['co']))&set(firm(co)) ]
-siteR={'j','c'}
+SAME=json.load(open(D+'same.json')) # the same charger as another one, seen by hand: id -> why
 for i,c in site.items():
     if c['p']: G[cell(c['p'])].append(dict(id=i,co=c['co'],p=tuple(c['p']),src=c['src'],site=1,rough=not re.match(r'^[\d.]+,[\d.]+$',c['q'] or ''),name=c['name']))
 out=[];same=collections.Counter();log=[]
 for e in sorted(all_,key=lambda e:(rank[e['src']],e['id'])):
     if e['id'] in site: same['id on the site']+=1;continue
+    if e['id'] in SAME: same['by hand']+=1;log.append((e['id'],e['name'],'',SAME[e['id']],0));continue
     hit=[x for x in close(e['p'],e['co'],1.6) if e['co'] and km(e['p'],x['p'])<=(1.3 if (e.get('rough') or x.get('rough')) and x['src']!=e['src'] else .15 if e['src'] not in 'jc' or x['src']==e['src'] else .4)]
     # two rough spots on the same list: only the same if the name matches too
     hit=[x for x in hit if not (x['src']==e['src'] and (e.get('rough') or x.get('rough'))) or x['name'].lower()==e['name'].lower()]

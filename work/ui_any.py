@@ -57,7 +57,7 @@ with sync_playwright() as p:
         typ('from','');g.locator('#fromL li').first.click();g.wait_for_timeout(500);t('my location',g.input_value('#from').startswith('My location'),g.input_value('#from'));g.wait_for_selector('#out:not([hidden])',timeout=30000)
         typ('from','17.05, 74.26');g.wait_for_timeout(800);t('coordinates','Pin at 17.0500' in g.inner_text('#fromL'),g.inner_text('#fromL'));g.press('#fromQ','Enter')
         g.wait_for_selector('#out:not([hidden])',timeout=30000)
-        st['photon']=0;typ('from','karaad');g.wait_for_timeout(1200);t('second search service','Karad' in g.inner_text('#fromL'),g.inner_text('#fromL'))
+        st['photon']=0;typ('from','karaad');g.wait_for_timeout(1200);t('second search service','Karad' in g.inner_text('#fromL'),g.inner_text('#fromL'));t('says the address search is down','address search is down' in g.inner_text('#fromL'),g.inner_text('#fromL'))
         st['meteo']=0;typ('from','baramati');g.wait_for_timeout(1500);t('town works with search down','Baramati' in g.inner_text('#fromL') and "isn't" not in g.inner_text('#fromL'),g.inner_text('#fromL'));typ('from','zzqqx');g.wait_for_timeout(1500);t('search down',"isn't answering" in g.inner_text('#fromL'),g.inner_text('#fromL'))
         st.update(photon=1,meteo=1,osrm=0);typ('from','krishna hos');g.wait_for_timeout(900);typ('to','satara');g.press('#toQ','Enter');typ('from','krishna hos');g.wait_for_timeout(900);g.locator('#fromL li',has_text='Krishna Hospital').click();g.wait_for_timeout(1500)
         t('road service down',"couldn't get the road" in g.inner_text('#msg'),g.inner_text('#msg'));st['osrm']=1;g.click('#again');g.wait_for_selector('#out:not([hidden])',timeout=30000);t('try again works','to Satara' in g.inner_text('#via'))

@@ -30,3 +30,5 @@
 74067 15.9,78.02 TG Pullur, on NH 44|Survey No 327, Pullur, Manopad, Maramunagala
 68880 31.40574,76.407253 HP Gwalthai|Plot No. 9, Phase 1 Gwalthai
 94807 26.364913,92.771141 AS Samaguri, near Nagaon|Fuel Junction, Kasharigaon, Chalchali, Samaguri, Nagaon
+97883 30.41,78.34 UK Kanatal|Kanatal, Kaudia Range
+97671 24.958291,83.950894 BR Moresarai, near Sasaram, on NH 19|BNS Hotel & Resort, NH 2, Moresrai, Rohtas

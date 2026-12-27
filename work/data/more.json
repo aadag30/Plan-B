@@ -1,0 +1,114 @@
+[
+{
+"id": "von",
+"name": "TATA.ev MegaCharger, Ongole",
+"area": "Mukthinutalapadu, on NH 16",
+"co": "Voltran",
+"kw": 60,
+"plugs": 0,
+"p": [
+15.536563,
+80.050734
+],
+"src": "v",
+"seen": "27 Dec 2026"
+},
+{
+"id": "vne",
+"name": "TATA.ev MegaCharger, Nellore",
+"area": "Chowtapalem, 17 km south of Nellore, on NH 16",
+"co": "Voltran",
+"kw": 60,
+"plugs": 0,
+"p": [
+14.298438,
+79.907062
+],
+"src": "v",
+"seen": "27 Dec 2026"
+},
+{
+"id": "vmy",
+"name": "TATA.ev MegaCharger, Mydukur",
+"area": "Mydukur bypass, on NH 40",
+"co": "Voltran",
+"kw": 60,
+"plugs": 0,
+"p": [
+14.703288,
+78.741734
+],
+"src": "v",
+"seen": "27 Dec 2026"
+},
+{
+"id": "vau",
+"name": "Voltran Aushapur",
+"area": "near Ghatkesar, on NH 163",
+"co": "Voltran",
+"kw": 60,
+"plugs": 0,
+"p": [
+17.464012,
+78.744141
+],
+"src": "v",
+"seen": "27 Dec 2026"
+},
+{
+"id": "vsm",
+"name": "Voltran Shamshabad",
+"area": "near Hyderabad airport",
+"co": "Voltran",
+"kw": 60,
+"plugs": 0,
+"p": [
+17.257838,
+78.376328
+],
+"src": "v",
+"seen": "27 Dec 2026"
+},
+{
+"id": "vna",
+"name": "Voltran Nallagandla",
+"area": "Hyderabad",
+"co": "Voltran",
+"kw": 60,
+"plugs": 0,
+"p": [
+17.464188,
+78.308484
+],
+"src": "v",
+"seen": "27 Dec 2026"
+},
+{
+"id": "vma",
+"name": "Voltran Madhapur",
+"area": "Kavuri Hills, Hyderabad",
+"co": "Voltran",
+"kw": 60,
+"plugs": 0,
+"p": [
+17.446137,
+78.398016
+],
+"src": "v",
+"seen": "27 Dec 2026"
+},
+{
+"id": "vmc",
+"name": "Voltran Machilipatnam",
+"area": "Machilipatnam",
+"co": "Voltran",
+"kw": 60,
+"plugs": 0,
+"p": [
+16.203163,
+81.137359
+],
+"src": "v",
+"seen": "27 Dec 2026"
+}
+]

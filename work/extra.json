@@ -1,5 +1,109 @@
 [
 {
+"id": "vau",
+"name": "Voltran Aushapur",
+"area": "near Ghatkesar, on NH 163",
+"co": "Voltran",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.46401,78.74414",
+"src": "v",
+"seen": "27 Dec 2026"
+},
+{
+"id": "vma",
+"name": "Voltran Madhapur",
+"area": "Kavuri Hills, Hyderabad",
+"co": "Voltran",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.44614,78.39802",
+"src": "v",
+"seen": "27 Dec 2026"
+},
+{
+"id": "vmc",
+"name": "Voltran Machilipatnam",
+"area": "Machilipatnam",
+"co": "Voltran",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "16.20316,81.13736",
+"src": "v",
+"seen": "27 Dec 2026"
+},
+{
+"id": "vmy",
+"name": "TATA.ev MegaCharger, Mydukur",
+"area": "Mydukur bypass, on NH 40",
+"co": "Voltran",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "14.70329,78.74173",
+"src": "v",
+"seen": "27 Dec 2026"
+},
+{
+"id": "vna",
+"name": "Voltran Nallagandla",
+"area": "Hyderabad",
+"co": "Voltran",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.46419,78.30848",
+"src": "v",
+"seen": "27 Dec 2026"
+},
+{
+"id": "vne",
+"name": "TATA.ev MegaCharger, Nellore",
+"area": "Chowtapalem, 17 km south of Nellore, on NH 16",
+"co": "Voltran",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "14.29844,79.90706",
+"src": "v",
+"seen": "27 Dec 2026"
+},
+{
+"id": "von",
+"name": "TATA.ev MegaCharger, Ongole",
+"area": "Mukthinutalapadu, on NH 16",
+"co": "Voltran",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "15.53656,80.05073",
+"src": "v",
+"seen": "27 Dec 2026"
+},
+{
+"id": "vsm",
+"name": "Voltran Shamshabad",
+"area": "near Hyderabad airport",
+"co": "Voltran",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.25784,78.37633",
+"src": "v",
+"seen": "27 Dec 2026"
+},
+{
 "id": "o149524",
 "name": "Bharat Charge",
 "area": "Hyderabad",
@@ -12186,20 +12290,6 @@
 "q": "20.79450,73.34460",
 "src": "o",
 "seen": "19 Dec 2026"
-},
-{
-"id": "o517892",
-"name": "Ongole EV Charge Hub",
-"area": "Ongole, on NH 16",
-"co": "",
-"kw": 60,
-"plugs": 4,
-"price": 24,
-"guess": true,
-"q": "15.53303,80.05065",
-"as": 1,
-"src": "o",
-"seen": "21 Dec 2026"
 },
 {
 "id": "o518511",
@@ -35758,6 +35848,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c148500",
+"name": "ChargeZone Brahmapura",
+"area": "Muzaffarpur",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "26.12507,85.37645",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
 "id": "c1OxWpB",
 "name": "ChargeZone Mughalsarai",
 "area": "Godha bypass, on NH 19",
@@ -35767,6 +35870,32 @@
 "price": 24,
 "guess": true,
 "q": "25.25914,83.12805",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "c1pqG9D",
+"name": "TATA.ev MegaCharger, Gowravaram",
+"area": "near Kavali, on NH 16",
+"co": "ChargeZone",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "14.81193,79.99509",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "c2BAZBn",
+"name": "ChargeZone Kansingh ki Seer",
+"area": "between Phalodi and Bikaner, on NH 11",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "27.53245,72.51769",
 "src": "c",
 "seen": "27 Dec 2026"
 },
@@ -35810,6 +35939,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c2kqRVC",
+"name": "TATA.ev MegaCharger, Shirdi",
+"area": "on the Manmad road",
+"co": "ChargeZone",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "19.77176,74.47323",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
 "id": "c2yG6xY",
 "name": "ChargeZone Reengus",
 "area": "on NH 52",
@@ -35836,6 +35978,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c3z6qWd",
+"name": "TATA.ev MegaCharger, Bamori Buzurg",
+"area": "Guna, on NH 46",
+"co": "ChargeZone",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "24.60259,77.24898",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
 "id": "c47Rfaz",
 "name": "ChargeZone Khambhaliya",
 "area": "near Jamnagar",
@@ -35858,6 +36013,32 @@
 "price": 24,
 "guess": true,
 "q": "25.60335,84.27510",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "c4JYlvg",
+"name": "ChargeZone Murakati",
+"area": "near Baharagora, on NH 18",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "22.34517,86.68149",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "c4SnmnE",
+"name": "TATA.ev MegaCharger, Kakru",
+"area": "Ambala",
+"co": "ChargeZone",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.40709,76.78514",
 "src": "c",
 "seen": "27 Dec 2026"
 },
@@ -35901,6 +36082,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c5fTg2S",
+"name": "TATA.ev MegaCharger, Bhuvanagiri",
+"area": "on NH 163",
+"co": "ChargeZone",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.52289,78.92383",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
 "id": "c5mErga",
 "name": "ChargeZone Abu Road",
 "area": "Ambaji Industrial Area",
@@ -35910,6 +36104,19 @@
 "price": 24,
 "guess": true,
 "q": "24.45936,72.76407",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "c62flyJ",
+"name": "TATA.ev MegaCharger, Tetagunta",
+"area": "near Tuni, on NH 16",
+"co": "ChargeZone",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.31113,82.45196",
 "src": "c",
 "seen": "27 Dec 2026"
 },
@@ -35936,6 +36143,19 @@
 "price": 24,
 "guess": true,
 "q": "22.72429,74.86062",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "c6LBLYs",
+"name": "ChargeZone Satanwada",
+"area": "near Shivpuri, on NH 46",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "25.52770,77.72787",
 "src": "c",
 "seen": "27 Dec 2026"
 },
@@ -35992,6 +36212,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c7i3nmb",
+"name": "TATA.ev MegaCharger, Vidyapati Nagar",
+"area": "Kanke Road, Ranchi",
+"co": "ChargeZone",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "23.40359,85.31533",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
 "id": "cESJqu2",
 "name": "ChargeZone Dewas Road",
 "area": "Ujjain",
@@ -36014,6 +36247,19 @@
 "price": 24,
 "guess": true,
 "q": "21.70382,70.57500",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "cumrX4w",
+"name": "TATA.ev MegaCharger, Balapanur",
+"area": "near Nandyal, on NH 40",
+"co": "ChargeZone",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "15.50649,78.37225",
 "src": "c",
 "seen": "27 Dec 2026"
 },
@@ -41217,6 +41463,33 @@
 "price": 24,
 "guess": true,
 "q": "18.55094,73.93910",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j97671",
+"name": "Jio-bp Moresarai",
+"area": "near Sasaram, on NH 19",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "24.95829,83.95089",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j97883",
+"name": "Jio-bp Kanatal",
+"area": "14 km from Tehri",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Kanatal, Kaudia Range, Uttarakhand",
+"p": "30.41000,78.34000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
