@@ -153,7 +153,7 @@ footer a{color:inherit}footer{border-top:1px solid var(--line);padding:18px 0 32
 </style>
 <main class="w">
 <div id="msg" role="status"></div>
-<div id="need"><h2>Tell us about your trip</h2><p id="needs"></p><p>The chargers are now real on thirty-five highways, from Srinagar and Siliguri down to Kanyakumari. They're all listed at the bottom of this page. Everywhere else they're still samples.</p></div>
+<div id="need"><h2>Tell us about your trip</h2><p id="needs"></p><p>New: start and end anywhere in India. Type an address, area, landmark or village, or use your location. We find the real road, but some areas have few chargers on our lists.</p><p>The chargers are now real on thirty-five highways, from Srinagar and Siliguri down to Kanyakumari. They're all listed at the bottom of this page. Everywhere else they're still samples.</p></div>
 <div id="out" tabindex="-1" hidden>
 <section id="opts">
 <h2>Choose your plan</h2>
@@ -2492,13 +2492,13 @@ const find=(items,t)=>{const w=words(t),f=flat(t);if(!f)return items;
  const s=f.length>3?items.filter(i=>flat(i.s).startsWith(f)):[];if(s.length||f.length<2)return s;
  return by(items.filter(i=>flat(i.n+(AKA[i.n]||'')).includes(f)))};
 // Address search. Photon knows areas, landmarks and streets. If it doesn't answer, Open-Meteo still knows towns and villages
-const clean=t=>String(t||'').replace(/[<>&"'`]/g,'').trim();
+const clean=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[<>&"'`]/g,'').trim();
 const webFind=async t=>{const go=async u=>{const c=new AbortController(),k=setTimeout(()=>c.abort(),7000);try{return await(await fetch(u,{signal:c.signal})).json()}finally{clearTimeout(k)}},v=encodeURIComponent(t);
  const m=t.match(/^\s*(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)\s*$/);if(m&&m[1]>6&&m[1]<37.5&&m[2]>68&&m[2]<97.5)return [{n:`Pin at ${(+m[1]).toFixed(4)}, ${(+m[2]).toFixed(4)}`,s:'Your coordinates',p:[+m[1],+m[2]]}];
  let l=[];
  try{const j=await go(`https://photon.komoot.io/api/?q=${v}&limit=7&lang=en&lat=20.5&lon=78.5&bbox=68,6,97.5,37.5`);
   l=j.features.filter(f=>f.properties.countrycode==='IN').map(({properties:q,geometry:g})=>({n:[q.name||[q.housenumber,q.street].filter(Boolean).join(' '),q.district||q.locality,q.city||q.county].map(clean).filter((x,i,a)=>x&&a.indexOf(x)===i).join(', '),s:clean(q.state),p:[g.coordinates[1],g.coordinates[0]]}))}catch{}
- if(!l.length){const j=await go(`https://geocoding-api.open-meteo.com/v1/search?name=${v}&count=7&language=en&countryCode=IN`);
+ if(!l.length){const m=()=>go(`https://geocoding-api.open-meteo.com/v1/search?name=${v}&count=7&language=en&countryCode=IN`),j=await m().catch(m);
   l=(j.results||[]).map(q=>({n:[q.name,q.admin3||q.admin2].map(clean).filter((x,i,a)=>x&&a.indexOf(x)===i).join(', '),s:clean(q.admin1),p:[q.latitude,q.longitude]}))}
  return l.filter((x,i,a)=>x.n&&a.findIndex(y=>y.n===x.n&&y.s===x.s)===i)};
 const addSpot=x=>{let n=x.n;if(!n.includes(',')&&x.s&&!/^(Your|Where)/.test(x.s))n+=', '+x.s;while(PLACES&&(STATE[n]&&!SPOT[n]||SPOT[n]&&gap(SPOT[n],x.p)>.3))n+=' ('+(x.s||'2')+')';SPOT[n]=x.p;STATE[n]=x.s;SHORT[n]=n.split(',')[0];FULL[n]=x.p.map(v=>v.toFixed(5)).join(',');
@@ -2510,7 +2510,7 @@ const search=(id,items,none,extra=[])=>{const web=id!=='car';let ask=0,found={};
    if(e.offsetTop<L.scrollTop)L.scrollTop=e.offsetTop-6;else if(e.offsetTop+e.offsetHeight>L.scrollTop+L.clientHeight)L.scrollTop=e.offsetTop+e.offsetHeight-L.clientHeight+6}};
  const show=(t,again)=>{const w=t.trim();hits=find(w?[...items,...extra]:items,t);if(web&&!w)hits=[{n:'Use my location',s:'',me:1},...hits];
   let wait=false;if(web&&w.length>2){if(found[w])hits=[...hits.slice(0,4),...found[w].filter(x=>!hits.slice(0,4).some(h=>h.n===x.n||WHERE[h.n]&&!PART[h.n]&&x.n.split(',')[0]===h.n&&gap(WHERE[h.n],x.p)<6))];
-   else{wait=true;if(!again){const k=++ask;setTimeout(()=>{if(k===ask)webFind(w).then(l=>{found[w]=l;if(k===ask&&!L.hidden&&q.value.trim()===w)show(q.value,1)},()=>{found[w]=[];if(k===ask&&!L.hidden&&q.value.trim()===w)show(q.value,1);delete found[w]})},450)}}}
+   else{wait=true;if(!again){const k=++ask;setTimeout(()=>{if(k===ask)webFind(w).then(l=>{found[w]=l;if(k===ask&&!L.hidden&&q.value.trim()===w)show(q.value,1)},()=>{found[w]=[];if(k===ask&&!L.hidden&&q.value.trim()===w){show(q.value,1);if(!hits.length)L.innerHTML=`<li role='presentation' class='no'>The address search isn't answering. Check your internet, or pick a big town from the list.</li>`}delete found[w]})},450)}}}
   L.innerHTML=hits.map((x,i)=>`<li role="option" id="${id}O${i}" data-i="${i}">${x.n}${x.s?` <small>${x.s}</small>`:''}</li>`).join('')||(wait?'':`<li role="presentation" class="no">${none}</li>`);if(wait)L.insertAdjacentHTML('beforeend','<li role="presentation" class="no">Searching all of India…</li>');
   L.hidden=false;L.scrollTop=0;q.setAttribute('aria-expanded','true');$(id+'N').textContent=t?hits.length?`${hits.length} found`:none:'';mark(t&&hits.length?0:hits.findIndex(x=>x.n===S.value))};
  const close=()=>{L.hidden=true;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')};
@@ -2730,7 +2730,7 @@ const ro=new ResizeObserver(draw);ro.observe($('ch'));
 }
 }
 </script>
-<script>document.body.insertAdjacentHTML('beforebegin','<pre id=pp style="white-space:pre-wrap;font-size:12px;background:#fff;color:#000">working</pre>');(async()=>{const B=globalThis.planB,o=[],L=["Mumbai>Kolhapur", "Bengaluru>Chennai", "Nashik>Bhopal", "Agra>Lucknow", "Jammu>Srinagar", "Mysuru>Ooty", "Mumbai>Nagpur", "Delhi>Dehradun", "Karad>Mumbai", "Mumbai>Karad", "Hosur>Kumbakonam", "Baramati>Bengaluru", "Panipat>Haldwani", "Karad>Belagavi", "Sangli>Shirdi"];const id=c=>c.id.split('-')[0];
+<script>document.body.insertAdjacentHTML('beforebegin','<pre id=pp style="white-space:pre-wrap;font-size:12px;background:#fff;color:#000">working</pre>');(async()=>{const B=globalThis.planB,o=[],L=["Baramati>Bengaluru", "Panipat>Haldwani", "Sangli>Shirdi", "Kurukshetra>Jaipur", "Guwahati>Shillong", "Thrippunithura>Hosur", "Sonipat>Mussoorie", "Nadiad>Udupi"];const id=c=>c.id.split('-')[0];
 for(const s of L){try{let [a,b]=s.split('>'),K=null,A,Z;if(B.WHERE[a]&&B.WHERE[b]){A=a+' *';Z=b+' *';B.SPOT[A]=B.WHERE[a];B.SPOT[Z]=B.WHERE[b];K=B.STATE[a]&&B.STATE[b]?B.roadsOf(a,b)[0]:null}
 else{const f=async x=>{if(B.WHERE[x])return x;const l=await B.webFind(x);return l.length?B.addSpot(l[0]):null};A=await f(a);Z=await f(b);if(!A||!Z){o.push(s+' not found');continue}}
 const t0=Date.now(),l=await B.findRoads(A,Z),sec=((Date.now()-t0)/1000).toFixed(1);
