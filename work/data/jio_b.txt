@@ -38,7 +38,7 @@
 29689 32.53,75.98 HP Dalhousie|near Panjpulla, Dalhousie
 85326 29.151384,79.476847 UK Haripur Sukha, near Haldwani|Jio-bp Mobility Station, Haldwani exit, Rudrapur road, Haripur Sukha
 70039 19.779462,85.212172 OD Kotari, on NH 16|Kotari
-# left out, the spot and the address are in different places: 56020 (Devkheda near Majalgaon, spot in Latur), 45800 (Gowraram, spot in Hyderabad), 95950 (Pipra Pakri in East Champaran, spot in Gopalganj), 68018 (Toopran in Telangana, spot near Jaipur), 72156 (Dehri on Sone, spot near Patna), 17797 (NH 31 in Katihar, spot across the Ganga near Kahalgaon)
+# left out: 71933 (Gorreghat) and 50038 (Sainsarwal), both closed for good. The spot and the address are in different places: 34764 (Kuwali near Indore, spot near Khatauli in UP), 43751 (Ghaghsa near Chittorgarh, spot near Chaksu), 55622 (Perkit in Armoor, spot west of Nizamabad), 92200 (Sendhwa in one line, Dewas in another), 46534 (Pillala Marri in Suryapet, spot near Kodad), 94312 (Nanekarwadi near Chakan, spot 48 km away in Mulshi), 56020 (Devkheda near Majalgaon, spot in Latur), 45800 (Gowraram, spot in Hyderabad), 95950 (Pipra Pakri in East Champaran, spot in Gopalganj), 68018 (Toopran in Telangana, spot near Jaipur), 72156 (Dehri on Sone, spot near Patna), 17797 (NH 31 in Katihar, spot across the Ganga near Kahalgaon)
 56211 30.996995,76.738925 HP Between Baddi and Nalagarh|Jio-bp Mobility Station, Baddi - Nalagarh road, Baddi
 14812 21.443388,83.901234 OD Burla bypass, Sambalpur|Hotel Honeycomb Retreat, Burla
 44424 22.396416,87.499764 WB Kharagpur II, near Balichak|Jio-bp Mobility Station, Kharagpur II
@@ -56,3 +56,124 @@
 98526 22.2,69.01 GJ Baradia, near Dwarka, on NH 51|NH 51, Baradia, Dwarka
 95434 17.250091,73.554068 MH Tural, near Sangameshwar, on NH 66|NH 66, Tural
 76481 26.18,82.79 UP Mahul, Azamgarh district|Imali Mahuwa, Mahul, Phoolpur, Azamgarh
+89975 25.26,83.29 UP Rampur, near Chandauli|Rampur, Chandauli
+13218 22.81,73.64 GJ Godhra, Kanku Thambhla|Kanku Thambhla, Godhra
+83646 21.71,72.57 GJ Dahej|PH7M+8M5, Dahej
+12858 21.894982,73.672519 GJ Garudeshwar, near the Statue of Unity|Garudeshwar, Narmada
+77372 27.519402,76.063001 RJ Paota, between Kotputli and Jaipur, on NH 48|Delhi - Jaipur Expressway, Paota
+27572 27.852786,78.162427 UP Dhanipur, Aligarh|Jio-bp Mobility Station, Dhanipur, Koil, Aligarh
+19690 12.587623,78.652631 TN Yelagiri Hills|MGM Whispering Winds, Yelagiri
+43893 21.27077,76.095008 MH Karjod, near Raver, on NH 347C|73CW+822 Jio-bp Mobility Station, NH 347C, Raver
+12481 18.15,83.64 AP Varisam, between Visakhapatnam and Srikakulam, on NH 16|Chennai - Kolkata Highway, Varisam
+92083 30.79,76.45 PB Morinda, on NH 5|Chawlas Family Restaurant, NH 5, Morinda
+62751 29.593477,76.122305 HR Narwana|Jio-bp Mobility Station, Narwana
+15887 16.22,74.35 MH Gadhinglaj|Ajara Road, Gadhinglaj
+61718 22.61,70.96 GJ Ranekpar, between Rajkot and Morbi, on NH 27|On NH 27, near milestone 217, Ranekpar
+59700 25.924776,79.336743 UP Girthan, near Orai, on NH 27|Girthan, NH 27, Nunsai, Orai
+42496 14.11,79.88 AP Muthyalapadu, near Gudur|Muthyalapadu, Gudur
+60583 25.64,82.75 UP Bakarabad, near Jaunpur, on NH 31|NH 31, Bakarabad, Jaunpur
+42817 26.807875,82.295271 UP Vikramjot, between Ayodhya and Basti|Kavalpur, Vikramjot, Basti
+90335 26.89,76.25 RJ Bhandana, near Dausa, on NH 21|NH 21, Bhandana, Dausa
+11499 19.68,72.91 MH Haloli, near Manor, on NH 48|NH 8, Padwalpada, Haloli, Manor, Palghar
+80942 9.752275,77.292034 TN Cumbum, near Thekkady|Jio-bp Mobility Station, LF Road, Cumbum
+36192 16.30369,80.46215 AP Sitaram Nagar, Guntur|Metro Cash and Carry, Sitaram Nagar, Guntur
+65310 15.22,80.02 AP Tanguturu, on NH 16|Tanguturu, Prakasam
+44309 21.18,70.58 GJ Sasan Gir|Sasan Gir, Talala
+14380 24.821119,79.500786 MP Chauka, near Chhatarpur|Chauka, Chhatarpur
+90923 23.04,76.75 MP Kilerama, near Ashta, on the Indore - Bhopal road|Indore - Bhopal Highway, Kilerama, Ashta
+12322 23.018116,76.66865 MP Pagariya Ghati, near Ashta, on SH 18|Ode Choupati, SH 18, Pagariya Ghati
+68212 22.93,79.09 MP Janor, near Narsinghpur, on NH 44|North - South Corridor, Janor, Narsinghpur
+34458 21.91,75.61 MP Mengaon, near Khargone, on SH 1|Suraj Petroleum, SH 1, Mengaon, Khargone
+70456 16.426474,77.939192 TG Kothakota, Food Pyramid, on NH 44|Food Pyramid, Kothakota, NH 44
+95242 24.125033,88.537293 WB Domkal, on NH 312|Jio-bp Mobility Station, NH 312, Domkal
+45847 22.92,88.46 WB Chendua, near Kanchrapara|Chendua, Kanchrapara, North 24 Parganas
+84319 25.109097,78.453056 UP Jharar, near Talbehat|Jio-bp Mobility Station, Jharar, Talbehat
+96104 28.84,78.28 UP Salarpur, near Gajraula, on NH 9|NH 9, Salarpur, Chaubara, Gajraula
+38879 27.862499,79.873806 UP Mauzampur, near Shahjahanpur, on NH 30|NH 30, Mauzampur, Shahjahanpur
+96259 21.66589,74.57444 MH Kheddigar, near Shahada|Kheddigar, Shahada, Nandurbar
+88753 27.116136,77.168538 RJ Nayagaon Mafi, near Bharatpur, on NH 21|NH 11, Nayagaon Mafi, Bharatpur
+16108 27.133432,75.725876 RJ Jaitpura, Chomu Bypass|Chomu Bypass Road, Jaitpura
+70399 17.15,79.58 TG Rayangudem, near Suryapet, on NH 65|NH 65, Rayangudem, Suryapet
+15758 22.62,88.5 WB Chotto Chandpur, near New Town, Kolkata|Chotto Chandpur, Bishnupur, Kalaberia, Kolkata
+26943 26.63,80.71 UP Nawabganj, between Lucknow and Unnao, on NH 27|Bhalla Farm Chauraha, near the toll plaza, Nawabganj, Unnao
+22727 12.724133,77.871478 TN Moranapalli, SIPCOT Phase 2, Hosur|SIPCOT Phase 2, Moranapalli, Hosur
+36712 11.768182,79.386179 TN Gedilam, near Ulundurpet, on the Chennai - Trichy road|Sri Balaji Bhavan, Chennai - Trichy Highway, Gedilam
+39971 15.42,78.07 AP Pudicherla|Ongole - Kurnool Main Road, Pudicherla
+83720 15.050855,77.62769 AP Ramarajupalle, near Gooty|Ramarajupalle, Gooty
+63404 13.668388,79.566172 AP Isukathageli, near Renigunta|Jio-bp Mobility Station, Isukathageli, Yerpedu, Renigunta
+76521 20.74,73.04 GJ Majigam, Chikhli, on NH 48|NH 48, Majigam, Chikhli
+75865 26.77,82.21 UP Darshan Nagar, Ayodhya|Shahnewaz Pur Uparhar, Darshan Nagar, Ayodhya
+26683 16.78,81.22 AP Gundugolanu, near Eluru, on NH 16|NH 16, Komirepalle, Gundugolanu
+74491 22.709119,72.813215 GJ Dabhan, near Nadiad, on NH 48|Jio-bp Mobility Station, Dabhan, Nadiad
+66009 22.6864,72.8384 GJ Pij Chowkdi, Nadiad, on NH 48|NH 8, Pij Chowkdi, Nadiad
+80206 22.72,72.7 GJ Sokhda, near Kheda|Sokhda, Matar, Kheda
+21244 30.233028,76.853558 HR Thol, between Shahbad and Ambala|188th Milestone, Thol, Kurukshetra
+49868 26.173109,78.223998 MP Imperial Golf Resort, Gwalior|Imperial Golf Resort, Nainnagar, Gwalior
+68127 29.15,77.71 UP Walidpur, near Daurala, on the Meerut - Haridwar road|NH 58, Walidpur, Meerut
+55158 11.667419,78.90642 TN Bangaram, near Chinnasalem|Bangaram, Chinnasalem
+45222 17.448276,82.756854 AP Gokulapadu, between Tuni and Anakapalle, on NH 16|Dolphin Dhaba, NH 16, Gokulapadu, S. Rayavaram
+48552 11.360262,77.64546 TN Gangapuram, near Erode|Gangapuram, Erode
+93975 10.653939,78.58875 TN Pudukudi, south of Tiruchirappalli|MH3Q+HGC, Pudukudi, Tiruchirappalli
+56974 28.77,75.52 HR Jhupa Khurd, between Hisar and Rajgarh|Jhupa Khurd, Bhiwani
+63088 23.970012,72.370988 GJ Siddhpur|Jio-bp Mobility Station, Siddhpur
+95494 17.05575,76.816861 KA Radewadgi, between Kalaburagi and Jewargi|Jio-bp Mobility Station, Radewadgi, Firozabad
+19351 13.75,77.79 KA Matteddaladinne, near Bagepalli, on NH 44|Matteddaladinne, Bagepalli
+56034 13.134963,78.177034 KA Kolar|Ward 1, Kolar
+21124 25.35,82.24 UP Upardaha, near Handia, on NH 19|Upardaha, Handia
+59718 12.35,80.06 TN Paramankeni, on the East Coast Road|East Coast Road, Paramankeni
+62350 27.7,80.37 UP Lidhipai, near Maholi, between Sitapur and Shahjahanpur|National Highway 24, Lidhipai, Sitapur
+35089 27.55,77.76 UP Vrindavan, on the Yamuna Expressway|Yamuna Expressway, Vrindavan
+35758 25.44,82.85 UP Shishwa, between Varanasi and Jaunpur|NH 56, Shishwa, Varanasi
+49955 25.5,83.0 UP Katari, near Varanasi|Katari, Varanasi
+98852 25.26444,82.69861 UP Thatra, between Varanasi and Prayagraj|Thatra, Varanasi
+44493 26.82,81.5 UP Umarpur, between Barabanki and Ayodhya, on NH 27|Faizabad Road, Umarpur Raisaheb, Barabanki
+90876 20.374416,74.316607 MH Chandvad, on the Manmad - Deola road|Jio-bp Mobility Station, Manmad - Deola Road, Chandvad
+22102 20.93,79.0 MH Bori, south of Nagpur|Satgaon, Bori, Nagpur
+42786 19.33,73.81 MH Pargaon Tarf Madh, near Otur|Pargaon Tarf Madh, Junnar, Pune
+34525 23.65,86.5 JH Sindri, Dhanbad|Industrial Area, Sindri, Dhanbad
+70399b 31.544121,75.206223 PB Naranjanpur Fattuwal, between Amritsar and Beas, on NH 3|NH 44, Naranjanpur Fattuwal, Amritsar
+87583 19.630931,73.421819 MH Shirol, near Kasara, on the Mumbai - Nashik road|Hotel Dalvi Darbar, Shirol
+73807 19.15768,75.01912 MH Karanji, between Ahilyanagar and Pathardi|Karanji, Pathardi, Ahmednagar
+31103 18.457828,74.353677 MH Wakhari, between Pune and Daund, on NH 65|NH 65, Wakhari
+16694 17.88,75.47 MH Telangwadi, near Mohol|Gat No. 90, Telangwadi, Mohol
+28755 18.25,73.27 MH Mangaon, Kalamje Phata, on NH 66|Kalamje Phata, Mangaon
+33506 17.746841,75.794381 MH Kegaon, near Solapur, on NH 65|Hotel Sunil, Chincholikati, Kegaon
+51667 18.0196,73.468086 MH Lohare, between Mahad and Poladpur, on NH 66|Hotel Shelar Family Restaurant, NH 66, Lohare
+95131 17.61,74.03 MH Bharatgaon, south of Satara, on NH 48|NH 4, Bharatgaon, Satara
+76414 17.13,78.27 TG Kothur, south of Hyderabad, on NH 44|Kothur, Ranga Reddy
+92453 16.6,80.5 AP Ibrahimpatnam, near Vijayawada, on NH 65|NH 65, Ibrahimpatnam
+15585 26.22169,82.098582 UP Alahadadpur, near Sultanpur, on NH 731|NH 731, Alahadadpur, Sultanpur
+76102 23.065254,76.128537 MP Pipalya, between Dewas and Maksi|Jio-bp Mobility Station, Pipalya, Tonk Khurd, Dewas
+88152 27.846932,76.138367 HR Nangal Chaudhri, near Narnaul|Jio-bp Mobility Station, Nangal Chaudhri, Narnaul
+74360 13.61,77.79 KA Yalagalahalli, near Chikkaballapur, on NH 44|Hyderabad - Bangalore Highway, Yalagalahalli
+59268 32.987149,74.920105 JK Kakrial, near Katra|College of Management, Kakrial, Katra
+31871 22.68,74.93 MP Dalpura, near Sardarpur, on NH 47|NH 47, Jhabua Road, Dalpura, Sardarpur, Dhar
+27078 22.26,75.49 MP Dhamnod, between Indore and Sendhwa|Bypass Lodhipura, Dudhi, Dhamnod
+64946 27.01,80.92 UP Digoi, between Lucknow and Sitapur, on NH 30|NH 24, near the 100 bed hospital, Digoi, Lucknow
+79602 23.881888,86.291358 JH Topchanchi, near Dhanbad, on NH 19|G.T. Road, Brahmandiha, Topchanchi, Dhanbad
+61867 22.663508,86.180541 JH Hata, near Jamshedpur|Jio-bp Mobility Station, Hata, SH 6
+15159 20.538573,73.754806 MH Hatgad, near Saputara, on the Surat - Nashik road|Surat - Nashik Highway, Hatgad
+69226 14.3,79.91 AP Chowtapalem, south of Nellore, on NH 16|Kanupur Bit II, Chowtapalem, Nellore
+59572 16.81,78.15 TG Polepalle, near Jadcherla, on NH 44|Polepalle, Macharam, Jadcherla
+23452 18.46,84.1 AP Peddabammidi, between Srikakulam and Palasa, on NH 16|Plot No 2B, Peddabammidi, Srikakulam
+69010 16.94,80.07 AP Anumanchipalli, near Jaggayyapeta, on NH 65|Vijayawada Highway, Anumanchipalli, Jaggayyapeta
+16835 17.9,83.39 AP Anandapuram, north of Visakhapatnam, on NH 16|NH 16, Anandapuram, Visakhapatnam
+96829 15.14,77.06 KA Yalpi Kaggalu, east of Ballari, on NH 67|NH 67, Yalpi Kaggalu, Ballari
+14876 19.91,72.94 MH Charoti, on NH 48|NH 8, Charoti, Palghar
+73994 15.54,73.76 GA Calangute|Naikawaddo, Calangute
+84405 15.53,73.76 GA Nagoa, Saligao|Nagoa, Saligao
+35060 28.96,79.39 UK Rudrapur|Bilaspur - Rudrapur - Haldwani Road, Rudrapur
+54359 26.61,80.62 UP Hasanganj, between Lucknow and Unnao, on NH 27|NH 25, Malao, Hasanganj, Unnao
+68090 28.99143,77.084531 HR Kumashpur, near Sonipat, on NH 44|Jammu - Delhi Road, Kumashpur, Sonipat
+61740 10.867586,76.882757 TN Navakkarai, between Palakkad and Coimbatore|Jio-bp Mobility Station, Navakkarai, Coimbatore
+57547 20.14,73.98 MH Pimpalgaon Baswant, near Nashik|Toll plaza, Pimpalgaon Baswant
+16140 28.28,77.45 HR Jafarpur Majra Chhainsa, near Ballabgarh|KMP Expressway, Jafarpur Majra Chhainsa, Faridabad
+28679 13.180544,77.694447 KA Mylanahalli, near Bengaluru airport|Sri Mahesh Travels, Mylanahalli, Bengaluru
+88012 12.74,80.0 TN Mahindra World City, near Chengalpattu|Mahindra World City, Chengalpattu
+76498 19.899352,73.698595 MH Rajur Bahula, near Nashik, on NH 160|River and Sky Luxury Resorts, Rajur Bahula, Nashik
+64485 18.76,73.43 MH Valvan, Lonavala|Valvan, Lonavala
+78149 25.58,81.51 UP Makhdompur Kaji, between Prayagraj and Fatehpur, on NH 19|NH 19, Makhdompur Kaji, Kaushambi
+48454 26.8,82.12 UP Faizabad Cantt, Ayodhya|Faizabad Cantt, Ayodhya
+37362 22.4,88.49 WB Dakshin Gobindopur, near Baruipur|Baruipur Road, Dakshin Gobindopur, South 24 Parganas
+92176 22.59,88.46 WB Action Area 1C, New Town, Kolkata|Action Area 1C, New Town, Kolkata
+28187 26.75,82.21 UP Karsewakpuram, Ayodhya|Karsewakpuram, Ayodhya
