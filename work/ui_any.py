@@ -91,5 +91,14 @@ with sync_playwright() as p:
             t('button to look further',g.locator('#more').count()==1,(r[0],g.inner_text('#ans')));
             if g.locator('#more').count():
                 g.click('#more');t('it looks further','Finding the real road' in g.inner_text('#msg'),g.inner_text('#msg'));g.wait_for_function("!/Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=60000);y=g.inner_text('#msg')+g.inner_text('#via');t('and answers','Not possible' in y or 'open map data' in y,y)
+        # the quickest road goes through another country, there's only a ship, or the spot isn't in India
+        g.reload(wait_until='domcontentloaded');st['osrm']=1;car('nexon');typ('from','kolkata');g.press('#fromQ','Enter')
+        def go(x):
+            typ('to',x);g.wait_for_timeout(800);g.press('#toQ','Enter');g.wait_for_timeout(300);g.wait_for_function("!/Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=90000);return g.inner_text('#msg')+(g.inner_text('#ans')+g.inner_text('#via') if g.locator('#ans').is_visible() else '')
+        y=go('23.836, 91.279');t('says that it keeps to roads inside India','roads inside India' in y,y)
+        r=g.evaluate("()=>{const k=Object.keys(planB.cache).find(k=>k.startsWith('Kolkata>Pin'));return k?planB.cache[k].map(R=>[planB.abroad(R.g),R.D]):[]}");t('no road through another country',len(r)>0 and not any(x[0] for x in r) and r[0][1]>900,r)
+        y=go('11.6683, 92.7378');t('an island','Not possible by road' in y and 'Andaman and Nicobar Islands' in y,y);t('no sideways scroll there',g.evaluate('document.documentElement.scrollWidth')==w);g.screenshot(path=f'/tmp/isle{w}.png')
+        y=go('23.81, 90.41');t('outside India',"isn't in India" in y,y)
+        typ('to','durgapur');g.press('#toQ','Enter');t('and then a normal trip again','to Durgapur' in g.inner_text('#via'),g.inner_text('#via'))
         t('no errors',not er,er);cx.close()
 print(ok,'passed',len(bad),'failed');[print(x) for x in bad]
