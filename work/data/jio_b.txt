@@ -15,7 +15,7 @@
 76869 22.2,79.53 MP Bhongakheda, near Seoni|Nandan Refuel Station, Bhongakheda
 89012 22.042972,79.538833 MP Batwani, near Seoni|Survey No 44, Batwani
 85805 24.988857,72.905684 RJ Sheoganj, on NH 62|Bagseen, Sirohi Pali Road, Sheoganj, Sirohi
-72881 26.03,74.66 RJ Hiyaliya, near Bijainagar|Hiyaliya
+72881 26.025112,74.655953 RJ Hiyaliya, near Bijainagar|Hiyaliya
 90907 26.180837,74.407038 RJ Beawar, on the Ajmer road|Beawar Ajmer Road, Rani Sagar, Beawar
 72658 26.972401,74.714068 RJ Gumanwali Dhani, Parbatsar|RR Mall, Ajmer road, Gumanwali Dhani, Parbatsar
 68626 26.126361,84.435589 BR Pachrukhi, near Siwan|Pachrukhi, Parauli
@@ -32,3 +32,10 @@
 94807 26.364913,92.771141 AS Samaguri, near Nagaon|Fuel Junction, Kasharigaon, Chalchali, Samaguri, Nagaon
 97883 30.41,78.34 UK Kanatal|Kanatal, Kaudia Range
 97671 24.958291,83.950894 BR Moresarai, near Sasaram, on NH 19|BNS Hotel & Resort, NH 2, Moresrai, Rohtas
+36804 23.88,78.76 MP Makronia, Sagar|Jabalpur Road, Shri Nagar Colony, Makronia, Sagar
+31129 20.98,86.4 OD Sasan, near Bhadrak, on NH 16|Balasore - Bhadrak - Cuttack Road, Sasan
+42795 28.026512,73.264169 RJ Nathusar, Bikaner|NH 15, Kolayat, Nathusar, Bikaner
+29689 32.53,75.98 HP Dalhousie|near Panjpulla, Dalhousie
+85326 29.151384,79.476847 UK Haripur Sukha, near Haldwani|Jio-bp Mobility Station, Haldwani exit, Rudrapur road, Haripur Sukha
+70039 19.779462,85.212172 OD Kotari, on NH 16|Kotari
+# left out, the spot and the address are in different places: 72156 (Dehri on Sone, spot near Patna), 17797 (NH 31 in Katihar, spot across the Ganga near Kahalgaon)

@@ -7,7 +7,7 @@ The task: finish the charger locations for all of India, following the handoff P
 1. Read this file. The working copy is this branch, folder `work/` (`/home/claude/plan-b/work`). `git worktree` of main: `/home/claude/plan-b-main`.
    The scripts in `work/tools` also need `/home/claude/build` (the unzipped kit, for notes/) and `/home/claude/src/ref` (GeoNames IN.txt PIN codes, DataMeet state and 2011 district outlines).
 2. Carry on from **Exact next step** below.
-3. Top the check-ins back up to 10 (see **Check-ins**).
+3. No check-ins any more (see **Check-ins**).
 
 ## Status, 27 December 2026, 21:30 IST
 Live: 4,546 chargers (2,597 HP, 1,338 Open Charge Map, 487 Jio-bp, 97 ChargeZone, 27 others). Any trip on real roads, clear answers, map page, no samples. All tests of section 8 passed on it.
@@ -61,5 +61,4 @@ Spot against address: HP by PIN code and district (all), Open Charge Map by PIN,
 - V-Green, dealers for one brand (BMW, Audi, Mercedes) and fleet chargers are left out
 
 ## Check-ins
-Only 10 can be scheduled at once. Wanted: every 3 hours for 2 days from 27 Dec 2026 16:00 IST, then one a day for 10 days (to 8 Jan 2027). Top up to 10 at every restart, and cancel what's left when finished.
-Booked now (UTC): 27 Dec 16:27, 19:27, 22:27; 28 Dec 01:27, 04:27, 07:27, 10:27; 30 Dec 10:27; 1 Jan 10:27; 4 Jan 10:27. Next ones to add, in this order: 28 Dec 13:27, 16:27, 19:27, 22:27; 29 Dec 01:27, 04:27, 07:27, 10:27; then daily at 10:27 for the days that are missing up to 8 Jan.
+None. On 27 December he asked to stop them: work only when he sends a message. Don't schedule new ones. A reply may use 20 web calls (WebFetch + WebSearch), so about 20 more stations each time.

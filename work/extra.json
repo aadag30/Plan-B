@@ -36017,6 +36017,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c4H7Arc",
+"name": "ChargeZone Hosapete",
+"area": "on the Ballari road",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "15.25682,76.41840",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
 "id": "c4JYlvg",
 "name": "ChargeZone Murakati",
 "area": "near Baharagora, on NH 18",
@@ -36082,6 +36095,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c5bdnoc",
+"name": "ChargeZone Sihora Baz",
+"area": "near Moradabad, on NH 9",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.79425,78.96629",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
 "id": "c5fTg2S",
 "name": "TATA.ev MegaCharger, Bhuvanagiri",
 "area": "on NH 163",
@@ -36104,6 +36130,19 @@
 "price": 24,
 "guess": true,
 "q": "24.45936,72.76407",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "c5x1M6T",
+"name": "ChargeZone Turidih",
+"area": "between Arang and Pithora, on NH 53",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "21.21881,82.39071",
 "src": "c",
 "seen": "27 Dec 2026"
 },
@@ -36173,6 +36212,32 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c6oPg9B",
+"name": "ChargeZone Khanpura",
+"area": "Biaora, on NH 46",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "23.96633,76.92478",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "c6xzqTt",
+"name": "ChargeZone Bhujela",
+"area": "near Abu Road, on NH 27",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "24.57736,72.86660",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
 "id": "c75W9cs",
 "name": "ChargeZone Fatehullahpur",
 "area": "Ghazipur",
@@ -36199,6 +36264,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c7FgNK9",
+"name": "ChargeZone Orvakal",
+"area": "near Kurnool, on NH 40",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "15.70625,78.12795",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
 "id": "c7UdusS",
 "name": "TATA.ev MegaCharger, Raghogarh",
 "area": "on NH 46",
@@ -36208,6 +36286,19 @@
 "price": 24,
 "guess": true,
 "q": "24.37542,77.12399",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "c7ejmWe",
+"name": "TATA.ev MegaCharger, Puttur",
+"area": "on the Tirupati - Chennai road",
+"co": "ChargeZone",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "13.45617,79.55036",
 "src": "c",
 "seen": "27 Dec 2026"
 },
@@ -36238,6 +36329,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "ch4xSLt",
+"name": "ChargeZone Pata",
+"area": "near Chandil, on the Ranchi - Jamshedpur road",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "22.93065,86.06663",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
 "id": "cnCgfrk",
 "name": "ChargeZone Jetalsar",
 "area": "near Jetpur",
@@ -36260,6 +36364,19 @@
 "price": 24,
 "guess": true,
 "q": "15.50649,78.37225",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "cwoGiLM",
+"name": "ChargeZone Raipur",
+"area": "north of Guna, on NH 46",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "24.76435,77.38053",
 "src": "c",
 "seen": "27 Dec 2026"
 },
@@ -37283,6 +37400,20 @@
 "price": 24,
 "guess": true,
 "q": "19.27682,72.88900",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j29689",
+"name": "Jio-bp Dalhousie",
+"area": "near Dalhousie",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, near Panjpulla, Dalhousie, Himachal Pradesh",
+"p": "32.53000,75.98000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -40034,8 +40165,7 @@
 "plugs": 0,
 "price": 24,
 "guess": true,
-"q": "Jio-bp pulse charging station, Hiyaliya, Rajasthan",
-"p": "26.03000,74.66000",
+"q": "26.02511,74.65595",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -40730,6 +40860,19 @@
 "price": 24,
 "guess": true,
 "q": "19.91113,83.12755",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j85326",
+"name": "Jio-bp Haripur Sukha",
+"area": "near Haldwani",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "29.15138,79.47685",
 "src": "j",
 "seen": "27 Dec 2026"
 },

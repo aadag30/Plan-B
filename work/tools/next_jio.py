@@ -2,6 +2,7 @@
 import re,sys,collections
 D='/home/claude/plan-b/work/data/'
 have=set(re.findall(r'^(\d{5}) ',open(D+'jio_a.txt').read()+open(D+'jio_b.txt').read(),re.M))
+have|={'72156','17797'} # read, but left out
 rows=[]
 for l in open(D+'todo_jio.txt'):
     if l[0]=='#' or not l.strip(): continue
