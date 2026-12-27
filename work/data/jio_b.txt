@@ -253,3 +253,97 @@
 61141 22.616063,72.932258 GJ Boriavi, near Anand|Jio-bp Mobility Station, Boriavi, Anand
 29533 24.17538,72.45756 GJ Dhaniyana Chowkdi, Palanpur|Jio-bp Mobility Station, Dhaniyana Chowkdi, Palanpur
 11286 23.841897,73.714197 RJ Dungarpur|Jio-bp Mobility Station, Dungarpur
+12618 23.92,73.56 RJ Shishod, near Bichhiwara, on NH 48|Udaipur - Ahmedabad Road, Shishod, Bichhiwara, Dungarpur
+71177 22.15,71.19 GJ Kamlapur, between Jasdan and Chotila|Chotila Road, Kamlapur, Jasdan, Rajkot
+58028 22.45,70.57 GJ Gajanan Resort, Nana Khijadiya, near Paddhari|Gajanan Resort, Nana Khijadiya, Paddhari
+72824 12.65,80.2 TN Devaneri, Mahabalipuram, on the East Coast Road|East Coast Road, Devaneri, Mahabalipuram
+15252 15.5771428,77.9372212 AP Veldurthi, near Kurnool, on NH 44|Kurnool Road, Veldurthi, Kurnool
+56612 24.017357,78.375414 MP Silodha, near Khurai|Silodha, Khurai
+80258 22.6603771,75.4585167 MP Kalsada, between Indore and Dhar, on NH 47|Indore - Ahmedabad Highway, Kalsada, Dhar
+25756 30.55,76.48 PB Patarsi Khurd, between Sirhind and Rajpura, on NH 44|GT Road, NH 44, Patarsi Khurd, Sirhind
+46350 30.65,76.28 PB Mandi Gobindgarh|Mukesh Filling Station, Alloy Road, Mandi Gobindgarh
+53646 23.14107,88.04415 WB Masagram, near Bardhaman, on NH 19|Masagram, Purba Bardhaman
+63757 11.586123,78.062048 TN Salem Main Road, near Salem|Salem Main Road, Salem
+27086 28.8167747,76.6089257 HR Karontha, near Rohtak, on NH 352|Jio-bp Mobility Station, NH 352, Karontha, Rohtak
+32941 22.563835,72.954002 GJ 100 Feet Road, Anand|Jio-bp Mobility Station, 100 Feet Road, Anand
+85630 26.7056235,83.3804742 UP Manjharia Bistaul, Gorakhpur|Manjharia Bistaul, Bargo, Gorakhpur
+60758 17.9232331,73.6674294 MH Evershine Resort, Nakinda, Mahabaleshwar|Evershine Resort, Nakinda Road, Mahabaleshwar
+84201 17.67,74.02 MH Manik Nagar, Satara|Manik Nagar, Satara
+98605 28.5461347,77.2517792 DL Kalkaji, New Delhi|Block C, Kalkaji, New Delhi
+81881 15.5,73.82 GA Municipal market, Panaji|Municipal Market, Rua Heliodoro Salgado, Panaji
+25066 15.52,73.77 GA Sainagar Road, Candolim|Sainagar Road, Candolim
+19518 12.41,79.82 TN Acharapakkam, on NH 132|109, Grand Southern Trunk Road, Acharapakkam
+77389 10.8673962,76.0411305 KL Moodal, near Kuttippuram, on NH 66|Jio-bp Mobility Station, NH 66, Moodal, Kuttippuram
+15950 12.6710187,77.9799592 TN Nallaganakothapalli, between Hosur and Krishnagiri, on NH 44|Hosur - Krishnagiri Road, Nallaganakothapalli
+53395 12.6878272,77.9268381 TN Kelavarapalli, near Hosur, on NH 44|NH 7, Kelavarapalli, Hosur
+72473 31.049725,76.692122 HP Bhatian, Nalagarh|Jio-bp Mobility Station, Bhatian, Nalagarh
+72441 28.86,77.09 DL Narela Industrial Area, Delhi|B2459, Industrial Area, Sector B, Narela, Delhi
+89439 28.559175,77.27391 DL Sukhdev Vihar, New Delhi|BRPL Sukhdev Vihar, Masihgarh, Pocket B, New Delhi
+86114 11.94,79.81 PY Ellaipillaichavady, Puducherry|Ellaipillaichavady, Thilagar Nagar, Puducherry
+14051 28.73,77.12 DL Sector 16, Rohini, Delhi|Dr KN Katju Marg, Block G3, Sector 16, Rohini, Delhi
+48657 28.623774,77.301593 DL IP Extension, Patparganj, Delhi|Saraswati Kunj Society, IP Extension, Patparganj, Delhi
+83820 28.637368,77.28543 DL Laxmi Nagar, Delhi|Rose Tower, Laxmi Nagar Commercial Complex, Delhi
+62457 15.49,73.82 GA Santa Inez, Panaji|Santa Inez, Panaji
+69492 10.74,79.13 TN Malayappa Nagar, Thanjavur, on NH 83|NH 83, Malayappa Nagar, Thanjavur
+85842 9.914773,78.094838 TN Madakkulam, Madurai|70 Feet Road, Velmurugan Nagar, Madakkulam, Madurai
+31170 30.16,74.98 PB Jassi Pauwali, near Bathinda|Jassi Pauwali, Bathinda
+63330 30.23,74.95 PB Baba Farid Nagar, Bathinda|Baba Farid Nagar, Bathinda
+88887 18.0,74.4 MH Farandwadi, near Phaltan|Lonand Road, Farandwadi, Phaltan
+12056 23.5825314,87.2238894 WB Gopalmath, Durgapur, on NH 19|Gopalmath, Durgapur
+30740 28.8164744,77.5556855 UP Meerut Road, Modinagar|Meerut Road, Modinagar
+32715 28.8441872,77.5830921 UP Modinagar, between Ghaziabad and Meerut|RHVM+G93, Modinagar
+12997 27.99,76.41 RJ Neemrana, on NH 48|Khasra 167, NH 8, Neemrana
+13801 27.47,76.61 RJ Dadar, near Alwar|Alwar - Malakhera Road, Burja, Dadar, Alwar
+46108 17.23,79.1 TG Peddakaparthy, near Chityal, on NH 65|NH 65, Peddakaparthy, Chityal
+53656 26.432165,79.545992 UP Sikandra road, near Auraiya, on NH 19|Jio-bp Mobility Station, Secundra, Auraiya
+36159 11.28,76.95 TN Kuttaiyur, Karamadai, near Mettupalayam|SH 31, Kuttaiyur, Karamadai, Mettupalayam
+31332 11.7068509,76.3017178 KL Valluvadi Road, Kidanganad, near Sulthan Bathery|Valluvadi Road, Kidanganad, Sulthan Bathery
+61462 16.190001,74.520001 KA Chikkalgud, near Sankeshwar, on NH 48|NH 48 service lane, Chikkalgud, Sankeshwar
+42624 17.286944,78.774167 TG NH 65, west of Choutuppal, near Hyderabad|National Highway 65, Choutuppal
+97004 28.705061,77.141291 DL Pitampura, Delhi|Block AP, Poorvi Pitampura, Delhi
+14940 28.72,77.18 DL Jahangirpuri, Delhi|Arihant Road, Majlis Park, Jahangirpuri, Delhi
+76932 28.71,77.18 DL Azadpur, Delhi|Azadpur, Delhi
+24198 28.7,77.2 DL Ring Road, GTB Nagar, Delhi|65, Ring Road, GTB Nagar, Delhi
+65005 28.66,77.3 DL Vishwas Nagar, Shahdara, Delhi|Vishwas Nagar Extension, Shahdara, Delhi
+81514 28.648199,77.31755 DL RRTS parking, Anand Vihar, Delhi|RRTS New Anand Vihar Parking, Anand Vihar, Delhi
+60119 29.33,76.99 HR Sewah, near Panipat, on NH 44|NH 1, Dadola, Sewah, Panipat
+28424 29.55,77.75 UP Bijopura, near Muzaffarnagar, on NH 334|Haridwar Highway, Badheri, Muzaffarnagar
+95035 30.64,76.8 PB Nabha Sahib, Zirakpur|Zirakpur - Patiala Highway, Nabha Sahib, Zirakpur
+64642 13.6,74.7 KA Koteshwara, near Kundapura, on NH 66|Koteshwara, Kundapura
+92010 28.647704,77.207452 DL Novotel City Centre, Motia Khan, New Delhi|Novotel New Delhi City Centre, Motia Khan, New Delhi
+25418 28.69,77.31 DL Nand Nagri, Delhi|Block E 4, Nand Nagri, Mandoli, Delhi
+29438 25.755604,81.161791 UP Khaga, between Fatehpur and Prayagraj|Jio-bp Mobility Station, Khaga City, Fatehpur
+17292 24.52,73.68 RJ Balicha, Udaipur|Sajjan Nagar, Balicha, Udaipur
+51773 22.684071,75.635041 MP Dhar Road, Betma, near Indore|Jio-bp Mobility Station, Dhar Road, Betma
+89626 13.23,74.75 KA Kaup, near Udupi, on NH 66|National Highway 66, Kaup
+27973 30.46,78.07 UK The Mall Road, Mussoorie|The Mall Road, Mussoorie
+36621 31.21,75.81 PB Mehli, near Phagwara, on the Chandigarh road|Chandigarh Road, Mehli, Phagwara
+27189 27.873987,77.389444 HR Hodal, between Palwal and Mathura, on NH 19|Jio-bp petrol pump, NH 44, Hodal
+92100 11.2586,75.785 KL Tazhekkod, Kozhikode|Tazhekkod, Kozhikode
+86792 28.69,77.33 DL Dilshad Colony, New Seemapuri, Delhi|Block B, Dilshad Colony, New Seemapuri, Delhi
+74396 30.7070127,76.8003131 CH Nexus Elante mall, Chandigarh|Nexus Elante, Industrial and Business Park, Phase 1, Chandigarh
+19396 28.93,77.1 HR Sector 38, Sonipat|Sector 38, Sonipat
+65833 29.0,77.08 HR Kamaspur, near Sonipat, on NH 44|GT Karnal Road, Kamaspur, Sonipat
+85918 28.71,76.9 HR Sector 15, Bahadurgarh|Sector 15, Bahadurgarh
+55377 31.0,76.56 PB Tapal Majra, near Ropar, on NH 205|Kiratpur - Ropar Road, Tapal Majra, Ropar
+69561 26.936325,76.533283 RJ Pandit Pavbhaji Restaurant, Dolika Bas, near Sikandra, on NH 21|Pandit Pavbhaji Restaurant, Agra - Jaipur Highway, Dolika Bas, Sikrai
+45886 29.212473,79.458896 UK Kamaluaganja, Haldwani|Jio-bp Mobility Station, Kamaluaganja Road, Haldwani
+41554b 16.621467,74.296422 MH Kaneriwadi, near Kolhapur, on NH 48|Jajal petrol pump, NH 4, Kaneriwadi, Kolhapur
+43525 28.6324801,77.0681701 DL Reliance Mall, Vikaspuri, Delhi|Reliance Mall, Block A, Vikaspuri, Delhi
+28381 30.72,76.77 CH Sector 34, Chandigarh|Sector 34A, Chandigarh
+85657 28.5984216,77.033075 DL Reliance Mall, Sector 13, Dwarka, Delhi|Reliance Mall, Metro Station Road, Sector 13, Dwarka, Delhi
+50954 18.9,73.91 MH Rajgurunagar, on NH 60|NH 60, Rajgurunagar
+93201 12.91,79.91 TN Sriperumbudur|K11/1, Phase II, Sriperumbudur
+48079 22.36,88.4 WB Tangtala, Baruipur|Bakultala, Tangtala, Baruipur
+55068 9.9915653,76.5893677 KL Bismi Hypermart, Muvattupuzha|Ajmal Bismi Hyper Mart, Velloorkunnam, Muvattupuzha
+49198 19.77,74.47 MH Nagar - Manmad Road, Shirdi|Nagar - Manmad Road, Shirdi
+81168 19.75,74.48 MH State Highway 10, Shirdi|Maharashtra State Highway 10, Shirdi
+33231b 30.37,78.1 UK Sahastradhara Road, Dehradun|Sahastradhara Road, opposite Tibetan Colony, Kulhan, Dehradun
+30083 30.29,78.0 UK Majra, Dehradun|Morowala, Majra, Dehradun
+49258 30.313723,77.969244 UK Shimla Bypass Road, Dehradun|Jio-bp Mobility Station, Shimla Bypass Road, Dehradun
+16442 30.45,78.08 UK Picture Palace, The Mall Road, Mussoorie|Picture Palace, The Mall Road, Mussoorie
+41955 30.27,78.08 UK Kuanwala, Haridwar Road, Dehradun|NH 72, Haridwar Road, Kuanwala, Dehradun
+27978 30.184896,78.167695 UK Rishikesh Road, near Jolly Grant, Dehradun|55M8+XWW, Rishikesh Road, Dehradun
+33782 26.94,75.84 RJ Brahmpuri, Jaipur|Kagdiwara, Brahmpuri, Jaipur
+14952 27.5530889,76.0742035 RJ Ladakawas, near Paota, on NH 48|Chainage 178, NH 8, Ladakawas, Jaipur
+32175 27.5463108,76.0733479 RJ Ladakawas, near Paota, on NH 48|Khasra 886, NH 8, Ladakawas, Jaipur
