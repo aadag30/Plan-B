@@ -9,7 +9,16 @@ def rep(a,b,n=1):
     assert s.count(a)==n,(s.count(a),a[:90]);s=s.replace(a,b)
 import subprocess,re
 # Chargers that aren't on one of our own highways: only a spot, no km. See extra.json. Used for every trip that goes through the route service
-EXTRA=json.load(open(KIT+'/extra.json')) if os.path.exists(KIT+'/extra.json') else []
+EXTRA=json.load(open(KIT+'/extra.json',encoding='utf8')) if os.path.exists(KIT+'/extra.json') else []
+# They go into chargers.js, which the planner and the map page both load. One row each, to keep it small
+import hashlib
+CO=sorted({e['co'] for e in EXTRA});SN=sorted({e['seen'] for e in EXTRA});num=lambda t:[round(float(x),5) for x in t.split(',')]
+def row(e):
+    r=[e['id'],e['name'],e['area'],CO.index(e['co']),e['kw'],e['plugs'],0 if e['guess'] else e['price'],*num(e.get('p') or e['q']),e['src'],SN.index(e['seen']),e['q'] if e.get('p') else '',1 if e.get('as') else 0]
+    while r[-1] in ('',0) and len(r)>11:r.pop()
+    return r
+CJS='// Fast chargers in India that are not on one of our own 35 measured highways. Sources and dates are in README.md\nvar CHARGERS='+json.dumps({'co':CO,'seen':SN,'rows':[row(e) for e in EXTRA]},ensure_ascii=False,separators=(',',':')).replace('],[','],\n[')+';\n'
+VER=hashlib.sha1(CJS.encode()).hexdigest()[:8]
 rows=json.loads(subprocess.run(['node','-e',"const B=require('"+KIT+"/load.js')('"+SRC+"');console.log(JSON.stringify(B.REAL.map(r=>[r.id.split('-')[0],r.q])))"],capture_output=True,text=True).stdout)
 bare={i:[round(x,4) for x in P['C'][i]] for i,q in rows if not re.match(r'^[\d.]+,[\d.]+$',q or '') and P['C'].get(i)}
 r4=lambda v:[round(x,4) for x in v]
@@ -18,12 +27,12 @@ where.update({'Panvel':[18.9894,73.1175],'Krishnagiri':[12.53,78.21],'Suryapet':
 core=r'''
 // ---------- Any start and end ----------
 // SPOT: places the driver searched for. WHERE: the places and areas we already know. AT: chargers whose link goes to an address
-const SPOT={},WHERE=%s,AT=%s;
+const SPOT={},WHERE=@WHERE@,AT=@AT@;
 const rad=Math.PI/180,gap=(a,b)=>{const x=(b[1]-a[1])*Math.cos((a[0]+b[0])/2*rad),y=b[0]-a[0];return Math.hypot(x,y)*111.19};
 const xyOf=n=>SPOT[n]||WHERE[n];
 // Which way the km numbers of our measured highways run at each charger, and whether that road is an expressway
 const EXPWAY=/Samruddhi|Expressway|\bNE-? ?\d|\bME-? ?\d/i,OWNEXP=['Delhi>Bandikui','Delhi>Agra','Agra>Lucknow','Amane>Sinnar','Sinnar>Kopargaon','Kopargaon>Maliwada','Maliwada>Jalna','Jalna>Nagpur','Delhi>Rampur Maniharan','Rampur Maniharan>Dehradun'],EITHER=['Panvel>Lonavala','Lonavala>Pune','Bengaluru>Mysuru'];
-const EXTRA=%s;
+const PACK=globalThis.CHARGERS||{rows:[]},EXTRA=PACK.rows.map(([id,name,area,co,kw,plugs,price,a,b,src,seen,q,as])=>({id,name,area,co:PACK.co[co],kw,plugs,price:price||24,guess:!price,q:q||a.toFixed(5)+','+b.toFixed(5),p:[a,b],src,seen:PACK.seen[seen],as}));
 let SITES=null;
 const sites=()=>{if(SITES)return SITES;SITES=[];
  for(const r of ROADS){const k=r[0]+'>'+r[1],b=REALROADS[k];if(b==null)continue;
@@ -31,8 +40,13 @@ const sites=()=>{if(SITES)return SITES;SITES=[];
   const ends=[{c:{km:b},p:WHERE[r[0]]},{c:{km:b+r[2]},p:WHERE[r[1]]}].filter(x=>x.p),all=[...l,...ends].sort((x,y)=>x.c.km-y.c.km);
   for(const x of l){const lo=all.findLast(y=>y.c.km<x.c.km-4)||x,hi=all.find(y=>y.c.km>x.c.km+4)||x;
    SITES.push({c:x.c,p:x.p,dir:lo===hi?null:[(hi.p[1]-lo.p[1])*Math.cos(x.p[0]*rad),hi.p[0]-lo.p[0]],road:k})}}
- for(const c of EXTRA)SITES.push({c:{...c,real:1},p:c.q.split(',').map(Number),dir:null,road:''});
+ for(const c of EXTRA)SITES.push({c:{...c,real:1},p:c.p,dir:null,road:''});
  return SITES};
+// The ones that can be within 6 km of a road, so we don't measure the whole of India each time
+const cell=(a,b)=>Math.floor(a*10)*10000+Math.floor(b*10);
+const beside=g=>g.S??=(()=>{const L=g.L,k=new Set(),add=(a,b)=>{for(const i of [-1,0,1])for(const j of [-1,0,1])k.add(cell(a+i/10,b+j/10))};
+ L.forEach((p,i)=>{add(...p);const o=L[i-1];if(o){const n=Math.floor(gap(o,p)/5);for(let j=1;j<n;j++)add(o[0]+(p[0]-o[0])*j/n,o[1]+(p[1]-o[1])*j/n)}});
+ const out=[];for(const z of sites())if(k.has(cell(...z.p))){const id=idOf(z.c),q=(g.N??=new Map()).get(id)||nearest(L,g.at,z.p,6);g.N.set(id,q);if(q.off<=6)out.push({z,id,q})}return out})();
 const line=t=>{const o=[];let i=0,la=0,lo=0;while(i<t.length){for(const k of [0,1]){let b,sh=0,v=0;do{b=t.charCodeAt(i++)-63;v|=(b&31)<<sh;sh+=5}while(b>=32);v=v&1?~(v>>1):v>>1;k?lo+=v:la+=v}o.push([la/1e5,lo/1e5])}return o};
 const walk=(L,km)=>{const at=[0];for(let i=1;i<L.length;i++)at.push(at[i-1]+gap(L[i-1],L[i]));const f=km/(at.at(-1)||1);return at.map(x=>x*f)};
 const spotAt=(L,at,d)=>{let a=0,b=at.length-1;while(b-a>1){const m=a+b>>1;at[m]<d?a=m:b=m}const f=Math.min(1,Math.max(0,(d-at[a])/(at[b]-at[a]||1)));return [L[a][0]+(L[b][0]-L[a][0])*f,L[a][1]+(L[b][1]-L[a][1])*f]};
@@ -51,12 +65,12 @@ function shape(g,a,b,known){
  const upAt=x=>{if(!hts)return 0;const f=x/D*(ups.length-1),i=Math.min(ups.length-2,Math.floor(f));return ups[i]+(ups[i+1]-ups[i])*(f-i)};
  // Chargers along it
  const best={},runs={},own=[];
- for(const z of sites()){const id=idOf(z.c),q=best[id]?.q||nearest(L,at,z.p,6);if(q.off>6)continue;
+ for(const {z,id,q} of beside(g)){
   const e=isExp(q.d),p0=spotAt(L,at,Math.max(0,q.d-2)),p1=spotAt(L,at,Math.min(D,q.d+2)),v=[(p1[1]-p0[1])*Math.cos(p0[0]*rad),p1[0]-p0[0]],
    cos=z.dir?(v[0]*z.dir[0]+v[1]*z.dir[1])/(Math.hypot(...v)*Math.hypot(...z.dir)||1):0,m=cos>0?z.c.s:z.c.n,same=EITHER.includes(z.road)||e===OWNEXP.includes(z.road);
   // Our own measurement counts if the route really runs along that highway there
   const ok=Math.abs(cos)>.6&&same&&2*q.off<=m+1.5,x=ok?m:known?.[id]??(e?99:2.6*q.off+1);
-  if(!best[id]||ok&&!best[id].ok||ok===best[id].ok&&x<best[id].x)best[id]={q,ok,x,c:z.c,p:z.p};
+  if(!best[id]||ok&&!best[id].ok||ok===best[id].ok&&x<best[id].x)best[id]={q,ok,x,c:z.c,p:z.p,e};
   if(ok&&m<6)(runs[z.road+(cos>0?'+':'-')]??=[]).push([q.d,z.c.km])}
  // Where the route runs along one of our own highways, we know the times, climbs and tolls better than the map service does
  for(const k in runs){const flip=k.endsWith('-'),n=k.slice(0,-1),i=ROADS.findIndex(r=>r[0]+'>'+r[1]===n),[x,y,km]=ROADS[i],z=REALROADS[n],l=runs[k].map(([d,c])=>[d,flip?z+km-c:c-z]),[X,Y]=flip?[y,x]:[x,y];
@@ -74,7 +88,7 @@ function shape(g,a,b,known){
  const home=n=>{const p=xyOf(n);return PART[n]?.city||(WHERE[n]?n:[...METRO].find(c=>WHERE[c]&&gap(WHERE[c],p)<15))||n};
  ks.forEach((x,i)=>{if(i){const p=ks[i-1],mid=(p+x)/2,o=ours(mid);if(o){tm+=o.R.time(on(o,x))-o.R.time(on(o,p));um+=o.R.up(on(o,x))-o.R.up(on(o,p))}else{um+=upAt(x)-upAt(p);const l=legs.find(l=>mid>=l.a&&mid<=l.b)||legs.at(-1),steep=hts?Math.abs(hAt(x)-hAt(p))/(x-p):0;tm+=(x-p)*l.m/Math.max(.01,l.b-l.a)*(l.e?1.1:1.3)*(steep>12&&x-p>2?1.5:1)}}
   pts.push({at:!i?home(a):i===ks.length-1?home(b):towns.find(w=>Math.abs(w.d-x)<.06)?.n||'',d:x,t:tm,up:um})});
- for(const id in best){const b0=best[id];if(!b0.ok&&!known&&b0.q.off<4)ask.push({id,p:b0.p,d:b0.q.d,off:b0.q.off});if(b0.x<=FAR&&CHECKS[id]?.[0]!=='down')ch.push({...b0.c,d:Math.round(Math.min(D-.2,Math.max(.2,b0.q.d))*10)/10,x:Math.round(b0.x*10)/10,check:CHECKS[id]})}
+ for(const id in best){const b0=best[id];const soft=!b0.ok&&known?.[id]==null;if(soft&&b0.q.off<5.6)ask.push({id,p:b0.p,d:b0.q.d,off:b0.q.off,e:b0.e});if(b0.x<=FAR&&CHECKS[id]?.[0]!=='down')ch.push({...b0.c,est:soft?1:0,d:Math.round(Math.min(D-.2,Math.max(.2,b0.q.d))*10)/10,x:Math.round(b0.x*10)/10,check:CHECKS[id]})}
  ch.sort((x,y)=>x.d-y.d);ch.forEach((c,i)=>{if(i&&c.d<=ch[i-1].d)c.d=Math.round((ch[i-1].d+.1)*10)/10});
  for(const c of ch){c.near=ch.filter(y=>y.x<=NEARBY&&y.d>c.d&&y.d<=c.d+15).length;c.rel=64+6*Math.min(5,c.near)+(c.check?6:0)}
  const f=(k,z)=>{let i=1;while(i<pts.length-1&&pts[i].d<k)i++;const p=pts[i-1],q=pts[i];return p[z]+(q[z]-p[z])*(k-p.d)/(q.d-p.d||1)};
@@ -83,11 +97,11 @@ function shape(g,a,b,known){
  let seen=[...towns.filter(w=>!JOINS.includes(w.n)&&w.d>12&&w.d<D-12),...big].sort((x,y)=>x.d-y.d).map(w=>w.n);if(seen.length>7){const m=big.map(x=>x.n),o=seen.filter(n=>!m.includes(n)),z=Math.max(1,7-m.length),k=o.filter((_,i)=>[...Array(z)].some((_,q)=>Math.round((q+.5)*o.length/z-.5)===i));seen=seen.filter(n=>m.includes(n)||k.includes(n))}
  const near2=(p,r)=>{const q=nearest(L,at,p,r);return q.off<r?q.d:null},band=near2([11.70,76.62],4),gud=near2([11.503,76.492],3),oot=near2(WHERE.Ooty,8);
  const toll=own.reduce((q,o)=>q+o.toll,0)+legs.reduce((q,l)=>q+(l.b-l.a-own.reduce((w,o)=>w+Math.max(0,Math.min(o.b,l.b)-Math.max(o.a,l.a)),0))*(/Samruddhi|Mumbai.*Pune.*Exp|Yashwantrao/i.test(l.n)?0:l.e?2.2:/\bNH/.test(l.n)&&l.m&&(l.b-l.a)/l.m*60>=70?1.3:0),0);
- return {D:Math.round(D),pts,forest:band==null?null:[Math.max(0,band-8),band+8],toll:Math.round(toll/5)*5,chargers:ch.filter(c=>c.d<Math.round(D)),gud:gud!=null&&oot!=null&&Math.min(oot,D-oot)<12?gud:null,left:[],via:towns.map(w=>w.n),by:seen,time:k=>f(k,'t'),up:k=>f(k,'up'),any:1,ask,g};
+ return {D:Math.round(D),pts,forest:band==null?null:[Math.max(0,band-8),band+8],toll:Math.round(toll/5)*5,chargers:ch.filter(c=>c.d<Math.round(D)),gud:gud!=null&&oot!=null&&Math.min(oot,D-oot)<12?gud:null,left:[],via:towns.map(w=>w.n),by:seen,time:k=>f(k,'t'),up:k=>f(k,'up'),any:1,own:0,ask,g};
 }
 const OSRM='https://routing.openstreetmap.de/routed-car/';let turnAt=0;
 // The route service allows one question a second
-const askRoad=async u=>{const now=Date.now(),t=Math.max(now,turnAt);turnAt=t+1100;if(t>now)await new Promise(r=>setTimeout(r,t-now));const c=new AbortController(),k=setTimeout(()=>c.abort(),25000);
+const askRoad=async u=>{const now=Date.now(),t=Math.max(now,turnAt);turnAt=t+1200;if(t>now)await new Promise(r=>setTimeout(r,t-now));const c=new AbortController(),k=setTimeout(()=>c.abort(),25000);
  try{const r=await fetch(OSRM+u,{signal:c.signal}),j=await r.json();if(j.code!=='Ok')throw Error(j.code||r.status);return j}finally{clearTimeout(k)}};
 const ll=p=>p[1].toFixed(5)+','+p[0].toFixed(5);
 const roadLine=r=>{const L=line(r.geometry),km=r.distance/1000,at=walk(L,km);return {L,km,at,steps:r.legs.flatMap(l=>l.steps).filter(s=>s.distance>0).map(s=>[s.distance/1000,s.duration/60,(s.ref||'')+' '+(s.name||'')])}};
@@ -95,15 +109,19 @@ const heights=async g=>{const n=Math.min(100,Math.max(12,Math.round(g.km/2))),l=
  try{const c=new AbortController(),k=setTimeout(()=>c.abort(),9000),r=await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${l.map(p=>p[0].toFixed(3))}&longitude=${l.map(p=>p[1].toFixed(3))}`,{signal:c.signal});clearTimeout(k);const j=await r.json();if(j.elevation?.length===n)g.h=j.elevation}catch{}
  if(!g.h)try{const c=new AbortController(),k=setTimeout(()=>c.abort(),9000),r=await fetch('https://valhalla1.openstreetmap.de/height?json='+encodeURIComponent(JSON.stringify({shape:l.map(p=>({lat:+p[0].toFixed(4),lon:+p[1].toFixed(4)}))})),{signal:c.signal});clearTimeout(k);const j=await r.json();if(j.height?.length===n&&j.height.every(x=>x!=null))g.h=j.height}catch{}
  return g};
-const flipped=g=>({L:[...g.L].reverse(),km:g.km,at:g.at.map(x=>g.km-x).reverse(),steps:[...g.steps].reverse(),h:g.h&&[...g.h].reverse()});
-// How far is it really to chargers we haven't measured for this road? One question for up to 30 of them
-const measure=async(g,ask)=>{const g0=g.km;const l=[...ask].sort((x,y)=>x.off-y.off).slice(0,30).sort((x,y)=>x.d-y.d);if(!l.length)return {};const out={},pts=l.flatMap(x=>[spotAt(g.L,g.at,Math.max(0,x.d-12)),x.p,spotAt(g.L,g.at,Math.min(g.km,x.d+12))]);
- try{const j=await askRoad(`route/v1/driving/${pts.map(ll).join(';')}?overview=false`),g=j.routes[0].legs;l.forEach((x,i)=>{out[x.id]=Math.max(.2,(g[3*i].distance+g[3*i+1].distance)/1000-(Math.min(g0,x.d+12)-Math.max(0,x.d-12)))})}catch{}
+const flipped=g=>({L:[...g.L].reverse(),km:g.km,at:g.at.map(x=>g.km-x).reverse(),steps:[...g.steps].reverse(),h:g.h&&[...g.h].reverse(),known:{},S:g.S?.map(({z,id,q})=>({z,id,q:{d:g.km-q.d,off:q.off}}))});
+// How far is it really to chargers we haven't measured for this road? One question for up to 30 of them.
+// A pump right beside a divided road can come out too far, because the map often misses the gaps where people turn round. So those count as 8 km at most
+const measure=async(g,l)=>{l=[...l].sort((x,y)=>x.d-y.d);const out={};if(!l.length)return out;const pts=l.flatMap(x=>[spotAt(g.L,g.at,Math.max(0,x.d-12)),x.p,spotAt(g.L,g.at,Math.min(g.km,x.d+12))]);
+ const j=await askRoad(`route/v1/driving/${pts.map(ll).join(';')}?overview=false`),r=j.routes[0].legs;l.forEach((x,i)=>{const v=Math.max(.2,(r[3*i].distance+r[3*i+1].distance)/1000-(Math.min(g.km,x.d+12)-Math.max(0,x.d-12)));out[x.id]=Math.round((x.off<.3&&!x.e?Math.min(v,8):v)*100)/100});
  return out};
+// Which ones to measure first: the closest of every 12 km, so that no part of the road is left out
+const spread=(ask,n)=>{const w={},out=[];for(const x of [...ask].sort((x,y)=>x.off-y.off))(w[Math.floor(x.d/12)]??=[]).push(x);
+ for(let i=0,more=1;more&&out.length<n;i++){more=0;for(const l of Object.values(w).filter(l=>l[i]).sort((x,y)=>x[i].off-y[i].off)){more=1;if(out.length<n)out.push(l[i])}}return out};
 const pending={};
 // Look up the real roads between two places and keep them, so the planner can use them like our own
 async function findRoads(a,b){
- const key=a+'>'+b;if(cache[key]?.length)return cache[key];if(pending[key])return pending[key];
+ const key=a+'>'+b;if(pending[key])return pending[key];if(cache[key]?.length)return cache[key];
  return pending[key]=(async()=>{try{
   const A=xyOf(a),B=xyOf(b),get=async(mid=[],n=3)=>(await askRoad(`route/v1/driving/${[A,...mid,B].map(ll).join(';')}?overview=full&geometries=polyline&steps=true${mid.length?'':'&alternatives='+n}`)).routes.map(roadLine);
   let gs=await get();
@@ -112,12 +130,12 @@ async function findRoads(a,b){
   gs=gs.filter((g,i)=>!i||g.km<=gs[0].km*1.3);
   gs=gs.slice(0,2);const mid=ownWay(a,b);if(mid.length&&!gs.some(g=>passes(g,mid)))try{gs.push(await via(a,b,mid))}catch{}
   const out=await Promise.all(gs.map(g=>cook(g,a,b)));
-  return store(a,b,out)}finally{delete pending[key]}})();
+  store(a,b,out);await warm(a,b);return cache[key]}finally{delete pending[key]}})();
 }
 // The way one of our own highways goes, by passing a few of its chargers. The map service doesn't know about traffic or slow hills, so its quickest road isn't always the one people take
 const ownWay=(a,b,ok=()=>true)=>{const A=xyOf(a),B=xyOf(b),all=Object.values(PLACES).flat().filter(x=>WHERE[x]),by=P=>all.map(x=>({x,k:gap(WHERE[x],P)})).filter(y=>y.k<130).sort((p,q)=>p.k-q.k).slice(0,4),spot=c=>/^[\d.]+,[\d.]+$/.test(c.q)?c.q.split(',').map(Number):AT[idOf(c)],full=gap(A,B),L=[];
  if(full<60)return [];
- for(const p of by(A))for(const q of by(B))if(p.x!==q.x&&p.k+q.k<full)for(const R of roadsOf(p.x,q.x)){if(R.chargers.some(c=>!c.real)||!ok(p.x,q.x,R))continue;L.push({R,t:R.time(R.D)+(p.k+q.k)*1.35*1.3})}
+ for(const p of by(A))for(const q of by(B))if(p.x!==q.x&&p.k+q.k<full)for(const R of ownRoads(p.x,q.x)){if(!R.own||!ok(p.x,q.x,R))continue;L.push({R,t:R.time(R.D)+(p.k+q.k)*1.35*1.3})}
  L.sort((x,y)=>x.t-y.t);
  for(const {R} of L.slice(0,6)){const l=R.chargers.filter(c=>c.x<=.6&&spot(c)).map(c=>({c,p:spot(c)})).filter(({p})=>{const u=gap(A,p),v=gap(p,B);return u>25&&v>25&&u+v<full*1.35}),n=Math.min(8,Math.max(2,Math.round(R.D/110))),mid=[];
   for(let i=0;i<n;i++){const d=R.D*(i+.5)/n,m=l.reduce((m,c)=>!m||Math.abs(c.c.d-d)<Math.abs(m.c.d-d)?c:m,null);if(m&&!mid.includes(m))mid.push(m)}
@@ -126,17 +144,80 @@ const ownWay=(a,b,ok=()=>true)=>{const A=xyOf(a),B=xyOf(b),all=Object.values(PLA
   if(mid.length&&!back)return mid.map(m=>m.p)}
  return []};
 const passes=(g,mid)=>mid.every(p=>nearest(g.L,g.at,p,1).off<.6);
-const cook=async(g,a,b)=>{await heights(g);let R=shape(g,a,b);g.known={};if(R.ask.length){g.known=await measure(g,R.ask);R=shape(g,a,b,g.known)}return R};
+const cook=async(g,a,b)=>{g.known={};await heights(g);return shape(g,a,b,g.known)};
+// First look at the chargers along the roads from a to b: the closest ones of every 12 km
+const warm=async(a,b)=>{let any=0;for(const R of cache[a+'>'+b]||[])if(!R.g.m){R.g.m=1;const l=spread(R.ask,Math.min(90,Math.max(30,Math.ceil(R.g.km/12))));
+ try{for(let i=0;i<l.length;i+=30){Object.assign(R.g.known,await measure(R.g,l.slice(i,i+30)));any=1}}catch{break}}
+ if(any)again(a,b)};
 const via=async(a,b,mid)=>roadLine((await askRoad(`route/v1/driving/${[xyOf(a),...mid,xyOf(b)].map(ll).join(';')}?overview=full&geometries=polyline&steps=true`)).routes[0]);
-const store=(a,b,l)=>{const t=R=>R.time(R.D);l.sort((x,y)=>t(x)-t(y));l=l.filter(R=>t(R)<=t(l[0])*1.45&&R.D<=l[0].D*1.5).slice(0,4);l.tried=cache[a+'>'+b]?.tried;cache[a+'>'+b]=l;cache[b+'>'+a]=l.map(R=>shape(flipped(R.g),b,a,R.g.known));return l};
+const store=(a,b,l)=>{const t=R=>R.time(R.D);l.sort((x,y)=>t(x)-t(y));l=l.filter(R=>t(R)<=t(l[0])*1.45&&R.D<=l[0].D*1.5).slice(0,4);l.tried=cache[a+'>'+b]?.tried;cache[a+'>'+b]=l;cache[b+'>'+a]=l.map(R=>{const g=R.g.F??=flipped(R.g);return shape(g,b,a,g.known)});return l};
+// After measuring more: the same roads, with better distances. The way back is measured on its own, because a charger can be easy to reach from one side only
+const again=(a,b)=>{const k=a+'>'+b;cache[k]=Object.assign(cache[k].map(R=>shape(R.g,a,b,R.g.known)),{tried:cache[k].tried})};
+// Do we need the route service for this trip? Not if our own measured highways cover the whole way
+const looked=(a,b)=>!!(SPOT[a]||SPOT[b]||!ownRoads(a,b)[0]?.own);
+// Plan a trip on roads from the route service. The chargers that a plan counts on (its stops and their backups) are measured first. If that changes the plan, we look again.
+// No plan yet, or a stop without a backup? Then more of the chargers along the road are measured, and once we also look at one of our own highways
+async function settle(o){
+ const a=o.from,b=o.to,key=a+'>'+b;await findRoads(a,b);await warm(a,b);let all,opts,more=0;
+ const weak=()=>!opts.length||opts[0].r.items.some(i=>!i.safe),count=()=>{all=allPlans(o);opts=choices(all,0,0)};
+ for(let n=0;n<10;n++){
+  count();const w=weak(),jobs=[];
+  cache[key].forEach((R,road)=>{const ids=new Set(opts.filter(p=>p.road===road).flatMap(p=>p.r.items.flatMap(i=>[i.c,i.back,i.next])).filter(c=>c?.est).map(idOf)),l=R.ask.filter(x=>ids.has(x.id));
+   if(w&&more<4)l.push(...spread(R.ask.filter(x=>!ids.has(x.id)),Math.max(0,30-l.length)));if(l.length)jobs.push([R,l.slice(0,30)])});
+  if(w)more++;
+  if(jobs.length){try{for(const [R,l] of jobs)Object.assign(R.g.known,await measure(R.g,l))}catch{break}again(a,b);continue}
+  if(!w||!await safer(a,b,(x,y,R)=>{const t=trip({...o,from:x,to:y,R,goal:'balance'},[]);return !t.fail&&t.items.filter(i=>!i.safe).length<(opts[0]?.r.items.filter(i=>!i.safe).length??9)}))break;
+  await warm(a,b)}
+ return {all,opts}}
+// The answer at the top. kmOf: the longest stretch without a charger we can use
+const gaps=R=>{const l=[0,...R.chargers.filter(c=>c.x<=FAR).map(c=>c.d),R.D];return Math.max(...l.slice(1).map((d,i)=>d-l[i]))};
+const called=c=>c.name+(c.area?' ('+c.area+')':'');
+function verdict(o,r,opts){
+ const R=routeOf(o.from,o.to,o.road||0),st=r.items,bad=st.filter(i=>!i.safe),n=st.length,far=Math.round(gaps(R)),long=far>=40?` The longest stretch without a charger we know of is ${far} km.`:'';
+ if(!n)return {k:'yes',h:'Yes, it\'s possible without charging on the way',t:`You'd arrive with about ${r.arr}%.`};
+ if(!bad.length)return {k:'yes',h:'Yes, it\'s possible',t:`${n===1?'The stop is':`All ${n} stops are`} at ${n===1?'a real charger':'real chargers'} from public lists, with enough battery to try others if one is down.${long}`};
+ const good=opts.find(p=>p.r.items.every(i=>i.safe)),i=bad.reduce((a,b)=>b.arr<a.arr||b.arr===a.arr&&!b.one&&a.one?b:a),k=Math.round((i.back.dest?R.D:i.back.d)-i.d);
+ return {k:'risk',h:'Possible, but risky',t:`Every stop is a real charger from a public list. But at ${n===1?'the only stop':bad.length===1?'1 of the '+n+' stops':bad.length===n?(n===2?'both':'all '+n)+' stops':bad.length+' of the '+n+' stops'} you'd have ${bad.every(i=>i.one)?'only just enough battery for one other charger':'too little battery to reach another one'} if it's down. The hardest is ${called(i.c)}, where you'd arrive with ${i.arr}% and ${i.back.dest?`there's no charger we know of in the last ${k} km`:`the next charger is ${k<1?'less than 1':k} km further`}.${long} ${good?'The plan "'+good.tags[0]+'" below is safer.':'Call the chargers before you leave.'}`}}
+// Why it doesn't work: the stretches that this car can't cross, on the road where they are shortest
+function whyNot(o){
+ const c=o.spec,u=useOf(o),lift=(800+16*c.kwh+70*o.ppl+o.bag)*9.8/3.6e6/.85/c.kwh*100;let best=null;
+ for(const R of roadsOf(o.from,o.to)){
+  const N=[{d:0,x:0},...R.chargers.filter(x=>x.x<=FAR&&x.d>0&&x.d<R.D),{d:R.D,x:0}],Z=N.length-1,use=(i,j)=>Math.ceil((N[j].d-N[i].d+(N[i].x+N[j].x)/2)*u+(R.up(N[j].d)-R.up(N[i].d))*lift);
+  // From everything in reach with a full battery, how far can it get? Then carry on after each stretch it can't cross
+  const cuts=[];let from=0;while(from<Z){let far=from,ok=new Set([from]);for(let i=from;i<=far&&far<Z;i++)if(ok.has(i))for(let j=i+1;j<=Z;j++)if(use(i,j)<=97){ok.add(j);far=Math.max(far,j)}else if((N[j].d-N[i].d)*u>97)break;
+   if(far>=Z)break;let a=far,b=far+1;for(const i of ok)if(use(i,far+1)<use(a,b))a=i;for(let j=far+2;j<=Z;j++)if(use(a,j)<use(a,b))b=j;cuts.push({a:N[a],b:N[b],km:Math.round(N[b].d-N[a].d),need:use(a,b),up:R.up(N[b].d)-R.up(N[a].d)});from=b}
+  const first=N.findIndex((x,i)=>i&&i<=Z&&use(0,i)<=97),score=cuts.reduce((t,x)=>t+x.need,0);if(!best||score<best.score)best={R,N,Z,use,cuts,score}}
+ if(!best)return {h:'Not possible with the chargers we know',t:''};
+ const {R,N,Z,use,cuts}=best,name=x=>x===N[0]?o.from:x===N[Z]?o.to:called(x),car=100/u,where=x=>`${x.km} km between ${name(x.a)} and ${name(x.b)}${x.a!==N[0]?`, from about km ${Math.round(x.a.d)}`:''}${x.up>700&&x.up/x.km>8?', mostly uphill':''}`;
+ if(cuts.length){const big=cuts.reduce((a,b)=>b.km>a.km?b:a),rest=cuts.filter(x=>x!==big);
+  return {h:'Not possible with the chargers we know',t:`We know of no fast charger that this car could use for about ${where(big)}. It would need ${Math.round(big.need/5)*5}% of a full battery for that.${rest.length?` ${rest.length===1?'There\'s one more stretch like that':`There are ${rest.length} more stretches like that`}: ${rest.slice(0,3).map(where).join('; ')}${rest.length>3?'; and more':''}.`:''} Another app may show a charger that we don't have.`,cuts}}
+ const full=allPlans({...o,soc:100,end:o.end}),low=allPlans({...o,soc:o.soc,end:10}),need=Math.min(...N.slice(1).map((_,i)=>use(0,i+1)))+3;
+ if(full.length)return {h:`Not possible if you start with ${o.soc}%`,t:`The chargers are too far apart for that. It works if you start with a full battery.${o.soc<need?` The closest charger we know of needs at least ${need}%.`:''}`};
+ if(low.length)return {h:`Not possible if you want to arrive with ${o.end}%`,t:`The last charger we know of is ${Math.round(R.D-N[Z-1].d)} km before ${o.to}. It works if you can arrive with 10%.`};
+ if(allPlans({...o,soc:100,end:10}).length)return {h:'Not possible with these battery levels',t:`The chargers are far apart on this road. It works if you start with a full battery and can arrive with 10%.`};
+ return {h:'Not possible with the chargers we know',t:'They\'re too far apart for this car, even with a full battery at the start. Another app may show one that we don\'t have.'}}
 // Still a stop without a backup? Then look once for one of our highways where every stop has one
 async function safer(a,b,ok){
  const key=a+'>'+b,out=cache[key];if(!out||out.tried)return false;out.tried=1;
  const mid=ownWay(a,b,ok);if(!mid.length||out.some(R=>passes(R.g,mid)))return false;
  try{store(a,b,[...out,await cook(await via(a,b,mid),a,b)]);return cache[key].length>out.length}catch{return false}}
-'''%(json.dumps(where,ensure_ascii=False,separators=(',',':')),json.dumps(bare,separators=(',',':')),json.dumps(EXTRA,ensure_ascii=False,separators=(',',':')))
-rep("globalThis.planB={",core+"globalThis.planB={EXTRA,findRoads,safer,ownWay,SPOT,WHERE,")
-rep("const key=a+'>'+b;if(cache[key])return cache[key];","const key=a+'>'+b;if(cache[key])return cache[key];if(SPOT[a]||SPOT[b])return [];")
+'''.replace('@WHERE@',json.dumps(where,ensure_ascii=False,separators=(',',':'))).replace('@AT@',json.dumps(bare,separators=(',',':')))
+rep("globalThis.planB={",core+"globalThis.planB={REALROADS,EXTRA,cook,via,store,warm,shape,line,walk,gap,gaps,beside,findRoads,safer,settle,looked,ownRoads,verdict,whyNot,cache,ownWay,SPOT,WHERE,")
+# Two of our own places: our measured highways if they cover the whole way, otherwise the route service, like for any address
+rep("const cache={};\n","""const cache={},OWN={};
+// The roads we offer between two places. Our own highways only count if every part of the quickest way is measured. Anything else comes from the route service, in findRoads
+function roadsOf(a,b){const key=a+'>'+b;if(cache[key])return cache[key];if(SPOT[a]||SPOT[b])return [];const l=ownRoads(a,b);return l.length&&l[0].own?cache[key]=l.filter(R=>R.own):[]}
+""")
+rep("function roadsOf(a,b){\n const key=a+'>'+b;if(cache[key])return cache[key];\n if(reach(cityOf(a),cityOf(b))===2)return cache[key]=[];","function ownRoads(a,b){\n const key=a+'>'+b;if(OWN[key])return OWN[key];if(SPOT[a]||SPOT[b])return [];\n if(reach(cityOf(a),cityOf(b))===2)return OWN[key]=[];")
+rep("if(!first)return cache[key]=[]; // no roads","if(!first)return OWN[key]=[]; // no roads")
+rep(" return cache[key]=out;\n}"," return OWN[key]=out;\n}")
+rep("||out[0].chargers.some(c=>!c.real)))out.push(R)","||!out[0].own))out.push(R)")
+rep(" const add=(name,at)=>ch.push({id:name+at,name,d:at,...sample(name)}),base=i=>"," const base=i=>")
+rep("  }else list.forEach(([t,k])=>add(t,d+k));\n","  }\n")
+rep("  if(n<legs.length-1&&b0==null&&base(legs[n+1][2])==null)add(y,d);\n","")
+rep(" return {D:d,pts,forest,toll:legs"," return {D:d,own:legs.every(l=>base(l[2])!=null)?1:0,pts,forest,toll:legs")
+i=s.index("// Sample speed, trust score");j=s.index("// How much longer a road takes than its free-flowing time");s=s[:i]+s[j:]
+rep("return {D,via:R.via,by:R.by,items,fail:cur","return {D,any:R.any,via:R.via,by:R.by,items,fail:cur");rep("return {D,via:R.via,by:R.by,items,arr:p.arr","return {D,any:R.any,via:R.via,by:R.by,items,arr:p.arr")
 # ---------- the search boxes ----------
 TOWNLIST=open(KIT+'/towns.json',encoding='utf8').read()
 rep("const search=(id,items,none,extra=[])=>{","// About 3,500 Indian towns from GeoNames (CC BY 4.0), so towns work without the address search. By state, the biggest first\nconst TOWNLIST=Object.entries("+TOWNLIST+").flatMap(([s,l])=>l.split(';').map(x=>{const [n,a,b]=x.split('|');return {n,s,p:[+a,+b]}})).filter(x=>!(STATE[x.n]&&WHERE[x.n]&&gap(WHERE[x.n],x.p)<12));\n"+"""// Address search. Photon knows areas, landmarks and streets. If it doesn't answer, Open-Meteo still knows towns and villages
@@ -175,26 +256,61 @@ rep("pick(hits[li.dataset.i].n);q.blur()","{const h=hits[li.dataset.i];q.blur();
 rep("No match. We cover 98 places, from Srinagar and Siliguri down to Kanyakumari. Try a bigger town nearby.","Nothing found. Check the spelling, or try the area, a landmark or the nearest town.",2)
 rep('enterkeyhint="done" placeholder="Type or choose">','enterkeyhint="done" placeholder="Address, area or town">',2)
 # ---------- planning ----------
-rep(" const both=o.from&&o.to,one="," const both=o.from&&o.to,any=both&&(SPOT[o.from]||SPOT[o.to]),key=o.from+'>'+o.to,wait=any&&!cache[key];\n const one=")
-rep("far=both&&!one&&!roadsOf(o.from,o.to).length","far=both&&!one&&!wait&&!roadsOf(o.from,o.to).length")
+rep(" const both=o.from&&o.to,one="," const both=o.from&&o.to,key=o.from+'>'+o.to,any=both&&cityOf(o.from)!==cityOf(o.to)&&looked(o.from,o.to),wait=any&&!cache[key]?.length;\n const one=")
+rep("far=both&&!one&&!roadsOf(o.from,o.to).length","far=both&&!one&&!any&&!roadsOf(o.from,o.to).length")
 rep("km=both&&!far?one?0:","km=both&&!far&&!wait?one?0:")
-rep(" const msg=$('msg');msg.innerHTML='';",""" const msg=$('msg');msg.innerHTML='';
- if(wait&&!one&&bad!==key){findRoads(o.from,o.to).then(()=>{if(place('from')+'>'+place('to')===key)go()},()=>{if(place('from')+'>'+place('to')===key){bad=key;go();bad=''}})}""")
-rep("let evs=[],last=null,o,","let bad='',evs=[],last=null,o,")
+rep(" const msg=$('msg');msg.innerHTML='';",""" const msg=$('msg');msg.innerHTML='';msg.className='';
+ if(wait&&bad!==key){findRoads(o.from,o.to).then(()=>{if(place('from')+'>'+place('to')===key)go()},()=>{if(place('from')+'>'+place('to')===key){bad=key;go();bad=''}})}""")
+rep("let evs=[],last=null,o,","let bad='',done={},busy='',evs=[],last=null,o,")
 rep(" if(far){$('out').hidden=true;",""" if(wait){$('out').hidden=true;
-  if(bad===key){msg.innerHTML="<p><b>We couldn't get the road for this trip.</b> The free map service may be busy or your internet may be off. You can also pick the nearest big town from the list, which works without it.</p><button type=\\"button\\" id=\\"again\\">Try again</button>";$('again').onclick=()=>{bad='';go()}}
+  if(bad===key){msg.innerHTML="<p><b>We couldn't get the road for this trip.</b> The free map service may be busy or your internet may be off.</p><button type=\\"button\\" id=\\"again\\">Try again</button>";$('again').onclick=()=>{bad='';go()}}
   else{msg.className='ok';msg.innerHTML='<p><b>Finding the real road…</b> This can take 5 to 15 seconds.</p>'}
   return}
+ // On these roads, the chargers that the plan counts on are measured first
+ const sig=any&&JSON.stringify([key,o.car,$('car').value,o.ver,o.age,o.soc,o.end,o.ppl,o.bag,o.start]);
+ if(any&&!evs.length&&done.sig!==sig){$('out').hidden=true;msg.className='ok';msg.innerHTML='<p><b>Checking the chargers along the road…</b> This can take a few seconds.</p>';
+  if(busy!==sig){busy=sig;const q={...o};settle(q).catch(()=>({all:allPlans(q)})).then(r=>{if(busy===sig){busy='';done={sig,all:r.all};go()}})}
+  return}
  if(far){$('out').hidden=true;""")
-rep("  opts=choices(all,lim,bud);if(chosen>=opts.length)chosen=0}","""  opts=choices(all,lim,bud);if(chosen>=opts.length)chosen=0;
-  // No plan, or a stop without a backup? Then look for a safer way too, and plan again if there is one
-  if(any&&!cache[key].tried&&(!opts.length||opts[0].r.items.some(i=>!i.safe))){const q={...o};safer(o.from,o.to,(x,y,R)=>{const n=roadsOf(x,y).indexOf(R),t=trip({...q,from:x,to:y,road:n,goal:'balance'},[]);return !t.fail&&t.items.filter(i=>!i.safe).length<(opts[0]?.r.items.filter(i=>!i.safe).length??9)}).then(y=>{if(y&&place('from')+'>'+place('to')===key&&!evs.length)go()})}}""")
-rep(":allPlans({...o,soc:100,end:10}).length?",":any?(()=>{const R=routeOf(o.from,o.to,0),c=R.chargers.map(x=>x.d);let w=0,at=0,p=0;for(const d of [...c,R.D]){if(d-p>w){w=d-p;at=p}p=d}return `<p><b>We can't plan this trip yet.</b> It's ${R.D} km, and we know ${c.length||'no'} charger${c.length===1?'':'s'} along the road${w>60?`, with a gap of about ${Math.round(w)} km ${at?`after km ${Math.round(at)}`:'from the start'}`:''}. ${allPlans({...o,soc:100,end:10}).length?'It works if you start with more battery, or arrive with less.':\"Another app may show chargers that we don't have.\"}</p>`})():allPlans({...o,soc:100,end:10}).length?".replace('\\"','"'))
+rep("  all=allPlans(o);note='';","  all=any?done.all:allPlans(o);note='';")
+rep(""" else if(r.fail)msg.innerHTML=evs.length?""",""" else if(r.fail&&!evs.length){const a=whyNot(o);msg.className='no';msg.innerHTML=`<p><b class="big">✕ ${a.h}</b>${a.t}</p>`}
+ else if(r.fail)msg.innerHTML=evs.length?""")
+i=s.index("allPlans({...o,soc:100,end:10}).length?'<p><b>This trip won");j=s.index(" else{\n  const lk=r.items.findLastIndex");s=s[:i]+"'';\n"+s[j:]
 rep("  const sh=shut(r,o.road);","  if(any)$('via').insertAdjacentHTML('beforeend','<span class=\"note\">This road comes from open map data, so times and tolls are rougher than on our own highways. Google Maps will show you the exact way.</span>');\n  const sh=shut(r,o.road);")
+rep("  if(!evs.length){\n   const kind=","  {const a=evs.length?null:verdict(o,r,opts);$('ans').hidden=!a;if(a){$('ans').className=a.k;$('ans').innerHTML=`<b class=\"big\">${a.k==='yes'?'✓':'!'} ${a.h}</b><span>${a.t}</span>`}}\n  if(!evs.length){\n   const kind=")
+rep('<section id="opts">','<div id="ans" role="status" hidden></div>\n<section id="opts">')
+rep("main.w{padding-block:24px 40px}\n","main.w{padding-block:24px 40px}\n#ans{border-radius:10px;padding:14px 18px;margin-bottom:26px;max-width:80ch}#ans span{display:block;margin-top:4px}.big{font-size:21px;line-height:1.25;font-weight:800;display:block}#ans.yes{background:light-dark(#dff2e4,#1d4a2c);color:light-dark(#0f4a23,#d3f7dd)}#ans.risk{background:light-dark(#fff0b8,#54470f);color:light-dark(#453600,#ffefb0)}#msg .big{margin-bottom:4px}\n")
 # ---------- wording ----------
-rep('<p id="needs"></p><p>','<p id="needs"></p><p>New: start and end anywhere in India. Type an address, area, landmark or village, or use your location. We find the real road, but some areas have few chargers on our lists.</p><p>')
+N=len({i for i,_ in rows})+len(EXTRA);NN=f'{N:,}'
+DESC=f'Plan charging stops, backups, time and cost for EV road trips anywhere in India. It tells you if the trip is possible with the {NN} real fast chargers on its list, or where the gap is.'
+rep('Plan charging stops, backups, time and cost for EV road trips across India, from Srinagar, Delhi and Siliguri down to Kanyakumari. Real chargers on 35 highways, samples elsewhere.',DESC,2)
+rep('An electric car trip planner for India, from Srinagar and Siliguri down to Kanyakumari, with 98 places to choose from.','An electric car trip planner for India. Start and end at any address, town or village, and it says whether the trip is possible, risky or not possible with the chargers it knows.')
+rep('Real chargers on 35 highways, samples elsewhere. Also called an EV route planner.',f'{NN} real fast chargers, also shown on a map by company. Also called an EV route planner.')
+rep('<p>Plan your EV trip from Srinagar, Delhi and Kolkata down to Kanyakumari. If a charger is down, we reroute you.</p>','<p>Plan your EV trip anywhere in India, with real chargers at every stop. If one is down, we reroute you.</p>')
+rep('>Try a sample trip</button><span class="demo">Real chargers on 35 highways</span>',f'>Try an example trip</button><a class="demo" href="map.html">See all {NN} chargers on a map</a>')
+rep('.demo{border:2px solid #17171a;border-radius:6px;padding:4px 10px 2px;font-weight:600;font-size:15px}','.demo{border:2px solid #17171a;border-radius:8px;padding:9px 14px 7px;font-weight:600;font-size:16px;color:#17171a;text-decoration:none}.demo:focus-visible{outline-color:#17171a}')
+rep("<p>The chargers are now real on thirty-five highways, from Srinagar and Siliguri down to Kanyakumari. They're all listed at the bottom of this page. Everywhere else they're still samples.</p>",f"<p>Start and end anywhere in India. Type an address, area, landmark or village, or use your location. We find the real road and tell you if the trip is possible, risky or not possible with the {NN} fast chargers on our list.</p>")
+rep('<summary>All thirty-five highways with real chargers</summary><p>','<summary>The thirty-five highways we measured ourselves</summary><p>On these, we checked how far each charger is from the road and which side it\'s on. Anywhere else, the planner looks that up when you plan the trip.</p><p>')
 # ---------- credits ----------
-rep("contributors. Everywhere else, charger names,","contributors (<a href=\"https://www.openstreetmap.org/fixthemap\" target=\"_blank\" rel=\"noopener\">fix the map</a>). When you type an address, what you type goes to <a href=\"https://photon.komoot.io\" target=\"_blank\" rel=\"noopener\">Photon by komoot</a> or <a href=\"https://open-meteo.com\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a> (place names from <a href=\"https://www.geonames.org\" target=\"_blank\" rel=\"noopener\">GeoNames</a>, CC BY 4.0), and your start and end go to the <a href=\"https://routing.openstreetmap.de/about.html\" target=\"_blank\" rel=\"noopener\">FOSSGIS route service</a>. Hills come from Open-Meteo. We don't keep any of it. Everywhere else, charger names,")
+rep('<p>Please don\'t rely on it alone for a real drive. On the thirty-five highways in that list, the chargers are real, but we haven\'t confirmed that they work. Their details come from',f'<p>Please don\'t rely on it alone for a real drive. The {NN} chargers are real, but we haven\'t confirmed that they work, and we don\'t know every charger in India. You can <a href="map.html">see them all on a map</a>. Their details come from')
+rep("on the dates shown. The one on the Agra","on the dates shown. Most lists give the spot, but some Jio-bp and ChargeZone ones are only right to about a kilometre, so for those we link to the address. The one on the Agra")
+rep("contributors. Everywhere else, charger names, scores and speeds are samples. All distances","contributors (<a href=\"https://www.openstreetmap.org/fixthemap\" target=\"_blank\" rel=\"noopener\">fix the map</a>). When you type an address, what you type goes to <a href=\"https://photon.komoot.io\" target=\"_blank\" rel=\"noopener\">Photon by komoot</a> or <a href=\"https://open-meteo.com\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a> (place names from <a href=\"https://www.geonames.org\" target=\"_blank\" rel=\"noopener\">GeoNames</a>, CC BY 4.0), and for most trips the spots where you start and end go to the <a href=\"https://routing.openstreetmap.de/about.html\" target=\"_blank\" rel=\"noopener\">FOSSGIS route service</a>. Hills come from Open-Meteo. We don't keep any of it. All distances")
+rep("Real chargers use their listed price, or ₹24 a unit if we couldn't find a recent one. Samples cost between ₹18 and ₹27. Neither includes the charge you leave home with.","Chargers use their listed price, or ₹24 a unit if we couldn't find a recent one. That doesn't include the charge you leave home with.")
+# ---------- the chargers from the separate file ----------
+i=s.rindex('<script>\n{');s=s[:i]+f'<script src="chargers.js?v={VER}"></script>\n'+s[i:]
+rep("const both=o.from&&o.to,key=","$('late').hidden=!!globalThis.CHARGERS;const both=o.from&&o.to,key=")
+rep('<div id="msg" role="status"></div>','<div id="msg" role="status"></div>\n<p id="late" class="low" hidden>Most of our charger list didn\'t load, so trips may look worse than they are. Check your internet and reload the page.</p>')
 if not LIVE:
-    rep('<meta name="theme-color"','<meta name="robots" content="noindex"><meta name="theme-color"');rep('<span class="demo">Real','<span class="demo">Test copy: real')
-import os;os.makedirs(os.path.dirname(OUT),exist_ok=True);open(OUT,'w',encoding='utf8').write(s);print(OUT,len(s.encode()))
+    rep('<meta name="theme-color"','<meta name="robots" content="noindex"><meta name="theme-color"');rep('<h1>Plan B</h1>','<h1>Plan B, test copy</h1>')
+os.makedirs(os.path.dirname(OUT),exist_ok=True);open(OUT,'w',encoding='utf8').write(s);open(KIT+'/out/chargers.js','w',encoding='utf8').write(CJS)
+if os.path.exists(KIT+'/map.html'):
+    # The map page: the chargers on our own highways are built in, the rest come from chargers.js
+    own={}
+    for l in json.loads(subprocess.run(['node','-e',"const B=require('"+KIT+"/load.js')('"+SRC+"');console.log(JSON.stringify(B.REAL.map(r=>[r.id.split('-')[0],r.name,r.area,r.co,r.kw,r.plugs,r.guess?0:r.price,r.q,r.src,r.seen])))"],capture_output=True,text=True).stdout):
+        p=num(l[7]) if re.match(r'^[\d.]+,[\d.]+$',l[7] or '') else P['C'].get(l[0])
+        if l[0] in own or not p: continue
+        own[l[0]]=[*l[:7],*[round(x,5) for x in p],l[8],l[9],'' if re.match(r'^[\d.]+,[\d.]+$',l[7]) else l[7]]
+    lost=[i for i in {i for i,_ in rows} if i not in own];print('chargers without a spot for the map:',lost)
+    m=open(KIT+'/map.html',encoding='utf8').read();m=m.replace('@OWN@',json.dumps(list(own.values()),ensure_ascii=False,separators=(',',':'))).replace('@VER@',VER).replace('@N@',NN)
+    open(KIT+'/out/map.html','w',encoding='utf8').write(m)
+print(OUT,len(s.encode()),'chargers.js',len(CJS.encode()),'chargers',N)

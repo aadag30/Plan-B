@@ -271,74 +271,74 @@ const short=n=>SHORT[n]||PART[n]?.area||n;
 // Height above sea level (m), used to add battery for climbs. Includes junction towns.
 const GUDALUR={Gundlupet:50,'Wayanad (Kalpetta)':68}; // km from there to Gudalur, on the way to Ooty
 const HIGH={'Humnabad':640,'Villupuram':45,'Ulundurpet':60,'Raipur':298,'Sambalpur':145,'Kharagpur':40,'Roorkee':268,'Haridwar':314,'Rishikesh':340,'Dehradun':640,'Rampur Maniharan':272,'Pathankot':331,'Jammu':327,'Srinagar':1585,'Prayagraj':98,'Ayodhya':93,'Gorakhpur':84,'Malda':17,'Siliguri':122,'Indore':553,'Bhopal':527,'Brahmapur':26,'Bhubaneswar':45,'Durgapur':65,'Dhanbad':227,'Dobhi':115,'Bodh Gaya':113,'Amane':20,'Sinnar':680,'Kopargaon':500,'Maliwada':590,'Jalna':510,'Khamgaon':310,'Akola':282,'Amravati':343,'Ambala':264,'Ludhiana':244,'Phagwara':234,'Jalandhar':228,'Amritsar':234,'Varanasi':81,'Dichpally':380,'Jhansi':285,'Gwalior':211,'Kanpur':126,'Lucknow':123,'Delhi':215,'Jaipur':430,'Agra':170,'Bandikui':290,'Dausa':330,'Mathura':175,'Vadodara':39,'Ahmedabad':53,'Udaipur':600,'Ajmer':486,'Kishangarh':450,'Chandigarh':321,'Lonavala':620,'Pune':560,'Satara':650,'Mahabaleshwar':1350,'Kolhapur':550,'Nipani':600,'Belagavi':760,'Nashik':580,'Shirdi':500,'Ahilyanagar':650,'Chhatrapati Sambhajinagar':570,'Nagpur':310,'Solapur':460,'Hyderabad':540,'Armoor':370,'Nizamabad':390,'Warangal':270,'Khammam':110,'Suryapet':180,'Tirupati':160,'Kurnool':280,'Anantapur':340,'Bengaluru':900,'Krishnagiri':500,'Vellore':215,'Salem':280,'Coimbatore':410,'Ooty':2240,'Gundlupet':820,'Mysuru':760,'Coorg (Madikeri)':1150,'Wayanad (Kalpetta)':780,'Hubballi':640,'Chitradurga':730,'Tumakuru':820,'Kadur':760,'Shivamogga':570,'Chikkamagaluru':1090,'Hassan':970,'Hampi':470,'Vijayapura':590,'Kalaburagi':455,'Palakkad':85,'Munnar':1500,'Madurai':135,'Kodaikanal':2130,'Tiruchirappalli':85,'Thanjavur':60};
-// Roads: from, to, approximate km, typical km/h, sample charger towns with km from the start
+// Roads: from, to, approximate km, typical km/h
 const ROADS=[
- ['Mumbai','Panvel',40,45,''],['Panvel','Lonavala',45,65,'Khopoli 32'],['Lonavala','Pune',65,65,'Talegaon 30'],
- ['Panvel','Ratnagiri',285,67,'Pen 30, Mangaon 100, Mahad 130, Chiplun 200, Sangameshwar 245'],['Ratnagiri','Goa (Panaji)',212,69,'Rajapur 55, Kankavli 105, Kudal 135, Sawantwadi 155, Mapusa 200'],
- ['Mumbai','Amane',57,44,''],['Amane','Nashik',121,66,''],['Nashik','Shirdi',88,55,'Sinnar 30'],['Nashik','Pune',212,52,'Sangamner 70, Narayangaon 135, Chakan 180'],
- ['Shirdi','Ahilyanagar',83,52,'Rahuri 45'],['Pune','Ahilyanagar',120,55,'Shirur 67'],['Ahilyanagar','Chhatrapati Sambhajinagar',115,58,'Nevasa 58'],
- ['Kopargaon','Shirdi',11,35,''],['Maliwada','Chhatrapati Sambhajinagar',14,35,''],['Chhatrapati Sambhajinagar','Jalna',51,50,''],['Jalna','Khamgaon',149,47,''],['Khamgaon','Akola',50,50,''],['Akola','Amravati',93,62,''],['Amravati','Nagpur',154,62,''],
- ['Pune','Satara',112,60,'Shirwal 50'],['Satara','Mahabaleshwar',56,38,''],['Satara','Kolhapur',122,60,'Karad 52, Islampur 82'],['Kolhapur','Nipani',42,68,''],['Kolhapur','Ratnagiri',130,42,'Shahuwadi 48, Pali 110'],
- ['Nipani','Belagavi',72,70,'Sankeshwar 22'],['Nipani','Goa (Panaji)',170,45,'Ajara 40, Amboli 78, Sawantwadi 108, Mapusa 157'],['Belagavi','Goa (Panaji)',125,40,'Jamboti 28, Sanquelim 85'],
- ['Kolhapur','Solapur',225,60,'Miraj 48, Kavathe Mahankal 90, Sangola 145, Mangalvedha 172'],['Pune','Solapur',253,58,''],
- ['Solapur','Humnabad',142,58,''],['Humnabad','Hyderabad',169,58,''],['Humnabad','Kalaburagi',60,62,''],['Kalaburagi','Solapur',110,58,'Akkalkot 72'],['Kalaburagi','Vijayapura',160,52,'Jewargi 40, Sindagi 98'],['Solapur','Vijayapura',100,65,'Zalaki 50'],
- ['Chhatrapati Sambhajinagar','Solapur',310,60,'Pachod 45, Gevrai 88, Beed 130, Washi 190, Dharashiv 245, Tuljapur 265'],
- ['Hyderabad','Dichpally',155,61,''],['Dichpally','Armoor',26,61,''],['Armoor','Nagpur',311,61,''],['Dichpally','Nizamabad',15,45,''],['Armoor','Nizamabad',34,55,''],
- ['Hyderabad','Warangal',145,60,'Bhongir 48, Jangaon 85'],['Warangal','Khammam',120,48,'Mahabubabad 65'],['Hyderabad','Suryapet',133,58,''],
- ['Suryapet','Khammam',62,58,''],['Khammam','Rajahmundry',175,85,'Sathupalli 72, Jangareddygudem 115'],['Suryapet','Vijayawada',142,63,''],['Vijayawada','Guntur',38,50,''],
- ['Vijayawada','Rajahmundry',159,58,''],['Rajahmundry','Visakhapatnam',204,57,''],
- ['Guntur','Ongole',114,72,''],['Ongole','Nellore',129,72,''],['Ongole','Hyderabad',322,62,'Addanki 38, Piduguralla 105, Miryalaguda 155, Nalgonda 205, Choutuppal 272'],['Guntur','Kurnool',285,52,'Narasaraopet 45, Vinukonda 85, Markapur 135, Giddalur 180, Nandyal 215'],
- ['Nellore','Naidupeta',68,72,''],['Naidupeta','Chennai',108,60,''],['Naidupeta','Tirupati',62,58,'Srikalahasti 30'],
- ['Tirupati','Chennai',135,50,'Puttur 35, Tiruvallur 90'],['Tirupati','Bengaluru',250,58,'Chittoor 70, Palamaner 110, Mulbagal 150, Kolar 180, Hoskote 222'],['Tirupati','Vellore',108,55,'Chittoor 70'],
- ['Hyderabad','Kurnool',212,66,'Shadnagar 50, Jadcherla 85, Kothakota 132, Alampur 190'],['Kurnool','Anantapur',145,67,'Dhone 52, Gooty 92'],
- ['Anantapur','Bengaluru',213,62,'Penukonda 75, Bagepalli 113, Chikkaballapur 157'],['Kurnool','Tirupati',340,55,'Nandyal 72, Allagadda 112, Mydukur 170, Kadapa 205, Rajampet 258, Kodur 295'],
- ['Bengaluru','Krishnagiri',90,55,'Hosur 40'],['Krishnagiri','Vellore',120,68,'Vaniyambadi 52, Ambur 70'],['Vellore','Chennai',138,54,'Ranipet 25, Kanchipuram 68, Sriperumbudur 98'],
- ['Krishnagiri','Salem',112,70,'Dharmapuri 47'],['Bengaluru','Salem',184,58,'Hosur 40, Dharmapuri 122'],['Salem','Coimbatore',163,62,'Bhavani 58, Perundurai 80, Avinashi 124'],['Salem','Madurai',232,72,'Namakkal 52, Karur 95, Dindigul 168'],['Salem','Tiruchirappalli',140,62,'Namakkal 52, Musiri 95'],
- ['Chennai','Puducherry',152,58,'Mahabalipuram 55, Marakkanam 112'],['Chennai','Villupuram',162,62,''],['Villupuram','Puducherry',40,50,''],
- ['Villupuram','Ulundurpet',40,70,''],['Ulundurpet','Tiruchirappalli',128,72,''],['Ulundurpet','Salem',142,65,''],
- ['Puducherry','Thanjavur',175,48,'Cuddalore 22, Chidambaram 65, Kumbakonam 135'],['Thanjavur','Tiruchirappalli',58,60,''],
- ['Tiruchirappalli','Madurai',130,68,''],['Tiruchirappalli','Rameswaram',232,56,'Pudukkottai 52, Karaikudi 92, Devipattinam 160, Ramanathapuram 178'],
- ['Madurai','Rameswaram',172,60,'Manamadurai 48, Paramakudi 78, Ramanathapuram 115'],['Madurai','Kodaikanal',118,38,'Batlagundu 60'],['Coimbatore','Kodaikanal',172,40,'Pollachi 42, Palani 108'],
- ['Madurai','Coimbatore',215,60,'Dindigul 65, Oddanchatram 95, Dharapuram 130, Palladam 178'],['Madurai','Tirunelveli',162,72,'Virudhunagar 52, Kovilpatti 105'],
- ['Tirunelveli','Kanyakumari',85,66,'Valliyur 45'],['Tirunelveli','Thiruvananthapuram',152,50,'Valliyur 45, Nagercoil 82, Neyyattinkara 132'],['Kanyakumari','Thiruvananthapuram',90,38,'Nagercoil 20, Neyyattinkara 70'],['Madurai','Munnar',155,42,'Theni 75, Bodinayakanur 92'],
- ['Coimbatore','Ooty',86,34,'Mettupalayam 36'],['Mysuru','Gundlupet',60,55,'Nanjangud 24'],['Gundlupet','Ooty',99,35,'Gudalur 50'],['Gundlupet','Wayanad (Kalpetta)',76,42,'Sultan Bathery 52'],['Wayanad (Kalpetta)','Ooty',118,34,'Sultan Bathery 24, Gudalur 68'],
- ['Bengaluru','Mysuru',145,68,'Ramanagara 50, Mandya 100'],['Mysuru','Coorg (Madikeri)',120,50,'Hunsur 45, Kushalnagar 88'],['Coorg (Madikeri)','Mangaluru',138,42,'Sullia 52, Puttur (Karnataka) 85'],
- ['Coorg (Madikeri)','Kannur',112,36,'Virajpet 32, Iritty 70'],['Wayanad (Kalpetta)','Kozhikode',72,36,'Thamarassery 42'],['Kozhikode','Kannur',92,40,'Vadakara 48'],
- ['Kannur','Mangaluru',155,45,'Payyanur 38, Kanhangad 70, Kasaragod 97'],['Mangaluru','Udupi',58,55,'Mulki 28'],['Udupi','Gokarna',178,58,'Kundapura 37, Bhatkal 92, Honnavar 130'],
- ['Gokarna','Goa (Panaji)',140,52,'Karwar 58, Margao 108'],['Gokarna','Hubballi',145,50,'Ankola 22, Yellapur 78'],['Hubballi','Goa (Panaji)',180,46,'Dharwad 20, Alnavar 55, Mollem 115, Ponda 150'],
- ['Belagavi','Hubballi',97,68,'Kittur 48, Dharwad 76'],['Hubballi','Chitradurga',206,70,'Haveri 75, Ranebennur 105, Davanagere 147'],['Chitradurga','Tumakuru',132,72,'Hiriyur 40, Sira 80'],
- ['Tumakuru','Bengaluru',70,55,'Nelamangala 43'],['Chitradurga','Hampi',135,64,'Chikkajogihalli 58, Kudligi 85'],['Hubballi','Hampi',160,60,'Gadag 58, Koppal 115'],['Hampi','Anantapur',165,50,'Ballari 65, Uravakonda 115'],
- ['Hampi','Hyderabad',375,52,'Gangavathi 40, Sindhanur 85, Manvi 130, Raichur 172, Makthal 225, Mahabubnagar 275, Shadnagar 325'],
- ['Vijayapura','Hampi',205,64,'Nidagundi 70, Ilkal 115, Kushtagi 140'],['Vijayapura','Hubballi',195,52,'Bilagi 60, Bagalkot 88, Nargund 142'],
- ['Tumakuru','Kadur',142,60,'Tiptur 72, Arsikere 98'],['Kadur','Shivamogga',82,52,'Tarikere 30, Bhadravathi 62'],['Kadur','Chikkamagaluru',40,48,''],
- ['Bengaluru','Hassan',185,68,'Kunigal 72, Channarayapatna 145'],['Hassan','Chikkamagaluru',60,48,'Belur 38'],['Hassan','Mangaluru',170,45,'Sakleshpur 38, Uppinangady 112, Bantwal 145'],
- ['Mysuru','Hassan',118,52,'Krishnarajanagara 40, Holenarasipura 85'],['Shivamogga','Udupi',150,38,'Thirthahalli 62, Hebri 115'],['Shivamogga','Gokarna',210,42,'Sagara 72, Jog Falls 100, Honnavar 158'],
- ['Shivamogga','Chitradurga',105,55,'Holalkere 75'],['Chikkamagaluru','Mangaluru',150,40,'Mudigere 30, Belthangady 90'],
- ['Coimbatore','Palakkad',52,60,'Walayar 25'],['Palakkad','Thrissur',65,60,'Alathur 22'],['Palakkad','Kozhikode',132,42,'Mannarkkad 40, Perinthalmanna 65, Malappuram 82'],
- ['Thrissur','Kochi',78,45,'Angamaly 45'],['Thrissur','Kozhikode',122,40,'Kunnamkulam 24, Edappal 48, Kottakkal 80'],['Kochi','Alappuzha',55,42,'Cherthala 33'],
- ['Alappuzha','Thiruvananthapuram',155,42,'Haripad 33, Kollam 87, Attingal 125'],['Kochi','Munnar',128,35,'Kothamangalam 50, Adimali 100'],['Munnar','Coimbatore',160,42,'Marayoor 40, Udumalaipettai 88, Pollachi 118'],
+ ['Mumbai','Panvel',40,45],['Panvel','Lonavala',45,65],['Lonavala','Pune',65,65],
+ ['Panvel','Ratnagiri',285,67],['Ratnagiri','Goa (Panaji)',212,69],
+ ['Mumbai','Amane',57,44],['Amane','Nashik',121,66],['Nashik','Shirdi',88,55],['Nashik','Pune',212,52],
+ ['Shirdi','Ahilyanagar',83,52],['Pune','Ahilyanagar',120,55],['Ahilyanagar','Chhatrapati Sambhajinagar',115,58],
+ ['Kopargaon','Shirdi',11,35],['Maliwada','Chhatrapati Sambhajinagar',14,35],['Chhatrapati Sambhajinagar','Jalna',51,50],['Jalna','Khamgaon',149,47],['Khamgaon','Akola',50,50],['Akola','Amravati',93,62],['Amravati','Nagpur',154,62],
+ ['Pune','Satara',112,60],['Satara','Mahabaleshwar',56,38],['Satara','Kolhapur',122,60],['Kolhapur','Nipani',42,68],['Kolhapur','Ratnagiri',130,42],
+ ['Nipani','Belagavi',72,70],['Nipani','Goa (Panaji)',170,45],['Belagavi','Goa (Panaji)',125,40],
+ ['Kolhapur','Solapur',225,60],['Pune','Solapur',253,58],
+ ['Solapur','Humnabad',142,58],['Humnabad','Hyderabad',169,58],['Humnabad','Kalaburagi',60,62],['Kalaburagi','Solapur',110,58],['Kalaburagi','Vijayapura',160,52],['Solapur','Vijayapura',100,65],
+ ['Chhatrapati Sambhajinagar','Solapur',310,60],
+ ['Hyderabad','Dichpally',155,61],['Dichpally','Armoor',26,61],['Armoor','Nagpur',311,61],['Dichpally','Nizamabad',15,45],['Armoor','Nizamabad',34,55],
+ ['Hyderabad','Warangal',145,60],['Warangal','Khammam',120,48],['Hyderabad','Suryapet',133,58],
+ ['Suryapet','Khammam',62,58],['Khammam','Rajahmundry',175,85],['Suryapet','Vijayawada',142,63],['Vijayawada','Guntur',38,50],
+ ['Vijayawada','Rajahmundry',159,58],['Rajahmundry','Visakhapatnam',204,57],
+ ['Guntur','Ongole',114,72],['Ongole','Nellore',129,72],['Ongole','Hyderabad',322,62],['Guntur','Kurnool',285,52],
+ ['Nellore','Naidupeta',68,72],['Naidupeta','Chennai',108,60],['Naidupeta','Tirupati',62,58],
+ ['Tirupati','Chennai',135,50],['Tirupati','Bengaluru',250,58],['Tirupati','Vellore',108,55],
+ ['Hyderabad','Kurnool',212,66],['Kurnool','Anantapur',145,67],
+ ['Anantapur','Bengaluru',213,62],['Kurnool','Tirupati',340,55],
+ ['Bengaluru','Krishnagiri',90,55],['Krishnagiri','Vellore',120,68],['Vellore','Chennai',138,54],
+ ['Krishnagiri','Salem',112,70],['Bengaluru','Salem',184,58],['Salem','Coimbatore',163,62],['Salem','Madurai',232,72],['Salem','Tiruchirappalli',140,62],
+ ['Chennai','Puducherry',152,58],['Chennai','Villupuram',162,62],['Villupuram','Puducherry',40,50],
+ ['Villupuram','Ulundurpet',40,70],['Ulundurpet','Tiruchirappalli',128,72],['Ulundurpet','Salem',142,65],
+ ['Puducherry','Thanjavur',175,48],['Thanjavur','Tiruchirappalli',58,60],
+ ['Tiruchirappalli','Madurai',130,68],['Tiruchirappalli','Rameswaram',232,56],
+ ['Madurai','Rameswaram',172,60],['Madurai','Kodaikanal',118,38],['Coimbatore','Kodaikanal',172,40],
+ ['Madurai','Coimbatore',215,60],['Madurai','Tirunelveli',162,72],
+ ['Tirunelveli','Kanyakumari',85,66],['Tirunelveli','Thiruvananthapuram',152,50],['Kanyakumari','Thiruvananthapuram',90,38],['Madurai','Munnar',155,42],
+ ['Coimbatore','Ooty',86,34],['Mysuru','Gundlupet',60,55],['Gundlupet','Ooty',99,35],['Gundlupet','Wayanad (Kalpetta)',76,42],['Wayanad (Kalpetta)','Ooty',118,34],
+ ['Bengaluru','Mysuru',145,68],['Mysuru','Coorg (Madikeri)',120,50],['Coorg (Madikeri)','Mangaluru',138,42],
+ ['Coorg (Madikeri)','Kannur',112,36],['Wayanad (Kalpetta)','Kozhikode',72,36],['Kozhikode','Kannur',92,40],
+ ['Kannur','Mangaluru',155,45],['Mangaluru','Udupi',58,55],['Udupi','Gokarna',178,58],
+ ['Gokarna','Goa (Panaji)',140,52],['Gokarna','Hubballi',145,50],['Hubballi','Goa (Panaji)',180,46],
+ ['Belagavi','Hubballi',97,68],['Hubballi','Chitradurga',206,70],['Chitradurga','Tumakuru',132,72],
+ ['Tumakuru','Bengaluru',70,55],['Chitradurga','Hampi',135,64],['Hubballi','Hampi',160,60],['Hampi','Anantapur',165,50],
+ ['Hampi','Hyderabad',375,52],
+ ['Vijayapura','Hampi',205,64],['Vijayapura','Hubballi',195,52],
+ ['Tumakuru','Kadur',142,60],['Kadur','Shivamogga',82,52],['Kadur','Chikkamagaluru',40,48],
+ ['Bengaluru','Hassan',185,68],['Hassan','Chikkamagaluru',60,48],['Hassan','Mangaluru',170,45],
+ ['Mysuru','Hassan',118,52],['Shivamogga','Udupi',150,38],['Shivamogga','Gokarna',210,42],
+ ['Shivamogga','Chitradurga',105,55],['Chikkamagaluru','Mangaluru',150,40],
+ ['Coimbatore','Palakkad',52,60],['Palakkad','Thrissur',65,60],['Palakkad','Kozhikode',132,42],
+ ['Thrissur','Kochi',78,45],['Thrissur','Kozhikode',122,40],['Kochi','Alappuzha',55,42],
+ ['Alappuzha','Thiruvananthapuram',155,42],['Kochi','Munnar',128,35],['Munnar','Coimbatore',160,42],
  // The north. Bandikui is where the link road to Jaipur leaves the Delhi-Mumbai Expressway
- ['Delhi','Jaipur',265,60,''],['Delhi','Bandikui',219,85,''],['Bandikui','Jaipur',79,73,''],['Bandikui','Dausa',12,75,''],['Dausa','Jaipur',67,55,''],['Agra','Dausa',168,61,''],
- ['Delhi','Agra',211,68,''],['Delhi','Mathura',146,56,''],['Mathura','Agra',60,60,''],['Delhi','Ambala',223,64,''],['Ambala','Chandigarh',42,64,''],
+ ['Delhi','Jaipur',265,60],['Delhi','Bandikui',219,85],['Bandikui','Jaipur',79,73],['Bandikui','Dausa',12,75],['Dausa','Jaipur',67,55],['Agra','Dausa',168,61],
+ ['Delhi','Agra',211,68],['Delhi','Mathura',146,56],['Mathura','Agra',60,60],['Delhi','Ambala',223,64],['Ambala','Chandigarh',42,64],
  // From Mumbai and Pune to the north. NH 48 from Mumbai and the road from Panvel through Thane meet near Vasai, and the road from Nashik joins at Pardi
- ['Mumbai','Vasai',47,42,''],['Panvel','Vasai',55,34,''],['Vasai','Pardi',145,60,''],['Nashik','Pardi',135,41,'Peint 50, Kaprada 95'],['Pardi','Surat',95,60,''],['Surat','Vadodara',147,64,''],['Vadodara','Ahmedabad',110,75,''],
- ['Ahmedabad','Udaipur',257,70,''],['Udaipur','Ajmer',264,70,''],['Ajmer','Kishangarh',37,55,''],['Udaipur','Kishangarh',318,68,''],['Kishangarh','Jaipur',98,74,''],
+ ['Mumbai','Vasai',47,42],['Panvel','Vasai',55,34],['Vasai','Pardi',145,60],['Nashik','Pardi',135,41],['Pardi','Surat',95,60],['Surat','Vadodara',147,64],['Vadodara','Ahmedabad',110,75],
+ ['Ahmedabad','Udaipur',257,70],['Udaipur','Ajmer',264,70],['Ajmer','Kishangarh',37,55],['Udaipur','Kishangarh',318,68],['Kishangarh','Jaipur',98,74],
   // From Nagpur to Agra on NH 44, and to Lucknow
-  ['Nagpur','Jhansi',592,62,''],['Jhansi','Gwalior',103,50,''],['Gwalior','Agra',119,50,''],['Agra','Lucknow',331,77,''],['Agra','Kanpur',285,64,''],['Kanpur','Lucknow',84,45,''],['Jhansi','Kanpur',228,60,''],
+  ['Nagpur','Jhansi',592,62],['Jhansi','Gwalior',103,50],['Gwalior','Agra',119,50],['Agra','Lucknow',331,77],['Agra','Kanpur',285,64],['Kanpur','Lucknow',84,45],['Jhansi','Kanpur',228,60],
  // The Samruddhi Expressway starts at Amane, near Bhiwandi. You leave it at Sinnar for Nashik, at Kopargaon for Shirdi, at Maliwada for Chhatrapati Sambhajinagar, and at Jalna for the old highway through Akola
- ['Amane','Sinnar',140,95,''],['Sinnar','Kopargaon',43,95,''],['Kopargaon','Maliwada',82,95,''],['Maliwada','Jalna',63,95,''],['Jalna','Nagpur',399,95,''],['Nashik','Sinnar',43,48,''],
+ ['Amane','Sinnar',140,95],['Sinnar','Kopargaon',43,95],['Kopargaon','Maliwada',82,95],['Maliwada','Jalna',63,95],['Jalna','Nagpur',399,95],['Nashik','Sinnar',43,48],
  // Punjab and Varanasi
- ['Ambala','Ludhiana',106,66,''],['Ludhiana','Phagwara',38,60,''],['Phagwara','Jalandhar',23,60,''],['Jalandhar','Amritsar',80,70,''],['Chandigarh','Ludhiana',99,55,''],['Chandigarh','Phagwara',126,62,''],['Lucknow','Varanasi',294,63,''],
+ ['Ambala','Ludhiana',106,66],['Ludhiana','Phagwara',38,60],['Phagwara','Jalandhar',23,60],['Jalandhar','Amritsar',80,70],['Chandigarh','Ludhiana',99,55],['Chandigarh','Phagwara',126,62],['Lucknow','Varanasi',294,63],
  // The east. Dobhi is where the road to Bodh Gaya leaves NH 19
- ['Visakhapatnam','Brahmapur',260,57,''],['Brahmapur','Bhubaneswar',170,61,''],['Bhubaneswar','Kharagpur',320,58,''],['Kharagpur','Kolkata',118,58,''],['Bhubaneswar','Puri',62,50,''],
- ['Kolkata','Durgapur',170,55,''],['Durgapur','Dhanbad',104,59,''],['Dhanbad','Dobhi',187,60,''],['Dobhi','Varanasi',225,60,''],['Dobhi','Bodh Gaya',22,42,''],
+ ['Visakhapatnam','Brahmapur',260,57],['Brahmapur','Bhubaneswar',170,61],['Bhubaneswar','Kharagpur',320,58],['Kharagpur','Kolkata',118,58],['Bhubaneswar','Puri',62,50],
+ ['Kolkata','Durgapur',170,55],['Durgapur','Dhanbad',104,59],['Dhanbad','Dobhi',187,60],['Dobhi','Varanasi',225,60],['Dobhi','Bodh Gaya',22,42],
  // Nagpur to Kolkata. Near Kharagpur the road from Sambalpur joins the one from Bhubaneswar
- ['Nagpur','Raipur',285,57,''],['Raipur','Sambalpur',273,62,''],['Sambalpur','Kharagpur',440,45,''],
+ ['Nagpur','Raipur',285,57],['Raipur','Sambalpur',273,62],['Sambalpur','Kharagpur',440,45],
  // Uttarakhand. The way to Haridwar leaves the Delhi-Dehradun Expressway near Rampur Maniharan
- ['Delhi','Rampur Maniharan',148,85,''],['Rampur Maniharan','Dehradun',79,60,''],['Rampur Maniharan','Roorkee',35,72,''],['Delhi','Roorkee',184,66,''],['Roorkee','Haridwar',31,52,''],['Haridwar','Rishikesh',27,36,''],['Roorkee','Dehradun',72,45,''],['Haridwar','Dehradun',52,43,''],['Rishikesh','Dehradun',40,42,''],
+ ['Delhi','Rampur Maniharan',148,85],['Rampur Maniharan','Dehradun',79,60],['Rampur Maniharan','Roorkee',35,72],['Delhi','Roorkee',184,66],['Roorkee','Haridwar',31,52],['Haridwar','Rishikesh',27,36],['Roorkee','Dehradun',72,45],['Haridwar','Dehradun',52,43],['Rishikesh','Dehradun',40,42],
  // Jammu and Kashmir, and the rest of the ten newest
- ['Jalandhar','Pathankot',114,56,''],['Amritsar','Pathankot',112,50,''],['Pathankot','Jammu',109,48,''],['Jammu','Srinagar',235,46,''],['Kanpur','Prayagraj',202,62,''],['Prayagraj','Varanasi',122,52,''],['Lucknow','Ayodhya',135,52,''],['Ayodhya','Gorakhpur',134,49,''],
- ['Kolkata','Malda',320,50,''],['Malda','Siliguri',251,52,''],['Nashik','Indore',417,52,''],['Indore','Bhopal',188,57,'']];
+ ['Jalandhar','Pathankot',114,56],['Amritsar','Pathankot',112,50],['Pathankot','Jammu',109,48],['Jammu','Srinagar',235,46],['Kanpur','Prayagraj',202,62],['Prayagraj','Varanasi',122,52],['Lucknow','Ayodhya',135,52],['Ayodhya','Gorakhpur',134,49],
+ ['Kolkata','Malda',320,50],['Malda','Siliguri',251,52],['Nashik','Indore',417,52],['Indore','Bhopal',188,57]];
 
 // Real chargers on thirty-five highways: Bengaluru to Mumbai, through Hubballi, Kolhapur and Pune, to Chennai, through Krishnagiri and Vellore,
 // and to Hyderabad, through Anantapur and Kurnool, Mumbai to Goa, along the coast (NH 66), or through Kolhapur and Amboli,
@@ -2070,7 +2070,6 @@ const mapsParts=(start,stops,dest)=>{
 };
 // One place at a time, from wherever the phone is
 const legUrl=n=>'https://www.google.com/maps/dir/?api=1&destination='+qry(n)+'&travelmode=driving';
-const nearUrl=n=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('EV charging station near '+addr(n));
 // The EV chargers right at a real charger's spot, with reviews, photos and a phone number
 const seeUrl=c=>/^[\d.,]+$/.test(c.q)?'https://www.google.com/maps/search/EV+charging+station/@'+c.q+',17z':'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.q);
 
@@ -2159,10 +2158,7 @@ function build(legs,a,b){
  const around=t=>way[t]>=0?((AROUND[t]?.[way[t]]??AROUND[t])||0)/2:0,slow=(t,v)=>{const m=way[t]>=0&&(SLOWIN[t]?.[way[t]]??SLOWIN[t]);return m?m/2-around(t)/v*60:0};
  legs.forEach(([x,y,i],n)=>{
   // If you start or end in a part of a big city, that road is longer or shorter
-  const [from,,km0,v,towns]=ROADS[i],p=pts.at(-1),flip=from!==x,s=n?[0,0]:more(a,y),e=n<end?[0,0]:more(b,x),u=n?around(x):0,w0=n<end?around(y):0,km=km0+s[0]+e[0]-u-w0;
-  let list=towns?towns.split(', ').map(s=>[s.replace(/ \d+$/,''),+s.match(/\d+$/)[0]]):[];
-  if(flip)list=list.map(([t,k])=>[t,km0-k]).reverse();
-  if(s[0]||e[0])list=list.map(([t,k])=>[t,k+s[0]]).filter(([,k])=>k>3&&k<km-3);
+  const [from,,km0,v]=ROADS[i],p=pts.at(-1),flip=from!==x,s=n?[0,0]:more(a,y),e=n<end?[0,0]:more(b,x),u=n?around(x):0,w0=n<end?around(y):0,km=km0+s[0]+e[0]-u-w0;
   // On a road with real chargers, use those instead, with the extra km for the way you're driving
   const b0=base(i);
   if(b0!=null){
@@ -2257,7 +2253,7 @@ function plan(cur,chargers,D,end,c,use,mode,g){
 // Full trip, replayed through everything the driver told us on the way, in order:
 // {id} = that charger was down, {id,bat} = real battery on reaching it, {d,bat} = real battery after d km
 function trip(o,evs){
- const c=o.spec,R=routeOf(o.from,o.to,o.road||0),g=GOALS[o.goal||'balance'],D=R.D,u=useOf(o);
+ const c=o.spec,R=o.R||routeOf(o.from,o.to,o.road||0),g=GOALS[o.goal||'balance'],D=R.D,u=useOf(o);
  // Climbing: weight (car guessed from battery size, plus load) x height, at 85% efficiency, as % of battery
  const lift=(800+16*c.kwh+70*o.ppl+o.bag)*9.8/3.6e6/.85/c.kwh*100;
  // f: how much battery the car really uses compared with our estimate, learned from the driver's readings
@@ -2307,7 +2303,7 @@ function trip(o,evs){
 // Every road tried with every goal
 function allPlans(o){
  const all=[];
- roadsOf(o.from,o.to).forEach((_,road)=>{for(const goal in GOALS){const r=trip({...o,road,goal},[]);if(!r.fail)all.push({road,goal,r,t:r.t,cost:r.cost,n:r.items.length,low:Math.min(100,...r.items.map(i=>i.c.rel)),real:r.items.filter(i=>i.c.real).length,near:Math.min(9,...r.items.map(i=>i.c.near??9))})}});
+ roadsOf(o.from,o.to).forEach((_,road)=>{for(const goal in GOALS){const r=trip({...o,road,goal},[]);if(!r.fail)all.push({road,goal,r,t:r.t,cost:r.cost,n:r.items.length,low:Math.min(100,...r.items.map(i=>i.c.rel)),near:Math.min(9,...r.items.map(i=>i.c.near??9))})}});
  return all;
 }
 // The best plan of each kind. lim is the longest total time in minutes and bud the most to
@@ -2326,14 +2322,13 @@ function choices(all,lim,bud){
   const l=all.filter(p=>p.goal==='balance'),top=l.find(p=>!p.road),old=i=>!i.safe&&i.c?.src==='m',risk=p=>p.r.items.reduce((t,i)=>t+(i.safe?0:i.arr<10||old(i)?3:1),0),least=l=>{const m=Math.min(...l.map(risk));return l.filter(p=>risk(p)===m)},
    nag=top&&top.r.via.includes('Jalna')&&!top.r.via.includes('Khamgaon'),
    ddn=top&&top.r.by.includes('the Delhi-Dehradun Expressway'),
-   late=top&&top.t+Math.max(top.r.items.some(i=>old(i)||!i.safe&&i.arr<10||ddn&&!i.safe&&!i.one&&i.arr<20)||nag&&top.r.items.filter(i=>!i.safe&&!i.one).length>1?nag?400:ddn||top.r.by.includes('the Agra-Lucknow Expressway')?150:60:60,top.t/10),other=!top?least(l):risk(top)&&(top.r.by.some(x=>FEW.includes(x))||top.r.via.includes('Kishangarh'))?least(l.filter(p=>p.t<=late)).filter((p,i,m)=>!m.includes(top)):[];
-  // And where the quickest road goes through Khammam and the plan stops at one of the sample chargers there, take the other road, up to one and a half times as long. We looked for real ones on the Khammam road in December 2026 and found none we could trust
-  const mock=p=>p.n-p.real,sure=top&&top.r.via.includes('Khammam')&&mock(top)?least(l.filter(p=>p.road&&!p.r.via.includes('Khammam')&&mock(p)<mock(top)&&p.t<=top.t*1.5)):[];
-  pick('Recommended',sure.length?sure:other.length?other:l.filter(p=>!p.road),score,()=>false)}
+   late=top&&top.t+Math.max(top.r.items.some(i=>old(i)||!i.safe&&i.arr<10||ddn&&!i.safe&&!i.one&&i.arr<20)||nag&&top.r.items.filter(i=>!i.safe&&!i.one).length>1?nag?400:ddn||top.r.by.includes('the Agra-Lucknow Expressway')?150:60:60,top.t/10),other=!top?least(l):risk(top)&&(top.r.by.some(x=>FEW.includes(x))||top.r.via.includes('Kishangarh'))?least(l.filter(p=>p.t<=late)).filter((p,i,m)=>!m.includes(top))
+    :top.r.any&&risk(top)?least(l.filter(p=>p.t<=top.t*1.25+30)).filter((p,i,m)=>!m.includes(top)):[]; // on other roads: up to a quarter longer
+  pick('Recommended',other.length?other:l.filter(p=>!p.road),score,()=>false)}
  pick('Fastest',all,p=>p.t,(p,b)=>p.t<b.t+.5);
  pick('Cheapest',all,p=>p.cost+p.t/1000,(p,b)=>p.cost<b.cost+.5);
- const real=all.filter(p=>p.n&&p.real===p.n); // where there are real chargers, count backups only among those
- pick(real.length?'Most backups nearby':'Most trusted chargers',all.some(p=>!p.n)?[]:real.length?real:all,p=>-p.low*1000+p.t,(p,b)=>p.low===b.low);
+ const real=all.filter(p=>p.n);
+ pick('Most backups nearby',all.some(p=>!p.n)?[]:real,p=>-p.low*1000+p.t,(p,b)=>p.low===b.low);
  pick('Fewest stops',all,p=>p.n*1000+p.t,(p,b)=>p.n===b.n);
  if(out.every(p=>p.road===out[0].road))pick('Different road',all.filter(p=>p.road!==out[0].road),score,()=>false);
  return out.sort((a,b)=>b.fits-a.fits);
@@ -2421,9 +2416,8 @@ const clock=m=>{const x=Math.round(o.start+m),d=x/1440|0,H=(x/60|0)%24;return `$
 const shut=(p,road)=>{const R=routeOf(o.from,o.to,road||0);if(!R.forest||p.fail)return '';
  for(const d of R.forest){let t=0,at=0;for(const i of p.items)if(i.d<d){t+=driveMin(R,at,i.d,o.start+t)+(i.bat?0:i.down?5:10+i.min);at=i.d}
   t+=driveMin(R,at,d,o.start+t);const h=(o.start+t)/60%24;if(h>=21||h<6)return clock(t)}return ''};
-const trust=c=>c.rel>=90?'Verified':c.rel>=75?'Mostly works':'Unverified';
 const kmTo=(a,b)=>{const k=Math.round(b.d-a.d);return k<1?'less than 1 km ahead':k+' km ahead'};
-const listed=c=>c.src==='o'?`Listed on Open Charge Map, last checked by a volunteer on ${c.seen}.`:c.src==='h'?`On HP's own charger list, read on ${c.seen}.`:c.src==='c'||c.src==='j'?`On ${c.src==='c'?'ChargeZone':'Jio-bp'}'s own station list, read on ${c.seen}. It doesn't give the power, so we've assumed ${c.kw} kW.`:c.src==='m'?`Only on map websites, with no date, so it may be old. We read them on ${c.seen}.`:c.src==='v'?`On Voltran's own station list, read on ${c.seen}. It says its chargers are 120 kW.`:c.src==='t'?`On Tata Motors' own list of its 120 kW MegaChargers, read on ${c.seen}.`:`From company news, ${c.seen}.`;
+const listed=c=>c.src==='o'?`Listed on Open Charge Map, last checked by a volunteer on ${c.seen}.${c.as?" It doesn't give the power, so we've assumed "+c.kw+' kW.':''}`:c.src==='h'?`On HP's own charger list, read on ${c.seen}.`:c.src==='c'||c.src==='j'?`On ${c.src==='c'?'ChargeZone':'Jio-bp'}'s own station list, read on ${c.seen}. It doesn't give the power, so we've assumed ${c.kw===30?'60 kW, or 30 kW a plug':c.kw+' kW'}.`:c.src==='m'?`Only on map websites, with no date, so it may be old. We read them on ${c.seen}.`:c.src==='v'?`On Voltran's own station list, read on ${c.seen}. It says its chargers are 120 kW.`:c.src==='t'?`On Tata Motors' own list of its 120 kW MegaChargers, read on ${c.seen}.`:`From company news, ${c.seen}.`;
 // Battery we expected after d km
 const wantAt=d=>{const e=[...told(i=>i.d<d||i.d===d&&i.down),{d,bat:50}];return trip(o,e).items.find(i=>i.ev===e.length-1)?.want};
 function draw(){
@@ -2487,14 +2481,11 @@ function go(){
    else{const gap=le.want-le.arr;msg.className='ok';
     msg.innerHTML=`<p><b>Plan updated from ${le.arr}%.</b> ${gap?`That's ${Math.abs(gap)}% ${gap>0?'less':'more'} than we expected`:"That's what we expected"}${Math.abs(le.more)>2?`. Your car is using about ${Math.abs(le.more)}% ${le.more>0?'more':'less'} battery than planned, so we've counted that in from here.`:'.'} ${nx?nx.here?`Charge here to ${nx.dep}%.`:`Your next stop is ${nx.c.name}, ${kmTo(le,nx)}. You'll get there with ${nx.arr}%.`:'You have enough battery to finish the trip.'} ${diff>0?`Adds ${diff} min.`:diff<0?`Saves ${-diff} min.`:'No time lost.'}${low}</p>${undo}`}}
   $('msKm').textContent=r.D.toLocaleString('en-IN');$('via').textContent=`${r.D.toLocaleString('en-IN')} km from ${o.from} to ${o.to}${r.by.length?', via '+r.by.join(', '):''}`;
-  const st=r.items.filter(i=>!i.down&&!i.bat),real=st.filter(i=>i.c.real).length;
+  const st=r.items.filter(i=>!i.down&&!i.bat);
   const limited=o.lim||o.bud;
   if(evs.length&&limited){const w=[];if(o.lim&&r.t>o.lim)w.push(hm(r.t-o.lim)+' over your time limit');if(o.bud&&r.cost>o.bud)w.push(rs(r.cost-o.bud)+' over your budget');
    if(w.length)msg.querySelector('p').insertAdjacentHTML('beforeend',` <b>You're now ${w.join(' and ')}.</b>`)}
   if(reach(cityOf(o.from),cityOf(o.to))===1)$('via').insertAdjacentHTML('beforeend',`<span class="note">There's a quicker way for part of this trip, on roads we don't have yet.</span>`);
-  // Not the quickest road, because we have no real chargers on that one yet
-  const q0=o.road&&routeOf(o.from,o.to,0),mine=routeOf(o.from,o.to,o.road||0);
-  if(q0&&q0.via.includes('Khammam')&&!mine.via.includes('Khammam'))$('via').insertAdjacentHTML('beforeend',`<span class="note">There's a quicker road through Khammam, but we haven't found real chargers there yet.${mine.chargers.every(c=>c.real)?' On this one, every charger is real.':''}</span>`);
   const at=routeOf(o.from,o.to,o.road||0).pts.map(p=>p.at),jal=at.indexOf('Jalna');
   if(jal>=0&&at.indexOf('Nagpur')>jal)$('via').insertAdjacentHTML('beforeend',`<span class="note">Towards Nagpur, we haven't found a charger on the Samruddhi Expressway for 360 km after Jalna. ${at.includes('Akola')?'So this takes the old highway through Akola and Amravati, which is 4 to 5 hours slower. If another app shows you a charger that works there, stay on the expressway.':'Look for one in another app too before you leave.'}</span>`);
   else if(jal>0&&at.includes('Akola'))$('via').insertAdjacentHTML('beforeend','<span class="note">The Samruddhi Expressway is 4 to 5 hours quicker, but in this direction its chargers are over 130 km apart. So this takes the old highway through Amravati and Akola, which has more of them.</span>');
@@ -2505,7 +2496,7 @@ function go(){
   const gd=routeOf(o.from,o.to,o.road||0),down=gd.gud!=null&&gd.gud<gd.pts.find(p=>p.at==='Gundlupet')?.d;
   if(gd.gud!=null)$('via').insertAdjacentHTML('beforeend',`<span class="warn">This goes through Gudalur. Google Maps may show a shorter way past Masinagudi, on the Kalhatti road, but ${down?"tourist cars aren't allowed to drive down it":'only a limited number of tourist cars may go up it, from 10 am to 4 pm'}.</span>`);
   if(!evs.length){
-   const mixed=opts.some(p=>p.real),kind=p=>!mixed?`lowest charger score ${p.low}`:!p.real?'sample chargers only':p.real<p.n?`${p.real} real and ${p.n-p.real} sample`:p.near?`${p.near>8?'9':p.near}+ backups near ${p.n>1?'each':'it'}`:'few backups nearby';
+   const kind=p=>p.near?`${p.near>8?'9':p.near}+ backups near ${p.n>1?'each':'it'}`:'few backups nearby';
    const fits=opts.filter(p=>p.fits).length,fast=opts.reduce((a,b)=>b.t<a.t?b:a),cheap=opts.reduce((a,b)=>b.cost<a.cost?b:a);
    $('fit').textContent=note+(limited?`${fits} of ${opts.length} plans ${fits===1?'fits':'fit'} your limits. To see more limits to choose from, set one of them back to "No limit".`:cheap.cost?`This trip takes at least ${hm(fast.t)} and costs at least ${rs(cheap.cost)}, so the limits you can pick start there.`:`This trip takes at least ${hm(fast.t)}, and there's nothing to pay on the way.`);
    $('cards').innerHTML=opts.map((p,i)=>`<button type="button" data-opt="${i}" aria-pressed="${i===chosen}"><span class="tg">${p.tags.join(', ')}</span><b>${hm(p.t)}, ${rs(p.cost)}</b>
@@ -2526,9 +2517,9 @@ function go(){
   $('legList').innerHTML=[...ahead,o.to].map((n,i)=>`<a href="${legUrl(n)}" ${ext}>${i+1}. Drive to ${short(nm(n))}</a>`).join('');
   $('here').href=here[0].url;$('here').parentElement.hidden=!ahead.length||here.length>1;
   if(evs.length){const nx=ahead[0]||o.to;$('undo').insertAdjacentHTML('beforebegin',`<a class="map" href="${legUrl(nx)}" ${ext}>Go to ${short(nm(nx))} in Google Maps</a>`)}
-  $('spotNote').textContent=!real?'Stops are set to the town, not to a charger. Before you leave, use "Find real chargers" on each stop to pick one that\'s open.':real<st.length?'Real chargers are set to their exact spot. Sample stops are only set to the town, so use "Find real chargers" on those.':'Each stop is set to the charger\'s exact spot. Check that it\'s open before you leave.';
+  $('spotNote').textContent=!st.length?'':st.every(i=>/^[\d.,]+$/.test(i.c.q))?'Each stop is set to the charger\'s exact spot. Check that it\'s open before you leave.':'Each stop is set to the charger\'s spot, or to its address if its list only gives a rough spot. Check that it\'s open before you leave.';
   const red=st.filter(i=>i.c.real&&!i.safe).length;
-  $('srcNote').textContent=!real?st.length?'Sample charger data. Tap "It\'s down" to see what happens if a charger fails when you get there.':'':`${real<st.length?'Stops marked "Sample" aren\'t real chargers yet. The others are real':'These are real chargers'}, but we haven't confirmed that they work${st.some(i=>i.c.check)?', apart from the ones marked in green':''}. So we try to keep two backups in reach at each one.${red?` With this battery, that isn\'t possible at ${red} of them (in red), so call ahead before you count on ${red>1?'them':'it'}.`:''} Check them on Google Maps before you leave, and if one is down, tap "It's down" to reroute.`;
+  $('srcNote').textContent=!st.length?'':`These are real chargers from public lists, but we haven't confirmed that they work${st.some(i=>i.c.check)?', apart from the ones marked in green':''}. So we try to keep two backups in reach at each one.${red?` With this battery, that isn\'t possible at ${red} of them (in red), so call ahead before you count on ${red>1?'them':'it'}.`:''} Check them on Google Maps before you leave, and if one is down, tap "It's down" to reroute.`;
   const lf=routeOf(o.from,o.to,o.road||0).left;$('left').textContent=lf.length?`Left out, because our phone check found them not working: ${lf.map(c=>`${c.name} (${c.check[1]})`).join(', ')}.`:'';
   // Where the driver can be: at a stop still to come, or on the road
   const nx=r.items.slice(lk+1).filter(i=>!i.here),k0=st.length-nx.length;
@@ -2546,9 +2537,9 @@ function go(){
    return `<li><i>${++n}</i><div><h3>${c.name}</h3><p class="s">${c.real?[c.co,c.area].filter(Boolean).join(', ')+'<br>':''}${seen(i)}</p>
   <div class="bar" aria-hidden="true"><b style="width:${i.arr}%"></b><u style="width:${i.dep-i.arr}%"></u></div>
   <p>Charge from ${i.arr}% to <b>${i.dep}%</b>, about ${Math.round(i.min)} min${c.real?` at ${Math.round(Math.min(c.kw,o.spec.kw))} kW`:''}, ₹${Math.round(i.rs)} ${c.guess?`if it costs ₹${c.price} a unit. We couldn't find its price`:`at ₹${c.price} a unit`}</p>
-  <p class="s" style="margin-top:8px">${c.real?`<span class="tag ${c.check?'':'mid'}">${c.check?'Confirmed by phone, '+c.check[1]:'Not confirmed yet'}</span> ${c.plugs>1?c.plugs+' plugs. ':''}${listed(c)}`:real?'<span class="tag bad">Sample</span> This isn\'t a real charger':`<span class="tag ${c.rel>=90?'':c.rel>=75?'mid':'bad'}">${trust(c)}, ${c.rel}/100</span> Last confirmed ${c.days===1?'yesterday':c.days+' days ago'}`}</p>
+  <p class="s" style="margin-top:8px">${c.real?`<span class="tag ${c.check?'':'mid'}">${c.check?'Confirmed by phone, '+c.check[1]:'Not confirmed yet'}</span> ${c.plugs>1?c.plugs+' plugs. ':''}${listed(c)}`:''}</p>
   ${c.x>=2?`<p class="s" style="margin-top:8px">Adds about ${Math.round(c.x)} km to reach it and get back on the highway.</p>`:''}
-  ${back(i)}<a href="${c.real?seeUrl(c):nearUrl(c.name)}" target="_blank" rel="noopener">${c.real?'See its reviews, hours and phone number on Google Maps':'Find real chargers near '+c.name}</a></div><button type="button" data-id="${c.id}" aria-label="${c.name}: it's down">It's down</button></li>`};
+  ${back(i)}<a href="${seeUrl(c)}" target="_blank" rel="noopener">See its reviews, hours and phone number on Google Maps</a></div><button type="button" data-id="${c.id}" aria-label="${c.name}: it's down">It's down</button></li>`};
   $('list').innerHTML=cap(o.from,`Leave ${clock(0)} with ${o.soc}%`)+(r.items.map(row).join('')||'<li><i>✓</i><div><h3>No charging needed</h3><p>Your battery covers the whole trip.</p></div></li>')+cap(o.to,`Arrive ${clock(r.t)} with ${r.arr}%`);
   draw();
  }
