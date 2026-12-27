@@ -50,7 +50,7 @@ for c,x in json.load(open(D+'todo_cz.json')).items():
     p=spot(m and m[1],loc,city,sts)
     if p:out[c]=round(nearest(p),1)
     else:none.append(c)
-have=set(re.findall(r'^(\d{5}) ',open(D+'jio_a.txt').read()+open(D+'jio_b.txt').read(),re.M))|{'72156','17797','45800','95950','68018'}|{k[1:] for k in json.load(open(D+'site.json')) if re.match(r'j\d{5}$',k)}
+have=set(re.findall(r'^(\d{5}) ',open(D+'jio_a.txt').read()+open(D+'jio_b.txt').read(),re.M))|{'72156','17797','45800','95950','68018','56020'}|{k[1:] for k in json.load(open(D+'site.json')) if re.match(r'j\d{5}$',k)}
 for l in open(D+'todo_jio.txt'):
     if l[0]=='#' or not l.strip():continue
     st,*xs=l.split()

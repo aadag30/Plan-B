@@ -37443,6 +37443,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j19291",
+"name": "Jio-bp Ankola",
+"area": "on NH 66",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Yana - Karwar Road, Ankola, Karnataka",
+"p": "14.67000,74.31000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j19874",
 "name": "Jio-bp Sodepur",
 "area": "Titagarh",
@@ -41037,6 +41051,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j76481",
+"name": "Jio-bp Mahul",
+"area": "Azamgarh district",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Imali Mahuwa, Mahul, Phoolpur, Azamgarh, Uttar Pradesh",
+"p": "26.18000,82.79000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j76828",
 "name": "Jio-bp Jalalpur",
 "area": "near Ringas",
@@ -42216,6 +42244,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j95434",
+"name": "Jio-bp Tural",
+"area": "near Sangameshwar, on NH 66",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.25009,73.55407",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j96174",
 "name": "Jio-bp Palod",
 "area": "near Kim Char Rasta",
@@ -42333,6 +42374,20 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, Upper Kharadi Main Road, Ubale Nagar, Wagholi, Pune, Maharashtra",
 "p": "18.56000,73.96000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j98526",
+"name": "Jio-bp Baradia",
+"area": "near Dwarka, on NH 51",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, NH 51, Baradia, Dwarka, Gujarat",
+"p": "22.20000,69.01000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
