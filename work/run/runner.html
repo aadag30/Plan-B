@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plan B test runner</title>
+<style>body{margin:0;background:#fff;color:#000;font:12px/1.35 monospace}pre{white-space:pre-wrap;margin:4px}canvas{display:block;image-rendering:pixelated}</style></head><body>
+<canvas id="c" width="500" height="560"></canvas><pre id="pp">working</pre>
+<script>
+const out=[],say=t=>{out.push(t);pp.textContent=out.join('\n')};
+(async()=>{
+ const J=await (await fetch('job.json?'+Date.now())).json();
+ for(const u of J.cors||[]){try{const c=new AbortController(),k=setTimeout(()=>c.abort(),20000),t=Date.now();const r=await fetch(u,{signal:c.signal});const x=await r.text();clearTimeout(k);say(r.status+' '+x.length+' '+(Date.now()-t)+'ms '+u.slice(0,90))}catch(e){say('FAIL '+String(e).slice(0,60)+' '+u.slice(0,90))}}
+ // pixel test: 3 bits in each pixel
+ const g=c.getContext('2d'),I=g.createImageData(c.width,c.height),b=new Uint8Array(c.width*c.height*3/8);let s=1;for(let i=0;i<b.length;i++){s=(s*16807)%2147483647;b[i]=s&255}
+ for(let i=0;i<c.width*c.height;i++){for(let k=0;k<3;k++){const n=i*3+k;I.data[i*4+k]=(b[n>>3]>>(7-(n&7))&1)?255:0}I.data[i*4+3]=255}
+ g.putImageData(I,0,0);say('DONE')})();
+</script></body></html>
