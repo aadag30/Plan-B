@@ -319,7 +319,7 @@ if os.path.exists(KIT+'/map.html'):
     for l in json.loads(subprocess.run(['node','-e',"const B=require('"+KIT+"/load.js')('"+SRC+"');console.log(JSON.stringify(B.REAL.map(r=>[r.id.split('-')[0],r.name,r.area,r.co,r.kw,r.plugs,r.guess?0:r.price,r.q,r.src,r.seen])))"],capture_output=True,text=True).stdout):
         p=num(l[7]) if re.match(r'^[\d.]+,[\d.]+$',l[7] or '') else P['C'].get(l[0])
         if l[0] in own or not p: continue
-        own[l[0]]=[*l[:7],*[round(x,5) for x in p],l[8],l[9],'' if re.match(r'^[\d.]+,[\d.]+$',l[7]) else l[7]]
+        own[l[0]]=[*l[:3],{'ChargeZone and Tata.ev':'ChargeZone','Statiq and Jio-bp':'Statiq'}.get(l[3],l[3]),*l[4:7],*[round(x,5) for x in p],l[8],l[9],'' if re.match(r'^[\d.]+,[\d.]+$',l[7]) else l[7]]
     lost=[i for i in {i for i,_ in rows} if i not in own];print('chargers without a spot for the map:',lost)
     m=open(KIT+'/map.html',encoding='utf8').read();m=m.replace('@OWN@',json.dumps(list(own.values()),ensure_ascii=False,separators=(',',':'))).replace('@VER@',VER).replace('@N@',NN).replace('@STATES@',open(KIT+'/states.json').read()).replace('@TOWNS@',TOWNLIST)
     open(KIT+'/out/map.html','w',encoding='utf8').write(m)

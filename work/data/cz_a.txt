@@ -1,0 +1,2 @@
+# ChargeZone stations with the spot from their own page: id lat,lon STATE Name, area
+7UdusS 24.37542,77.12399 MP TATA.ev MegaCharger Raghogarh, on NH 46
