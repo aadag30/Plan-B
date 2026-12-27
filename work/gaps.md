@@ -2,9 +2,9 @@ We planned 57 routes both ways on 27 December 2026, with a Tata Nexon EV (45 kWh
 
 - **Rishikesh to Joshimath:** none on the whole road, about 250 km
 - **Mumbai to Nagpur:** about 140 km, between Bhiwandi and Sinnar on the new expressway, or between Jalna and Khamgaon on the old road. Through Jalgaon it's about 105 km, but that way is over 100 km longer
-- **Jammu to Srinagar:** about 140 km going up from Udhampur on the main road, and 105 km coming down
+- **Jammu to Srinagar:** about 120 km going up, between Udhampur and Kokernag, and 110 km coming down
 - **Sambalpur to Kharagpur (for Kolkata):** about 130 km, between Keonjhar and Baharagora
-- **Siliguri to Gangtok:** none on the road after Siliguri, about 115 km
+- **Siliguri to Gangtok:** none on the road after Siliguri, about 110 km
 - **Jodhpur to Jaisalmer:** about 110 km
 - **Raipur to Visakhapatnam:** about 110 km, between Charama and Kondagaon
 - **Bhopal to Jhansi:** about 110 km, between Khurai and Talbehat

@@ -40,13 +40,7 @@
 70039 19.779462,85.212172 OD Kotari, on NH 16|Kotari
 # left out, the spot and the address are in different places: 72156 (Dehri on Sone, spot near Patna), 17797 (NH 31 in Katihar, spot across the Ganga near Kahalgaon)
 56211 30.996995,76.738925 HP Between Baddi and Nalagarh|Jio-bp Mobility Station, Baddi - Nalagarh road, Baddi
-14923 25.479874,84.421383 BR Jagdishpur, near Arrah|Jagdishpur, Bhojpur
-32999 25.526638,87.032828 BR Chausa, near Udakishanganj|Udakishanganj, Chausa, Madhepura
-16656 26.304763,87.248422 BR Forbesganj, on NH 527|Jio-bp Mobility Station, NH 527, Forbesganj
-63953 26.789759,94.300033 AS Lahdoigarh, near Jorhat|Jio-bp Mobility Station, Lahdoigarh, Teok
-18115 21.205538,86.121141 OD Anandapur, on the Keonjhar road|Jio-bp Mobility Station, Anandapur, Keonjhar
 14812 21.443388,83.901234 OD Burla bypass, Sambalpur|Hotel Honeycomb Retreat, Burla
-48017 21.67,87.71 WB Mandarmani|Bombay Beach Resort, Dadanpatrabar, Mandarmani
 44424 22.396416,87.499764 WB Kharagpur II, near Balichak|Jio-bp Mobility Station, Kharagpur II
 71731 26.87,70.87 RJ Jaisalmer, on the airport road|New Civil Airport Road, Thawha, Jaisalmer
 94535 21.620898,87.496881 WB New Digha|Paschim Gadadharpur, New Digha
