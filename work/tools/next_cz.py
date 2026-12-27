@@ -1,0 +1,6 @@
+# The next ChargeZone stations to read: prints full page addresses. python3 next_cz.py [how many]. Stations already in data/cz_a.txt are skipped
+import json,sys,re
+D='/home/claude/plan-b/work/data/';J=json.load(open(D+'todo_cz.json'))
+done={l.split()[0] for l in open(D+'cz_a.txt') if l.strip() and l[0]!='#'}
+left=[c for c in J if c not in done];print(len(left),'left')
+for c in left[:int(sys.argv[1]) if len(sys.argv)>1 else 20]: print(c,J[c]['state'],'T' if J[c]['mega'] else '-',J[c]['hint'],'https://ev-stations.chargezone.co.in/near-me/'+J[c]['url'])

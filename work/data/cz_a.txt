@@ -1,2 +1,22 @@
 # ChargeZone stations with the spot from their own page: id lat,lon STATE Name, area
 7UdusS 24.37542,77.12399 MP TATA.ev MegaCharger Raghogarh, on NH 46
+3eck9O 11.382907,75.735943 KL Thiruvangoor, on the Kappad road near NH 66
+7DTzQa 25.151494,75.838139 RJ Talwandi, New Rangbari flyover, Kota
+2NRIzq 26.220375,73.041919 RJ Indiabulls Mega Mall, Pali Road, Jodhpur
+4YoYFd 26.915427,70.898983 RJ Jaisalmer, Sam road
+5mErga 24.459359,72.764065 RJ Abu Road, Ambaji Industrial Area
+2yG6xY 27.341814,75.603907 RJ Reengus, on NH 52
+1NydQg 23.386440,75.059530 MP Four Lane Nayagaon, Ratlam
+69AaGC 24.494047,74.896050 MP Barukheda, near Neemuch
+ESJqu2 23.126083,75.835776 MP Dewas Road, Ujjain
+6EcJIe 22.724291,74.860622 MP Dattigaon, near Rajgarh, Dhar
+2T36Mg 26.263358,81.227078 UP Raebareli, on the Lucknow road
+1OxWpB 25.259144,83.128046 UP Mughalsarai, Godha bypass, on NH 19
+4cIC8G 28.801912,78.211616 UP Gajraula, on NH 9
+4G0WxD 25.603348,84.275097 BR Garhatha Khurd, near Buxar
+552kbN 27.271442,80.839430 UP Sidhauli, on the Lucknow - Sitapur road
+75W9cs 25.575162,83.485795 UP Fatehullahpur, Ghazipur
+47Rfaz 22.244736,69.682201 GJ Khambhaliya, near Jamnagar
+nCgfrk 21.703821,70.574997 GJ Jetalsar, near Jetpur
+2RLJeK 18.078645,83.386208 AP Malicherla, Vizianagaram
+6LjDFW 26.184872,75.824195 RJ Tonk, on NH 52

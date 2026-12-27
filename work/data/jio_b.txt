@@ -1,0 +1,32 @@
+42134 32.22478,77.195784 HP Manali|Sterling Manali, Aleo, Manali
+87389 31.594239,76.737847 HP Bahi, on the Ghumarwin - Sarkaghat road|Jio-bp Mobility Station, Jahu, Ghumarwin Sarkaghat Road, Bahi
+57860 31.504633,76.874775 HP Sundar Nagar|Sundar Nagar, Mandi
+12722 31.961333,77.111222 HP Kullu bus stand|Bus Stand Road, Sarvari, Kullu
+62824 24.57,81.34 MP Rewa, on NH 30|Khasra No 1097, NH 30, Huzurnagar, Anantpur, Rewa
+98705 24.390229,81.855078 MP Padra, near Sidhi|Padra, Sidhi
+53883 25.445149,77.662722 MP Shivpuri|Thakur Pura, Shivpuri
+42404 23.01,77.63 MP Obaidullaganj|Tamot, Gauharganj, Obaidullaganj, Raisen
+89003 24.505286,81.094989 MP Lami Karahi, on the Satna - Rewa road|Satna exit to Rewa, Lami Karahi, Amarpatan
+45560 23.1746,77.02957 MP Sehore bypass|Sehore Bypass, Gudbhela
+30955 23.51373,76.41297 MP Shajapur|Shajapur, Panwadi
+90920 26.010615,78.250128 MP Bajhera, near Gwalior|Asian Highway 43, Bajhera
+80813 22.735361,79.716029 MP Mohgaon, on NH 34|34, National Highway, Mohgaon
+33231 21.830542,76.41784 MP Junapani, Khandwa|Khandwa Harda road, Junapani, Khandwa
+76869 22.2,79.53 MP Bhongakheda, near Seoni|Nandan Refuel Station, Bhongakheda
+89012 22.042972,79.538833 MP Batwani, near Seoni|Survey No 44, Batwani
+85805 24.988857,72.905684 RJ Sheoganj, on NH 62|Bagseen, Sirohi Pali Road, Sheoganj, Sirohi
+72881 26.03,74.66 RJ Hiyaliya, near Bijainagar|Hiyaliya
+90907 26.180837,74.407038 RJ Beawar, on the Ajmer road|Beawar Ajmer Road, Rani Sagar, Beawar
+72658 26.972401,74.714068 RJ Gumanwali Dhani, Parbatsar|RR Mall, Ajmer road, Gumanwali Dhani, Parbatsar
+68626 26.126361,84.435589 BR Pachrukhi, near Siwan|Pachrukhi, Parauli
+67039 24.668463,84.550703 BR Madanpur, on NH 19|Hotel Mansarowar, Madanpur, Aurangabad
+47427 24.40963,85.24806 JH Chouparan, on NH 19|PK International, Searkoni, Chouparan, Hazaribagh
+39580 24.442633,85.530381 JH Jhumri Telaiya|Kodarma, Tilaiya, Jhumri Telaiya
+68577 21.44708,83.899971 OD Burla, Sambalpur|Hotel Silver Moon, Burla, Sambalpur
+18380 20.45,86.09 OD Sankaridiha, near Cuttack|Khata No.389/87, Sankaridiha
+15650 19.98137,85.825033 OD Satasankha, on the Puri road|Pattnakiya square, near Satasankha, Sakhi Gopal
+83054 22.156613,86.528859 OD Bangiriposi, on NH 49|Khairi Resort, Bangiriposi
+85391 26.11,91.78 AS Lalmati, Guwahati|Shiv Shakti Compound, NH 37, Lalmati, Guwahati
+74067 15.9,78.02 TG Pullur, on NH 44|Survey No 327, Pullur, Manopad, Maramunagala
+68880 31.40574,76.407253 HP Gwalthai|Plot No. 9, Phase 1 Gwalthai
+94807 26.364913,92.771141 AS Samaguri, near Nagaon|Fuel Junction, Kasharigaon, Chalchali, Samaguri, Nagaon

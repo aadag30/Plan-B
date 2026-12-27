@@ -20,7 +20,7 @@ for r in json.load(open(D+'new_hp.json')):
 for e in json.load(open(D+'new_ocm.json')):
     lat,lon=map(float,e['q'].split(','))
     all_.append(dict(id=e['id'],name=cut(e['name']),area=e['area'],co=e['co'],kw=e['kw'],plugs=e['plugs'],price=e['price'],guess=e['guess'],p=(lat,lon),q='',src='o',seen=e['seen'],state=e['state'],assumed=e['assumed']))
-# --- lists without power: 60 kW assumed, so 30 a plug. A line is: id lat,lon STATE Name|address (the address only when the spot is rough)
+# --- lists without power: 60 kW assumed, so 30 a plug. TATA.ev MegaChargers are at least 120 kW, so 60 a plug. A line is: id lat,lon STATE Name|address (the address only when the spot is rough)
 LISTS=[('j','Jio-bp','Jio-bp ','Jio-bp pulse charging station, ','jio_*.txt'),('c','ChargeZone','ChargeZone ','ChargeZone charging station, ','cz_*.txt')]
 for src,co,pre,link,pat in LISTS:
     for f in sorted(glob.glob(D+pat)):
@@ -32,8 +32,9 @@ for src,co,pre,link,pat in LISTS:
             i,la,lo,st,nm,ad=m.groups();lat,lon=float(la),float(lo);st=CODE[st]
             if st not in states(lat,lon,5): wrong.append((src+i,nm,st,here(lat,lon)));continue
             dec=min(len(re.sub(r'0+1?$','',x.split('.')[1])) if '.' in x else 0 for x in (la,lo));rough=dec<=2
-            nm,_,rest=nm.partition(', ')
-            all_.append(dict(id=src+i,name=cut(pre+nm),area=rest or near(lat,lon),co=co,kw=30,plugs=0,price=24,guess=True,p=(lat,lon),q=(link+(ad or nm+(', '+rest if rest else ''))+('' if st in (ad or '') else ', '+st)) if rough else '',src=src,seen=SEEN,state=st,rough=rough))
+            nm,_,rest=nm.partition(', ');mega=nm.startswith('TATA.ev MegaCharger ')
+            full=re.sub(r'^(TATA.ev MegaCharger) ',r'\1, ',nm) if mega else pre+nm
+            all_.append(dict(id=src+i,name=cut(full),area=rest or near(lat,lon),co=co,kw=60 if mega else 30,plugs=0,price=24,guess=True,p=(lat,lon),q=(link+(ad or nm+(', '+rest if rest else ''))+('' if st in (ad or '') else ', '+st)) if rough else '',src=src,seen=SEEN,state=st,rough=rough))
 # --- single entries typed by hand (Tata, Voltran, news, government lists)
 if os.path.exists(D+'more.json'):
     for e in json.load(open(D+'more.json')):
