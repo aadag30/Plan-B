@@ -70,7 +70,7 @@ Spot against address: HP by PIN code and district (all), Open Charge Map by PIN,
 - Left out because the address and the spot don't fit: Jio-bp 72156, 17797, 45800 (Gowraram), 95950 (East Champaran), 68018 (Toopran), 56020 (Majalgaon, spot in Latur)
 - **Roads stay inside India (28 Dec):** the route service took short cuts through Nepal and Bangladesh (Kolkata - Guwahati, Lucknow - Siliguri, and Patna - Siliguri in our own table). Now a road with more than 6 km outside India is left out. If none is left, the page asks for a road past points on the main roads inside India (`GATES` in build.py), and says so. The outline is `data/land.txt` (`tools/mk_land.py`: DataMeet's outline, about 3 km wider than the border, the sea counts as inside; roughly without the areas beyond the Line of Control and the Line of Actual Control, where nobody can drive from India). It's never drawn on the page
 - Trips to the Andaman and Nicobar Islands or Lakshadweep, to a spot more than 12 km from any road, or to a spot outside India get "Not possible by road" with the reason
-- Eight towns of the search list were in the wrong state or place (Khairagarh, Sarupathar and six near a state border), and about 28 had an old or misspelled name (`MOVED` and `NEW` in build.py)
+- Eight towns of the search list were in the wrong state or place (Khairagarh, Sarupathar and six near a state border), and about 28 had an old or misspelled name (`MOVED` and `NEW` in build.py). The places in the charger texts use today's names too, and a risky answer now says to check the chargers on Google Maps, not to call them
 - V-Green, dealers for one brand (BMW, Audi, Mercedes) and fleet chargers are left out
 
 ## Check-ins
