@@ -347,3 +347,72 @@
 33782 26.94,75.84 RJ Brahmpuri, Jaipur|Kagdiwara, Brahmpuri, Jaipur
 14952 27.5530889,76.0742035 RJ Ladakawas, near Paota, on NH 48|Chainage 178, NH 8, Ladakawas, Jaipur
 32175 27.5463108,76.0733479 RJ Ladakawas, near Paota, on NH 48|Khasra 886, NH 8, Ladakawas, Jaipur
+31301 22.841786,75.94354 MP Rahu Khedi, near Indore, on the Dewas road|Jio-bp Mobility Station, near Reliance petrol pump, Rahu Khedi, Indore
+28365 22.721209,75.878613 MP Nexus Treasure Island mall, MG Road, Indore|Nexus Treasure Island, MG Road, South Tukoganj, Indore
+84230 22.606504,75.717492 MP Bhatkhedi, near Mhow, on NH 52|NH 52, Pithampur Road, Bhatkhedi, Mhow
+27476 26.24,72.95 RJ Veetraj City, Jaisalmer Bypass Road, Jodhpur|Veetraj City, Jaisalmer Bypass Road, Jodhpur
+25634 20.38,85.89 OD Bampakuda, Nuahata, Cuttack|Bampakuda, Nuahata, Cuttack
+66952 20.38,85.89 OD Phulnakhara, between Cuttack and Bhubaneswar, on NH 16|Cuttack - Bhubaneswar Road, Phulnakhara, Cuttack
+57844 26.43,80.33 UP Kidwai Nagar, Kanpur|Kidwai Nagar, Kanpur
+42292 19.07,73.13 MH Taloja, near Panvel|Mahanagar, Taloja, Panvel
+78932 19.07,73.08 MH Sector 35, Kharghar, Navi Mumbai|Sector 35E, Kharghar, Navi Mumbai
+42651 19.05,73.06 MH Sector 6, Kharghar, Navi Mumbai|Sector 6, Kharghar, Navi Mumbai
+41688 19.22,73.13 MH Chinchpada, Kalyan|Chinchpada Gaon, Kalyan
+37464 18.23,73.92 MH Kapurhol, near Nasrapur, on NH 48|National Highway 48, Kapurhol, Pune
+30453 20.623846,74.61798 MH Chikhalhol, near Malegaon, on NH 60|Jio-bp Mobility Station, NH 3, Chikhalhol, Malegaon
+30436 19.982294,74.625636 MH Andarsul, near Yeola, on NH 752H|Jio-bp Mobility Station, NH 752H, Andarsul, Yeola
+17233 19.978335,73.785063 MH Enrise by Sayaji, Nashik|Enrise by Sayaji, Shri Ram Nagar, Nashik
+93618 26.48,80.32 UP Harsh Nagar, Kanpur|Harsh Nagar, Kanpur
+52293 26.42,80.38 UP Krishna Nagar, Kanpur|Krishna Nagar, Kanpur
+65346 19.9553907,73.7579288 MH Pathardi Phata, Nashik|Pathardi Phata, Prashant Nagar, Nashik
+61379 19.96,73.61 MH Trimbak Road, Nashik|Trimbak Road, Nashik
+38574 9.47,76.34 KL Eravukadu, Alappuzha|Eravukadu, Alappuzha
+15867 9.4478995,76.3426615 KL Pazhaveedu, Alappuzha|Pazhaveedu, Alappuzha
+35294 16.7025,74.26649 MH Shahu Market Yard, Kolhapur|Shahu Market Yard, Kolhapur
+71629 16.7,74.23 MH Laxmipuri, Kolhapur|Subhash Road, Datta Colony, Laxmipuri, Kolhapur
+67754 30.4006276,76.5085527 PB Muradpur, between Patiala and Rajpura, on NH 7|NH 7, Rajpura Road, Muradpur, Patiala
+62599 30.4014053,76.508472 PB Pratham Fuels, Muradpur, between Patiala and Rajpura, on NH 7|Pratham Fuels, NH 7, Muradpur, Patiala
+74276 30.398694,76.404073 PB Sirhind Road, Patiala|Jio-bp Mobility Station, Sirhind Road, Patiala
+23140 30.457,76.6468 PB Ganda, between Rajpura and Ambala, on NH 44|Rajpura - Ambala Road, Ganda, Rajpura
+# Kanpur: the pages of 93618 and 52293 have each other's address (spot 26.48,80.32 is Harsh Nagar, 26.42,80.38 is Krishna Nagar), so the addresses are swapped here
+33897 31.74,75.05 PB Kathu Nangal, between Amritsar and Batala, on NH 54|Amritsar - Pathankot Highway, Kathu Nangal, Amritsar
+84551 31.67,74.88 PB NH 1, Amritsar|NH 1, Amritsar
+10519 31.68,74.83 PB Gumtala, Amritsar|Gumtala, Amritsar
+46369 30.8853912,75.8878784 PB Sherpur, Ludhiana|Sherpur, Ludhiana
+77050 30.9,75.77 PB Barewal Awana, Ludhiana|Barewal Awana, Ludhiana
+76287 31.31,75.6 PB Grand Trunk Road, Jalandhar|Grand Trunk Road, Jalandhar
+93662 12.320001,76.670001 KA Nexus Centre City mall, Mysuru|Nexus Centre City, Hyder Ali Road, Nazarbad, Mysuru
+46969 13.2484661,77.2244142 KA Dobbaspet, near Nelamangala, on NH 48|NH 4, opposite CCD, Dobbaspet, Nelamangala
+60452 22.85,88.38 WB Authpur, Shyamnagar, Bhatpara|Authpur, Shyamnagar, Bhatpara
+11324 22.71,88.37 WB BT Road, Sukchar, near Barrackpore|BT Road, Sukchar, Barrackpore
+93644 23.14,72.69 GJ Valad, near Gandhinagar, on NH 48|NH 8, Valad, Gandhinagar
+80012 23.176005,72.62952 GJ Kudasan, Gandhinagar|Kudasan, Gandhinagar
+72970 23.1180294,72.6245109 GJ The Agora mall, SP Ring Road, Ahmedabad|The Agora Mall, SP Ring Road, Sughad, Gandhinagar
+78106 23.26,77.46 MP Govindpura Industrial Area, Bhopal|Govindpura Industrial Area, Bhopal
+91109 23.18,77.41 MP Amarnath Colony, Bhopal|Aamra Vihar, Amarnath Colony, Bhopal
+24576 23.17,77.44 MP Aakriti Ecocity, Salaiya, Bhopal|Aakriti Ecocity, Salaiya, Bhopal
+11654 23.17,77.46 MP Hoshangabad Road, Bawadiya Kalan, Bhopal|Hoshangabad Road, Bawadiya Kalan, Bhopal
+61856 23.1536518,77.4759759 MP Narmadapuram Road, Misrod, Bhopal|Narmadapuram Road, beside Best Price, Misrod, Bhopal
+65722 30.691174,76.8715479 HR Sector 3, Panchkula|Sector 3, Panchkula
+49101 30.7219135,76.8524115 HR MDC Sector 4, Panchkula|MDC Sector 4, Bhainsa Tibba, Panchkula
+31685 22.329944,73.237097 GJ Khodiyar Nagar, Vadodara|Jio-bp Mobility Station, Khodiyar Nagar, Vadodara
+29903 22.32,73.22 GJ Bapunagar, Vadodara|Bapunagar, Vadodara 390022
+95606 22.34,73.17 GJ Chhani Jakatnaka, Vadodara|Chhani Jakatnaka, Navi Ashapuri, Vadodara
+60920 22.273446,73.188769 GJ Manjalpur, Vadodara|Geet Reality, Manjalpur, Vadodara
+50411 22.01,73.11 GJ Hotel Navjivan, near Karjan, on NH 48|The Hotel Navijivan, NH 48, Vadava, Karjan
+29875 20.2309,72.8842 GJ Nandigam, near Umbergaon, on NH 48|NH 8, Nandigam, Umargam
+41354 22.4962682,88.3990516 WB Metro Cash and Carry, EM Bypass, Kolkata|Metro Cash and Carry, Kasba, Kolkata 700099
+21802 22.5815293,88.4613545 WB BG Block, Action Area 1, New Town, Kolkata|CF 12, BG Block, Action Area 1C, New Town, Kolkata
+34315 22.57,88.47 WB Jalvayu Towers, Action Area 1, New Town, Kolkata|Jalvayu Towers, Action Area 1, New Town, Kolkata
+73908 22.56,88.51 WB Action Area 3, New Town, Kolkata|Action Area 3, New Town, Kolkata
+33659 13.0950254,80.108224 TN Avadi, Chennai|Avadi, Chennai 600071
+31360 26.94,75.78 RJ Sikar Road, Ashok Vihar, Jaipur|Sikar Road, Ashok Vihar, Jaipur
+78068 26.9032414,75.7930654 RJ Bais Godam, Jaipur|Bais Godam, Jaipur
+38265 26.91,75.78 RJ Jai Ambey Colony, Civil Lines, Jaipur|Jai Ambey Colony, Jaipur 302006
+50281 26.9,75.77 RJ Ajmer Road, Sodala, Jaipur|Ajmer Road, Shyam Nagar, Sodala, Jaipur
+36880 26.9,75.73 RJ Chitrakoot, Vaishali Nagar, Jaipur|A245, Chitrakoot, Vaishali Nagar, Jaipur
+31371 26.78,75.86 RJ Sitapura Industrial Area, Jaipur|Sitapura Industrial Area, Jaipur
+96215 26.8,75.82 RJ Pratap Nagar, Jaipur|Sector 8, Pratap Nagar, Jaipur
+39848 26.87,75.69 RJ Bhankrota, Jaipur, on NH 48|Bhankrota, Jaipur
+87797 26.79,75.36 RJ Bichun, on the Mokhampura - Phulera road|Mokhampura - Phulera Road, Bichun, Jaipur
+24294 19.261105,73.071759 MH The Fern Residency, Bhiwandi, on NH 160|The Fern Residency, Nashik - Mumbai Highway, Pimplas, Bhiwandi
