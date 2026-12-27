@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plan B EV trips</title>
-<meta name="claude:search" content="An electric car trip planner for India. Start and end at any address, town or village, and it says whether the trip is possible, risky or not possible with the chargers it knows. Pick from 20 electric cars sold in India, with version and age, then a battery level and load, and it plans charging stops with backups for each. Mark a charger as down, or enter the battery you really have, and the trip reroutes. Yellow and black, with a car on a hill road beside an Indian highway milestone. 4,608 real fast chargers, also shown on a map by company. Also called an EV route planner.">
-<meta name="description" content="Plan charging stops, backups, time and cost for EV road trips anywhere in India. It tells you if the trip is possible with the 4,608 real fast chargers on its list, or where the gap is.">
+<meta name="claude:search" content="An electric car trip planner for India. Start and end at any address, town or village, and it says whether the trip is possible, risky or not possible with the chargers it knows. Pick from 20 electric cars sold in India, with version and age, then a battery level and load, and it plans charging stops with backups for each. Mark a charger as down, or enter the battery you really have, and the trip reroutes. Yellow and black, with a car on a hill road beside an Indian highway milestone. 4,612 real fast chargers, also shown on a map by company. Also called an EV route planner.">
+<meta name="description" content="Plan charging stops, backups, time and cost for EV road trips anywhere in India. It tells you if the trip is possible with the 4,612 real fast chargers on its list, or where the gap is.">
 <meta property="og:title" content="Plan B EV trips">
-<meta property="og:description" content="Plan charging stops, backups, time and cost for EV road trips anywhere in India. It tells you if the trip is possible with the 4,608 real fast chargers on its list, or where the gap is.">
+<meta property="og:description" content="Plan charging stops, backups, time and cost for EV road trips anywhere in India. It tells you if the trip is possible with the 4,612 real fast chargers on its list, or where the gap is.">
 <meta name="theme-color" content="#ffd021">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd021'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-8z' fill='%2317171a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
@@ -53,7 +53,7 @@ input[type=range]{display:block;width:100%;height:46px;margin:2px 0 0;accent-col
 @media(max-width:700px){form>label,form>.q{grid-column:span 6}form>.pl{grid-column:1/-1}form>.dep{grid-column:span 7}form>.ppl{grid-column:span 5}form>.bag{grid-column:1/-1}}
 </style>
 <header>
-<div class="w"><h1>Plan B</h1><p>Plan your EV trip anywhere in India, with real chargers at every stop. If one is down, we reroute you.</p><div class="hd"><button type="button" id="sample">Try an example trip</button><a class="demo" href="map.html">See all 4,608 chargers on a map</a></div></div>
+<div class="w"><h1>Plan B</h1><p>Plan your EV trip anywhere in India, with real chargers at every stop. If one is down, we reroute you.</p><div class="hd"><button type="button" id="sample">Try an example trip</button><a class="demo" href="map.html">See all 4,612 chargers on a map</a></div></div>
 <svg id="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="An electric car on a hill road beside a milestone">
 <circle cx="610" cy="120" r="74" fill="#fff3b8"/>
 <path d="M0 190C120 110 210 150 320 120S520 60 640 130 860 90 960 110 1120 80 1200 130V300H0Z" fill="#f7b71d"/>
@@ -109,7 +109,7 @@ input[type=range]{display:block;width:100%;height:46px;margin:2px 0 0;accent-col
 </div></section>
 <style>
 main.w{padding-block:24px 40px}
-#ans{border-radius:10px;padding:14px 18px;margin-bottom:26px;max-width:80ch}#ans span{display:block;margin-top:4px}.big{font-size:21px;line-height:1.25;font-weight:800;display:block}#ans.yes{background:light-dark(#dff2e4,#1d4a2c);color:light-dark(#0f4a23,#d3f7dd)}#ans button{margin-top:10px}#ans.risk{background:light-dark(#fff0b8,#54470f);color:light-dark(#453600,#ffefb0)}#msg .big{margin-bottom:4px}
+#ans{border-radius:10px;padding:14px 18px;margin-bottom:26px;max-width:80ch}#ans span{display:block;margin-top:4px}.big{font-size:21px;line-height:1.25;font-weight:800;display:block}#ans.yes{background:light-dark(#dff2e4,#1d4a2c);color:light-dark(#0f4a23,#d3f7dd)}#ans button{margin-top:10px}#ans.risk{background:light-dark(#fff0b8,#54470f);color:light-dark(#453600,#ffefb0)}#msg .big{margin-bottom:4px}.part{display:block;margin:8px 0 0}#msg .part{margin-bottom:10px}
 #msg:not(:empty){background:light-dark(#fde0de,#5a2320);border-radius:10px;padding:16px;margin-bottom:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 #msg p{flex:1 1 260px}
 #chk{margin:-18px 0 36px;max-width:70ch}#chk a{color:inherit;font-weight:600}#need{padding:10px 0 30px}#need p{margin-top:6px;font-size:17px;max-width:60ch}
@@ -155,7 +155,7 @@ footer a{color:inherit}footer{border-top:1px solid var(--line);padding:18px 0 32
 <main class="w">
 <div id="msg" role="status"></div>
 <p id="late" class="low" hidden>Most of our charger list didn't load, so trips may look worse than they are. Check your internet and reload the page.</p>
-<div id="need"><h2>Tell us about your trip</h2><p id="needs"></p><p>Start and end anywhere in India. Type an address, area, landmark or village, or use your location. We find the real road and tell you if the trip is possible, risky or not possible with the 4,608 fast chargers on our list.</p></div>
+<div id="need"><h2>Tell us about your trip</h2><p id="needs"></p><p>Start and end anywhere in India. Type an address, area, landmark or village, or use your location. We find the real road and tell you if the trip is possible, risky or not possible with the 4,612 fast chargers on our list.</p></div>
 <div id="out" tabindex="-1" hidden>
 <div id="ans" role="status" hidden></div>
 <section id="opts">
@@ -197,8 +197,8 @@ footer a{color:inherit}footer{border-top:1px solid var(--line);padding:18px 0 32
 </section>
 </div>
 </main>
-<footer><div class="w"><details><summary>The thirty-five highways we measured ourselves</summary><p>On these, we checked how far each charger is from the road and which side it's on. Anywhere else, the planner looks that up when you plan the trip.</p><p><b>South:</b> Bengaluru to Mumbai (through Hubballi, Kolhapur and Pune), Chennai (through Krishnagiri and Vellore), Hyderabad (through Anantapur and Kurnool), Ooty (through Mysuru and Gudalur), Coorg (through Mysuru), Kochi (through Salem, Coimbatore and Thrissur), and Kanyakumari and Thiruvananthapuram (through Salem, Madurai and Tirunelveli). Kochi to Thiruvananthapuram. Chennai to Madurai (through Villupuram and Tiruchirappalli), with the road to Salem. Chennai to Vijayawada. Hyderabad to Vijayawada and Visakhapatnam.</p><p><b>West and centre:</b> Mumbai to Goa (through Ratnagiri, or through Kolhapur and Amboli), Ahmedabad (through Surat and Vadodara), and Nashik and Nagpur (the Samruddhi Expressway, or the old highway through Akola and Amravati). Pune to Hyderabad (through Solapur). Ahmedabad to Jaipur (through Udaipur). Nashik to Indore and Bhopal. Hyderabad to Agra (through Nagpur, Jhansi and Gwalior).</p><p><b>North:</b> Delhi to Jaipur (the Delhi-Mumbai Expressway, or NH 48), Agra (the Yamuna Expressway, or NH 44), Chandigarh, and Haridwar, Rishikesh and Dehradun (the Delhi-Dehradun Expressway, or through Meerut). Chandigarh to Amritsar. Jalandhar and Amritsar to Jammu (through Pathankot). Jammu to Srinagar. Agra to Jaipur and Lucknow (the Agra-Lucknow Expressway, or through Kanpur). Jhansi to Kanpur. Lucknow to Varanasi, Ayodhya and Gorakhpur. Kanpur to Varanasi (through Prayagraj).</p><p><b>East:</b> Visakhapatnam to Kolkata (through Bhubaneswar), with the road to Puri. Varanasi to Kolkata (through Dhanbad and Durgapur), with the road to Bodh Gaya. Nagpur to Kolkata (through Raipur and Sambalpur). Kolkata to Siliguri (through Malda).</p></details><p>Please don't rely on it alone for a real drive. The 4,608 chargers are real, but we haven't confirmed that they work, and we don't know every charger in India. You can <a href="map.html">see them all on a map</a>. Their details come from <a href="https://openchargemap.org" target="_blank" rel="noopener">Open Charge Map</a> contributors (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), <a href="https://www.hindustanpetroleum.com/pages/ev-charging" target="_blank" rel="noopener">HP's charger list</a>, <a href="https://ev-stations.chargezone.co.in/location/maharashtra" target="_blank" rel="noopener">ChargeZone's</a>, <a href="https://pulse.jiobp.com/location/maharashtra" target="_blank" rel="noopener">Jio-bp's</a>, <a href="https://www.voltran.in/" target="_blank" rel="noopener">Voltran's</a> and <a href="https://ev.tata.cars/tata-ev-mega-chargers.html" target="_blank" rel="noopener">Tata Motors'</a> station lists, the Uttarakhand government in <a href="https://garhwalpost.in/25-e-charging-stations-set-up-for-e-vehicles-along-char-dham-yatra-routes/" target="_blank" rel="noopener">Garhwal Post</a>, the <a href="https://ladakh.gov.in/?p=59353" target="_blank" rel="noopener">Ladakh government's</a> news, and company news, mainly <a href="https://www.tatapower.com/news-and-media/media-releases" target="_blank" rel="noopener">Tata Power's</a>, on the dates shown. Most lists give the spot, but some Jio-bp and ChargeZone ones and the two governments' ones are only right to about a kilometre, so for those we link to the address. The one on the Agra-Lucknow Expressway is only on map websites (Mappls and CarDekho), without a date. We measured how far each one is by road, and which side it's on, using data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">fix the map</a>). When you type an address, what you type goes to <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon by komoot</a> or <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (place names from <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0), and for most trips the spots where you start and end go to the <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">FOSSGIS route service</a>. Hills come from Open-Meteo. We don't keep any of it. All distances are approximate. Range comes from Autocar India road tests where we found one, and is estimated from the maker's claim for other versions, then cut by 10% for highway driving. Battery wear assumes a 2.3% loss each year, the average in Geotab's 2026 study, so your car may differ. Extra load adds about 2% more battery use per 100 kg, counting 70 kg for each passenger. Driving times change with your leaving time. They're estimates, set against typical weekday times on Google Maps for the main routes, and aren't live. Range adds battery for climbing between places, but not for every hill or the weather. It warns you about the Bandipur night closure, but other forest roads may close too, so check before you leave. Chargers use their listed price, or ₹24 a unit if we couldn't find a recent one. That doesn't include the charge you leave home with. Tolls are rough estimates, apart from Bengaluru to Mysuru, and assume EVs go free on the Mumbai–Pune and Samruddhi expressways.</p></div></footer>
-<script src="chargers.js?v=769198ed"></script>
+<footer><div class="w"><details><summary>The thirty-five highways we measured ourselves</summary><p>On these, we checked how far each charger is from the road and which side it's on. Anywhere else, the planner looks that up when you plan the trip.</p><p><b>South:</b> Bengaluru to Mumbai (through Hubballi, Kolhapur and Pune), Chennai (through Krishnagiri and Vellore), Hyderabad (through Anantapur and Kurnool), Ooty (through Mysuru and Gudalur), Coorg (through Mysuru), Kochi (through Salem, Coimbatore and Thrissur), and Kanyakumari and Thiruvananthapuram (through Salem, Madurai and Tirunelveli). Kochi to Thiruvananthapuram. Chennai to Madurai (through Villupuram and Tiruchirappalli), with the road to Salem. Chennai to Vijayawada. Hyderabad to Vijayawada and Visakhapatnam.</p><p><b>West and centre:</b> Mumbai to Goa (through Ratnagiri, or through Kolhapur and Amboli), Ahmedabad (through Surat and Vadodara), and Nashik and Nagpur (the Samruddhi Expressway, or the old highway through Akola and Amravati). Pune to Hyderabad (through Solapur). Ahmedabad to Jaipur (through Udaipur). Nashik to Indore and Bhopal. Hyderabad to Agra (through Nagpur, Jhansi and Gwalior).</p><p><b>North:</b> Delhi to Jaipur (the Delhi-Mumbai Expressway, or NH 48), Agra (the Yamuna Expressway, or NH 44), Chandigarh, and Haridwar, Rishikesh and Dehradun (the Delhi-Dehradun Expressway, or through Meerut). Chandigarh to Amritsar. Jalandhar and Amritsar to Jammu (through Pathankot). Jammu to Srinagar. Agra to Jaipur and Lucknow (the Agra-Lucknow Expressway, or through Kanpur). Jhansi to Kanpur. Lucknow to Varanasi, Ayodhya and Gorakhpur. Kanpur to Varanasi (through Prayagraj).</p><p><b>East:</b> Visakhapatnam to Kolkata (through Bhubaneswar), with the road to Puri. Varanasi to Kolkata (through Dhanbad and Durgapur), with the road to Bodh Gaya. Nagpur to Kolkata (through Raipur and Sambalpur). Kolkata to Siliguri (through Malda).</p></details><p>Please don't rely on it alone for a real drive. The 4,612 chargers are real, but we haven't confirmed that they work, and we don't know every charger in India. You can <a href="map.html">see them all on a map</a>. Their details come from <a href="https://openchargemap.org" target="_blank" rel="noopener">Open Charge Map</a> contributors (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), <a href="https://www.hindustanpetroleum.com/pages/ev-charging" target="_blank" rel="noopener">HP's charger list</a>, <a href="https://ev-stations.chargezone.co.in/location/maharashtra" target="_blank" rel="noopener">ChargeZone's</a>, <a href="https://pulse.jiobp.com/location/maharashtra" target="_blank" rel="noopener">Jio-bp's</a>, <a href="https://www.voltran.in/" target="_blank" rel="noopener">Voltran's</a> and <a href="https://ev.tata.cars/tata-ev-mega-chargers.html" target="_blank" rel="noopener">Tata Motors'</a> station lists, the Uttarakhand government in <a href="https://garhwalpost.in/25-e-charging-stations-set-up-for-e-vehicles-along-char-dham-yatra-routes/" target="_blank" rel="noopener">Garhwal Post</a>, the <a href="https://ladakh.gov.in/?p=59353" target="_blank" rel="noopener">Ladakh government's</a> news, and company news, mainly <a href="https://www.tatapower.com/news-and-media/media-releases" target="_blank" rel="noopener">Tata Power's</a>, on the dates shown. Most lists give the spot, but some Jio-bp and ChargeZone ones and the two governments' ones are only right to about a kilometre, so for those we link to the address. The one on the Agra-Lucknow Expressway is only on map websites (Mappls and CarDekho), without a date. We measured how far each one is by road, and which side it's on, using data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">fix the map</a>). When you type an address, what you type goes to <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon by komoot</a> or <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (place names from <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0), and for most trips the spots where you start and end go to the <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">FOSSGIS route service</a>. Hills come from Open-Meteo. We don't keep any of it. All distances are approximate. Range comes from Autocar India road tests where we found one, and is estimated from the maker's claim for other versions, then cut by 10% for highway driving. Battery wear assumes a 2.3% loss each year, the average in Geotab's 2026 study, so your car may differ. Extra load adds about 2% more battery use per 100 kg, counting 70 kg for each passenger. Driving times change with your leaving time. They're estimates, set against typical weekday times on Google Maps for the main routes, and aren't live. Range adds battery for climbing between places, but not for every hill or the weather. It warns you about the Bandipur night closure, but other forest roads may close too, so check before you leave. Chargers use their listed price, or ₹24 a unit if we couldn't find a recent one. That doesn't include the charge you leave home with. Tolls are rough estimates, apart from Bengaluru to Mysuru, and assume EVs go free on the Mumbai–Pune and Samruddhi expressways.</p></div></footer>
+<script src="chargers.js?v=6c70a2f6"></script>
 <script>
 {
 // Cars by brand. Each version: name, battery (kWh), real-world range when new (km),
@@ -2327,7 +2327,10 @@ function choices(all,lim,bud){
    ddn=top&&top.r.by.includes('the Delhi-Dehradun Expressway'),
    late=top&&top.t+Math.max(top.r.items.some(i=>old(i)||!i.safe&&i.arr<10||ddn&&!i.safe&&!i.one&&i.arr<20)||nag&&top.r.items.filter(i=>!i.safe&&!i.one).length>1?nag?400:ddn||top.r.by.includes('the Agra-Lucknow Expressway')?150:60:60,top.t/10),other=!top?least(l):risk(top)&&(top.r.by.some(x=>FEW.includes(x))||top.r.via.includes('Kishangarh'))?least(l.filter(p=>p.t<=late)).filter((p,i,m)=>!m.includes(top))
     :top.r.any&&risk(top)?least(l.filter(p=>p.t<=top.t*1.25+30)).filter((p,i,m)=>!m.includes(top)):[]; // on other roads: up to a quarter longer
-  pick('Recommended',other.length?other:l.filter(p=>!p.road),score,()=>false)}
+  let c=other.length?other:l.filter(p=>!p.road);
+  // On other roads: if each of those has a stop without a backup, but another kind of plan has none, recommend that one. Up to a quarter longer
+  if(c.length&&c[0].r.any&&c.every(risk)){const z=best(c,score).t*1.25+30,safe=all.filter(p=>!risk(p)&&p.t<=z);if(safe.length)c=safe}
+  pick('Recommended',c,score,()=>false)}
  pick('Fastest',all,p=>p.t,(p,b)=>p.t<b.t+.5);
  pick('Cheapest',all,p=>p.cost+p.t/1000,(p,b)=>p.cost<b.cost+.5);
  const real=all.filter(p=>p.n);
@@ -2430,8 +2433,11 @@ function shape(g,a,b,known){
 }
 const OSRM='https://routing.openstreetmap.de/routed-car/';let turnAt=0;
 // The route service allows one question a second
-const askRoad=async u=>{const now=Date.now(),t=Math.max(now,turnAt);turnAt=t+1200;if(t>now)await new Promise(r=>setTimeout(r,t-now));const c=new AbortController(),k=setTimeout(()=>c.abort(),25000);
+const askOnce=async u=>{const now=Date.now(),t=Math.max(now,turnAt);turnAt=t+1200;if(t>now)await new Promise(r=>setTimeout(r,t-now));const c=new AbortController(),k=setTimeout(()=>c.abort(),25000);
  try{const r=await fetch(OSRM+u,{signal:c.signal}),j=await r.json();if(j.code!=='Ok')throw Error(j.code||r.status);return j}finally{clearTimeout(k)}};
+// It's a free service and it misses a question now and then, so ask up to three times. "No road" is an answer, so that counts at once. missed: questions that stayed open
+let missed=0;
+const askRoad=async u=>{const t=Date.now();for(let i=0;;i++)try{return await askOnce(u)}catch(e){if(/^(No|Inv|Too)/.test(e.message))throw e;if(i>1||Date.now()-t>12000){missed++;throw e}await new Promise(r=>setTimeout(r,700*(i+1)))}};
 const ll=p=>p[1].toFixed(5)+','+p[0].toFixed(5);
 const roadLine=r=>{const L=line(r.geometry),km=r.distance/1000,at=walk(L,km);return {L,km,at,steps:r.legs.flatMap(l=>l.steps).filter(s=>s.distance>0).map(s=>[s.distance/1000,s.duration/60,(s.ref||'')+' '+(s.name||'')])}};
 const heights=async g=>{const n=Math.min(100,Math.max(12,Math.round(g.km/2))),l=[...Array(n)].map((_,i)=>spotAt(g.L,g.at,g.km*i/(n-1)));
@@ -2476,7 +2482,7 @@ const passes=(g,mid)=>mid.every(p=>nearest(g.L,g.at,p,1).off<.6);
 const cook=async(g,a,b)=>{g.known={};await heights(g);return shape(g,a,b,g.known)};
 // First look at the chargers along the roads from a to b: the closest ones of every 12 km
 const warm=async(a,b)=>{let any=0;for(const R of cache[a+'>'+b]||[])if(!R.g.m){R.g.m=1;const l=spread(R.ask,Math.min(90,Math.max(30,Math.ceil(R.g.km/12))));
- try{for(let i=0;i<l.length;i+=30){Object.assign(R.g.known,await measure(R.g,l.slice(i,i+30)));any=1}}catch{break}}
+ try{for(let i=0;i<l.length;i+=30){Object.assign(R.g.known,await measure(R.g,l.slice(i,i+30)));any=1}}catch{R.g.m=0;break}}
  if(any)again(a,b)};
 const via=async(a,b,mid,side)=>{const l=[xyOf(a),...mid,xyOf(b)],turn=side?'&bearings='+l.map((p,i)=>{if(!i||i===l.length-1)return '';const x=l[i-1],y=l[i+1];return Math.round((Math.atan2((y[1]-x[1])*Math.cos(p[0]*rad),y[0]-x[0])/rad+360)%360)+',75'}).join(';'):'';
  return roadLine((await askRoad(`route/v1/driving/${l.map(ll).join(';')}?overview=full&geometries=polyline&steps=true${turn}`)).routes[0])};
@@ -2491,7 +2497,7 @@ const back=(a,b)=>{const k=a+'>'+b;if(!WIDE.has(k))return false;for(const x of [
 // Plan a trip on roads from the route service. The chargers that a plan counts on (its stops and their backups) are measured first. If that changes the plan, we look again.
 // No plan yet, or a stop without a backup? Then more of the chargers along the road are measured, and once we also look at one of our own highways
 async function settle(o){
- const a=o.from,b=o.to,key=a+'>'+b;await findRoads(a,b);await warm(a,b);let all,opts,more=0,roads=0;
+ const a=o.from,b=o.to,key=a+'>'+b,open=missed;await findRoads(a,b);await warm(a,b);let all,opts,more=0,roads=0;
  const weak=()=>!opts.length||opts[0].r.items.some(i=>!i.safe),count=()=>{all=allPlans(o);opts=choices(all,0,0)};
  for(let n=0;n<16;n++){
   count();const w=weak(),jobs=[];
@@ -2499,9 +2505,9 @@ async function settle(o){
    if(w&&more<4)l.push(...spread(R.ask.filter(x=>!ids.has(x.id)),Math.max(0,30-l.length)));if(l.length)jobs.push([R,l.slice(0,30)])});
   if(w)more++;
   if(jobs.length){try{for(const [R,l] of jobs)Object.assign(R.g.known,await measure(R.g,l))}catch{break}again(a,b);continue}
-  if(!w||!await safer(a,b,(x,y,R)=>{const t=trip({...o,from:x,to:y,R,goal:'balance'},[]);return !t.fail&&t.items.filter(i=>!i.safe).length<(opts[0]?.r.items.filter(i=>!i.safe).length??9)})&&!(roads++<3&&await along(o,opts.length)))break;
+  if(!w||!await safer(a,b,(x,y,R)=>{const t=trip({...o,from:x,to:y,R,goal:'balance'},[]);return !t.fail&&t.items.filter(i=>!i.safe).length<(opts[0]?.r.items.filter(i=>!i.safe).length??9)})&&!(roads++<3&&await along(o,opts.length))&&!(!opts.length&&await topUp(o)))break;
   await warm(a,b)}
- return {all,opts}}
+ return {all,opts,part:missed>open}}
 // New expressways often have no chargers where the old highway has plenty. So if there's no good plan on the quickest roads, look for a line of chargers
 // from start to end that this car can follow: hops of half a battery if we can, longer ones if we must, and not too far round
 function chain(o,calm){
@@ -2517,6 +2523,12 @@ function chain(o,calm){
   if(km<=full*(share>.7?1.5:1.35)+40&&!asked.has(o.from+'>'+o.to+l.map(x=>x.id)))return l}
  return []}
 const asked=new Set();
+// It would work with a full battery? Then go past a charger close to the start and fill up there first
+async function topUp(o){
+ const a=o.from,b=o.to,key=a+'>'+b,out=cache[key];if(!out||asked.has('full '+key)||!allPlans({...o,soc:100}).length)return false;asked.add('full '+key);
+ const A=xyOf(a),B=xyOf(b),l=sites().map(z=>({z,k:gap(A,z.p),far:gap(A,z.p)+gap(z.p,B)-gap(A,B)})).filter(y=>y.k<15&&CHECKS[idOf(y.z.c)]?.[0]!=='down').sort((x,y)=>x.k+x.far-y.k-y.far)[0];
+ if(!l)return false;
+ try{const g=await via(a,b,[l.z.p],1);g.keep=1;store(a,b,[...out,await cook(g,a,b)]);return true}catch{return false}}
 async function along(o,calm){
  const a=o.from,b=o.to,key=a+'>'+b,out=cache[key];let l;if(!out)return false;
  do{l=chain(o,calm);if(!l.length)return false;asked.add(key+l.map(x=>x.id))}while(out.some(R=>passes(R.g,l.map(x=>x.p))));
@@ -2652,6 +2664,8 @@ $('sample').addEventListener('click',()=>{
  $('out').focus({preventScroll:true});
  $('out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 
+// The road service left a question open, so say that the answer isn't sure
+const recheck=(el,yes)=>{el.insertAdjacentHTML('beforeend',`<span class="part">The free map service didn't answer all our questions about this road, so ${yes?'some distances to the chargers are only estimates':'this may be too careful'}.</span><button type="button" id="again">Check again</button>`);$('again').onclick=()=>{done={};go()}};
 let bad='',done={},busy='',evs=[],last=null,o,opts=[],chosen=0,all=[],lim=0,bud=0,note='';
 const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const hm=m=>{m=Math.round(m);return `${m/60|0} h ${m%60} min`};
@@ -2706,7 +2720,7 @@ function go(){
  // On these roads, the chargers that the plan counts on are measured first
  const sig=any&&JSON.stringify([key,o.car,$('car').value,o.ver,o.age,o.soc,o.end,o.ppl,o.bag,o.start]);
  if(any&&!evs.length&&done.sig!==sig){$('out').hidden=true;msg.className='ok';msg.innerHTML='<p><b>Checking the chargers along the road…</b> This can take 5 to 30 seconds.</p>';
-  if(busy!==sig){busy=sig;const q={...o};settle(q).catch(()=>({all:allPlans(q)})).then(r=>{if(busy===sig){busy='';done={sig,all:r.all};go()}})}
+  if(busy!==sig){busy=sig;const q={...o};settle(q).catch(()=>({all:allPlans(q)})).then(r=>{if(busy===sig){busy='';done={sig,all:r.all,part:r.part};go()}})}
   return}
  if(far){$('out').hidden=true;msg.innerHTML=`<p><b>We don't have the usual road from ${cityOf(o.from)} to ${cityOf(o.to)} yet.</b> The roads we have so far would take you a long way round.</p>`;return}
  if(!evs.length){
@@ -2729,7 +2743,7 @@ function go(){
  const undo='<button type="button" id="undo">Undo</button>';
  if(r.fail&&r.near&&evs.length)msg.innerHTML=`<p><b>We can't get you all the way to ${o.to} from here.</b> You're ${Math.round(r.fail.d)} km in with ${r.fail.soc}% battery. Go to ${r.near.c.name}, ${kmTo(r.fail,r.near.c)}. You'll get there with about ${r.near.arr}%. Charge as much as you can there, then plan again from the nearest town.</p><a class="map" href="${legUrl(spot(r.near.c))}" target="_blank" rel="noopener">Go to ${short(r.near.c.name)} in Google Maps</a>${undo}`;
  else if(r.fail&&r.back)msg.innerHTML=`<p><b>We can't get you all the way to ${o.to} from here.</b> You're ${Math.round(r.fail.d)} km in with ${r.fail.soc}% battery, and no charger ahead is in reach. Go back to ${r.back.c.name}, about ${r.back.km} km the way you came. You'll get there with about ${r.back.arr}%. Charge as much as you can there, then plan again from the nearest town.</p><a class="map" href="${legUrl(spot(r.back.c))}" target="_blank" rel="noopener">Go back to ${short(r.back.c.name)} in Google Maps</a>${undo}`;
- else if(r.fail&&!evs.length){const a=whyNot(o);msg.className='no';msg.innerHTML=`<p><b class="big">✕ ${a.h}</b>${a.t}</p>`}
+ else if(r.fail&&!evs.length){const a=whyNot(o);msg.className='no';msg.innerHTML=`<p><b class="big">✕ ${a.h}</b>${a.t}</p>`;if(any&&done.part)recheck(msg)}
  else if(r.fail)msg.innerHTML=evs.length?`<p><b>No safe charger left within reach.</b> You're ${Math.round(r.fail.d)} km in with ${r.fail.soc}% battery. Look for one near you in Google Maps. If there's none, stop somewhere safe and call roadside help.</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=EV%20charging%20station" target="_blank" rel="noopener">Look near you in Google Maps</a>${undo}`:'';
  else{
   const lk=r.items.findLastIndex(i=>i.ev!=null),le=r.items[lk]; // the last thing the driver told us
@@ -2753,7 +2767,7 @@ function go(){
   const sh=shut(r,o.road);if(sh)$('via').insertAdjacentHTML('beforeend',`<span class="warn">You'd be on the Bandipur forest road around ${sh}. It's closed from 9 pm to 6 am, so change your leaving time or pick another road.</span>`);
   const gd=routeOf(o.from,o.to,o.road||0),down=gd.gud!=null&&gd.gud<gd.pts.find(p=>p.at==='Gundlupet')?.d;
   if(gd.gud!=null)$('via').insertAdjacentHTML('beforeend',`<span class="warn">This goes through Gudalur. Google Maps may show a shorter way past Masinagudi, on the Kalhatti road, but ${down?"tourist cars aren't allowed to drive down it":'only a limited number of tourist cars may go up it, from 10 am to 4 pm'}.</span>`);
-  {const a=evs.length?null:verdict(o,r,opts);$('ans').hidden=!a;if(a){$('ans').className=a.k;$('ans').innerHTML=`<b class="big">${a.k==='yes'?'✓':'!'} ${a.h}</b><span>${a.t}</span>`;if(a.k==='risk'&&!any&&!WIDE.off?.has(key)){$('ans').insertAdjacentHTML('beforeend','<button type="button" id="more">Look for a road with more chargers</button>');$('more').onclick=()=>{if(wider(o.from,o.to))go()}}}}
+  {const a=evs.length?null:verdict(o,r,opts);$('ans').hidden=!a;if(a){$('ans').className=a.k;$('ans').innerHTML=`<b class="big">${a.k==='yes'?'✓':'!'} ${a.h}</b><span>${a.t}</span>`;if(any&&done.part&&r.items.length)recheck($('ans'),a.k==='yes');if(a.k==='risk'&&!any&&!WIDE.off?.has(key)){$('ans').insertAdjacentHTML('beforeend','<button type="button" id="more">Look for a road with more chargers</button>');$('more').onclick=()=>{if(wider(o.from,o.to))go()}}}}
   if(!evs.length){
    const kind=p=>p.near?`${p.near>8?'9':p.near}+ backups near ${p.n>1?'each':'it'}`:'few backups nearby';
    const fits=opts.filter(p=>p.fits).length,fast=opts.reduce((a,b)=>b.t<a.t?b:a),cheap=opts.reduce((a,b)=>b.cost<a.cost?b:a);

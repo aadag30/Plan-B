@@ -2,7 +2,7 @@
 
 An EV trip planner for India. Type any start and end, and it finds the real road, says whether the trip is possible, risky or not possible with the chargers it knows, and gives the stops, times, costs and backups. If a charger is down when you arrive, it reroutes you.
 
-**It uses 4,608 real fast chargers from public lists.** [See them all on a map](https://aadag30.github.io/Plan-B/map.html), by company. There are no sample chargers any more. 2,597 come from HP's list, 1,338 from Open Charge Map, 499 from Jio-bp's list, 129 from ChargeZone's and 45 from Voltran, Tata Motors, the governments of Uttarakhand and Ladakh, and company news.
+**It uses 4,612 real fast chargers from public lists.** [See them all on a map](https://aadag30.github.io/Plan-B/map.html), by company. There are no sample chargers any more. 2,597 come from HP's list, 1,338 from Open Charge Map, 503 from Jio-bp's list, 129 from ChargeZone's and 45 from Voltran, Tata Motors, the governments of Uttarakhand and Ladakh, and company news.
 
 We haven't confirmed yet that they work, and we don't know every charger in India, so please don't rely on it alone for a real drive.
 
@@ -32,7 +32,7 @@ It works in any browser. There is nothing to install.
 ## How it works
 
 - **Chargers:** fast ones only, with a CCS2 plug, from Open Charge Map, the station lists of HP, Jio-bp, ChargeZone, Voltran and Tata Motors, the stations of the Uttarakhand government on the Char Dham roads and of the Ladakh government, and company news, mainly Tata Power's. We left out the ones marked closed, planned or private, and the ones whose spot didn't fit their address. Two entries of one company within 150 metres count as one. Each charger shows where it's listed and when that was last checked. ChargeZone and Jio-bp don't list the power, so there we assume 60 kW, or 30 kW a plug, and the app says so. Some of their spots, and those of the two governments' stations, are only right to about a kilometre, so those link to the address. We haven't confirmed that any of them work.
-- **The answer at the top:** a trip is possible if the car reaches every stop with enough battery for two other chargers, or one and the destination, and with at least 15%. It's risky if a stop has less than that. It's not possible if there's a stretch that the car can't cross even with a full battery, and then the app names that stretch.
+- **The answer at the top:** a trip is possible if the car reaches every stop with enough battery for two other chargers, or one and the destination, and with at least 15%. It's risky if a stop has less than that. It's not possible if there's a stretch that the car can't cross even with a full battery, and then the app names that stretch. If the free map service leaves a question open, the app says that the answer isn't sure and offers to check again.
 - **Side of the highway:** each charger has the extra distance to reach it, worked out separately for each direction. On our thirty-five highways that's built in. On other roads, the app asks the route service about the chargers that the plan counts on, up to 30 in one question. The service can overstate the way to a pump across a divided road, so for pumps right beside the road we count 8 km at most.
 - **Parts of a city:** 67 areas in seven cities, each with its own distance and time to every road out of the city.
 - **Range:** uses Autocar India road-test range where available, or an estimate from the maker's claimed range. It then cuts 10% for highway driving and adjusts for passengers and luggage.
