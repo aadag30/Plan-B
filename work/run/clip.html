@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Paste here</title>
+<style>html,body{margin:0;background:#fff;color:#000;overflow:hidden;font:12px/1.3 monospace}canvas{display:block;image-rendering:pixelated}textarea{width:300px;height:18px;display:block;border:1px solid #000}pre{margin:0}</style></head><body>
+<canvas id="c" width="500" height="540"></canvas><textarea id="t" aria-label="Paste box"></textarea><pre id="p">empty</pre>
+<script>
+// Turns pasted text into a picture (24 bits in each pixel), so a screenshot carries it exactly
+let B=new Uint8Array(0),pg=0;const W=500,H=540,CAP=W*H*3-16,C=document.getElementById('c'),T=document.getElementById('t'),P=document.getElementById('p');
+const crc=(b)=>{let c=~0;for(let i=0;i<b.length;i++){c^=b[i];for(let k=0;k<8;k++)c=c&1?c>>>1^0xEDB88320:c>>>1}return ~c>>>0};
+const draw=()=>{const part=B.subarray(pg*CAP,(pg+1)*CAP),h=new DataView(new ArrayBuffer(16)),g=C.getContext('2d'),I=g.createImageData(W,H);
+ h.setUint32(0,0x504C4E42);h.setUint32(4,part.length);h.setUint16(8,pg);h.setUint16(10,Math.ceil(B.length/CAP)||1);h.setUint32(12,crc(part));
+ const all=new Uint8Array(16+part.length);all.set(new Uint8Array(h.buffer));all.set(part,16);
+ for(let i=0,j=0;i<W*H;i++){I.data[i*4]=all[j++]||0;I.data[i*4+1]=all[j++]||0;I.data[i*4+2]=all[j++]||0;I.data[i*4+3]=255}g.putImageData(I,0,0)};
+const load=async(text,note)=>{const s=new Blob([text]).stream().pipeThrough(new CompressionStream('deflate-raw'));B=new Uint8Array(await new Response(s).arrayBuffer());pg=0;draw();P.textContent=`READY ${text.length} chars, ${B.length} bytes, page 1 of ${Math.ceil(B.length/CAP)||1} ${note||''}`};
+T.addEventListener('paste',e=>{e.preventDefault();const d=e.clipboardData;load(d.getData(location.hash==='#html'?'text/html':'text/plain'),[...d.types].join(' '))});
+document.addEventListener('keydown',e=>{if(e.key==='PageDown'){e.preventDefault();pg++;draw();P.textContent=`page ${pg+1}`}});T.focus();
+</script></body></html>
