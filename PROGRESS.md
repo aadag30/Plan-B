@@ -9,7 +9,7 @@ The task: finish the charger locations for all of India, following the handoff P
 2. Carry on from **Exact next step** below.
 3. No check-ins any more (see **Check-ins**).
 
-## Status, 28 December 2026, 03:55 IST
+## Status, 28 December 2026, 04:03 IST
 Live: 5,087 chargers (2,597 HP, 1,338 Open Charge Map, 958 Jio-bp, 148 ChargeZone, 16 of the Uttarakhand government, 2 of the Ladakh government, 28 others). Any trip on real roads that stay inside India, clear answers, map page, no samples. All tests of section 8 passed on it. The 57 routes were planned again with these chargers (`work/data/roads/all.json`, `python3 table.py`).
 He got the full table on 27 December and on 28 December. What's left is only reading more ChargeZone pages, nearly all of them in cities within 5 km of a charger that we have, and the exact spot of a few Tata and Voltran hubs.
 
