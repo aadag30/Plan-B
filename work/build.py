@@ -26,6 +26,10 @@ bare={i:[round(x,4) for x in P['C'][i]] for i,q in rows if not re.match(r'^[\d.]
 r4=lambda v:[round(x,4) for x in v]
 where={k:r4(v) for k,v in {**P['T'],**P['P']}.items() if v}
 where.update({'Panvel':[18.9894,73.1175],'Krishnagiri':[12.53,78.21],'Suryapet':[17.14,79.62],'Ambala':[30.378,76.777],'Mathura':[27.49,77.67],'Akola':[20.70,77.01],'Amravati':[20.93,77.75],'Tumakuru':[13.34,77.10],'Chitradurga':[14.23,76.40],'Hassan':[13.00,76.10],'Gundlupet':[11.81,76.69],'Palakkad':[10.78,76.65],'Villupuram':[11.94,79.49],'Jalna':[19.84,75.88],'Ongole':[15.50,80.05],'Ahilyanagar':[19.09,74.74],'Kharagpur':[22.33,87.32],'Roorkee':[29.87,77.89],'Nipani':[16.40,74.38],'Gudalur':[11.503,76.492]})
+# Points on the main roads inside India, near the corners of the border: from the route service's own lines (28 Dec 2026). The number is the direction of the road, None on hill roads
+GATES=[[26.4521,84.4605,115],[26.2918,85.1404,155],[25.8104,87.6223,76],[26.0483,87.8943,43],[26.2893,88.2338,58],[26.6269,84.9165,17],[23.4943,88.4505,10],[24.6906,87.9225,177],[25.1245,88.1511,25],[25.6711,88.0800,149],
+ [26.5658,88.9294,59],[26.4763,89.4133,110],[26.4728,89.7966,96],[26.5573,90.3071,98],[26.4166,90.9738,169],[25.9287,91.8741,158],[25.4793,92.2182,None],[24.9266,92.6501,None],[24.5139,92.3264,None],[24.1105,91.8722,None],[24.4346,92.7339,None],[26.1068,90.5722,None],[25.3999,88.4396,None],
+ [28.6178,79.7993,18],[27.1084,80.3840,125],[26.7976,82.4645,90],[26.8253,82.8313,88],[26.7361,83.6393,90],[24.7856,93.6976,None],[24.3381,93.6888,None],[23.9356,93.2129,None],[23.6658,92.9716,None]]
 core=r'''
 // ---------- Any start and end ----------
 // SPOT: places the driver searched for. WHERE: the places and areas we already know. AT: chargers whose link goes to an address
@@ -108,6 +112,20 @@ function shape(g,a,b,known){
  const toll=own.reduce((q,o)=>q+o.toll,0)+legs.reduce((q,l)=>q+(l.b-l.a-own.reduce((w,o)=>w+Math.max(0,Math.min(o.b,l.b)-Math.max(o.a,l.a)),0))*(/Samruddhi|Mumbai.*Pune.*Exp|Yashwantrao/i.test(l.n)?0:l.e?2.2:/\bNH/.test(l.n)&&l.m&&(l.b-l.a)/l.m*60>=70?1.3:0),0);
  return {D:Math.round(D),pts,forest:band==null?null:[Math.max(0,band-8),band+8],toll:Math.round(toll/5)*5,chargers:ch.filter(c=>c.d<Math.round(D)),gud:gud!=null&&oot!=null&&Math.min(oot,D-oot)<12?gud:null,left:[],via:towns.map(w=>w.n),by:seen,time:k=>f(k,'t'),up:k=>f(k,'up'),any:1,own:0,ask,g};
 }
+// Roads that leave India don't count, and the map service often takes a short cut through Nepal or Bangladesh. LAND: India and the sea around it, about 3 km wider than the border.
+// GATES: points on the main roads inside India, near the corners of the border, with the direction of the road there (degrees) if its two sides are apart
+const LAND=line(@LAND@),GATES=@GATES@;
+const within=p=>{let c=false;for(let i=0,j=LAND.length-1;i<LAND.length;j=i++){const a=LAND[i],b=LAND[j];if((a[0]>p[0])!==(b[0]>p[0])&&p[1]<(b[1]-a[1])*(p[0]-a[0])/(b[0]-a[0])+a[1])c=!c}return c};
+const away=(g,a,b)=>{let n=0;for(let d=a;d<b;d+=2)if(!within(spotAt(g.L,g.at,d)))n+=2;return n},abroad=g=>(g.out??=away(g,0,g.km))>6;
+// NOWAY: trips without a road, and why. CROSS: trips where the quickest road leaves India. SHUT: hops that go through another country
+const NOWAY={},CROSS=new Set(),SHUT=new Set(),hopOf=(p,q)=>[ll(p),ll(q)].sort().join();
+const isle=p=>p[1]>91.5&&p[0]<14.6?'the Andaman and Nicobar Islands':p[1]<74.3&&p[0]<12.7?'Lakshadweep':'';
+const plain=(p,q)=>{const n=Math.ceil(gap(p,q)/8);let out=0;for(let i=1;i<n;i++)if(!within([p[0]+(q[0]-p[0])*i/n,p[1]+(q[1]-p[1])*i/n])&&++out>1)return false;return true};
+// The shortest way from p to q past those points, with every hop inside India
+function gates(p,q){const N=[p,...GATES,q],Z=N.length-1,cost=N.map(()=>1e9),way=[],done=[];cost[0]=0;
+ for(;;){let i=-1;for(let j=0;j<=Z;j++)if(!done[j]&&cost[j]<1e9&&(i<0||cost[j]<cost[i]))i=j;if(i<0)return [];if(i===Z)break;done[i]=1;
+  for(let j=1;j<=Z;j++){const v=cost[i]+gap(N[i],N[j])+5;if(!done[j]&&v<cost[j]&&!SHUT.has(hopOf(N[i],N[j]))&&plain(N[i],N[j])){cost[j]=v;way[j]=i}}}
+ const l=[];for(let j=way[Z];j>0;j=way[j])l.unshift(N[j]);return l}
 const OSRM='https://routing.openstreetmap.de/routed-car/';let turnAt=0;
 // The route service allows one question a second
 const askOnce=async u=>{const now=Date.now(),t=Math.max(now,turnAt);turnAt=t+1200;if(t>now)await new Promise(r=>setTimeout(r,t-now));const c=new AbortController(),k=setTimeout(()=>c.abort(),25000);
@@ -121,7 +139,7 @@ const heights=async g=>{const n=Math.min(100,Math.max(12,Math.round(g.km/2))),l=
  try{const c=new AbortController(),k=setTimeout(()=>c.abort(),9000),r=await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${l.map(p=>p[0].toFixed(3))}&longitude=${l.map(p=>p[1].toFixed(3))}`,{signal:c.signal});clearTimeout(k);const j=await r.json();if(j.elevation?.length===n)g.h=j.elevation}catch{}
  if(!g.h)try{const c=new AbortController(),k=setTimeout(()=>c.abort(),9000),r=await fetch('https://valhalla1.openstreetmap.de/height?json='+encodeURIComponent(JSON.stringify({shape:l.map(p=>({lat:+p[0].toFixed(4),lon:+p[1].toFixed(4)}))})),{signal:c.signal});clearTimeout(k);const j=await r.json();if(j.height?.length===n&&j.height.every(x=>x!=null))g.h=j.height}catch{}
  return g};
-const flipped=g=>({F:g,keep:g.keep,L:[...g.L].reverse(),km:g.km,at:g.at.map(x=>g.km-x).reverse(),steps:[...g.steps].reverse(),h:g.h&&[...g.h].reverse(),known:{},S:g.S?.map(({z,id,q})=>({z,id,q:{d:g.km-q.d,off:q.off}}))});
+const flipped=g=>({F:g,keep:g.keep,out:g.out,L:[...g.L].reverse(),km:g.km,at:g.at.map(x=>g.km-x).reverse(),steps:[...g.steps].reverse(),h:g.h&&[...g.h].reverse(),known:{},S:g.S?.map(({z,id,q})=>({z,id,q:{d:g.km-q.d,off:q.off}}))});
 // How far is it really to chargers we haven't measured for this road? One question for up to 30 of them.
 // A pump right beside a divided road can come out too far, because the map often misses the gaps where people turn round. So those count as 8 km at most
 const measure=async(g,l)=>{l=[...l].sort((x,y)=>x.d-y.d);const out={};if(!l.length)return out;const pts=l.flatMap(x=>[spotAt(g.L,g.at,Math.max(0,x.d-12)),x.p,spotAt(g.L,g.at,Math.min(g.km,x.d+12))]);
@@ -135,8 +153,16 @@ const pending={};
 async function findRoads(a,b){
  const key=a+'>'+b;if(pending[key])return pending[key];if(cache[key]?.length)return cache[key];
  return pending[key]=(async()=>{try{
-  const A=xyOf(a),B=xyOf(b),get=async(mid=[],n=3)=>(await askRoad(`route/v1/driving/${[A,...mid,B].map(ll).join(';')}?overview=full&geometries=polyline&steps=true${mid.length?'':'&alternatives='+n}`)).routes.map(roadLine);
+  const A=xyOf(a),B=xyOf(b),two=n=>/^Pin at/.test(n)?n:n.split(',')[0],no=t=>{NOWAY[key]=NOWAY[b+'>'+a]=t;throw Error('NoRoad')};
+  if(NOWAY[key])no(NOWAY[key]);
+  if(isle(A)!==isle(B))no(`There's no road to ${isle(A)||isle(B)}. You can only get there by ship or by air.`);
+  if(!within(A)||!within(B))no(`${two(within(A)?b:a)} isn't in India, and we only plan trips inside India.`);
+  const get=async(mid=[],n=3)=>{const j=await askRoad(`route/v1/driving/${[A,...mid,B].map(ll).join(';')}?overview=full&geometries=polyline&steps=true${mid.length?'':'&alternatives='+n}`).catch(e=>{if(/^No/.test(e.message))no(`The map doesn't show a road from ${two(a)} to ${two(b)}.`);throw e}),w=j.waypoints||[];
+   // The map service starts from the closest road that it can use. Far away? Then there's no road to that place
+   for(const [x,n] of [[w[0],a],[w.at(-1),b]])if(x?.distance>12e3)no(`The map doesn't show a road to ${two(n)}. The closest one it can use is about ${Math.round(x.distance/1000)} km away.`);
+   return j.routes.map(roadLine)};
   let gs=await get();
+  if(gs.some(abroad)){CROSS.add(key).add(b+'>'+a);gs=gs.filter(g=>!abroad(g));if(!gs.length){SHUT.add(hopOf(A,B));const l=gates(A,B),g=l.length&&await via(a,b,l);if(!g||abroad(g))no(`We couldn't find a road that stays inside India. The quickest one on the map goes through another country.`);gs=[g]}}
   // The Kalhatti road to Ooty past Masinagudi is closed or limited for tourist cars, so go through Gudalur
   if(gs.some(g=>nearest(g.L,g.at,[11.568,76.640],2).off<2&&nearest(g.L,g.at,WHERE.Ooty,8).off<8))gs=await get([WHERE.Gudalur]);
   gs=gs.filter((g,i)=>!i||g.km<=gs[0].km*1.3);
@@ -161,9 +187,15 @@ const cook=async(g,a,b)=>{g.known={};await heights(g);return shape(g,a,b,g.known
 const warm=async(a,b)=>{let any=0;for(const R of cache[a+'>'+b]||[])if(!R.g.m){R.g.m=1;const l=spread(R.ask,Math.min(90,Math.max(30,Math.ceil(R.g.km/12))));
  try{for(let i=0;i<l.length;i+=30){Object.assign(R.g.known,await measure(R.g,l.slice(i,i+30)));any=1}}catch{R.g.m=0;break}}
  if(any)again(a,b)};
-const via=async(a,b,mid,side)=>{const l=[xyOf(a),...mid,xyOf(b)],turn=side?'&bearings='+l.map((p,i)=>{if(!i||i===l.length-1)return '';const x=l[i-1],y=l[i+1];return Math.round((Math.atan2((y[1]-x[1])*Math.cos(p[0]*rad),y[0]-x[0])/rad+360)%360)+',75'}).join(';'):'';
- return roadLine((await askRoad(`route/v1/driving/${l.map(ll).join(';')}?overview=full&geometries=polyline&steps=true${turn}`)).routes[0])};
-const store=(a,b,l)=>{const t=R=>R.time(R.D);l.sort((x,y)=>t(x)-t(y));l=l.filter(R=>R.g.keep||t(R)<=t(l[0])*1.45&&R.D<=l[0].D*1.5).filter((R,i)=>i<4||R.g.keep);l.tried=cache[a+'>'+b]?.tried;cache[a+'>'+b]=l;cache[b+'>'+a]=l.map(R=>{const g=R.g.F??=flipped(R.g);return shape(g,b,a,g.known)});return l};
+const via=async(a,b,mid,side)=>{let l=[xyOf(a),...mid,xyOf(b)];
+ for(let t=0;;t++){
+  const turn=l.map((p,i)=>{if(!i||i===l.length-1||p.length>2&&p[2]==null||p.length<3&&!side)return '';const x=l[i-1],y=l[i+1],h=Math.round((Math.atan2((y[1]-x[1])*Math.cos(p[0]*rad),y[0]-x[0])/rad+360)%360);return p.length>2?(Math.cos((p[2]-h)*rad)<0?(p[2]+180)%360:p[2])+',60':h+',75'}),
+   r=(await askRoad(`route/v1/driving/${l.map(ll).join(';')}?overview=full&geometries=polyline&steps=true${turn.some(Boolean)?'&bearings='+turn.join(';'):''}`)).routes[0],g=roadLine(r);
+  if(t>3||!abroad(g))return g;
+  // Some of it leaves India? Then go past points on the main roads inside India there
+  const n=[l[0]];let d=0,more=0;r.legs.forEach((x,i)=>{const e=d+x.distance/1000;if(away(g,d,e)>2){SHUT.add(hopOf(l[i],l[i+1]));const w=gates(l[i],l[i+1]);if(w.length){more=1;n.push(...w)}}d=e;n.push(l[i+1])});
+  if(!more)return g;l=n}};
+const store=(a,b,l)=>{const t=R=>R.time(R.D);if(l.some(R=>!abroad(R.g)))l=l.filter(R=>!abroad(R.g));l.sort((x,y)=>t(x)-t(y));l=l.filter(R=>R.g.keep||t(R)<=t(l[0])*1.45&&R.D<=l[0].D*1.5).filter((R,i)=>i<4||R.g.keep);l.tried=cache[a+'>'+b]?.tried;cache[a+'>'+b]=l;cache[b+'>'+a]=l.map(R=>{const g=R.g.F??=flipped(R.g);return shape(g,b,a,g.known)});return l};
 // After measuring more: the same roads, with better distances. The way back is measured on its own, because a charger can be easy to reach from one side only
 const again=(a,b)=>{const k=a+'>'+b;cache[k]=Object.assign(cache[k].map(R=>shape(R.g,a,b,R.g.known)),{tried:cache[k].tried})};
 // Do we need the route service for this trip? Not if our own measured highways cover the whole way
@@ -247,8 +279,8 @@ async function safer(a,b,ok){
  const key=a+'>'+b,out=cache[key];if(!out||out.tried)return false;out.tried=1;
  const mid=ownWay(a,b,ok);if(!mid.length||out.some(R=>passes(R.g,mid)))return false;
  try{store(a,b,[...out,await cook(await via(a,b,mid),a,b)]);return cache[key].length>out.length}catch{return false}}
-'''.replace('@WHERE@',json.dumps(where,ensure_ascii=False,separators=(',',':'))).replace('@AT@',json.dumps(bare,separators=(',',':')))
-rep("globalThis.planB={",core+"globalThis.planB={REALROADS,EXTRA,setTowns:l=>{ALONG=l},cook,via,store,warm,shape,line,walk,gap,gaps,beside,chain,along,findRoads,safer,settle,looked,wider,back,WIDE,ownRoads,verdict,whyNot,cache,ownWay,SPOT,WHERE,")
+'''.replace('@WHERE@',json.dumps(where,ensure_ascii=False,separators=(',',':'))).replace('@AT@',json.dumps(bare,separators=(',',':'))).replace('@LAND@',json.dumps(open(KIT+'/data/land.txt').read())).replace('@GATES@',json.dumps(GATES,separators=(',',':')))
+rep("globalThis.planB={",core+"globalThis.planB={REALROADS,EXTRA,setTowns:l=>{ALONG=l},cook,via,store,warm,shape,line,walk,gap,gaps,beside,within,abroad,gates,NOWAY,CROSS,chain,along,findRoads,safer,settle,looked,wider,back,WIDE,ownRoads,verdict,whyNot,cache,ownWay,SPOT,WHERE,")
 # Two of our own places: our measured highways if they cover the whole way, otherwise the route service, like for any address
 rep("const cache={};\n","""const cache={},OWN={},WIDE=new Set();
 // The roads we offer between two places. Our own highways only count if every part of the quickest way is measured. Anything else comes from the route service, in findRoads
@@ -266,8 +298,17 @@ i=s.index("// Sample speed, trust score");j=s.index("// How much longer a road t
 rep("return {D,via:R.via,by:R.by,items,fail:cur","return {D,any:R.any,via:R.via,by:R.by,items,fail:cur");rep("return {D,via:R.via,by:R.by,items,arr:p.arr","return {D,any:R.any,via:R.via,by:R.by,items,arr:p.arr")
 # ---------- the search boxes ----------
 # Old names from GeoNames get today's names, and two places that it calls the biggest of their state go last
-NEW={'Seven Pagodas':'Mahabalipuram','Negapatam':'Nagapattinam','Dohad':'Dahod','Belgaum':'Belagavi','Mysore':'Mysuru','Gulbarga':'Kalaburagi','Bellary':'Ballari','Shimoga':'Shivamogga','Tumkur':'Tumakuru','Hospet':'Hosapete','Hubli':'Hubballi','Mangalore':'Mangaluru','Chikmagalur':'Chikkamagaluru','Allahabad':'Prayagraj','Ahmadnagar':'Ahilyanagar','Osmanabad':'Dharashiv','Palghat':'Palakkad','Amarnath':'Ambarnath','Adur':'Adoor','Kalpatta':'Kalpetta','Vadigenhalli':'Vijayapura (Devanahalli)','Devanhalli':'Devanahalli','Dehra Dun':'Dehradun','Raj-Nandgaon':'Rajnandgaon','Cuddapah':'Kadapa','Dhulia':'Dhule','Chittaurgarh':'Chittorgarh','Gurgaon':'Gurugram','Bhubaneshwar':'Bhubaneswar','Haora':'Howrah','Barddhaman':'Bardhaman','Darjiling':'Darjeeling','Cochin':'Kochi','Savantvadi':'Sawantwadi','Teni':'Theni','Raurkela':'Rourkela','Nowrangapur':'Nabarangpur','Panjim':'Panaji'}
-TOWNS_=json.load(open(KIT+'/towns.json',encoding='utf8'))
+NEW={'Seven Pagodas':'Mahabalipuram','Negapatam':'Nagapattinam','Dohad':'Dahod','Belgaum':'Belagavi','Mysore':'Mysuru','Gulbarga':'Kalaburagi','Bellary':'Ballari','Shimoga':'Shivamogga','Tumkur':'Tumakuru','Hospet':'Hosapete','Hubli':'Hubballi','Mangalore':'Mangaluru','Chikmagalur':'Chikkamagaluru','Allahabad':'Prayagraj','Ahmadnagar':'Ahilyanagar','Osmanabad':'Dharashiv','Palghat':'Palakkad','Amarnath':'Ambarnath','Adur':'Adoor','Kalpatta':'Kalpetta','Vadigenhalli':'Vijayapura (Devanahalli)','Devanhalli':'Devanahalli','Dehra Dun':'Dehradun','Raj-Nandgaon':'Rajnandgaon','Cuddapah':'Kadapa','Dhulia':'Dhule','Chittaurgarh':'Chittorgarh','Gurgaon':'Gurugram','Bhubaneshwar':'Bhubaneswar','Haora':'Howrah','Barddhaman':'Bardhaman','Darjiling':'Darjeeling','Cochin':'Kochi','Savantvadi':'Sawantwadi','Teni':'Theni','Raurkela':'Rourkela','Nowrangapur':'Nabarangpur','Panjim':'Panaji',
+ 'Dhuburi':'Dhubri','Punch':'Poonch','Rajaori':'Rajouri','Baramula':'Baramulla','Monghyr':'Munger','Dinapore':'Danapur','Saugor':'Sagar','Murwara':'Katni','Tellicherry':'Thalassery','Badagara':'Vadakara','Tanjore':'Thanjavur','Hoshangabad':'Narmadapuram','Shahjanpur':'Shahjahanpur','Dhaulpur':'Dholpur','Kulu':'Kullu','Dharamsala':'Dharamshala','Naini Tal':'Nainital','Maler Kotla':'Malerkotla','Sabrum':'Sabroom','Kyelang':'Keylong','Koch Bihar':'Cooch Behar','Sibsagar':'Sivasagar','Bhadrakh':'Bhadrak','Paradip Garh':'Paradip','Bahraigh':'Bahraich','Ganganagar':'Sri Ganganagar','Alipur Duar':'Alipurduar','Along':'Aalo'}
+MOVED={'Canacona|14.996|74.051':'Canacona|14.996|74.051|Goa','Banbasa|28.991|80.076':'Banbasa|28.991|80.076|Uttarakhand','Naraini|25.190|80.475':'Naraini|25.190|80.475|Uttar Pradesh','Sarupathar|26.206|96.810':'Sarupathar|26.206|93.860|Assam','Umarkot|19.665|82.206':'Umerkote|19.665|82.206|Odisha','Khairagarh|26.943|77.819':'Kheragarh|26.943|77.819|Uttar Pradesh','Junagarh|19.860|82.934':'Junagarh|19.860|82.934|Odisha','Kotaparh|19.143|82.325':'Kotpad|19.143|82.325|Odisha'}
+TOWNS_=json.load(open(KIT+'/towns.json',encoding='utf8'));put=[]
+for st in TOWNS_:
+    keep=[]
+    for t in TOWNS_[st].split(';'):
+        m=MOVED.get(t);put.append(m) if m else keep.append(t)
+    TOWNS_[st]=';'.join(keep)
+assert len(put)==len(MOVED),put
+for m in put: TOWNS_[m.split('|')[3]]+=';'+'|'.join(m.split('|')[:3])
 for st,l in TOWNS_.items():
     x=[t.split('|') for t in l.split(';')]
     for t in x: t[0]=('Chhatrapati Sambhajinagar' if t[0]=='Aurangabad' and st=='Maharashtra' else 'Vijayapura' if t[0]=='Bijapur' and st=='Karnataka' else NEW.get(t[0],t[0]))
@@ -322,7 +363,8 @@ rep("let evs=[],last=null,o,","""// The road service left a question open, so sa
 const recheck=(el,yes)=>{el.insertAdjacentHTML('beforeend',`<span class="part">The free map service didn't answer all our questions about this road, so ${yes?'some distances to the chargers are only estimates':'this may be too careful'}.</span><button type="button" id="again">Check again</button>`);$('again').onclick=()=>{done={};go()}};
 let bad='',done={},busy='',evs=[],last=null,o,""")
 rep(" if(far){$('out').hidden=true;",""" if(wait){$('out').hidden=true;
-  if(bad===key){msg.innerHTML="<p><b>We couldn't get the road for this trip.</b> The free map service may be busy or your internet may be off.</p><button type=\\"button\\" id=\\"again\\">Try again</button>";$('again').onclick=()=>{bad='';go()}}
+  if(bad===key&&NOWAY[key]){msg.className='no';msg.innerHTML=`<p><b class="big">✕ Not possible by road</b>${NOWAY[key]}</p>`}
+  else if(bad===key){msg.innerHTML="<p><b>We couldn't get the road for this trip.</b> The free map service may be busy or your internet may be off.</p><button type=\\"button\\" id=\\"again\\">Try again</button>";$('again').onclick=()=>{bad='';go()}}
   else{msg.className='ok';msg.innerHTML='<p><b>Finding the real road…</b> This can take 5 to 15 seconds.</p>'}
   return}
  // On these roads, the chargers that the plan counts on are measured first
@@ -332,11 +374,11 @@ rep(" if(far){$('out').hidden=true;",""" if(wait){$('out').hidden=true;
   return}
  if(far){$('out').hidden=true;""")
 rep("  all=allPlans(o);note='';","  all=any?done.all:allPlans(o);note='';\n  // Not possible on our own highways? Then look at other roads before we say so\n  if(!any&&!one&&!all.length&&wider(o.from,o.to))return go();")
-rep(""" else if(r.fail)msg.innerHTML=evs.length?""",""" else if(r.fail&&!evs.length){const a=whyNot(o);msg.className='no';msg.innerHTML=`<p><b class="big">✕ ${a.h}</b>${a.t}</p>`;if(any&&done.part)recheck(msg)}
+rep(""" else if(r.fail)msg.innerHTML=evs.length?""",""" else if(r.fail&&!evs.length){const a=whyNot(o);msg.className='no';msg.innerHTML=`<p><b class="big">✕ ${a.h}</b>${a.t}${any&&CROSS.has(key)?' The quickest road on the map goes through another country, so we only looked at roads inside India.':''}</p>`;if(any&&done.part)recheck(msg)}
  else if(r.fail)msg.innerHTML=evs.length?""")
 i=s.index("allPlans({...o,soc:100,end:10}).length?'<p><b>This trip won");j=s.index(" else{\n  const lk=r.items.findLastIndex");s=s[:i]+"'';\n"+s[j:]
 rep(" We know of no charger you can use for about ${sr>ja?'140 km after Tikri, near Udhampur':'105 km after Mir Bazar, near Anantnag'}.</span>`","${bare(routeOf(o.from,o.to,o.road||0))}</span>`")
-rep("  const sh=shut(r,o.road);","  if(any)$('via').insertAdjacentHTML('beforeend','<span class=\"note\">This road comes from open map data, so times and tolls are rougher than on our own highways. Google Maps will show you the exact way.</span>');\n  const sh=shut(r,o.road);")
+rep("  const sh=shut(r,o.road);","  if(any&&CROSS.has(key))$('via').insertAdjacentHTML('beforeend','<span class=\"note\">The quickest road on the map goes through another country, so we kept to roads inside India.</span>');\n  if(any)$('via').insertAdjacentHTML('beforeend','<span class=\"note\">This road comes from open map data, so times and tolls are rougher than on our own highways. Google Maps will show you the exact way.</span>');\n  const sh=shut(r,o.road);")
 rep("  if(!evs.length){\n   const kind=","  {const a=evs.length?null:verdict(o,r,opts);$('ans').hidden=!a;if(a){$('ans').className=a.k;$('ans').innerHTML=`<b class=\"big\">${a.k==='yes'?'✓':'!'} ${a.h}</b><span>${a.t}</span>`;if(any&&done.part&&r.items.length)recheck($('ans'),a.k==='yes');if(a.k==='risk'&&!any&&!WIDE.off?.has(key)){$('ans').insertAdjacentHTML('beforeend','<button type=\"button\" id=\"more\">Look for a road with more chargers</button>');$('more').onclick=()=>{if(wider(o.from,o.to))go()}}}}\n  if(!evs.length){\n   const kind=")
 rep('<section id="opts">','<div id="ans" role="status" hidden></div>\n<section id="opts">')
 rep("main.w{padding-block:24px 40px}\n","main.w{padding-block:24px 40px}\n#ans{border-radius:10px;padding:14px 18px;margin-bottom:26px;max-width:80ch}#ans span{display:block;margin-top:4px}.big{font-size:21px;line-height:1.25;font-weight:800;display:block}#ans.yes{background:light-dark(#dff2e4,#1d4a2c);color:light-dark(#0f4a23,#d3f7dd)}#ans button{margin-top:10px}#ans.risk{background:light-dark(#fff0b8,#54470f);color:light-dark(#453600,#ffefb0)}#msg .big{margin-bottom:4px}.part{display:block;margin:8px 0 0}#msg .part{margin-bottom:10px}\n")
