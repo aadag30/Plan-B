@@ -9,8 +9,8 @@ The task: finish the charger locations for all of India, following the handoff P
 2. Carry on from **Exact next step** below.
 3. No check-ins any more (see **Check-ins**).
 
-## Status, 28 December 2026, @TIME@ IST
-Live: @N@ chargers (@MIX@). Any trip on real roads that stay inside India, clear answers, map page, no samples. All tests of section 8 passed on it. The 57 routes were planned again with these chargers (`work/data/roads/all.json`, `python3 table.py`).
+## Status, 28 December 2026, 03:55 IST
+Live: 5,087 chargers (2,597 HP, 1,338 Open Charge Map, 958 Jio-bp, 148 ChargeZone, 16 of the Uttarakhand government, 2 of the Ladakh government, 28 others). Any trip on real roads that stay inside India, clear answers, map page, no samples. All tests of section 8 passed on it. The 57 routes were planned again with these chargers (`work/data/roads/all.json`, `python3 table.py`).
 He got the full table on 27 December and on 28 December. What's left is only reading more ChargeZone pages, nearly all of them in cities within 5 km of a charger that we have, and the exact spot of a few Tata and Voltran hubs.
 
 | Area | HP | Open Charge Map | Jio-bp | ChargeZone | Checked | Live |
@@ -39,11 +39,11 @@ A reply may use 20 web calls (WebFetch + WebSearch). When 20 ChargeZone pages ar
 4. Check the spots: `cd work/tools && python3 chk_jio.py jio_b.txt` and `python3 chk_jio.py 'cz_*.txt'` show addresses that don't name a place near the spot.
 5. Build: `python3 merge.py && cd .. && python3 build.py test && python3 build.py live`, run the tests, `python3 publish.py /home/claude/plan-b-main`, commit and push main.
 6. Plan the listed routes again: `python3 probe3.py` (starts from the saved roads, only measures new chargers), push the branch, open `https://raw.githack.com/aadag30/Plan-B/<full commit>/work/run/probe.html` in the cloud browser at 500 x 600, wait for FINISHED (4 to 6 minutes), take a png screenshot right after it, then in work/: `python3 tools/unclip.py data/roads/all.json` (reads the newest png). `python3 table.py` prints the table for the last message, `node gapends.js out/test.html 90` where the longest gaps are. Update `work/gaps.md`, publish again.
-   **Borders:** `python3 probe_border.py` makes `run/border.html` in the same way: 25 trips near the borders and to the islands (`routes_border.py`). Every road must stay inside India (`python3 tools/in_india.py /tmp/border.json`). `python3 ask.py trips.json` makes `run/ask.html` for single questions to the route service.
+   **Borders:** `python3 probe_border.py` makes `run/border.html` in the same way: 25 trips near the borders and to the islands (`routes_border.py`). Every road must stay inside India (`python3 tools/in_india.py /tmp/border.json`). `python3 probe_border.py routes_random` does 16 trips between random towns and keeps the full text of the answers. `python3 ask.py trips.json` makes `run/ask.html` for single questions to the route service.
 7. When everything is read: the last message with the table (what he wants in it is in the handoff and the chat).
 
 ## Tests (section 8)
-`node a5.js out/index.html 9 ./ref.html`, `node big.js out/index.html 47 1500`, `node backtest.js out/index.html 11 1500`, `node extratest.js out/index.html`, `python3 run_ui.py out/test.html` (1,011 checks, 6 minutes), `python3 ui_any.py out/test.html` (@ANY@ checks), and `node offline.js out/test.html` (the listed routes on saved roads).
+`node a5.js out/index.html 9 ./ref.html`, `node big.js out/index.html 47 1500`, `node backtest.js out/index.html 11 1500`, `node extratest.js out/index.html`, `python3 run_ui.py out/test.html` (1,011 checks, 6 minutes), `python3 ui_any.py out/test.html` (82 checks), and `node offline.js out/test.html` (the listed routes on saved roads).
 Spot against address: HP by PIN code and district (all), Open Charge Map by PIN, district and town (all), Jio-bp by place names near the spot (all). What didn't fit was read by hand, and left out if it stayed unclear.
 
 ## Sources read
