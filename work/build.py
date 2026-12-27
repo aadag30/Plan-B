@@ -205,6 +205,8 @@ async function along(o,calm){
 // The answer at the top. kmOf: the longest stretch without a charger we can use
 const gaps=R=>{const l=[0,...R.chargers.filter(c=>c.x<=FAR).map(c=>c.d),R.D];return Math.max(...l.slice(1).map((d,i)=>d-l[i]))};
 const called=c=>c.name+(c.area?' ('+c.area+')':'');
+// Where that stretch begins, for the note about the road between Jammu and Srinagar
+const bare=R=>{const l=[...R.chargers.filter(c=>c.x<=FAR),{d:R.D}],k=l.slice(1).map((c,i)=>c.d-l[i].d),i=k.indexOf(Math.max(...k));return k[i]>=80?` We know of no charger you can use for about ${Math.round(k[i])} km after ${called(l[i])}.`:''};
 function verdict(o,r,opts){
  const R=routeOf(o.from,o.to,o.road||0),st=r.items,bad=st.filter(i=>!i.safe),n=st.length,far=Math.round(gaps(R)),q=routeOf(o.from,o.to,0),
   long=(far>=40?` The longest stretch without a charger we know of is ${far} km.`:'')+(o.road&&R.any&&!opts.some(p=>!p.road)?` This isn't the quickest road. That one is ${q.D} km, but this car can't do it, with up to ${Math.round(gaps(q))} km without a charger we know of.`:'');
@@ -318,6 +320,7 @@ rep("  all=allPlans(o);note='';","  all=any?done.all:allPlans(o);note='';\n  // 
 rep(""" else if(r.fail)msg.innerHTML=evs.length?""",""" else if(r.fail&&!evs.length){const a=whyNot(o);msg.className='no';msg.innerHTML=`<p><b class="big">✕ ${a.h}</b>${a.t}</p>`}
  else if(r.fail)msg.innerHTML=evs.length?""")
 i=s.index("allPlans({...o,soc:100,end:10}).length?'<p><b>This trip won");j=s.index(" else{\n  const lk=r.items.findLastIndex");s=s[:i]+"'';\n"+s[j:]
+rep(" We know of no charger you can use for about ${sr>ja?'140 km after Tikri, near Udhampur':'105 km after Mir Bazar, near Anantnag'}.</span>`","${bare(routeOf(o.from,o.to,o.road||0))}</span>`")
 rep("  const sh=shut(r,o.road);","  if(any)$('via').insertAdjacentHTML('beforeend','<span class=\"note\">This road comes from open map data, so times and tolls are rougher than on our own highways. Google Maps will show you the exact way.</span>');\n  const sh=shut(r,o.road);")
 rep("  if(!evs.length){\n   const kind=","  {const a=evs.length?null:verdict(o,r,opts);$('ans').hidden=!a;if(a){$('ans').className=a.k;$('ans').innerHTML=`<b class=\"big\">${a.k==='yes'?'✓':'!'} ${a.h}</b><span>${a.t}</span>`;if(a.k==='risk'&&!any&&!WIDE.off?.has(key)){$('ans').insertAdjacentHTML('beforeend','<button type=\"button\" id=\"more\">Look for a road with more chargers</button>');$('more').onclick=()=>{if(wider(o.from,o.to))go()}}}}\n  if(!evs.length){\n   const kind=")
 rep('<section id="opts">','<div id="ans" role="status" hidden></div>\n<section id="opts">')

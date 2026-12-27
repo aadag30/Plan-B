@@ -1,4 +1,4 @@
-# The next Jio-bp stations to read: prints the page addresses. python3 next_jio.py [how many]. Small places first (they're on highways), big cities last; done ones are skipped
+# The next Jio-bp stations to read: prints the page addresses. python3 next_jio.py [how many]. Places without a charger close by first; done ones are skipped
 import re,sys,json,collections
 D='/home/claude/plan-b/work/data/'
 have=set(re.findall(r'^(\d{5}) ',open(D+'jio_a.txt').read()+open(D+'jio_b.txt').read(),re.M))
@@ -8,8 +8,6 @@ rows=[]
 for l in open(D+'todo_jio.txt'):
     if l[0]=='#' or not l.strip(): continue
     st,*xs=l.split();rows+=[(st,x) for x in xs if x[-5:] not in have]
-n=collections.Counter(re.sub(r'-\d{5}$','',x) for _,x in rows)
-FIRST='HP UK JK BR JH OD AS CG WB MP RJ TG AP UP TN KA MH GJ PB HR KL GA DL CH PY DD'.split()
-rows.sort(key=lambda r:(n[re.sub(r'-\d{5}$','',r[1])]>3,FIRST.index(r[0]) if r[0] in FIRST else 99))
+O=json.load(open(D+'order.json'));rows.sort(key=lambda r:-O.get(r[1][-5:],12)) # the ones far from every charger that we have come first (order.py)
 print(len(rows),'left')
-for st,x in rows[:int(sys.argv[1]) if len(sys.argv)>1 else 30]: print(st,f'https://pulse.jiobp.com/jiobp-pulse-in-{x}.md')
+for st,x in rows[:int(sys.argv[1]) if len(sys.argv)>1 else 30]: print(O.get(x[-5:],'?'),'km',st,f'https://pulse.jiobp.com/jiobp-pulse-in-{x}.md')
