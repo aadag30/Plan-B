@@ -110,5 +110,165 @@
 ],
 "src": "v",
 "seen": "27 Dec 2026"
+},
+{
+"id": "gsr",
+"name": "GMVN Srinagar",
+"area": "state tourist rest house, Garhwal, on NH 7",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"p": [
+30.22222,
+78.7812
+],
+"q": "GMVN Tourist Rest House, Srinagar, Uttarakhand",
+"src": "g",
+"seen": "17 May 2025",
+"state": "Uttarakhand"
+},
+{
+"id": "ggc",
+"name": "GMVN Gauchar",
+"area": "state tourist rest house, on NH 7",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"p": [
+30.28618,
+79.14528
+],
+"q": "GMVN Tourist Rest House, Gauchar, Uttarakhand",
+"src": "g",
+"seen": "17 May 2025",
+"state": "Uttarakhand"
+},
+{
+"id": "gkp",
+"name": "GMVN Karnaprayag",
+"area": "state tourist rest house, on NH 7",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"p": [
+30.25942,
+79.22028
+],
+"q": "GMVN Tourist Rest House, Karnaprayag, Uttarakhand",
+"src": "g",
+"seen": "17 May 2025",
+"state": "Uttarakhand"
+},
+{
+"id": "gnp",
+"name": "GMVN Nandprayag",
+"area": "state tourist rest house, on NH 7",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"p": [
+30.3276,
+79.32149
+],
+"q": "GMVN Tourist Rest House, Nandprayag, Uttarakhand",
+"src": "g",
+"seen": "17 May 2025",
+"state": "Uttarakhand"
+},
+{
+"id": "gpk",
+"name": "GMVN Pipalkoti",
+"area": "state tourist rest house, on NH 7",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"p": [
+30.4257,
+79.4285
+],
+"q": "GMVN Tourist Rest House, Pipalkoti, Uttarakhand",
+"src": "g",
+"seen": "17 May 2025",
+"state": "Uttarakhand"
+},
+{
+"id": "gpd",
+"name": "GMVN Pandukeshwar",
+"area": "state tourist rest house, between Joshimath and Badrinath, on NH 7",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"p": [
+30.63323,
+79.55035
+],
+"q": "GMVN Tourist Rest House, Pandukeshwar, Uttarakhand",
+"src": "g",
+"seen": "17 May 2025",
+"state": "Uttarakhand"
+},
+{
+"id": "gau",
+"name": "GMVN Auli",
+"area": "state tourist rest house, above Joshimath",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"p": [
+30.52892,
+79.57026
+],
+"q": "GMVN Tourist Rest House, Auli, Uttarakhand",
+"src": "g",
+"seen": "17 May 2025",
+"state": "Uttarakhand"
+},
+{
+"id": "guk",
+"name": "GMVN Uttarkashi",
+"area": "state tourist rest house, on NH 34",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"p": [
+30.72986,
+78.44342
+],
+"q": "GMVN Tourist Rest House, Uttarkashi, Uttarakhand",
+"src": "g",
+"seen": "17 May 2025",
+"state": "Uttarakhand"
+},
+{
+"id": "gbk",
+"name": "GMVN Barkot",
+"area": "state tourist rest house, on the way to Yamunotri",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"p": [
+30.80861,
+78.20596
+],
+"q": "GMVN Tourist Rest House, Barkot, Uttarakhand",
+"src": "g",
+"seen": "17 May 2025",
+"state": "Uttarakhand"
+},
+{
+"id": "ggh",
+"name": "GMVN Ghansali",
+"area": "state tourist rest house, between Tehri and Guptkashi",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"p": [
+30.43255,
+78.65485
+],
+"q": "GMVN Tourist Rest House, Ghansali, Uttarakhand",
+"src": "g",
+"seen": "17 May 2025",
+"state": "Uttarakhand"
 }
 ]

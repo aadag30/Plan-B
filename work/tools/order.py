@@ -29,16 +29,28 @@ def place(names,states_):
 def pinspot(pin):
     l=PIN.get(pin)
     return (mid([x[0] for x in l]),mid([x[1] for x in l])) if l else None
+# In a city the PIN positions of GeoNames can be far off, so there the town itself is better: same first four digits as the city's own post office
+OWN=collections.defaultdict(set)
+for pin,l in PIN.items():
+    for a,b,n,d,s in l:OWN[(flat(re.sub(r'\b(S\.?O|B\.?O|H\.?O|City|Town)\b.*','',n)),s)].add(pin[:4])
+def spot(pin,loc,city,sts):
+    for s in sts:
+        if NAME.get((flat(loc),s)):return NAME[(flat(loc),s)][0]
+    if pin:
+        for s in sts:
+            if NAME.get((flat(city),s)) and pin[:4] in OWN.get((flat(city),s),()):return NAME[(flat(city),s)][0]
+        if pinspot(pin):return pinspot(pin)
+    return place([loc,city],sts)
 out={};none=[]
 have={l.split()[0] for l in open(D+'cz_a.txt') if l.strip() and l[0]!='#'}|{k[1:] for k in json.load(open(D+'site.json')) if k[0]=='c'}
 for c,x in json.load(open(D+'todo_cz.json')).items():
     if c in have:continue
     m=re.search(r'\b(\d{6})\b',x['hint']);city,loc=x['url'].split('/')[:2]
     sts=[CODE.get(s.strip(),s.strip()) for s in x['state'].split(',')]
-    p=(m and pinspot(m[1])) or place([loc,city],sts)
+    p=spot(m and m[1],loc,city,sts)
     if p:out[c]=round(nearest(p),1)
     else:none.append(c)
-have=set(re.findall(r'^(\d{5}) ',open(D+'jio_a.txt').read()+open(D+'jio_b.txt').read(),re.M))|{'72156','17797'}|{k[1:] for k in json.load(open(D+'site.json')) if re.match(r'j\d{5}$',k)}
+have=set(re.findall(r'^(\d{5}) ',open(D+'jio_a.txt').read()+open(D+'jio_b.txt').read(),re.M))|{'72156','17797','45800','95950','68018'}|{k[1:] for k in json.load(open(D+'site.json')) if re.match(r'j\d{5}$',k)}
 for l in open(D+'todo_jio.txt'):
     if l[0]=='#' or not l.strip():continue
     st,*xs=l.split()

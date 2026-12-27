@@ -104,6 +104,146 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "gau",
+"name": "GMVN Auli",
+"area": "state tourist rest house, above Joshimath",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "GMVN Tourist Rest House, Auli, Uttarakhand",
+"p": "30.52892,79.57026",
+"src": "g",
+"seen": "17 May 2025"
+},
+{
+"id": "gbk",
+"name": "GMVN Barkot",
+"area": "state tourist rest house, on the way to Yamunotri",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "GMVN Tourist Rest House, Barkot, Uttarakhand",
+"p": "30.80861,78.20596",
+"src": "g",
+"seen": "17 May 2025"
+},
+{
+"id": "ggc",
+"name": "GMVN Gauchar",
+"area": "state tourist rest house, on NH 7",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "GMVN Tourist Rest House, Gauchar, Uttarakhand",
+"p": "30.28618,79.14528",
+"src": "g",
+"seen": "17 May 2025"
+},
+{
+"id": "ggh",
+"name": "GMVN Ghansali",
+"area": "state tourist rest house, between Tehri and Guptkashi",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "GMVN Tourist Rest House, Ghansali, Uttarakhand",
+"p": "30.43255,78.65485",
+"src": "g",
+"seen": "17 May 2025"
+},
+{
+"id": "gkp",
+"name": "GMVN Karnaprayag",
+"area": "state tourist rest house, on NH 7",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "GMVN Tourist Rest House, Karnaprayag, Uttarakhand",
+"p": "30.25942,79.22028",
+"src": "g",
+"seen": "17 May 2025"
+},
+{
+"id": "gnp",
+"name": "GMVN Nandprayag",
+"area": "state tourist rest house, on NH 7",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "GMVN Tourist Rest House, Nandprayag, Uttarakhand",
+"p": "30.32760,79.32149",
+"src": "g",
+"seen": "17 May 2025"
+},
+{
+"id": "gpd",
+"name": "GMVN Pandukeshwar",
+"area": "state tourist rest house, between Joshimath and Badrinath, on NH 7",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "GMVN Tourist Rest House, Pandukeshwar, Uttarakhand",
+"p": "30.63323,79.55035",
+"src": "g",
+"seen": "17 May 2025"
+},
+{
+"id": "gpk",
+"name": "GMVN Pipalkoti",
+"area": "state tourist rest house, on NH 7",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "GMVN Tourist Rest House, Pipalkoti, Uttarakhand",
+"p": "30.42570,79.42850",
+"src": "g",
+"seen": "17 May 2025"
+},
+{
+"id": "gsr",
+"name": "GMVN Srinagar",
+"area": "state tourist rest house, Garhwal, on NH 7",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "GMVN Tourist Rest House, Srinagar, Uttarakhand",
+"p": "30.22222,78.78120",
+"src": "g",
+"seen": "17 May 2025"
+},
+{
+"id": "guk",
+"name": "GMVN Uttarkashi",
+"area": "state tourist rest house, on NH 34",
+"co": "GMVN",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "GMVN Tourist Rest House, Uttarkashi, Uttarakhand",
+"p": "30.72986,78.44342",
+"src": "g",
+"seen": "17 May 2025"
+},
+{
 "id": "o149524",
 "name": "Bharat Charge",
 "area": "Hyderabad",
@@ -35939,6 +36079,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c2H7EW5",
+"name": "ChargeZone Kondapur",
+"area": "near Nirmal, on NH 44",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "19.09111,78.37671",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
 "id": "c2NRIzq",
 "name": "ChargeZone Indiabulls Mega Mall",
 "area": "Pali Road, Jodhpur",
@@ -35978,6 +36131,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c2UEQEU",
+"name": "ChargeZone Narendra Nagar",
+"area": "above Rishikesh, on NH 34",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.16115,78.29919",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
 "id": "c2cfvEC",
 "name": "ChargeZone Pradhan Nagar",
 "area": "Siliguri",
@@ -35987,6 +36153,19 @@
 "price": 24,
 "guess": true,
 "q": "26.73048,88.41242",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "c2eUtD2",
+"name": "TATA.ev MegaCharger, Bhuvanagiri",
+"area": "on NH 163",
+"co": "ChargeZone",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.52245,78.92430",
 "src": "c",
 "seen": "27 Dec 2026"
 },
@@ -36147,6 +36326,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c50SjCv",
+"name": "ChargeZone Mussoorie",
+"area": "Mussoorie",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.45203,78.05613",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
 "id": "c552kbN",
 "name": "ChargeZone Sidhauli",
 "area": "on the Lucknow - Sitapur road",
@@ -36160,6 +36352,32 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c5LRcTU",
+"name": "ChargeZone Mangla",
+"area": "Bilaspur",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "22.09395,82.12509",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "c5NJtQk",
+"name": "ChargeZone Sanes",
+"area": "18 km north of Bhavnagar",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "21.91024,72.06901",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
 "id": "c5bdnoc",
 "name": "ChargeZone Sihora Baz",
 "area": "near Moradabad, on NH 9",
@@ -36169,19 +36387,6 @@
 "price": 24,
 "guess": true,
 "q": "28.79425,78.96629",
-"src": "c",
-"seen": "27 Dec 2026"
-},
-{
-"id": "c5fTg2S",
-"name": "TATA.ev MegaCharger, Bhuvanagiri",
-"area": "on NH 163",
-"co": "ChargeZone",
-"kw": 60,
-"plugs": 0,
-"price": 24,
-"guess": true,
-"q": "17.52289,78.92383",
 "src": "c",
 "seen": "27 Dec 2026"
 },
@@ -36234,6 +36439,19 @@
 "price": 24,
 "guess": true,
 "q": "17.31113,82.45196",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "c653JGR",
+"name": "ChargeZone Tifra",
+"area": "Bilaspur",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "22.04873,82.12231",
 "src": "c",
 "seen": "27 Dec 2026"
 },
@@ -36381,6 +36599,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c7W2bYU",
+"name": "ChargeZone Richha Chanda",
+"area": "north of Jaora, on the Mandsaur road",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "23.74362,75.10979",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
 "id": "c7ejmWe",
 "name": "TATA.ev MegaCharger, Puttur",
 "area": "on the Tirupati - Chennai road",
@@ -36416,6 +36647,19 @@
 "price": 24,
 "guess": true,
 "q": "23.12608,75.83578",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "cG9joFo",
+"name": "TATA.ev MegaCharger, Bhiknoor",
+"area": "south of Kamareddy, on NH 44",
+"co": "ChargeZone",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "18.15807,78.40815",
 "src": "c",
 "seen": "27 Dec 2026"
 },
@@ -37509,6 +37753,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j30307",
+"name": "Jio-bp Bidhannagar",
+"area": "between Islampur and Siliguri, on NH 27",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "26.50776,88.24354",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j30309",
 "name": "Jio-bp Phuphuwar Suithok",
 "area": "near Kanpur",
@@ -37746,6 +38003,19 @@
 "guess": true,
 "q": "Jio-bp pulse charging station, NH 19, Jaswantnagar, Uttar Pradesh",
 "p": "26.84000,78.94000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j33533",
+"name": "Jio-bp Budhera",
+"area": "on NH 65",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.64595,77.82709",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -38177,6 +38447,19 @@
 "price": 24,
 "guess": true,
 "q": "11.39669,76.70224",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j39841",
+"name": "Jio-bp Narayani",
+"area": "near Khallikote, on NH 16",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "19.67855,85.17141",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -40234,6 +40517,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j71946",
+"name": "Jio-bp Bhadrak",
+"area": "Bhadrakh",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, Gabasahi, Bhadrak, Odisha",
+"p": "21.07000,86.50000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j72194",
 "name": "Jio-bp Bahadurgarh",
 "area": "near Bahadurgarh",
@@ -40674,6 +40971,20 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "j79240",
+"name": "Jio-bp Bilantri",
+"area": "between Mandsaur and Sitamau",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "Jio-bp pulse charging station, On SH 14, near milestone 21, Bilantri, Madhya Pradesh",
+"p": "24.02000,75.28000",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
 "id": "j79318",
 "name": "Jio-bp Meghpar",
 "area": "near Sikka",
@@ -40748,6 +41059,19 @@
 "price": 24,
 "guess": true,
 "q": "26.41557,80.09728",
+"src": "j",
+"seen": "27 Dec 2026"
+},
+{
+"id": "j81437",
+"name": "Jio-bp Ghoom",
+"area": "near Darjeeling",
+"co": "Jio-bp",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "27.00811,88.24752",
 "src": "j",
 "seen": "27 Dec 2026"
 },

@@ -44,3 +44,9 @@
 44424 22.396416,87.499764 WB Kharagpur II, near Balichak|Jio-bp Mobility Station, Kharagpur II
 71731 26.87,70.87 RJ Jaisalmer, on the airport road|New Civil Airport Road, Thawha, Jaisalmer
 94535 21.620898,87.496881 WB New Digha|Paschim Gadadharpur, New Digha
+30307 26.50776,88.24354 WB Bidhannagar, between Islampur and Siliguri, on NH 27|Bhimbar, Bidhannagar, Darjeeling
+81437 27.008107,88.247521 WB Ghoom, near Darjeeling|Ghoom Monastery Road, Ghoom
+39841 19.67855,85.171409 OD Narayani, near Khallikote, on NH 16|Narayani Restaurant, Langaleswar, Khallikote, Ganjam
+79240 24.02,75.28 MP Bilantri, between Mandsaur and Sitamau|On SH 14, near milestone 21, Bilantri
+33533 17.64595,77.827093 TG Budhera, on NH 65|Food Pyramid, NH 65, Budhera
+71946 21.07,86.5 OD Bhadrak|Gabasahi, Bhadrak
