@@ -2,7 +2,7 @@
 
 An EV trip planner for India. Type any start and end, and it finds the real road, says whether the trip is possible, risky or not possible with the chargers it knows, and gives the stops, times, costs and backups. If a charger is down when you arrive, it reroutes you.
 
-**It uses 4,557 real fast chargers from public lists.** [See them all on a map](https://aadag30.github.io/Plan-B/map.html), by company. There are no sample chargers any more. 2,597 come from HP's list, 1,338 from Open Charge Map, 489 from Jio-bp's list, 106 from ChargeZone's and 27 from Tata Motors, Voltran and company news.
+**It uses 4,567 real fast chargers from public lists.** [See them all on a map](https://aadag30.github.io/Plan-B/map.html), by company. There are no sample chargers any more. 2,597 come from HP's list, 1,338 from Open Charge Map, 492 from Jio-bp's list, 113 from ChargeZone's and 27 from Tata Motors, Voltran and company news.
 
 We haven't confirmed yet that they work, and we don't know every charger in India, so please don't rely on it alone for a real drive.
 
@@ -66,9 +66,9 @@ We planned 57 routes both ways on 27 December 2026, with a Tata Nexon EV (45 kWh
 
 - **Rishikesh to Joshimath:** none on the whole road, about 250 km
 - **Mumbai to Nagpur:** about 140 km, between Bhiwandi and Sinnar on the new expressway, or between Jalna and Khamgaon on the old road. Through Jalgaon it's about 105 km, but that way is over 100 km longer
-- **Jammu to Srinagar:** about 140 km going up from Udhampur on the main road, and 105 km coming down
+- **Jammu to Srinagar:** about 120 km going up, between Udhampur and Kokernag, and 110 km coming down
 - **Sambalpur to Kharagpur (for Kolkata):** about 130 km, between Keonjhar and Baharagora
-- **Siliguri to Gangtok:** none on the road after Siliguri, about 115 km
+- **Siliguri to Gangtok:** none on the road after Siliguri, about 110 km
 - **Jodhpur to Jaisalmer:** about 110 km
 - **Raipur to Visakhapatnam:** about 110 km, between Charama and Kondagaon
 - **Bhopal to Jhansi:** about 110 km, between Khurai and Talbehat
