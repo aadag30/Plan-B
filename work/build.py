@@ -110,8 +110,11 @@ function shape(g,a,b,known){
 }
 const OSRM='https://routing.openstreetmap.de/routed-car/';let turnAt=0;
 // The route service allows one question a second
-const askRoad=async u=>{const now=Date.now(),t=Math.max(now,turnAt);turnAt=t+1200;if(t>now)await new Promise(r=>setTimeout(r,t-now));const c=new AbortController(),k=setTimeout(()=>c.abort(),25000);
+const askOnce=async u=>{const now=Date.now(),t=Math.max(now,turnAt);turnAt=t+1200;if(t>now)await new Promise(r=>setTimeout(r,t-now));const c=new AbortController(),k=setTimeout(()=>c.abort(),25000);
  try{const r=await fetch(OSRM+u,{signal:c.signal}),j=await r.json();if(j.code!=='Ok')throw Error(j.code||r.status);return j}finally{clearTimeout(k)}};
+// It's a free service and it misses a question now and then, so ask up to three times. "No road" is an answer, so that counts at once. missed: questions that stayed open
+let missed=0;
+const askRoad=async u=>{const t=Date.now();for(let i=0;;i++)try{return await askOnce(u)}catch(e){if(/^(No|Inv|Too)/.test(e.message))throw e;if(i>1||Date.now()-t>12000){missed++;throw e}await new Promise(r=>setTimeout(r,700*(i+1)))}};
 const ll=p=>p[1].toFixed(5)+','+p[0].toFixed(5);
 const roadLine=r=>{const L=line(r.geometry),km=r.distance/1000,at=walk(L,km);return {L,km,at,steps:r.legs.flatMap(l=>l.steps).filter(s=>s.distance>0).map(s=>[s.distance/1000,s.duration/60,(s.ref||'')+' '+(s.name||'')])}};
 const heights=async g=>{const n=Math.min(100,Math.max(12,Math.round(g.km/2))),l=[...Array(n)].map((_,i)=>spotAt(g.L,g.at,g.km*i/(n-1)));
@@ -156,7 +159,7 @@ const passes=(g,mid)=>mid.every(p=>nearest(g.L,g.at,p,1).off<.6);
 const cook=async(g,a,b)=>{g.known={};await heights(g);return shape(g,a,b,g.known)};
 // First look at the chargers along the roads from a to b: the closest ones of every 12 km
 const warm=async(a,b)=>{let any=0;for(const R of cache[a+'>'+b]||[])if(!R.g.m){R.g.m=1;const l=spread(R.ask,Math.min(90,Math.max(30,Math.ceil(R.g.km/12))));
- try{for(let i=0;i<l.length;i+=30){Object.assign(R.g.known,await measure(R.g,l.slice(i,i+30)));any=1}}catch{break}}
+ try{for(let i=0;i<l.length;i+=30){Object.assign(R.g.known,await measure(R.g,l.slice(i,i+30)));any=1}}catch{R.g.m=0;break}}
  if(any)again(a,b)};
 const via=async(a,b,mid,side)=>{const l=[xyOf(a),...mid,xyOf(b)],turn=side?'&bearings='+l.map((p,i)=>{if(!i||i===l.length-1)return '';const x=l[i-1],y=l[i+1];return Math.round((Math.atan2((y[1]-x[1])*Math.cos(p[0]*rad),y[0]-x[0])/rad+360)%360)+',75'}).join(';'):'';
  return roadLine((await askRoad(`route/v1/driving/${l.map(ll).join(';')}?overview=full&geometries=polyline&steps=true${turn}`)).routes[0])};
@@ -171,7 +174,7 @@ const back=(a,b)=>{const k=a+'>'+b;if(!WIDE.has(k))return false;for(const x of [
 // Plan a trip on roads from the route service. The chargers that a plan counts on (its stops and their backups) are measured first. If that changes the plan, we look again.
 // No plan yet, or a stop without a backup? Then more of the chargers along the road are measured, and once we also look at one of our own highways
 async function settle(o){
- const a=o.from,b=o.to,key=a+'>'+b;await findRoads(a,b);await warm(a,b);let all,opts,more=0,roads=0;
+ const a=o.from,b=o.to,key=a+'>'+b,open=missed;await findRoads(a,b);await warm(a,b);let all,opts,more=0,roads=0;
  const weak=()=>!opts.length||opts[0].r.items.some(i=>!i.safe),count=()=>{all=allPlans(o);opts=choices(all,0,0)};
  for(let n=0;n<16;n++){
   count();const w=weak(),jobs=[];
@@ -181,7 +184,7 @@ async function settle(o){
   if(jobs.length){try{for(const [R,l] of jobs)Object.assign(R.g.known,await measure(R.g,l))}catch{break}again(a,b);continue}
   if(!w||!await safer(a,b,(x,y,R)=>{const t=trip({...o,from:x,to:y,R,goal:'balance'},[]);return !t.fail&&t.items.filter(i=>!i.safe).length<(opts[0]?.r.items.filter(i=>!i.safe).length??9)})&&!(roads++<3&&await along(o,opts.length)))break;
   await warm(a,b)}
- return {all,opts}}
+ return {all,opts,part:missed>open}}
 // New expressways often have no chargers where the old highway has plenty. So if there's no good plan on the quickest roads, look for a line of chargers
 // from start to end that this car can follow: hops of half a battery if we can, longer ones if we must, and not too far round
 function chain(o,calm){
@@ -305,7 +308,9 @@ rep("far=both&&!one&&!roadsOf(o.from,o.to).length","far=both&&!one&&!any&&!roads
 rep("km=both&&!far?one?0:","km=both&&!far&&!wait?one?0:")
 rep(" const msg=$('msg');msg.innerHTML='';",""" const msg=$('msg');msg.innerHTML='';msg.className='';
  if(wait&&bad!==key){findRoads(o.from,o.to).then(()=>{if(place('from')+'>'+place('to')===key)go()},()=>{if(place('from')+'>'+place('to')===key){if(back(o.from,o.to))go();else{bad=key;go();bad=''}}})}""")
-rep("let evs=[],last=null,o,","let bad='',done={},busy='',evs=[],last=null,o,")
+rep("let evs=[],last=null,o,","""// The road service left a question open, so say that the answer isn't sure
+const recheck=(el,yes)=>{el.insertAdjacentHTML('beforeend',`<span class="part">The free map service didn't answer all our questions about this road, so ${yes?'some distances to the chargers are only estimates':'this may be too careful'}.</span><button type="button" id="again">Check again</button>`);$('again').onclick=()=>{done={};go()}};
+let bad='',done={},busy='',evs=[],last=null,o,""")
 rep(" if(far){$('out').hidden=true;",""" if(wait){$('out').hidden=true;
   if(bad===key){msg.innerHTML="<p><b>We couldn't get the road for this trip.</b> The free map service may be busy or your internet may be off.</p><button type=\\"button\\" id=\\"again\\">Try again</button>";$('again').onclick=()=>{bad='';go()}}
   else{msg.className='ok';msg.innerHTML='<p><b>Finding the real road…</b> This can take 5 to 15 seconds.</p>'}
@@ -313,18 +318,18 @@ rep(" if(far){$('out').hidden=true;",""" if(wait){$('out').hidden=true;
  // On these roads, the chargers that the plan counts on are measured first
  const sig=any&&JSON.stringify([key,o.car,$('car').value,o.ver,o.age,o.soc,o.end,o.ppl,o.bag,o.start]);
  if(any&&!evs.length&&done.sig!==sig){$('out').hidden=true;msg.className='ok';msg.innerHTML='<p><b>Checking the chargers along the road…</b> This can take 5 to 30 seconds.</p>';
-  if(busy!==sig){busy=sig;const q={...o};settle(q).catch(()=>({all:allPlans(q)})).then(r=>{if(busy===sig){busy='';done={sig,all:r.all};go()}})}
+  if(busy!==sig){busy=sig;const q={...o};settle(q).catch(()=>({all:allPlans(q)})).then(r=>{if(busy===sig){busy='';done={sig,all:r.all,part:r.part};go()}})}
   return}
  if(far){$('out').hidden=true;""")
 rep("  all=allPlans(o);note='';","  all=any?done.all:allPlans(o);note='';\n  // Not possible on our own highways? Then look at other roads before we say so\n  if(!any&&!one&&!all.length&&wider(o.from,o.to))return go();")
-rep(""" else if(r.fail)msg.innerHTML=evs.length?""",""" else if(r.fail&&!evs.length){const a=whyNot(o);msg.className='no';msg.innerHTML=`<p><b class="big">✕ ${a.h}</b>${a.t}</p>`}
+rep(""" else if(r.fail)msg.innerHTML=evs.length?""",""" else if(r.fail&&!evs.length){const a=whyNot(o);msg.className='no';msg.innerHTML=`<p><b class="big">✕ ${a.h}</b>${a.t}</p>`;if(any&&done.part)recheck(msg)}
  else if(r.fail)msg.innerHTML=evs.length?""")
 i=s.index("allPlans({...o,soc:100,end:10}).length?'<p><b>This trip won");j=s.index(" else{\n  const lk=r.items.findLastIndex");s=s[:i]+"'';\n"+s[j:]
 rep(" We know of no charger you can use for about ${sr>ja?'140 km after Tikri, near Udhampur':'105 km after Mir Bazar, near Anantnag'}.</span>`","${bare(routeOf(o.from,o.to,o.road||0))}</span>`")
 rep("  const sh=shut(r,o.road);","  if(any)$('via').insertAdjacentHTML('beforeend','<span class=\"note\">This road comes from open map data, so times and tolls are rougher than on our own highways. Google Maps will show you the exact way.</span>');\n  const sh=shut(r,o.road);")
-rep("  if(!evs.length){\n   const kind=","  {const a=evs.length?null:verdict(o,r,opts);$('ans').hidden=!a;if(a){$('ans').className=a.k;$('ans').innerHTML=`<b class=\"big\">${a.k==='yes'?'✓':'!'} ${a.h}</b><span>${a.t}</span>`;if(a.k==='risk'&&!any&&!WIDE.off?.has(key)){$('ans').insertAdjacentHTML('beforeend','<button type=\"button\" id=\"more\">Look for a road with more chargers</button>');$('more').onclick=()=>{if(wider(o.from,o.to))go()}}}}\n  if(!evs.length){\n   const kind=")
+rep("  if(!evs.length){\n   const kind=","  {const a=evs.length?null:verdict(o,r,opts);$('ans').hidden=!a;if(a){$('ans').className=a.k;$('ans').innerHTML=`<b class=\"big\">${a.k==='yes'?'✓':'!'} ${a.h}</b><span>${a.t}</span>`;if(any&&done.part&&r.items.length)recheck($('ans'),a.k==='yes');if(a.k==='risk'&&!any&&!WIDE.off?.has(key)){$('ans').insertAdjacentHTML('beforeend','<button type=\"button\" id=\"more\">Look for a road with more chargers</button>');$('more').onclick=()=>{if(wider(o.from,o.to))go()}}}}\n  if(!evs.length){\n   const kind=")
 rep('<section id="opts">','<div id="ans" role="status" hidden></div>\n<section id="opts">')
-rep("main.w{padding-block:24px 40px}\n","main.w{padding-block:24px 40px}\n#ans{border-radius:10px;padding:14px 18px;margin-bottom:26px;max-width:80ch}#ans span{display:block;margin-top:4px}.big{font-size:21px;line-height:1.25;font-weight:800;display:block}#ans.yes{background:light-dark(#dff2e4,#1d4a2c);color:light-dark(#0f4a23,#d3f7dd)}#ans button{margin-top:10px}#ans.risk{background:light-dark(#fff0b8,#54470f);color:light-dark(#453600,#ffefb0)}#msg .big{margin-bottom:4px}\n")
+rep("main.w{padding-block:24px 40px}\n","main.w{padding-block:24px 40px}\n#ans{border-radius:10px;padding:14px 18px;margin-bottom:26px;max-width:80ch}#ans span{display:block;margin-top:4px}.big{font-size:21px;line-height:1.25;font-weight:800;display:block}#ans.yes{background:light-dark(#dff2e4,#1d4a2c);color:light-dark(#0f4a23,#d3f7dd)}#ans button{margin-top:10px}#ans.risk{background:light-dark(#fff0b8,#54470f);color:light-dark(#453600,#ffefb0)}#msg .big{margin-bottom:4px}.part{display:block;margin:8px 0 0}#msg .part{margin-bottom:10px}\n")
 # ---------- wording ----------
 N=len({i for i,_ in rows})+len(EXTRA);NN=f'{N:,}'
 DESC=f'Plan charging stops, backups, time and cost for EV road trips anywhere in India. It tells you if the trip is possible with the {NN} real fast chargers on its list, or where the gap is.'

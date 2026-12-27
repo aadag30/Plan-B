@@ -37,7 +37,9 @@ with sync_playwright() as p:
                 return js({'features':[{'geometry':{'coordinates':[74.1818,17.2894]},'properties':{'name':'Karad <img src=x onerror=alert(1)>','county':'Satara','state':'Maharashtra','countrycode':'IN'}},{'geometry':{'coordinates':[74.19,17.28]},'properties':{'name':'Krishna Hospital','street':'NH 48','district':'Malkapur','city':'Karad','state':'Maharashtra','countrycode':'IN','osm_value':'hospital'}},{'geometry':{'coordinates':[73.81,18.50]},'properties':{'name':'Adarsh Nagar','county':'Haveli','state':'Maharashtra','countrycode':'IN','osm_value':'suburb'}},{'geometry':{'coordinates':[74.30,16.72]},'properties':{'name':'Adarsh Nagar','county':'Karvir','state':'Maharashtra','countrycode':'IN','osm_value':'apartments'}},{'geometry':{'coordinates':[67,24.8]},'properties':{'name':'Karachi','countrycode':'PK'}}]})
             if 'geocoding' in u:return js({'results':[{'name':'Karād','latitude':17.289,'longitude':74.182,'admin1':'Maharashtra','admin2':'Satara'}]}) if st['meteo'] else r.abort()
             if 'elevation' in u:return js({'elevation':[500]*len(re.search('latitude=([^&]+)',u).group(1).split(','))})
-            if 'routed-car' in u:return js(route(u,0)) if st['osrm'] else r.abort()
+            if 'routed-car' in u:
+                # osrm: 0 down, 1 fine, 2 gives roads but no distances to chargers, 3 misses every second question
+                st['q']=st.get('q',0)+1;return js(route(u,0)) if st['osrm']==1 or st['osrm']==2 and 'overview=false' not in u or st['osrm']==3 and st['q']%2==0 else r.abort()
             if u.startswith('file:'):return r.continue_()
             r.abort()
         g.route('**/*',h);g.goto(F,wait_until='domcontentloaded')
@@ -59,7 +61,7 @@ with sync_playwright() as p:
         g.wait_for_selector('#out:not([hidden])',timeout=30000)
         st['photon']=0;typ('from','karaad');g.wait_for_timeout(1200);t('second search service','Karad' in g.inner_text('#fromL'),g.inner_text('#fromL'));t('says the address search is down','address search is down' in g.inner_text('#fromL'),g.inner_text('#fromL'))
         st['meteo']=0;typ('from','baramati');g.wait_for_timeout(1500);t('town works with search down','Baramati' in g.inner_text('#fromL') and "isn't" not in g.inner_text('#fromL'),g.inner_text('#fromL'));typ('from','zzqqx');g.wait_for_timeout(1500);t('search down',"isn't answering" in g.inner_text('#fromL'),g.inner_text('#fromL'))
-        st.update(photon=1,meteo=1,osrm=0);typ('from','krishna hos');g.wait_for_timeout(900);typ('to','satara');g.press('#toQ','Enter');typ('from','krishna hos');g.wait_for_timeout(900);g.locator('#fromL li',has_text='Krishna Hospital').click();g.wait_for_timeout(1500)
+        st.update(photon=1,meteo=1,osrm=0);typ('from','krishna hos');g.wait_for_timeout(900);typ('to','satara');g.press('#toQ','Enter');typ('from','krishna hos');g.wait_for_timeout(900);g.locator('#fromL li',has_text='Krishna Hospital').click();g.wait_for_timeout(300);g.wait_for_function("!/Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=90000)
         t('road service down',"couldn't get the road" in g.inner_text('#msg'),g.inner_text('#msg'));st['osrm']=1;g.click('#again');g.wait_for_selector('#out:not([hidden])',timeout=30000);t('try again works','to Satara' in g.inner_text('#via'))
         n0=st['n'];typ('from','pune');g.press('#fromQ','Enter');typ('to','kolhapur');g.press('#toQ','Enter');t('known towns as before','from Pune to Kolhapur' in g.inner_text('#via') and 'open map data' not in g.inner_text('#via'),g.inner_text('#via'))
         # a small car on our own highways: other roads are tried before it says no, and if that service is down the answer from our own highways stays
@@ -69,11 +71,17 @@ with sync_playwright() as p:
             for k,v in dict(ver='0',age='1',dep='07:00',ppl='2',bag='30',soc='90',end='20').items():
                 if g.locator('#'+k).is_visible():g.select_option('#'+k,v)
         car('tiago')
-        st['osrm']=0;typ('from','jammu');g.press('#fromQ','Enter');typ('to','srinagar');g.press('#toQ','Enter');g.wait_for_timeout(1500);y=g.inner_text('#msg');t('no road service: our own answer','Not possible' in y and "couldn't" not in y,y)
+        st['osrm']=0;typ('from','jammu');g.press('#fromQ','Enter');typ('to','srinagar');g.press('#toQ','Enter');g.wait_for_timeout(300);g.wait_for_function("!/Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=90000);y=g.inner_text('#msg');t('no road service: our own answer','Not possible' in y and "couldn't" not in y,y)
         g.reload(wait_until='domcontentloaded');st['osrm']=1;car('tiago')
         typ('from','jammu');g.press('#fromQ','Enter');typ('to','srinagar');g.press('#toQ','Enter');y=g.inner_text('#msg');t('looks at other roads',"Finding the real road" in y,y)
         g.wait_for_function("!/Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=60000);y=g.inner_text('#msg')+g.inner_text('#via');t('then answers','Not possible' in y or 'open map data' in y,y)
         t('no sideways scroll on that answer',g.evaluate('document.documentElement.scrollWidth')==w)
+        # the road service leaves questions open: say so, and check again on request. One missed question is simply asked again
+        def both():
+            g.press('#fromQ','Enter');typ('to','srinagar');g.press('#toQ','Enter');g.wait_for_timeout(300);g.wait_for_function("!/Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=90000);return g.inner_text('#msg')+(g.inner_text('#ans') if g.locator('#ans').is_visible() else '')
+        g.reload(wait_until='domcontentloaded');st['osrm']=2;car('tiago');typ('from','jammu');y=both();t('says that questions stayed open',"didn't answer all our questions" in y and g.locator('#again').count()==1,y);t('no sideways scroll with that note',g.evaluate('document.documentElement.scrollWidth')==w);g.screenshot(path=f'/tmp/open{w}.png')
+        st['osrm']=1;g.click('#again');g.wait_for_timeout(300);g.wait_for_function("!/Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=90000);y=g.inner_text('#msg')+(g.inner_text('#ans') if g.locator('#ans').is_visible() else '');t('check again',"didn't answer" not in y and len(y)>20,y)
+        g.reload(wait_until='domcontentloaded');st['osrm']=3;car('tiago');typ('from','jammu');y=both();t('a missed question is asked again',"didn't answer" not in y and "couldn't" not in y and len(y)>20,y);st['osrm']=1
         # risky on our own highways: a button to look further
         r=g.evaluate("""()=>{const l=[];for(const a of ['Mumbai','Nagpur','Jaipur','Udaipur','Hyderabad','Lucknow','Delhi','Kolkata','Ranchi','Chennai'])for(const b of ['Nagpur','Mumbai','Udaipur','Ahmedabad','Indore','Delhi','Varanasi','Ranchi','Kolkata','Hyderabad']){if(a===b||!planB.STATE[a]||!planB.STATE[b]||!planB.ownRoads(a,b)[0]?.own)continue;const o={from:a,to:b,soc:90,end:20,ppl:2,bag:30,start:420,lim:0,bud:0,spec:planB.specOf('Tata Tiago EV',0,1)},all=planB.allPlans(o);if(all.length){const p=planB.choices(all,0,0)[0];o.road=p.road;if(p.r.items.some(i=>!i.safe))l.push([a,b])}}return l}""");t('some are risky',len(r)>0,r)
         if r:
