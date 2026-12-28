@@ -10,13 +10,13 @@ Plan B is an EV road trip planner for India. This file says where things stand, 
 - "Check before you leave" went live today. Nothing is half done.
 
 ## The list, in order
-Aadi approved this order on 28 December. The times include testing and are rough.
+The owner approved this order on 28 December. The times include testing and are rough.
 
 1. Double-check the range and charging speed of the 20 cars (1 hour)
 2. Tidy up the page (1.5 to 2 hours)
 3. "Report a problem" link (40 min)
 4. Works with weak signal (1 to 1.5 hours)
-5. Shared "It worked" and "It's down" buttons (1.5 to 2 hours). Aadi has to make a free database account first
+5. Shared "It worked" and "It's down" buttons (1.5 to 2 hours). He has to make a free database account first
 6. Share or save a trip (1 hour)
 7. Add a stop on the way (1.5 to 2 hours)
 8. Return trip with one tap (45 min)
@@ -35,7 +35,7 @@ Aadi approved this order on 28 December. The times include testing and are rough
 21. Dark mode (45 min)
 22. Live charger status, only if the companies agree to share it
 
-**Taken off the list by Aadi:** counting weather and driving speed, the e-mails to the charging companies, and electric scooters and bikes. Don't bring them back unless he asks.
+**Taken off the list by the owner:** counting weather and driving speed, the e-mails to the charging companies, and electric scooters and bikes. Don't bring them back unless he asks.
 
 ## Notes for number 1, the cars
 - The figures are in `work/base.html`, in `CARS` (search for "Cars by brand"). The comment above it explains each number.
@@ -51,16 +51,16 @@ Aadi approved this order on 28 December. The times include testing and are rough
 - Form: start with car, from and to. Fill in sensible values for the rest, which the driver can change.
 - Shorten the notes under each stop, and don't say things twice.
 - Footer: keep the safety warning and the map credits visible. Sources and method go on an "About" page. BEE must stay named as a source.
-- Ask Aadi what bothered him on his phone before starting.
+- Ask the owner what bothered him on his phone before starting.
 
-## Working with Aadi
+## Working with the owner
 - He supervises, Claude does the work. Short, simple, honest replies with the answer first. He is often on his phone.
 - A question from him is not a go-ahead. Start building only when he says so.
 - Make small decisions yourself and tell him at the end. Stop only for something that costs money, needs a password or a new account, or can't be undone.
 - Update the live site only after all the tests pass, then look at the live page once.
 - No scheduled check-ins. Keep usage low. Only one chat works on the site at a time.
 - Give him github.io links. The preview site raw.githack.com fails in his Safari.
-- Don't push phone calls to chargers, don't promise real test drivers, and don't remind him about the Student Builds form.
+- Don't push phone calls to chargers, and don't promise real test drivers.
 
 ## Rules for data
 - Read a new site's terms first. If a site refuses, note it and move on. Don't work around it.
