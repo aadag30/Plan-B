@@ -30,7 +30,7 @@ What's left: see **Exact next step**.
 | 7. Northeast and Sikkim | yes | yes | yes | yes | yes | yes |
 
 ## Exact next step
-**NEWEST (29 December, night): numbers 1 to 21 of the list in HANDOFF.md are live** (5 to 8 with main c9bb2ba, 4, 9 to 15, 17, 18 and 21 with 85e376b, 16 and 19 with 0621bb9). Asked and not answered yet: an e-mail address for the reports (`MAIL` in build.py), and what still bothers him on his phone.
+**NEWEST (29 December, night): numbers 1 to 21 of the list in HANDOFF.md are live** (5 to 8 with main c9bb2ba, 4, 9 to 15, 17, 18 and 21 with 85e376b, 16 and 19 with 0621bb9 and 69a630d, which is live now). Asked and not answered yet: an e-mail address for the reports (`MAIL` in build.py), and what still bothers him on his phone.
 - **How the new parts are built:** `build.py` makes the page from `base.html` as before, then runs `more.py` to `more6.py` on the finished page, in this order. Each of them puts in files from `check/` and changes exact pieces of text (`rep`), so a changed piece in `base.html` can stop the build with a clear message.
   - `more.py`: `drivers.js` (the shared answers, also on the map), `check/stops.js`, `stops2.js` (stops on the way, roads joined at them), `check/trip.js` (the whole `trip()`, with stops, breaks and nights), `check/share.js` (links, saved trips, swap, the way back).
   - `more2.py`: `check/companies.js` and the apps (`data/apps.json`, found in the App Store and on Google Play on 28 December).
@@ -43,6 +43,7 @@ What's left: see **Exact next step**.
 - **Food and toilets:** Overpass isn't used, because its main server asks websites not to. Photon's reverse search is used instead. It doesn't answer from the cloud browser and its robots.txt keeps WebFetch out, so the list of names has only been tested with pretend answers. If names never show up, the Google Maps links are still there.
 - **Newer highways, what the route service says against ours:** Delhi - Mumbai 1,339 km and 15.1 hours (ours 1,464 and 21.2), Bengaluru - Chennai 326 and 4.0 (348 and 6.0), Delhi - Prayagraj 672 and 7.4 (666 and 9.5), Delhi - Varanasi 782 and 8.7 (827 and 10.8). Older roads such as Bengaluru - Hyderabad agree. Only roads between named places on our own highways are asked. `newNoGood` in `check/newer.js` decides whether the looked-up plan stays.
 - **Tests:** `ui_more.py` (stops, share, answers), `ui_more2.py` (companies, apps, breaks, own car, low, petrol, colours), `ui_more3.py` (newer highways), `ui_app.py` (the live build on localhost, without internet), `ui_hi.py`, `hi_random.py`, `midtest.js` (random trips with stops, breaks and nights, every plan driven again step by step). All in lane1.sh and lane2.sh.
+- **Tests of this build** (29 December, 04:19, main 69a630d): a5 1,410 the same; better, big, extratest, offline, backtest and checktest no problems; midtest 200 plain trips and 160 with breaks and nights, 0 bad; run_ui 338/338 at 360, 1000 and 390; ui_any 90; check_test 201; names 30; ui_new 125; ui_more 146; ui_more2 110; ui_more3 24; ui_app 28; ui_hi 92; hi_random no English left. Looked at the live page: Delhi - Prayagraj offers the Ganga Expressway and comes back with the reason, and the map is fine in Hindi.
 - **Live charger status (22):** needs the companies. Not built.
 
 **Before that (28 December, evening, main 12cc048): numbers 1, 2 and 3 of the list.**
