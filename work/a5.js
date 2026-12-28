@@ -1,12 +1,16 @@
 // Every trip that doesn't use the new roads (the ten of 27 December 2026) must come out exactly the same as on the live page, also with a charger down or a real battery level
 const load=require('./load.js'),fs=require('fs'),OLD=process.argv[4]||'/home/claude/plan-b/index.html',A=load(OLD),NEWF=process.argv[2]||'./stage1.html';
-// The new build, but with the old distances past Agra for c3sMUgI, which got its exact spot on 28 December 2026 (see MOVED)
-const TMP=require('path').join(require('path').dirname(NEWF),'a5_tmp.html'),AGRA=/c3sMUgI:\["Agra",[^\]]*\]/;fs.writeFileSync(TMP,fs.readFileSync(NEWF,'utf8').replace(AGRA,()=>fs.readFileSync(OLD,'utf8').match(AGRA)[0]));const B=load(TMP);fs.unlinkSync(TMP);
+// The new build, but with the old distances past a town and from the parts of Kolkata for the chargers that got their exact spot on 28 December 2026 (see MOVED)
+const TMP=require('path').join(require('path').dirname(NEWF),'a5_tmp.html'),OLDT=fs.readFileSync(OLD,'utf8');let NEWT=fs.readFileSync(NEWF,'utf8');
+for(const id of ['c3sMUgI','cmReNyr','cr67POW','c2vWVWO','c1a2JCZ','c47gvma','c4bBIJg']){const r=new RegExp(id+':\\["[^"]*",[^\\]]*\\]'),o=OLDT.match(r);if(o)NEWT=NEWT.replace(r,()=>o[0])}
+for(const l of OLDT.split('\n'))if(/^ '[^',]+, Kolkata':\{/.test(l)&&l.includes('c2vWVWO')){const k=l.slice(0,l.indexOf(':{')+2);NEWT=NEWT.split('\n').map(x=>x.startsWith(k)?l:x).join('\n')}
+fs.writeFileSync(TMP,NEWT);const B=load(TMP);fs.unlinkSync(TMP);
 // The government list's chargers on our own highways (28 December 2026) are left out here. better.js checks that no trip gets worse with them
 // So are ChargeZone's own stations that were measured later on the same day: everything in own of chargers.js
 const LATER=new Set(B.EXTRA.map(c=>c.id));B.REAL.splice(0,1e9,...B.REAL.filter(c=>!LATER.has(c.id.split('-')[0])));
-// Five chargers got their exact spot on 28 December 2026 (Narketpalle, Suryapet, Agra, the expressway pump at km 101). For the comparison they go back to where they were
-const MOVED=new Set(['c5PP4Ix','c5lnz3l','c3sMUgI','tvv','ale']);for(const c of B.REAL)if(MOVED.has(c.id.split('-')[0])){const o=A.REAL.find(x=>x.id===c.id);if(o)Object.assign(c,{km:o.km,s:o.s,n:o.n,q:o.q})}
+// These chargers got their exact spot on 28 December 2026. For the comparison they go back to where they were
+const MOVED=new Set('c5PP4Ix c5lnz3l c3sMUgI tvv ale cmReNyr c2NvDlJ cr67POW c3V58QQ c2vWVWO c5DlVZ8 c5VcR7n c45iEdM c5DN68Y c53AOd3 c3X4f4S c1a2JCZ c30NuCI c2MlV91 c47gvma c54IDVy c4sXFNA c4bBIJg c1FLG2N o306973'.split(' '));B.REAL.splice(0,1e9,...B.REAL.filter(c=>c.id!=='c3V58QQ-k'));
+for(const c of B.REAL)if(MOVED.has(c.id.split('-')[0])){const o=A.REAL.find(x=>x.id===c.id);if(o)Object.assign(c,{km:o.km,s:o.s,n:o.n,q:o.q})}
 const P=[...Object.values(A.PLACES).flat(),...Object.keys(A.PART)],NEW=new Set(['Pune>Solapur','Solapur>Hyderabad','Solapur>Humnabad','Humnabad>Hyderabad','Humnabad>Kalaburagi','Hyderabad>Kalaburagi','Chennai>Villupuram','Villupuram>Ulundurpet','Ulundurpet>Tiruchirappalli','Tiruchirappalli>Madurai','Ulundurpet>Salem','Bhubaneswar>Kolkata','Bhubaneswar>Kharagpur','Kharagpur>Kolkata','Nagpur>Raipur','Raipur>Sambalpur','Sambalpur>Kharagpur','Delhi>Rampur Maniharan','Rampur Maniharan>Dehradun','Rampur Maniharan>Roorkee','Delhi>Roorkee','Roorkee>Haridwar','Haridwar>Rishikesh','Roorkee>Dehradun','Haridwar>Dehradun','Rishikesh>Dehradun','Jalandhar>Pathankot','Amritsar>Pathankot','Pathankot>Jammu','Jammu>Srinagar','Kanpur>Prayagraj','Prayagraj>Varanasi','Lucknow>Ayodhya','Ayodhya>Gorakhpur','Kolkata>Malda','Malda>Siliguri','Nashik>Indore','Indore>Bhopal']);
 // Since 27 December 2026, ways over roads that we haven't measured come from the route service instead, so only the ways that are measured from end to end are compared
 const own=(R,a,b)=>{const n=[A.cityOf(a),...R.via,A.cityOf(b)];return n.every((x,i)=>!i||B.REALROADS[n[i-1]+'>'+x]!=null||B.REALROADS[x+'>'+n[i-1]]!=null)};let looked=0;

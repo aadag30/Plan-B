@@ -260,3 +260,4 @@ wTjPl6 19.06349,73.027686 MH TTC Industrial Area, Navi Mumbai
 # read on 29 Oct 2026
 5iJ9yw 13.18301022,77.63814271 KA Amanikere, Bengaluru
 # read on 28 Dec 2026
+3cpjzg 23.1634596,76.15241978 MP Padlya, VinFast, on the Mumbai - Agra highway north of Dewas

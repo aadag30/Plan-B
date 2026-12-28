@@ -52,12 +52,14 @@ G=collections.defaultdict(list);cell=lambda p:(int(p[0]*20),int(p[1]*20))
 def close(p,co,r):
     a,b=cell(p);return [x for i in range(a-1,a+2) for j in range(b-1,b+2) for x in G[(i,j)] if km(p,x['p'])<=r and set(firm(x['co']))&set(firm(co)) ]
 SAME=json.load(open(D+'same.json')) # the same charger as another one, seen by hand: id -> why
+OFF=json.load(open(D+'off.json')) # looked at one by one and not there, or closed: id -> why. Take the line out when it's back
 for i,c in site.items():
     if c['p']: G[cell(c['p'])].append(dict(id=i,co=c['co'],p=tuple(c['p']),src=c['src'],site=1,rough=not re.match(r'^[\d.]+,[\d.]+$',c['q'] or ''),name=c['name']))
 CZ=[e for e in all_ if e['src']=='c']
 out=[];same=collections.Counter();log=[]
 for e in sorted(all_,key=lambda e:(rank[e['src']],e.get('ord',0),e['id'])):
     if e['id'] in site: same['id on the site']+=1;continue
+    if e['id'] in OFF: same['not there or closed']+=1;continue
     if e['id'] in SAME: same['by hand']+=1;log.append((e['id'],e['name'],'',SAME[e['id']],0));continue
     hit=[x for x in close(e['p'],e['co'],1.6) if e['co'] and km(e['p'],x['p'])<=(1.3 if (e.get('rough') or x.get('rough')) and x['src']!=e['src'] else .15 if e['src'] not in 'jc' or x['src']==e['src'] else .4)]
     # two rough spots on the same list: only the same if the name matches too
@@ -73,6 +75,9 @@ for e in sorted(all_,key=lambda e:(rank[e['src']],e.get('ord',0),e['id'])):
     G[cell(e['p'])].append(e);out.append(e)
 print('same charger:',dict(same));print('new',len(out),collections.Counter(e['src'] for e in out))
 json.dump(log,open(D+'merged_away.json','w'),ensure_ascii=False)
+# The government's list has Statiq under its legal name, Sharify Services
+for e in out:
+    if e['co']=='Sharify': e['co']='Statiq';e['name']=e['name'].replace('Sharify','Statiq',1)
 ids=[e['id'] for e in out];assert len(set(ids))==len(ids)
 none=[e['id'] for e in out if not e['state']];print('outside India',none)
 print(collections.Counter(e['state'] for e in out))
