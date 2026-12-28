@@ -4,7 +4,7 @@ src=open('ui_any.py',encoding='utf8').read();exec(src[:src.index('with sync_play
 H={'access-control-allow-origin':'*'};st={'osrm':1}
 def net(r):
     u=r.request.url
-    if 'routed-car' in u:st['n']=st.get('n',0)+1
+    if 'routed-car' in u and 'overview=false&steps=true' not in u:st['n']=st.get('n',0)+1 # the one about newer roads isn't counted here: ui_more3.py does that
     if 'routed-car' in u:return r.fulfill(json=route(u,1),headers=H) if st['osrm']==1 or st['osrm']==2 and 'overview=false' not in u else r.abort() # 2: roads, but no distances to chargers
     if 'elevation' in u:return r.fulfill(json={'elevation':[300]*len(re.search('latitude=([^&]+)',u)[1].split(','))},headers=H)
     return r.abort()
@@ -33,7 +33,8 @@ with sync_playwright() as p:
             g.wait_for_timeout(720)
             if v=='ok':g.locator('#list [data-v=ok]').nth(n).click()
             else:g.locator('#list [data-ask]').nth(n).click();g.click('#list .ask [data-v=down]');ready(g)
-        whole=lambda g:[g.inner_text(x) for x in ('#sum','#list','#cards','#via','#ans')]
+        food=lambda x:re.sub(r"Looking at the map… |The map service isn't answering right now\. ",'',x) # that part answers when it likes
+        whole=lambda g:[food(g.inner_text(x)) for x in ('#sum','#list','#cards','#via','#ans')]
         T=f'{w} '
         g=page();t(T+'nothing before a plan',not g.locator('#ckP').is_visible())
         own(g);trip(g,'bengaluru','hyderabad');a=whole(g);n=len(rows(g))
@@ -75,7 +76,7 @@ with sync_playwright() as p:
         # loaded again by the phone
         press(g,'ok');press(g,'down',1);s0=whole(g);r1=rows(g);g.evaluate("document.querySelectorAll('#list a[data-at]')[1].addEventListener('click',e=>e.preventDefault())");g.locator('#list a[data-at]').nth(1).click()
         g.reload(wait_until='domcontentloaded');ready(g);t(T+'after a reload: same trip and marks',whole(g)==s0 and rows(g)==r1 and g.inner_text('#ckP').startswith('1 of') and g.locator('#ckOut button').count()==1,(s0[0],whole(g)[0],r1,rows(g)))
-        g.fill('#nowSoc','50');g.click('#nowGo');s1=[g.inner_text(x) for x in ('#msg','#sum','#list')];g.reload(wait_until='domcontentloaded');ready(g);t(T+'also on the way',[g.inner_text(x) for x in ('#msg','#sum','#list')]==s1,(s1[0],g.inner_text('#msg')));g.click('#undo');t(T+'undo still works after that',whole(g)[0]==s0[0] and g.locator('#ckP').is_visible())
+        g.fill('#nowSoc','50');g.click('#nowGo');s1=[food(g.inner_text(x)) for x in ('#msg','#sum','#list')];g.reload(wait_until='domcontentloaded');ready(g);t(T+'also on the way',[food(g.inner_text(x)) for x in ('#msg','#sum','#list')]==s1,(s1[0],g.inner_text('#msg')));g.click('#undo');t(T+'undo still works after that',whole(g)[0]==s0[0] and g.locator('#ckP').is_visible())
         # no stops, and a new trip: what's known about a charger stays
         trip(g,'mumbai','pune');t(T+'no stops, nothing to check',not g.locator('#ckP').is_visible() and not g.locator('#ckGo').is_visible() and g.locator('#ckTop').count()==0);trip(g,'bengaluru','hyderabad');t(T+'the marks are still there',g.locator('#ckOut button').count()==1 and '1 of' in g.inner_text('#ckP'),g.inner_text('#ckP'))
         g.close()
