@@ -11,4 +11,4 @@ These are the longest stretches where we know of no fast charger, on the best ro
 - **Raipur to Visakhapatnam:** about 90 km, between Kanker and Kondagaon
 - **Hyderabad to Srisailam:** about 85 km, between Achampet and Srisailam
 
-On the quickest road the gap is longer on Mumbai to Nagpur (285 km on the Samruddhi Expressway, towards Nagpur), Delhi to Lucknow through Bareilly (210 km), Jaipur to Indore through Kota (140 km, or 210 km on the way back), Delhi to Dehradun (155 km), Udaipur to Jodhpur (140 km), Varanasi to Ayodhya (125 km) and Bhopal to Jhansi (125 km).
+On the quickest road the gap is longer on Mumbai to Nagpur (285 km on the Samruddhi Expressway, towards Nagpur), Delhi to Lucknow through Bareilly (210 km), Jaipur to Indore through Kota (140 km, or 210 km on the way back), Udaipur to Jodhpur (140 km), Varanasi to Ayodhya (125 km) and Bhopal to Jhansi (125 km).
