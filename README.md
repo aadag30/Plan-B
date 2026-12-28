@@ -21,7 +21,7 @@ Anywhere else, the planner asks a free route service when you plan the trip.
 
 It works in any browser. There is nothing to install.
 
-1. Pick one of 20 cars, then type where you start and where you're going: an address, area, landmark or village anywhere in India, or your own location. In Mumbai, Pune, Bengaluru, Hyderabad, Chennai, Delhi and Kolkata you can also say which part of the city you're in. **Add a stop on the way** takes the trip through up to three other places, with how long you stay there and whether you can charge there.
+1. Pick one of 37 cars, or type the range of your own, then type where you start and where you're going: an address, area, landmark or village anywhere in India, or your own location. In Mumbai, Pune, Bengaluru, Hyderabad, Chennai, Delhi and Kolkata you can also say which part of the city you're in. **Add a stop on the way** takes the trip through up to three other places, with how long you stay there and whether you can charge there.
 2. The rest is filled in already: leaving at 7:00 am with 90% battery, arriving with 20%, two people and 30 kg of luggage. Tap **Change** if yours is different, or to set a time limit or budget.
 3. Read the answer at the top: possible, possible but risky, or not possible with the chargers we know, with the km and place of the gap. Below it you can choose another plan, such as the fastest or the cheapest.
 4. Go through the stops: when you arrive, how far to charge, and the backups. Before you leave, open each stop's **Reviews** on Google Maps, then tap **Looks fine** or **It's down**.
