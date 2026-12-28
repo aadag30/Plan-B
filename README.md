@@ -49,10 +49,10 @@ It works in any browser. There is nothing to install.
 - **Delhi to Jaipur and Agra:** a new expressway with few chargers runs next to an older highway with many. If a stop on the expressway has no safe backup, the recommended plan uses the older highway, as long as that takes at most an hour longer, or a tenth of a long trip. The way from Udaipur to Jaipur works the same: there's a long stretch with few chargers after Nathdwara, so some cars are sent through Chittorgarh and Bhilwara instead. The quicker plan is still there to pick.
 - **Delhi to Dehradun:** we know of one charger on the new expressway that opened in April 2026, near Baraut. A car that would get there with under 20% and no backup is sent through Meerut instead, even if that takes up to two and a half hours longer. That road has chargers every 30 to 40 km.
 - **Agra to Lucknow:** we found only one charger on the expressway, 101 km from its start and only on the side towards Lucknow. It's on map websites without a date, so it may be old, and the app says so. If a car would have to count on it, or would reach the next charger almost empty, the recommended plan goes through Kanpur instead, even if that takes up to two and a half hours longer.
-- **Mumbai to Nagpur:** the Samruddhi Expressway takes about ten hours, but its chargers can only be reached from their own side. Towards Nagpur, we haven't found one for 360 km after Jalna. So unless a car can drive that far, the recommended plan takes the old highway through Akola and Amravati, 4 to 5 hours longer. Towards Mumbai they're over 130 km apart, so some cars with a small battery are sent the old way too. The app explains this, because another list may have a charger that ours don't.
-- **The east:** NH 16 follows the coast from Visakhapatnam to Kolkata, NH 19 goes from there to Varanasi, and the road from Nagpur goes through Raipur and Sambalpur. Our lists have gaps of 110 to 135 km around Brahmapur, between Barun in Bihar and Chandauli, from Prayagraj to Varanasi, and on each part of the road from Nagpur to Kharagpur. A car with a small battery may have no safe backup there, and the app warns about it.
+- **Mumbai to Nagpur:** the Samruddhi Expressway takes about ten hours, but its chargers can only be reached from their own side. Towards Nagpur, we know of only two after Jalna: BPCL Sindhkhedraja and, about 330 km further on, BPCL Wayfal, both from the government's list. So unless a car can drive all the way from Jalna, the recommended plan takes the old highway through Akola and Amravati, 4 to 5 hours longer. Towards Mumbai they're over 130 km apart, so some cars with a small battery are sent the old way too. The app explains this, because another list may have a charger that ours don't.
+- **The east:** NH 16 follows the coast from Visakhapatnam to Kolkata, NH 19 goes from there to Varanasi, and the road from Nagpur goes through Raipur and Sambalpur. Our own measurements have gaps of 110 to 135 km around Brahmapur, between Barun in Bihar and Chandauli, from Prayagraj to Varanasi, and on each part of the road from Nagpur to Kharagpur. The government's list has chargers in most of those gaps, so if a trip there is risky, the app looks the road up again with them.
 - **Jammu to Srinagar:** on our own measured road there's no charger for about 140 km going up, from Tikri near Udhampur to Anantnag. The government's list has some there, so the app looks the road up again with those. In March 2026, 140 of the oil companies' 220 charging stations in Jammu and Kashmir were working, so check them before you leave. The road can also close after snow or a landslide, and the app reminds you to check.
-- **Nagpur to Jhansi:** the longest road here with the fewest chargers. Going north, the last 190 km have only one, near Talbehat, so a car with a small battery can get stuck there if it's down. The app warns about it.
+- **Nagpur to Jhansi:** the longest road here with the fewest chargers. Going north, the last 190 km of our own measurements have only one, near Talbehat. The government's list has a few more there, such as in Lalitpur and Babina, so if a trip is risky, the app looks the road up again with those.
 - **Ooty:** trips from Mysuru go through Gudalur. The shorter Kalhatti road past Masinagudi is closed or limited for tourist cars, and Google Maps may still suggest it, so the app says so and its links go through Gudalur.
 - **Climbs:** adds battery for the height difference between places, such as the climb to Ooty or Munnar, and for the hills on the way, such as those near Seoni, Keonjhar and Banihal.
 - **Stops:** compares combinations of chargers and charge levels, and picks the best mix of time and charger trust.
@@ -64,22 +64,20 @@ It works in any browser. There is nothing to install.
 
 ## Where the gaps still are
 
-We planned 57 routes both ways on 28 December 2026, and a few more in the hills and the Northeast, with a Tata Nexon EV (45 kWh) and a Tata Tiago EV (24 kWh), from 90% to 20%. If the quickest road has too few chargers, the site also looks for a road that has more. These are the longest stretches where we know of no fast charger, on the best road we found:
+We planned 57 routes both ways, and a few more in the hills and the Northeast, with a Tata Nexon EV (45 kWh) and a Tata Tiago EV (24 kWh), from 90% to 20%. On 28 December 2026 we planned the ones that had a problem again, with the government's list added. The Nexon can now do all 57 both ways, and the Tiago can do 53 of them both ways with backups at every stop. If the quickest road has too few chargers, the site also looks for a road that has more.
 
-- **Srinagar to Leh:** about 320 km, from Srinagar to Khaltsi
-- **Shillong to Silchar and Agartala:** about 225 km, between Shillong and Badarpur, and then 215 km from Karimganj to Agartala
-- **Mumbai to Nagpur:** about 140 km, between Bhiwandi and Sinnar on the new expressway, or between Jalna and Khamgaon on the old road. Through Jalgaon it's about 105 km, but that way is over 100 km longer
-- **Jammu to Srinagar:** about 120 km going up, between Udhampur and Kokernag, and 110 km coming down
-- **Sambalpur to Kharagpur (for Kolkata):** about 130 km, between Keonjhar and Baharagora
+These are the longest stretches where we know of no fast charger, on the best road we found. Some chargers on the government's list aren't switched on, so a gap can be longer in real life:
+
+- **Srinagar to Leh:** about 320 km, from Srinagar to Khaltsi. Neither car can do it
+- **Silchar or Shillong to Agartala:** about 160 km, between Churaibari (near Dharmanagar) and Agartala
 - **Dehradun to Uttarkashi:** about 110 km, from Mussoorie to Uttarkashi
-- **Siliguri to Gangtok:** about 110 km. We know of one charger near Gangtok, on the Rumtek road, but it's a detour of about 14 km, so the planner doesn't count on it
-- **Jodhpur to Jaisalmer:** about 110 km
-- **Raipur to Visakhapatnam:** about 110 km, between Charama and Kondagaon
-- **Bhopal to Jhansi:** about 110 km, between Khurai and Talbehat
-- **Guwahati to Dibrugarh:** about 110 km, between Nagaon and Bokakhat
-- **Nagpur to Raipur:** about 105 km, between Sadak Arjuni and Rajnandgaon
+- **Rishikesh to Sonprayag:** about 100 km, from Srikot (near Srinagar in Garhwal) to Sonprayag
+- **Jodhpur to Jaisalmer:** about 95 km on a road that's 100 km longer, or 115 km on the quickest one, between Pokaran and Jaisalmer
+- **Sambalpur to Kharagpur (for Kolkata):** about 95 km, between Keonjhar and Bangiriposi
+- **Raipur to Visakhapatnam:** about 90 km, between Kanker and Kondagaon
+- **Hyderabad to Srisailam:** about 85 km, between Achampet and Srisailam
 
-On the quickest road the gap is longer on Patna to Siliguri (140 km), Udaipur to Jodhpur (150 km), Hyderabad to Srisailam (145 km), Jaipur to Indore through Kota (140 km) and Varanasi to Patna (130 km).
+On the quickest road the gap is longer on Mumbai to Nagpur (285 km on the Samruddhi Expressway, towards Nagpur), Delhi to Lucknow through Bareilly (210 km), Jaipur to Indore through Kota (140 km, or 210 km on the way back), Delhi to Dehradun (155 km), Udaipur to Jodhpur (140 km), Varanasi to Ayodhya (125 km) and Bhopal to Jhansi (125 km).
 
 ## Not included yet
 
