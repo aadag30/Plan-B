@@ -72,7 +72,7 @@ main{padding-bottom:44px!important}main p,main li{max-width:72ch}main p{margin-t
 </main>
 <script>
 // Report a problem: a message with the details that help us find it already in it. The driver sees all of it, and sends it. MAIL: where it goes. Without an address it goes to the site's page on GitHub, which everyone can read
-const MAIL='',report=(about,lines)=>{const q=encodeURIComponent,t=['What is wrong? Please write it here:','','','',MAIL?'These details help us find it:':'These details help us find it. Everyone can read this page, so leave out phone numbers and home addresses.',...lines,`Page: 699423f0, ${innerWidth} px wide, ${navigator.userAgent}`].join('\r\n');
+const MAIL='',report=(about,lines)=>{const q=encodeURIComponent,t=['What is wrong? Please write it here:','','','',MAIL?'These details help us find it:':'These details help us find it. Everyone can read this page, so leave out phone numbers and home addresses.',...lines,`Page: d1bdeee6, ${innerWidth} px wide, ${navigator.userAgent}`].join('\r\n');
  return MAIL?`mailto:${MAIL}?subject=${q('Plan B: '+about)}&body=${q(t)}`:`https://github.com/aadag30/Plan-B/issues/new?title=${q('Plan B: '+about)}&body=${q(t)}`};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-report]');if(a)a.href=report('a problem',[])});
 </script>

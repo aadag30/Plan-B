@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>try{if(localStorage.getItem('plan-b-talk')==='hi')document.write('<script src="hi.js?v=c227dc89"><\/script>')}catch{}</script>
+<script>try{if(localStorage.getItem('plan-b-talk')==='hi')document.write('<script src="hi.js?v=7fb9a019"><\/script>')}catch{}</script>
 <title>Plan B EV trips</title>
 <meta name="claude:search" content="An electric car trip planner for India. Start and end at any address, town or village, and it says whether the trip is possible, risky or not possible with the chargers it knows. Pick from 20 electric cars sold in India, with version and age, then a battery level and load, and it plans charging stops with backups for each. Mark a charger as down, or enter the battery you really have, and the trip reroutes. Yellow and black, with a car on a hill road beside an Indian highway milestone. 10,814 real fast chargers, also shown on a map by company. Also called an EV route planner.">
 <meta name="description" content="Plan charging stops, backups, time and cost for EV road trips anywhere in India. It tells you if the trip is possible with the 10,814 real fast chargers on its list, or where the gap is.">
@@ -279,7 +279,7 @@ html.wait body{visibility:hidden}header #talk{float:right;min-height:44px;margin
 <p class="look"><b>Colours</b> <button type="button" data-look="">Like my phone</button><button type="button" data-look="light">Light</button><button type="button" data-look="dark">Dark</button></p>
 <p><a href="https://github.com/aadag30/Plan-B/issues/new" data-report="" target="_blank" rel="noopener">Report a problem</a> on GitHub (needs a free account)</p></div></footer>
 <script>globalThis.sayPage&&sayPage()</script>
-<script src="chargers.js?v=699423f0"></script>
+<script src="chargers.js?v=d1bdeee6"></script>
 <script>
 {
 // Cars by brand. Each version: name, battery (kWh), real-world range when new (km),
@@ -2859,7 +2859,7 @@ let TWIN=null;const twins=()=>{if(!TWIN){TWIN={};for(const x of TOWNLIST)TWIN[x.
 const addSpot=x=>{let n=x.n;if(!n.includes(',')&&x.s&&!/^(Your|Where)/.test(x.s))n+=twins()[x.n+x.s]>1&&nearTo(x).n?', near '+nearTo(x).n:', '+x.s;if(SPOT[n]&&gap(SPOT[n],x.p)>.3&&!/^(Your|Where)/.test(x.s))n+=' (near '+nearTo(x).n+')';while(PLACES&&(STATE[n]&&!SPOT[n]||SPOT[n]&&gap(SPOT[n],x.p)>.3))n+=' ('+(x.s||'2')+')';SPOT[n]=x.p;STATE[n]=x.s;SHORT[n]=n.split(',')[0];FULL[n]=x.p.map(v=>v.toFixed(5)).join(',');
  for(const i of ENDS)if(![...$(i).options].some(o=>o.value===n))$(i).add(new Option(n,n));return n};
 // Report a problem: a message with the details that help us find it already in it. The driver sees all of it, and sends it. MAIL: where it goes. Without an address it goes to the site's page on GitHub, which everyone can read
-const MAIL='',report=(about,lines)=>{const q=encodeURIComponent,t=['What is wrong? Please write it here:','','','',MAIL?'These details help us find it:':'These details help us find it. Everyone can read this page, so leave out phone numbers and home addresses.',...lines,`Page: 699423f0, ${innerWidth} px wide, ${navigator.userAgent}`].join('\r\n');
+const MAIL='',report=(about,lines)=>{const q=encodeURIComponent,t=['What is wrong? Please write it here:','','','',MAIL?'These details help us find it:':'These details help us find it. Everyone can read this page, so leave out phone numbers and home addresses.',...lines,`Page: d1bdeee6, ${innerWidth} px wide, ${navigator.userAgent}`].join('\r\n');
  return MAIL?`mailto:${MAIL}?subject=${q('Plan B: '+about)}&body=${q(t)}`:`https://github.com/aadag30/Plan-B/issues/new?title=${q('Plan B: '+about)}&body=${q(t)}`};
 // What a report says about the trip. A typed address stays out of it: only the nearest town goes in
 const where=n=>SPOT[n]?'a typed place'+(nearTo({n,p:SPOT[n],s:STATE[n]}).n?' near '+nearTo({n,p:SPOT[n],s:STATE[n]}).n:''):n;
@@ -3176,19 +3176,25 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(b?.i
 appHow();showOff();
 // ---------- Newer highways ----------
 // Our own highways don't have the newest expressways. So when a plan on them is on the page, we ask the free route service once whether its map, which volunteers keep up to date, has a much quicker road, and offer that one
-const NEWER={},NEWROADS=[['the Ganga Expressway',/Ganga.*Exp/i],['the Delhi-Mumbai Expressway',/Delhi.*Mumbai.*Exp|Mumbai.*Vadodara.*Exp|Vadodara.*Mumbai.*Exp|\bNE-? ?4\b/i],['the Bengaluru-Chennai Expressway',/Bengaluru.*Chennai.*Exp|Chennai.*Bengaluru.*Exp|\bNE-? ?7\b/i],['the Delhi-Amritsar-Katra Expressway',/Katra.*Exp|Delhi.*Amritsar.*Exp|\bNE-? ?5A?\b/i],['the Amritsar-Jamnagar Expressway',/Amritsar.*Jamnagar|\bNH-? ?754 ?A?K?\b.*Exp/i],['the Trans-Haryana Expressway',/Trans.?Haryana|Ambala.*Kotputli/i],['the Bundelkhand Expressway',/Bundelkhand/i],['the Purvanchal Expressway',/Purvanchal/i],['the Gorakhpur Link Expressway',/Gorakhpur.*Link/i],['the Lucknow-Kanpur Expressway',/Lucknow.*Kanpur.*Exp|Kanpur.*Lucknow.*Exp/i],['the Raipur-Visakhapatnam Expressway',/Raipur.*(Visakhapatnam|Vizag)/i],['the Samruddhi Expressway',/Samruddhi/i],['the Yamuna Expressway',/Yamuna/i],['the Agra-Lucknow Expressway',/Agra.*Lucknow.*Exp/i],['the Delhi-Dehradun Expressway',/Delhi.*Dehradun.*Exp/i]];
+// TRYNEW: the driver tapped "Plan on that road", and this was the plan before: the trip, its time and the names of the new roads
+let TRYNEW=null;const NEWER={},NEWROADS=[['the Ganga Expressway',/Ganga.*Exp/i],['the Delhi-Mumbai Expressway',/Delhi.*Mumbai.*Exp|Mumbai.*Vadodara.*Exp|Vadodara.*Mumbai.*Exp|\bNE-? ?4\b/i],['the Bengaluru-Chennai Expressway',/Bengaluru.*Chennai.*Exp|Chennai.*Bengaluru.*Exp|\bNE-? ?7\b/i],['the Delhi-Amritsar-Katra Expressway',/Katra.*Exp|Delhi.*Amritsar.*Exp|\bNE-? ?5A?\b/i],['the Amritsar-Jamnagar Expressway',/Amritsar.*Jamnagar|\bNH-? ?754 ?A?K?\b.*Exp/i],['the Trans-Haryana Expressway',/Trans.?Haryana|Ambala.*Kotputli/i],['the Bundelkhand Expressway',/Bundelkhand/i],['the Purvanchal Expressway',/Purvanchal/i],['the Gorakhpur Link Expressway',/Gorakhpur.*Link/i],['the Lucknow-Kanpur Expressway',/Lucknow.*Kanpur.*Exp|Kanpur.*Lucknow.*Exp/i],['the Raipur-Visakhapatnam Expressway',/Raipur.*(Visakhapatnam|Vizag)/i],['the Samruddhi Expressway',/Samruddhi/i],['the Yamuna Expressway',/Yamuna/i],['the Agra-Lucknow Expressway',/Agra.*Lucknow.*Exp/i],['the Delhi-Dehradun Expressway',/Delhi.*Dehradun.*Exp/i]];
+// The answers stay in this tab, so the same question isn't asked twice. no: the service didn't answer, so we wait two minutes
+const NEWKEEP='plan-b-newer',keepNew=()=>{try{sessionStorage.setItem(NEWKEEP,JSON.stringify(Object.fromEntries(Object.entries(NEWER).filter(x=>x[1]).slice(-12))))}catch{}};try{Object.assign(NEWER,JSON.parse(sessionStorage.getItem(NEWKEEP)||'{}'))}catch{}
 const newerFind=async(a,b)=>{const P=[a,...(midOf(a,b)||[]).map(x=>x.n),b].map(xyOf),j=await askOnce(`route/v1/driving/${P.map(ll).join(';')}?overview=false&steps=true`),on={};let t=0,km=0,out=0;
  for(const s of j.routes[0].legs.flatMap(l=>l.steps)){const k=s.distance/1000,n=(s.ref||'')+' '+(s.name||''),e=EXPWAY.test(n)&&k>3,p=s.maneuver?.location;if(p&&!within([p[1],p[0]]))out++;t+=s.duration/60*(e?1.1:1.3);km+=k;const r=NEWROADS.find(x=>x[1].test(n));if(r)on[r[0]]=(on[r[0]]||0)+k}
  return {t,km:Math.round(km),out,on:Object.keys(on).filter(n=>on[n]>25)}};
 const newer=async()=>{const e=$('newer');e.hidden=true;if(evs.length||!last||last.fail)return;const a=o.from,b=o.to,key=keyOf(a,b);if(legsOf(a,b).some(([x,y])=>looked(x,y)))return;
- if(!(key in NEWER)){if(offline())return;NEWER[key]=null;try{NEWER[key]=await newerFind(a,b)}catch{delete NEWER[key];return}if(keyOf(o.from,o.to)!==key||evs.length||$('out').hidden)return}
- const n=NEWER[key];if(!n||n.out)return;const R=routeOf(a,b,0),own=R.time(R.D),less=own-n.t,names=n.on.filter(x=>!R.by.includes(x));if(less<45||n.t>own*.92)return;
- e.innerHTML=`<p><b>There may be a quicker road${names.length?', on '+andList(names):''}.</b> It's ${n.km.toLocaleString('en-IN')} km, and about ${hm(Math.round(less/10)*10)} quicker to drive. It's newer than the highways we measured ourselves, so we'd have to look up its chargers.</p><button type="button" id="goNew">Plan on that road</button>`;e.hidden=false};
-document.addEventListener('click',e=>{if(e.target.closest('#goNew')){for(const [x,y] of legsOf(o.from,o.to))for(const k of [x+'>'+y,y+'>'+x])WIDE.off?.delete(k);evs=[];later=cut=null;keep=hello='';chosen=0;if(widen(o.from,o.to)){go();$('msg').scrollIntoView({block:'center'})}}});
+ if(!(key in NEWER)||NEWER[key]?.no&&Date.now()-NEWER[key].no>12e4){if(offline())return;NEWER[key]=null;try{NEWER[key]=await newerFind(a,b)}catch{NEWER[key]={no:Date.now()}}keepNew();if(keyOf(o.from,o.to)!==key||evs.length||$('out').hidden)return}
+ const n=NEWER[key],show=h=>{e.innerHTML=h;e.hidden=false;if($('partN'))$('partN').hidden=true};if(n?.say)return show(`<p>${n.say}</p>`);if(!n||n.no||n.out)return;const R=routeOf(a,b,0),own=R.time(R.D),less=own-n.t,names=n.on.filter(x=>!R.by.includes(x));if(less<45||n.t>own*.92)return;
+ n.names=names;show(`<p><b>There may be a quicker road${names.length?', on '+andList(names):''}.</b> It's ${n.km.toLocaleString('en-IN')} km, and about ${hm(Math.round(less/10)*10)} quicker to drive. It's newer than the highways we measured ourselves, so we'd have to look up its chargers.</p><button type="button" id="goNew">Plan on that road</button>`)};
+// All its chargers are looked up. If this car can't do it, or isn't quicker with its stops, the plan from before comes back, and we say why
+const newNoGood=(q,key,r)=>{if(q?.key!==key)return false;const best=choices(r.all,0,0)[0];if(best&&best.t<q.t-10)return false;const g=!r.all.some(p=>!p.road)&&Math.round(gaps(routeOf(o.from,o.to,0)));
+ if(!r.failed)NEWER[key]={say:`We looked up the chargers on ${q.names.length?andList(q.names):'the newer road'}. ${g?`There's none that we know of on up to ${g} km of it, too far for this car.`:"With the stops that this car needs, it isn't quicker."} So this is your plan from before.`},keepNew();return narrow(o.from,o.to)};
+document.addEventListener('click',e=>{if(e.target.closest('#goNew')){const k=keyOf(o.from,o.to);TRYNEW={key:k,t:opts[0].t,names:NEWER[k].names};for(const [x,y] of legsOf(o.from,o.to))for(const k of [x+'>'+y,y+'>'+x])WIDE.off?.delete(k);evs=[];later=cut=null;keep=hello='';chosen=0;if(widen(o.from,o.to)){go();$('msg').scrollIntoView({block:'center'})}}});
 // ---------- Hindi ----------
 // The choice stays on this phone. To Hindi: the words are loaded and put in. Back to English: the page is loaded again, with the same trip
 document.addEventListener('click',e=>{if(e.target.closest('button')?.id!=='talk')return;const on=!!globalThis.sayPage;try{on?localStorage.removeItem('plan-b-talk'):localStorage.setItem('plan-b-talk','hi')}catch{}
- if(on){location.reload();return}const x=document.createElement('script');x.src='hi.js?v=c227dc89';x.onload=()=>sayPage();document.head.append(x)});
+ if(on){location.reload();return}const x=document.createElement('script');x.src='hi.js?v=7fb9a019';x.onload=()=>sayPage();document.head.append(x)});
 function go(){
  keepTrip();asks='';
  o=Object.fromEntries(ids.map(i=>[i,i==='from'||i==='to'?place(i):+$(i).value]));o.mid=MIDS.map(i=>({n:place(i),min:+$(i+'S').value,to:+$(i+'C').value})).filter(m=>m.n);
@@ -3220,7 +3226,7 @@ function go(){
  const sig=any&&JSON.stringify([key,o.car,$('car').value,o.ver,o.age,o.soc,o.end,o.ppl,o.bag,o.start,downs(),...o.mid.map(m=>m.min+'/'+m.to),o.brk,o.ngt,o.mor,o.bed,$('car').value===OWN_CAR?[o.ownKm,o.ownKwh,o.ownMin].join():'']);
  {const d=any&&!evs.length&&done.sig!==sig&&didAll(sig);if(d)done={sig,all:allPlans(o),part:d.part}}
  if(any&&!evs.length&&done.sig!==sig){$('out').hidden=true;msg.className='ok';msg.innerHTML='<p><b>Checking the chargers along the road…</b> This can take 5 to 30 seconds.</p>';
-  if(busy!==sig){busy=sig;const q={...o};settleAll(q).catch(()=>({all:allPlans(q),failed:1})).then(r=>{if(busy===sig){busy='';done={sig,all:r.all,part:r.part};const n=LOOK[key];delete LOOK[key];if(n&&riskOf(r.all)>=n&&narrow(o.from,o.to))leftOpen(key,r.part||r.failed);if(!r.failed){for(const [x,y] of legsOf(o.from,o.to))setDid(x+'>'+y,sig,r.part);keepRoads(sig,r.part)}go()}})}
+  if(busy!==sig){busy=sig;const q={...o};settleAll(q).catch(()=>({all:allPlans(q),failed:1})).then(r=>{if(busy===sig){busy='';done={sig,all:r.all,part:r.part};const n=LOOK[key],q2=TRYNEW;delete LOOK[key];TRYNEW=null;if(newNoGood(q2,key,r));else if(n&&riskOf(r.all)>=n&&narrow(o.from,o.to))leftOpen(key,r.part||r.failed);if(!r.failed){for(const [x,y] of legsOf(o.from,o.to))setDid(x+'>'+y,sig,r.part);keepRoads(sig,r.part)}go()}})}
   return}
  if(far){$('out').hidden=true;msg.innerHTML=`<p><b>We don't have the usual road from ${cityOf(o.from)} to ${cityOf(o.to)} yet.</b> The roads we have so far would take you a long way round.</p>`;return}
  if(!evs.length){
@@ -3258,7 +3264,7 @@ function go(){
   const limited=o.lim||o.bud;
   if(evs.length&&limited){const w=[];if(o.lim&&r.t>o.lim)w.push(hm(r.t-o.lim)+' over your time limit');if(o.bud&&r.cost>o.bud)w.push(rs(r.cost-o.bud)+' over your budget');
    if(w.length)msg.querySelector('p').insertAdjacentHTML('beforeend',` <b>You're now ${w.join(' and ')}.</b>`)}
-  if(legs.some(([x,y])=>reach(cityOf(x),cityOf(y))===1))$('via').insertAdjacentHTML('beforeend',`<span class="note">There's a quicker way for part of this trip, on roads we don't have yet.</span>`);
+  if(legs.some(([x,y])=>reach(cityOf(x),cityOf(y))===1))$('via').insertAdjacentHTML('beforeend',`<span class="note" id="partN">There's a quicker way for part of this trip, on roads we don't have yet.</span>`);
   const at=routeOf(o.from,o.to,o.road||0).pts.map(p=>p.at),jal=at.indexOf('Jalna');
   if(jal>=0&&at.indexOf('Nagpur')>jal)$('via').insertAdjacentHTML('beforeend',`<span class="note">Towards Nagpur, we know of only two chargers on the Samruddhi Expressway after Jalna: BPCL Sindhkhedraja and, about 330 km further on, BPCL Wayfal. Both are only on the government's list of October 2025, so check that they work. ${at.includes('Akola')?'So this takes the old highway through Akola and Amravati, which is 4 to 5 hours slower. If another app shows you a working charger in between, stay on the expressway.':'Look for one in between in another app too before you leave.'}</span>`);
   else if(jal>0&&at.includes('Akola'))$('via').insertAdjacentHTML('beforeend','<span class="note">The Samruddhi Expressway is 4 to 5 hours quicker, but in this direction its chargers are over 130 km apart. So this takes the old highway through Amravati and Akola, which has more of them.</span>');
