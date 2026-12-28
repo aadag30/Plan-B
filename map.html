@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{if(localStorage.getItem('plan-b-talk')==='hi')document.write('<script src="hi.js?v=c227dc89"><\/script>')}catch{}</script>
 <title>Every charger on Plan B's map</title>
 <meta name="description" content="A map of India with the 10,814 real fast chargers that the Plan B trip planner knows, by company.">
 <meta property="og:title" content="Every charger on Plan B's map">
@@ -26,10 +27,11 @@ select,input{display:block;width:100%;height:48px;margin-top:5px;border:2px soli
 #info{border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}#info[hidden]{display:none}ul{list-style:none;margin:8px 0 0;padding:0}li{padding:12px 0;border-top:1px solid var(--line)}li p{font-size:15px;color:var(--soft)}li a{font-weight:600;color:var(--ink);display:inline-block;padding:6px 16px 6px 0}
 #now{margin:14px 0 4px;color:var(--soft);font-size:15px}footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0 32px;color:var(--soft);font-size:15px}footer p{max-width:75ch;margin-bottom:10px}
 .word{font-weight:600}li .word.ok{color:light-dark(#125c2c,#b9efca)}li .word.down{color:light-dark(#c4201d,#ff7d74)}.wb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.wb span{font-weight:600;font-size:15px;margin-right:4px}.wb button{font:600 15px Overpass,system-ui,sans-serif;min-height:44px;border-radius:8px;padding:5px 14px 3px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}.wb [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+html.wait body{visibility:hidden}header #talk{float:right;min-height:44px;margin:0 0 6px 12px;padding:0 16px;background:none;border:2px solid #17171a;border-radius:8px;color:#17171a;font:600 16px Overpass,system-ui,sans-serif;cursor:pointer}html:lang(hi) body{line-height:1.6}
 </style>
 </head>
 <body>
-<header><div class="w"><a href="./">← Plan a trip</a><h1>Every charger we know</h1><p>10,814 real fast chargers in India, from public lists. 5,626 of them come from the government's list by the Bureau of Energy Efficiency (BEE), as of 26 October 2025. We haven't confirmed that they work, so check before you count on one.</p></div></header>
+<header><div class="w"><button type="button" id="talk" lang="hi">हिन्दी</button><a href="./">← Plan a trip</a><h1>Every charger we know</h1><p>10,814 real fast chargers in India, from public lists. 5,626 of them come from the government's list by the Bureau of Energy Efficiency (BEE), as of 26 October 2025. We haven't confirmed that they work, so check before you count on one.</p></div></header>
 <main class="w">
 <div class="bar"><label>Company<select id="co"></select></label><label>Go to a town<input id="town" list="towns" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Type a town"><datalist id="towns"></datalist></label></div>
 <div id="box"><canvas id="m" role="img" aria-label="Map of India with a dot for each charger. The list below the map shows the ones in view."></canvas>
@@ -39,6 +41,7 @@ select,input{display:block;width:100%;height:48px;margin-top:5px;border:2px soli
 <section><h2 id="lh">Chargers in view</h2><ul id="list"></ul></section>
 </main>
 <footer><div class="w"><p>The chargers come from the list of public charging stations of the <a href="https://beeindia.gov.in/WriteReadData/RTF1984/EV_PCS_Data_29277.pdf" target="_blank" rel="noopener">Bureau of Energy Efficiency (BEE)</a>, Ministry of Power, Government of India, <a href="https://openchargemap.org" target="_blank" rel="noopener">Open Charge Map</a> contributors (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), the station lists of <a href="https://www.hindustanpetroleum.com/pages/ev-charging" target="_blank" rel="noopener">HP</a>, <a href="https://pulse.jiobp.com/" target="_blank" rel="noopener">Jio-bp</a>, <a href="https://ev-stations.chargezone.co.in/location/maharashtra" target="_blank" rel="noopener">ChargeZone</a>, <a href="https://www.voltran.in/" target="_blank" rel="noopener">Voltran</a> and <a href="https://ev.tata.cars/tata-ev-mega-chargers.html" target="_blank" rel="noopener">Tata Motors</a>, the Uttarakhand government in <a href="https://garhwalpost.in/25-e-charging-stations-set-up-for-e-vehicles-along-char-dham-yatra-routes/" target="_blank" rel="noopener">Garhwal Post</a>, the <a href="https://ladakh.gov.in/?p=59353" target="_blank" rel="noopener">Ladakh government's</a> news, <a href="https://vdyut.in/stations/sinnar" target="_blank" rel="noopener">VDYUT's</a> own page, <a href="https://www.indiatodayne.in/tripura/story/agartala-gets-tripuras-first-capex-based-ev-charging-hub-1413091-2026-06-23" target="_blank" rel="noopener">India Today NE</a> for Agartala, <a href="https://www.spinny.com/blog/top-ev-charging-stations-in-sikkim/" target="_blank" rel="noopener">Spinny's guide</a> for Gangtok, and company news, on the dates shown. A few spots come from © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p><p>State outlines: <a href="https://projects.datameet.org/maps/" target="_blank" rel="noopener">DataMeet</a> (CC BY 4.0), simplified. Town names: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0).</p><p><a href="about.html">About Plan B</a></p><p><a href="https://github.com/aadag30/Plan-B/issues/new" data-report="" target="_blank" rel="noopener">Report a missing or wrong charger</a> on GitHub (needs a free account)</p></div></footer>
+<script>globalThis.sayPage&&sayPage()</script>
 <script src="chargers.js?v=699423f0"></script>
 <script>
 // The chargers on our own 35 measured highways: id, name, area, company, kW per plug, plugs, price (0 = our guess), latitude, longitude, source, date, address if the spot is rough
@@ -117,6 +120,10 @@ $('co').onchange=e=>{who=e.target.value;sel=[];$('info').hidden=true;move()};
 $('town').addEventListener('change',e=>{const v=e.target.value.toLowerCase().trim(),t=v&&(T.find(t=>`${t.n}, ${t.s}`.toLowerCase()===v)||T.find(t=>t.n.toLowerCase()===v.split(',')[0])||T.find(t=>t.n.toLowerCase().startsWith(v)));if(!t)return;k=kMin()*2**6;ox=W/2-t.x*k;oy=H/2-t.y*k;move();e.target.blur()});
 pens();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{pens();draw()});addEventListener('storage',e=>{if(e.key==='plan-b-look'){if(e.newValue)document.documentElement.dataset.theme=e.newValue;else delete document.documentElement.dataset.theme;pens();draw()}});new ResizeObserver(size).observe(cv);document.fonts?.ready.then(draw);
 if('serviceWorker' in navigator&&/^https:$|^localhost$/.test(location.protocol==='https:'?location.protocol:location.hostname))addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('sw.js').catch(()=>{}),2500));
+// ---------- Hindi ----------
+// The choice stays on this phone. To Hindi: the words are loaded and put in. Back to English: the page is loaded again, with the same trip
+document.addEventListener('click',e=>{if(e.target.closest('button')?.id!=='talk')return;const on=!!globalThis.sayPage;try{on?localStorage.removeItem('plan-b-talk'):localStorage.setItem('plan-b-talk','hi')}catch{}
+ if(on){location.reload();return}const x=document.createElement('script');x.src='hi.js?v=c227dc89';x.onload=()=>sayPage();document.head.append(x)});
 wordSend();wordGet().then(x=>{if(x)for(const id in WORD)again(id)});
 </script>
 </body>

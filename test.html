@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{if(localStorage.getItem('plan-b-talk')==='hi')document.write('<script src="hi.js?v=c227dc89"><\/script>')}catch{}</script>
 <title>Plan B EV trips</title>
 <meta name="claude:search" content="An electric car trip planner for India. Start and end at any address, town or village, and it says whether the trip is possible, risky or not possible with the chargers it knows. Pick from 20 electric cars sold in India, with version and age, then a battery level and load, and it plans charging stops with backups for each. Mark a charger as down, or enter the battery you really have, and the trip reroutes. Yellow and black, with a car on a hill road beside an Indian highway milestone. 10,814 real fast chargers, also shown on a map by company. Also called an EV route planner.">
 <meta name="description" content="Plan charging stops, backups, time and cost for EV road trips anywhere in India. It tells you if the trip is possible with the 10,814 real fast chargers on its list, or where the gap is.">
@@ -58,7 +59,7 @@ input[type=range]{display:block;width:100%;height:46px;margin:2px 0 0;accent-col
 @media(max-width:700px){form>.pl{grid-column:1/-1}.in>label{grid-column:span 6}.in>.dep{grid-column:span 7}.in>.ppl{grid-column:span 5}.in>.bag{grid-column:1/-1}}
 </style>
 <header>
-<div class="w"><h1>Plan B, test copy</h1><p>Plan your EV trip anywhere in India, with 10,814 real chargers. If one is down, we reroute you.</p><div class="hd"><button type="button" id="sample">Try an example trip</button><a class="demo" href="map.html">Charger map</a><button type="button" id="low" aria-expanded="false" aria-controls="lowP">I'm low, find a charger</button></div></div>
+<div class="w"><button type="button" id="talk" lang="hi">हिन्दी</button><h1>Plan B, test copy</h1><p>Plan your EV trip anywhere in India, with 10,814 real chargers. If one is down, we reroute you.</p><div class="hd"><button type="button" id="sample">Try an example trip</button><a class="demo" href="map.html">Charger map</a><button type="button" id="low" aria-expanded="false" aria-controls="lowP">I'm low, find a charger</button></div></div>
 <svg id="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="An electric car on a hill road beside a milestone">
 <circle cx="610" cy="120" r="74" fill="#fff3b8"/>
 <path d="M0 190C120 110 210 150 320 120S520 60 640 130 860 90 960 110 1120 80 1200 130V300H0Z" fill="#f7b71d"/>
@@ -212,6 +213,8 @@ footer a{color:inherit}footer{border-top:1px solid var(--line);padding:18px 0 32
 @media(max-width:700px){#scene{height:128px}header{padding-top:22px}.hd{margin-top:12px;gap:8px 10px}.hd button,.hd .demo{padding-inline:12px}}
 #off{background:#17171a;color:#fff;padding:10px 16px 8px;font-weight:600;text-align:center;border-bottom:1px solid #5b5b62}#lastP{grid-column:1/-1}#goLast{border-color:var(--y);color:var(--y);width:100%;text-align:start}#app{margin-top:12px}#addApp{color:var(--ink)}
 .more{display:flex;flex-wrap:wrap;gap:0 22px}.more details[open]{flex:1 1 100%}
+#newer{border:2px solid var(--y);border-radius:10px;padding:14px 16px;margin-bottom:22px;max-width:80ch}#newer button{margin-top:10px}
+html.wait body{visibility:hidden}header #talk{float:right;min-height:44px;margin:0 0 6px 12px;padding:0 16px;background:none;border:2px solid #17171a;border-radius:8px;color:#17171a;font:600 16px Overpass,system-ui,sans-serif;cursor:pointer}html:lang(hi) body{line-height:1.6}
 </style>
 <main class="w">
 <div id="msg" role="status"></div>
@@ -219,6 +222,7 @@ footer a{color:inherit}footer{border-top:1px solid var(--line);padding:18px 0 32
 <div id="need"><h2>Where are you going?</h2><p id="needs"></p></div>
 <div id="out" tabindex="-1" hidden>
 <div id="ans" role="status" hidden></div>
+<div id="newer" hidden></div>
 <section id="opts" aria-label="Choose your plan">
 <div id="cards"></div>
 <p class="s" id="fit"></p>
@@ -274,6 +278,7 @@ footer a{color:inherit}footer{border-top:1px solid var(--line);padding:18px 0 32
 <p id="app" hidden><button type="button" id="addApp" hidden>Add Plan B to your home screen</button><span id="appHow" hidden>Use Plan B like an app: tap the Share button of your browser, then "Add to Home Screen". It then opens without a signal too.</span></p>
 <p class="look"><b>Colours</b> <button type="button" data-look="">Like my phone</button><button type="button" data-look="light">Light</button><button type="button" data-look="dark">Dark</button></p>
 <p><a href="https://github.com/aadag30/Plan-B/issues/new" data-report="" target="_blank" rel="noopener">Report a problem</a> on GitHub (needs a free account)</p></div></footer>
+<script>globalThis.sayPage&&sayPage()</script>
 <script src="chargers.js?v=699423f0"></script>
 <script>
 {
@@ -2597,7 +2602,7 @@ function shape(g,a,b,known){
  ch.sort((x,y)=>x.d-y.d);ch.forEach((c,i)=>{if(i&&c.d<=ch[i-1].d)c.d=Math.round((ch[i-1].d+.1)*10)/10});
  for(const c of ch){c.near=ch.filter(y=>y.x<=NEARBY&&y.d>c.d&&y.d<=c.d+15).length;c.rel=64+6*Math.min(5,c.near)+(c.check&&!c.check[2]?6:0)-(c.src==='b'?10:0)}
  const f=(k,z)=>{let i=1;while(i<pts.length-1&&pts[i].d<k)i++;const p=pts[i-1],q=pts[i];return p[z]+(q[z]-p[z])*(k-p.d)/(q.d-p.d||1)};
- const big=[['the Samruddhi Expressway',/Samruddhi/i],['the Yamuna Expressway',/Yamuna/i],['the Agra-Lucknow Expressway',/Agra.*Lucknow.*Exp/i],['the Delhi-Dehradun Expressway',/Delhi.*Dehradun.*Exp/i],['the Delhi-Mumbai Expressway',/(Delhi|Vadodara).*Mumbai.*Exp|Mumbai.*Vadodara.*Exp/i],['the Ganga Expressway',/Ganga Exp/i],['the Purvanchal Expressway',/Purvanchal/i]]
+ const big=[['the Samruddhi Expressway',/Samruddhi/i],['the Yamuna Expressway',/Yamuna/i],['the Agra-Lucknow Expressway',/Agra.*Lucknow.*Exp/i],['the Delhi-Dehradun Expressway',/Delhi.*Dehradun.*Exp/i],['the Delhi-Mumbai Expressway',/(Delhi|Vadodara).*Mumbai.*Exp|Mumbai.*Vadodara.*Exp/i],['the Ganga Expressway',/Ganga.*Exp/i],['the Purvanchal Expressway',/Purvanchal/i],['the Bengaluru-Chennai Expressway',/Bengaluru.*Chennai.*Exp|Chennai.*Bengaluru.*Exp|\bNE-? ?7\b/i],['the Delhi-Amritsar-Katra Expressway',/Katra.*Exp|Delhi.*Amritsar.*Exp|\bNE-? ?5A?\b/i],['the Amritsar-Jamnagar Expressway',/Amritsar.*Jamnagar/i],['the Trans-Haryana Expressway',/Trans.?Haryana|Ambala.*Kotputli/i],['the Bundelkhand Expressway',/Bundelkhand/i],['the Raipur-Visakhapatnam Expressway',/Raipur.*(Visakhapatnam|Vizag)/i]]
   .map(([n,r])=>{const l=legs.filter(l=>r.test(l.n));return l.reduce((q,l)=>q+l.b-l.a,0)>({'the Yamuna Expressway':100,'the Delhi-Dehradun Expressway':110,'the Agra-Lucknow Expressway':200}[n]||60)&&{n,d:l[0].a}}).filter(Boolean);
  const on7=[...towns.filter(w=>!JOINS.includes(w.n)&&w.d>12&&w.d<D-12),...big];
  // Few places that we know on the way? Then also the bigger towns it passes, so that people can tell the roads apart
@@ -2802,7 +2807,7 @@ async function safer(a,b,ok){
  const key=a+'>'+b,out=cache[key];if(!out||out.tried)return false;out.tried=1;
  const mid=ownWay(a,b,ok);if(!mid.length||out.some(R=>passes(R.g,mid)))return false;
  try{store(a,b,[...out,await cook(await via(a,b,mid),a,b)]);return cache[key].length>out.length}catch{return false}}
-globalThis.planB={setCo,coKey,COMPANIES,legsOf,settleAll,setMid:m=>{MID=m},joinRoads,REALROADS,EXTRA,setTowns:l=>{ALONG=l},cook,via,store,warm,shape,line,walk,gap,gaps,beside,within,abroad,gates,NOWAY,CROSS,chain,along,findRoads,safer,settle,looked,wider,back,WIDE,ownRoads,verdict,whyNot,cache,ownWay,SPOT,WHERE,REAL,CHECKS,MINE,mark,PART,cityOf,HOME,THRU,plan,GOALS,chargeMin,driveMin,trip,allPlans,choices,timeList,costList,roadsOf,tollOf,MODELS,specOf,agesOf,useOf,PLACES,ROADS,routeOf,addr,STATE,mapsParts};
+globalThis.planB={askOnce,setCo,coKey,COMPANIES,legsOf,settleAll,setMid:m=>{MID=m},joinRoads,REALROADS,EXTRA,setTowns:l=>{ALONG=l},cook,via,store,warm,shape,line,walk,gap,gaps,beside,within,abroad,gates,NOWAY,CROSS,chain,along,findRoads,safer,settle,looked,wider,back,WIDE,ownRoads,verdict,whyNot,cache,ownWay,SPOT,WHERE,REAL,CHECKS,MINE,mark,PART,cityOf,HOME,THRU,plan,GOALS,chargeMin,driveMin,trip,allPlans,choices,timeList,costList,roadsOf,tollOf,MODELS,specOf,agesOf,useOf,PLACES,ROADS,routeOf,addr,STATE,mapsParts};
 
 if(typeof document!=='undefined'){
 const $=i=>document.getElementById(i),MIDS=['m1','m2','m3'],ENDS=['from','to',...MIDS],ids=['car','ver','age','from','fromA','to','toA','dep','soc','end','ppl','bag','lim','bud',...MIDS.flatMap(i=>[i,i+'A',i+'S',i+'C']),'brk','ngt','mor','bed','ownKm','ownKwh','ownMin'];
@@ -3073,8 +3078,8 @@ const showKeep=()=>{const on=isSaved();$('save').textContent=on?'✓ Saved':'Sav
 const keepSay=t=>{$('keepNote').innerHTML=t};
 const swap=()=>{const get=i=>[$(i).value,$(i+'A').value],put=(i,[n,a])=>{$(i).value=n;$(i+'Q').value=n;setPart(i,a||'')},f=get('from'),t=get('to'),on=MIDS.filter(i=>$(i).value),m=on.map(i=>[get(i),$(i+'S').value,$(i+'C').value]).reverse();put('from',t);put('to',f);on.forEach((i,k)=>{put(i,m[k][0]);$(i+'S').value=m[k][1];$(i+'C').value=m[k][2]});evs=[];later=cut=null;keep=readAt=land='';chosen=0};
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
- if(b.id==='share'){keepSay('');const u=location.href.split(/[?#]/)[0]+'#'+tripLink(),text=tripText();
-  if(navigator.share)try{await navigator.share({title:'Plan B: '+tripName(),text,url:u});return}catch(x){if(x.name==='AbortError')return}
+ if(b.id==='share'){keepSay('');const u=location.href.split(/[?#]/)[0]+'#'+tripLink(),say=x=>globalThis.sayIt?sayIt(x):x,text=tripText().split('\n').map(say).join('\n');
+  if(navigator.share)try{await navigator.share({title:'Plan B: '+say(tripName()),text,url:u});return}catch(x){if(x.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+'\n'+u);keepSay('Copied. Paste it into a message.')}catch{keepSay(`Copy this link:<input id="linkBox" readonly aria-label="Link to this trip">`);$('linkBox').value=u;$('linkBox').select()}}
  else if(b.id==='save'){const h=tripLink(1),l=savedList(),was=l.length,rest=l.filter(x=>x[0]!==h),on=rest.length<was;if(!on)rest.unshift([h,tripName()+(o.mid.length?' with '+(o.mid.length>1?o.mid.length+' stops on the way':'a stop in '+short(cityOf(o.mid[0].n))):''),`${carName()}, ${tripSum()}`,day()]);
   keepSay(!putSaved(rest.slice(0,40))?"This browser doesn't let us save anything.":on?'Removed from your saved trips.':'Saved on this phone. You\'ll find it at the top of the page.'+(/iP(hone|ad|od)/.test(navigator.userAgent)&&!navigator.standalone?' Safari may delete it if you don\'t open Plan B for a week, so also send yourself the link.':''));showSaved();showKeep()}
@@ -3093,7 +3098,7 @@ const COKEEP='plan-b-companies',COS=[...COMPANIES,'Others'],coName=k=>k==='Other
 const coOn=()=>coWant||COS.filter(k=>!CO||(coMode==='only')===coSet.has(k)),coText=l=>l.length===COS.length?'':l.length*2<=COS.length+1?'only:'+l.join('|'):'not:'+COS.filter(k=>!l.includes(k)).join('|');
 const coSay=()=>!CO?'':(coMode==='only'?'Only ':'Without ')+andList([...coSet].map(coName));
 const showCo=()=>{const l=coOn();$('coS').textContent=!l.length?'Pick at least one.':l.length===COS.length?'We use all of them. Tap one to leave it out.':`${l.length} of ${COS.length} picked. We remember this for your next trip.`;
- const h=COS.map(k=>`<button type="button" data-co="${k}" aria-pressed="${l.includes(k)}">${k==='Others'?'All others':k}</button>`).join('')+`<button type="button" class="q" data-co="${l.length===COS.length?'-':'+'}">${l.length===COS.length?'Untick all':'Use all'}</button>`;if($('coL').innerHTML!==h)$('coL').innerHTML=h};
+ const h=COS.map(k=>`<button type="button" data-co="${k}" aria-pressed="${l.includes(k)}">${k==='Others'?'All others':k}</button>`).join('')+`<button type="button" class="q" data-co="${l.length===COS.length?'-':'+'}">${l.length===COS.length?'Untick all':'Use all'}</button>`;if(coH!==h)$('coL').innerHTML=coH=h};let coH='';
 const coKeep=()=>{try{CO?localStorage.setItem(COKEEP,CO):localStorage.removeItem(COKEEP)}catch{}};
 const coDone=()=>{clearTimeout(coTimer);const l=coWant;coWant=null;if(!l?.length)return;setCo(coText(l));coKeep();evs=[];later=cut=null;hello='';keep=opts[chosen]?.tags[0]||'';go()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-co]');if(!b)return;const k=b.dataset.co;let l=coOn();
@@ -3169,6 +3174,21 @@ let ask=null;const appHow=()=>{const ios=/iP(hone|ad|od)/.test(navigator.userAge
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;appHow()});addEventListener('appinstalled',()=>{ask=null;$('app').hidden=true});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b?.id==='addApp'&&ask){ask.prompt();ask.userChoice?.finally(()=>{ask=null;appHow()})}else if(b?.id==='goLast'&&openLast()){noKeep=1;location.reload()}}); // noKeep: the empty form mustn't be kept over it on the way out
 appHow();showOff();
+// ---------- Newer highways ----------
+// Our own highways don't have the newest expressways. So when a plan on them is on the page, we ask the free route service once whether its map, which volunteers keep up to date, has a much quicker road, and offer that one
+const NEWER={},NEWROADS=[['the Ganga Expressway',/Ganga.*Exp/i],['the Delhi-Mumbai Expressway',/Delhi.*Mumbai.*Exp|Mumbai.*Vadodara.*Exp|Vadodara.*Mumbai.*Exp|\bNE-? ?4\b/i],['the Bengaluru-Chennai Expressway',/Bengaluru.*Chennai.*Exp|Chennai.*Bengaluru.*Exp|\bNE-? ?7\b/i],['the Delhi-Amritsar-Katra Expressway',/Katra.*Exp|Delhi.*Amritsar.*Exp|\bNE-? ?5A?\b/i],['the Amritsar-Jamnagar Expressway',/Amritsar.*Jamnagar|\bNH-? ?754 ?A?K?\b.*Exp/i],['the Trans-Haryana Expressway',/Trans.?Haryana|Ambala.*Kotputli/i],['the Bundelkhand Expressway',/Bundelkhand/i],['the Purvanchal Expressway',/Purvanchal/i],['the Gorakhpur Link Expressway',/Gorakhpur.*Link/i],['the Lucknow-Kanpur Expressway',/Lucknow.*Kanpur.*Exp|Kanpur.*Lucknow.*Exp/i],['the Raipur-Visakhapatnam Expressway',/Raipur.*(Visakhapatnam|Vizag)/i],['the Samruddhi Expressway',/Samruddhi/i],['the Yamuna Expressway',/Yamuna/i],['the Agra-Lucknow Expressway',/Agra.*Lucknow.*Exp/i],['the Delhi-Dehradun Expressway',/Delhi.*Dehradun.*Exp/i]];
+const newerFind=async(a,b)=>{const P=[a,...(midOf(a,b)||[]).map(x=>x.n),b].map(xyOf),j=await askOnce(`route/v1/driving/${P.map(ll).join(';')}?overview=false&steps=true`),on={};let t=0,km=0,out=0;
+ for(const s of j.routes[0].legs.flatMap(l=>l.steps)){const k=s.distance/1000,n=(s.ref||'')+' '+(s.name||''),e=EXPWAY.test(n)&&k>3,p=s.maneuver?.location;if(p&&!within([p[1],p[0]]))out++;t+=s.duration/60*(e?1.1:1.3);km+=k;const r=NEWROADS.find(x=>x[1].test(n));if(r)on[r[0]]=(on[r[0]]||0)+k}
+ return {t,km:Math.round(km),out,on:Object.keys(on).filter(n=>on[n]>25)}};
+const newer=async()=>{const e=$('newer');e.hidden=true;if(evs.length||!last||last.fail)return;const a=o.from,b=o.to,key=keyOf(a,b);if(legsOf(a,b).some(([x,y])=>looked(x,y)))return;
+ if(!(key in NEWER)){if(offline())return;NEWER[key]=null;try{NEWER[key]=await newerFind(a,b)}catch{delete NEWER[key];return}if(keyOf(o.from,o.to)!==key||evs.length||$('out').hidden)return}
+ const n=NEWER[key];if(!n||n.out)return;const R=routeOf(a,b,0),own=R.time(R.D),less=own-n.t,names=n.on.filter(x=>!R.by.includes(x));if(less<45||n.t>own*.92)return;
+ e.innerHTML=`<p><b>There may be a quicker road${names.length?', on '+andList(names):''}.</b> It's ${n.km.toLocaleString('en-IN')} km, and about ${hm(Math.round(less/10)*10)} quicker to drive. It's newer than the highways we measured ourselves, so we'd have to look up its chargers.</p><button type="button" id="goNew">Plan on that road</button>`;e.hidden=false};
+document.addEventListener('click',e=>{if(e.target.closest('#goNew')){for(const [x,y] of legsOf(o.from,o.to))for(const k of [x+'>'+y,y+'>'+x])WIDE.off?.delete(k);evs=[];later=cut=null;keep=hello='';chosen=0;if(widen(o.from,o.to)){go();$('msg').scrollIntoView({block:'center'})}}});
+// ---------- Hindi ----------
+// The choice stays on this phone. To Hindi: the words are loaded and put in. Back to English: the page is loaded again, with the same trip
+document.addEventListener('click',e=>{if(e.target.closest('button')?.id!=='talk')return;const on=!!globalThis.sayPage;try{on?localStorage.removeItem('plan-b-talk'):localStorage.setItem('plan-b-talk','hi')}catch{}
+ if(on){location.reload();return}const x=document.createElement('script');x.src='hi.js?v=c227dc89';x.onload=()=>sayPage();document.head.append(x)});
 function go(){
  keepTrip();asks='';
  o=Object.fromEntries(ids.map(i=>[i,i==='from'||i==='to'?place(i):+$(i).value]));o.mid=MIDS.map(i=>({n:place(i),min:+$(i+'S').value,to:+$(i+'C').value})).filter(m=>m.n);
@@ -3302,7 +3322,7 @@ function go(){
   const rows=()=>{const z=[...r.stays],l=[];r.items.forEach((i,k)=>{while(z.length&&z[0].d<=i.d)l.push(stayAt(z.shift()));l.push(row(i,k))});return [...l,...z.map(stayAt)].join('')};
   $('list').innerHTML=cap(short(o.from),`Leave ${clock(0)} with ${o.soc}%`)+(rows()||'<li><i>✓</i><div><h3>No charging needed</h3><p>Your battery covers the whole trip.</p></div></li>')+cap(short(o.to),`Arrive ${clock(r.t)} with ${r.arr}%`);
   {const l=st.map(i=>appOf(i.c)),u=[...new Set(l.filter(Boolean))],n=l.filter(a=>!a).length;$('apps').innerHTML=!st.length?'':(u.length?`<b>${u.length>1?`The ${u.length} apps`:'The app'} you need:</b> ${andList(u.map(appLink))}. Install ${u.length>1?'them':'it'} and log in before you leave, as the signal can be weak at a charger.`:'')+(n?` For ${n===st.length?n===1?'your stop':'your stops':n===1?'one stop':n+' stops'} we don't know the app.`:'')}
-  tired(r);petrol();draw();checks();showKeep();$('lastP').hidden=true;keepTrip();keepLast();keepSay('');wordGet().then(x=>{if(x&&Object.keys(WORD).length)wordShow()});
+  tired(r);petrol();draw();checks();showKeep();newer();$('lastP').hidden=true;keepTrip();keepLast();keepSay('');wordGet().then(x=>{if(x&&Object.keys(WORD).length)wordShow()});
  }
  greet();
 }
