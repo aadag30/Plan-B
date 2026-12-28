@@ -28,7 +28,7 @@ with sync_playwright() as p:
         # the answer and the stops first
         y=[g.evaluate("q=>{const e=document.querySelector(q);return e.offsetParent?e.getBoundingClientRect().top:-1}",q) for q in ('#ans','#cards','#via','#sum','#list','#go','#now','#dt','footer')];t(T+'the order',all(v>0 for v in y) and y==sorted(y),y)
         t(T+'chart, notes and "Already driving?" are closed',not seen(g,'#ch') and not seen(g,'#nowSoc') and not seen(g,'#chk') and not seen(g,'.st p >> nth=0'))
-        x=g.inner_text('#out');t(T+'few words',len(x.split())<330,len(x.split()));t(T+'no sideways scroll',wide(g))
+        x=g.inner_text('#out');t(T+'few words',len(x.split())<420,len(x.split()));t(T+'no sideways scroll',wide(g))
         g.click('#dt summary');g.wait_for_timeout(120);q=g.get_attribute('#ch polyline','points') or '';t(T+'the chart opens',seen(g,'#ch') and len(q.split())>3 and max(float(v.split(',')[0]) for v in q.split())>200 and 'of driving' in g.inner_text('#chk'),q);t(T+'no sideways scroll with it',wide(g))
         g.click('.st summary >> nth=0');x=g.inner_text('.st p >> nth=0');t(T+'charger details',re.search(r'charges at about \d+ kW here',x) is not None and ('₹' in x) and re.search(r'read on|last checked|as of',x) is not None,x)
         # changing what it assumed

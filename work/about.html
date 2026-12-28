@@ -9,9 +9,10 @@
 <meta property="og:description" content="Where Plan B's @N@ chargers, roads and car figures come from, how it plans a trip, and what happens to what you type.">
 <meta name="theme-color" content="#ffd021">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd021'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-8z' fill='%2317171a'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+@EARLY@<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#222226);--ink:light-dark(#17171a,#f6f4ec);--soft:light-dark(#5d5b52,#b9b6aa);--line:light-dark(#dedbd0,#45454c)}
+@LOOKCSS@
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
 .w{max-width:1000px;margin:auto;padding:0 16px}h1,h2,p,ul{margin:0}h1{font-size:clamp(28px,6vw,40px);line-height:1.05;font-weight:800}h2{font-size:22px;line-height:1.2;font-weight:800;margin-top:30px}
 :focus-visible{outline:3px solid #2467d6;outline-offset:2px}a{color:inherit;text-underline-offset:3px}
@@ -32,10 +33,12 @@ main{padding-bottom:44px!important}main p,main li{max-width:72ch}main p{margin-t
 <li>One on the Agra-Lucknow Expressway comes from map websites (Mappls and CarDekho), without a date. It's on the government's list too.</li>
 </ul>
 <p>Most lists give the exact spot. Some Jio-bp ones and the two state governments' ones are rough and can be a few kilometres off, so for those we link to the address. A few spots, such as malls and hotels with a Tata charger, come from OpenStreetMap.</p>
+<h2>The app for each company</h2>
+<p>We looked up each company's app in Apple's App Store and on Google Play on 28 December 2026. For BPCL, its <a href="https://www.bharatpetroleum.in/our-businesses/fuels-and-services/edrive" target="_blank" rel="noopener">own page</a> says to use HelloBPCL. The government's network, Unified Bharat e-Charge, <a href="https://www.numocity.com/blogs/unified-bharat-echarge-uptime" target="_blank" rel="noopener">started in five states</a> in August 2026: you can find chargers of many companies in the BHIM app and pay by UPI. It doesn't cover every charger yet.</p>
 <h2>Roads and places</h2>
 <p>Roads, and how far each charger is from them, use data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">fix the map</a>). Place names come from <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). The outline that keeps roads inside India comes from DataMeet (CC BY 4.0). All distances are approximate.</p>
 <h2>What happens to what you type</h2>
-<p>When you type an address, it goes to <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon by komoot</a> or <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. For most trips, the spots where you start and end go to the <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">FOSSGIS route service</a>, and Open-Meteo tells us how hilly the road is. We don't keep any of it. Your trip and your checks only stay in this tab, on your own device.</p>
+<p>When you type an address, it goes to <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon by komoot</a> or <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. For most trips, the spots where you start and end go to the <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">FOSSGIS route service</a>, and Open-Meteo tells us how hilly the road is. We don't keep any of it. Your trip and your checks only stay in this tab, on your own device. Your choice of companies, colours and petrol prices stays in this browser.</p>
 <p><b>Trips you save</b> stay in this browser, on this phone or computer. We can't see them. On an iPhone, Safari may delete them if you don't open Plan B for a week. <b>A trip you share</b> is all in the link itself, with the places you typed. Your browser doesn't send that part of the link to any website, but everyone who has the link can read it.</p>@WORDABOUT@
 <h2>How it works out a trip</h2>
 <ul>
@@ -45,6 +48,9 @@ main{padding-bottom:44px!important}main p,main li{max-width:72ch}main p{margin-t
 <li><b>Driving times</b> change with your leaving time. They're estimates, set against typical weekday times on Google Maps for the main routes, and aren't live.</li>
 <li><b>Charging</b> costs the charger's listed price, or ₹24 a unit if we couldn't find a recent one. That doesn't include the charge you leave home with.</li>
 <li><b>Tolls</b> are rough estimates, apart from Bengaluru to Mysuru. They assume that EVs go free on the Mumbai–Pune and Samruddhi expressways.</li>
+<li><b>Breaks and nights</b> only count if you ask for them: 15 minutes after two and a half hours at the wheel, and 45 minutes for lunch and dinner. If you're at a charger then, you eat there. Hotels and restaurants aren't on our list, so the links open a search on Google Maps.</li>
+<li><b>A petrol car</b> is counted at 15 km a litre and ₹109 a litre, the <a href="https://rozkabhav.com/india-commodity-digest-bitter-gourd-firms-milk-eases-gold-flat-28-december-2026/" target="_blank" rel="noopener">average in India</a> on 28 December 2026. Electricity at home is counted at ₹8 a unit. You can change all three under "Battery chart, time and cost".</li>
+<li><b>"I'm low"</b> looks for the closest chargers by air and adds a third for the road. Your location stays on your phone.</li>
 <li><b>Closed roads:</b> it warns you about the Bandipur night closure, but other forest roads may close too, so check before you leave.</li>
 </ul>
 <h2 id="report">Report a problem</h2>

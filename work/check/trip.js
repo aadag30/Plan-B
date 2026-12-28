@@ -18,12 +18,12 @@ function trip(o,evs){
  const ride=to=>{
   if(!rest.length&&!o.brk&&!o.ngt)return [driveMin(R,cur.d,to,start+cur.t),0];
   let a=cur.d,t=cur.t,w=0;const left=d=>Math.max(0,Math.round(cur.soc-(use(d)-use(cur.d))-(cur.x||0)/2*use.km)),halt=(d,x)=>{const arr=left(d);stays.push({d,at:t+off(cur),arr,dep:arr,...x});t+=x.min;if(x.min>9)awake=0};
-  for(const r of [...rest.filter(r=>r.d>cur.d&&r.d<=to),{d:to}]){
+  for(const r of [...rest.filter(r=>r.d>cur.d&&r.d<=to),{d:to}]){if(!r.n&&r.d-a<.05)break; // you're there already: whatever is due now comes before the next drive
    for(let i=0;i<40;i++){
     const m=driveMin(R,a,r.d,start+t),c=start+t+off(cur),day=c/1440|0,h=c%1440,due=[];if(owl&&!dark(o,c))owl=0;let end=m;
     if(o.ngt&&!owl){const L=(o.ngt*60-h+1440)%1440;// Less than an hour past that to the end of the trip, or to a place where you stop anyway? Then you drive on
      if((r.d===D||r.n)&&m-(dark(o,c)?0:L)<=60);else if(dark(o,c))due.push([0,'night']);else if(L<m){due.push([L<60&&a===cur.d&&a>0?0:L,'night']);end=L}}
-    if(o.brk>1)for(const [k,x,y,z] of MEALS)if(!fed.has(k+day)&&h<y&&h+end>y)due.push([Math.max(0,z-h),k]);
+    if(o.brk>1)for(const [k,x,y,z] of MEALS)if(!fed.has(k+day)&&h<y&&h+end>y-15)due.push([Math.max(0,z-h),k]);
     if(o.brk&&end>150-awake+20)due.push([Math.max(0,150-awake),'rest']);
     if(!due.length){w+=m;t+=m;awake+=m;a=r.d;break}
     const [x,k]=due.reduce((p,q)=>q[0]<p[0]?q:p);let lo=a,hi=r.d;if(x>0){for(let j=0;j<14;j++){const mid=(lo+hi)/2;driveMin(R,a,mid,start+t)<x?lo=mid:hi=mid}hi=Math.min(r.d,Math.round(hi*10)/10)}else hi=a;
