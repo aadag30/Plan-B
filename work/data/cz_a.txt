@@ -102,3 +102,44 @@ FghBQg 17.82850421,76.900344 KA TATA.ev MegaCharger Sastapur, near Basavakalyan,
 2I81zY 17.24204135,78.45498025 TG Mamidipally, near Hyderabad airport
 7in0Gs 30.821434,75.995218 PB TATA.ev MegaCharger Sahnewal, at Hotel Red Mango, near Ludhiana, on NH 44
 3iAenj 19.630935,73.421933 MH TATA.ev MegaCharger Shirol, at Hotel Dalvi, by Umbermali station, on the Mumbai-Nashik highway
+5x5fcs 22.56751818,71.77463311 GJ TATA.ev MegaCharger Limbdi, Highway Food Mall, on NH 47
+4uDHHB 14.05227061,76.56125461 KA TATA.ev MegaCharger Hiriyur, between Hiriyur and Chitradurga, on NH 48
+5V3Hmu 23.04051273,72.51130388 GJ TATA.ev MegaCharger Bodakdev, Ahmedabad
+60psZE 11.53583919,78.14540493 TN TATA.ev MegaCharger Mallur, south of Salem, on NH 44
+6BhtjZ 17.5860629,78.09318885 TG TATA.ev MegaCharger Kandi, near Sangareddy, on NH 65
+4MNqiR 16.81501731,78.14827417 TG TATA.ev MegaCharger Jadcherla, on NH 44
+6Wubxe 30.75479427,76.90508522 HR Chandi Kotla, Panchkula
+3SgEfY 30.6066125,76.9472656 HR Bhanoo, Panchkula
+GeKz7u 30.31064093,76.94561813 HR Jagadhari Road, Ambala
+4LIP8F 31.705103,74.823307 PB Bal, Amritsar
+1tCcaR 12.66824121,77.99064583 TN Thiyagarsanapalli, near Krishnagiri, on NH 48
+3UQZOt 29.46169967,79.14858729 UK Dhikuli, near Ramnagar
+uxjagM 17.06888666,81.88584739 AP Jagannadhapuram, East Godavari
+2WCmQa 31.46596932,75.41414109 PB Subhanpur, near Kapurthala
+5BtxNC 17.01803685,78.19711299 TG Chilkamarri, near Shadnagar
+41eQTn 31.79500879,75.15001878 PB GT Road, Batala
+1udkRE 31.5067,75.85815 PB Jalandhar Road, Hoshiarpur
+3sIPNw 12.63920909,77.14007711 KA Mathikere, near Channapatna, on the Mysuru road
+6A1z88 9.66188263,76.55108014 KL Athirampuzha, near Kottayam
+2qlpPg 10.79055018,76.65111457 KL Kalpathy, Palakkad
+69VFH4 17.21148713,79.16669553 TG Gopalayapalli, Narketpalle, on NH 65
+3MHoVt 27.156567,78.058931 UP Basai, Agra
+78t3NS 9.933943729,76.31689309 KL Ernakulam, Kochi
+edkWNj 10.50188921,76.25789961 KL Kuttanellur, Thrissur
+5ja0SX 10.02950368,76.30750879 KL Edappally, Kochi
+7GltMk 28.51143723,77.04222753 HR Ansal Plaza Mall, Gurugram
+2IK8X7 28.48689215,77.0735125 HR Sarhol, Gurugram
+5Tj9P9 28.46055907,77.08072369 HR Block B, Gurugram
+1C9CCc 30.65031165,76.73267423 PB Sector 82, Mohali
+6m2T95 30.720487,76.729234 PB Sector 53, Mohali
+7dqf08 13.01296787,77.55506898 KA Malleswaram, Bengaluru
+eRKWu7 17.72118079,83.31211936 AP Ram Nagar, Visakhapatnam
+2E7aDQ 27.22117031,77.91695976 UP Artauni, near Agra
+1Rd4Yl 27.2045628,78.0153986 UP Civil Lines, Agra
+7JYgiu 18.6615699,73.79228697 MH MIDC, Pimpri-Chinchwad
+2KXA4O 15.59928182,73.74545685 GA Anjuna, North Goa
+53B6qA 15.5990113,73.743159 GA Anjuna, North Goa
+433noO 17.68405652,83.19115101 AP Gajuwaka, Visakhapatnam
+7P0VJX 22.26657115,70.79940755 GJ Gondal Road, Rajkot
+3uH3Rm 28.3717939,77.2103678 HR Gothda Mohbtabad, Faridabad
+2IIubj 12.978876,77.7278732 KA Whitefield, Bengaluru
