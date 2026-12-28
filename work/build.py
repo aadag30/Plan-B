@@ -498,7 +498,7 @@ rep('<div id="msg" role="status"></div>','<div id="msg" role="status"></div>\n<p
 # ---------- shared reports, share and save, stops on the way, the way back ----------
 # DB: the address of the owner's free database (Firebase) for "It worked" and "It's down". It isn't a secret: its rules (data/firebase-rules.json) only let the page add an answer about a charger. Empty: these buttons stay off. The test page has a pretend address, so a test can never write in the real one
 DB='https://plan-b-97314-default-rtdb.asia-southeast1.firebasedatabase.app' if LIVE else 'https://plan-b-test.asia-southeast1.firebasedatabase.app'
-exec(open(KIT+'/more.py',encoding='utf8').read())
+for f in ('more.py','more2.py'): exec(open(KIT+'/'+f,encoding='utf8').read())
 if not LIVE:
     rep('<meta name="theme-color"','<meta name="robots" content="noindex"><meta name="theme-color"');rep('<h1>Plan B</h1>','<h1>Plan B, test copy</h1>')
 os.makedirs(os.path.dirname(OUT),exist_ok=True);open(OUT,'w',encoding='utf8').write(s);open(KIT+'/out/chargers.js','w',encoding='utf8').write(CJS)
@@ -511,7 +511,7 @@ if os.path.exists(KIT+'/map.html'):
         own[l[0]]=[*l[:3],{'ChargeZone and Tata.ev':'ChargeZone','Statiq and Jio-bp':'Statiq'}.get(l[3],l[3]),*l[4:7],*[round(x,5) for x in p],l[8],l[9],'' if re.match(r'^[\d.]+,[\d.]+$',l[7]) else l[7]]
     lost=[i for i in {i for i,_ in rows} if i not in own];print('chargers without a spot for the map:',lost)
     m=open(KIT+'/map.html',encoding='utf8').read();m=m.replace('@OWN@',json.dumps(list(own.values()),ensure_ascii=False,separators=(',',':'))).replace('@VER@',VER).replace('@N@',NN).replace('@NB@',NB).replace('@STATES@',open(KIT+'/states.json').read()).replace('@TOWNS@',TOWNLIST).replace('@DRIVERS@',DRV);m=reports(m)
-    open(KIT+'/out/map.html','w',encoding='utf8').write(m)
+    open(KIT+('/out/map.html' if LIVE else '/out/map_test.html'),'w',encoding='utf8').write(m) # the test page's map has the pretend database
 WORDABOUT='''
 <p><b>"It worked" and "It's down"</b> are shared with everyone who uses Plan B. We store which charger it is, your answer and the time, in a database of Google (Firebase) in Singapore. No name, no car and no trip. A random number stops one phone from counting twice for the same charger, and it's a different number for each charger. Nobody needs an account for this, so we can't check who sends these reports.</p>''' if DB else ''
 a=open(KIT+'/about.html',encoding='utf8').read().replace('@WORDABOUT@',WORDABOUT).replace('@N@',NN).replace('@NB@',NB);a=reports(a);assert '@' not in re.sub(r'https?://\S+|wght@\S+','',a);open(KIT+'/out/about.html','w',encoding='utf8').write(a)

@@ -63,7 +63,7 @@ with sync_playwright() as p:
         # refused, or broken: the page works on
         st['db']=2;g.locator('#list [data-word]').first.click();g.wait_for_timeout(300);t(T+'refused: not tried for ever',g.evaluate("Object.values(JSON.parse(localStorage.getItem('plan-b-word'))).every(m=>!m[3])"));st['db']=1;g.close()
         # the map page
-        g=page('file://'+os.path.dirname(P)+'/map.html',False);g.wait_for_timeout(600);nm=g.evaluate("i=>C.find(c=>c.id===i).name",A[1]);g.evaluate("i=>{const c=C.find(c=>c.id===i);k=kMin()*2**9;ox=W/2-c.x*k;oy=H/2-c.y*k;move()}",A[1]);g.wait_for_timeout(500)
+        g=page('file://'+os.path.dirname(P)+'/map_test.html',False);g.wait_for_timeout(600);nm=g.evaluate("i=>C.find(c=>c.id===i).name",A[1]);g.evaluate("i=>{const c=C.find(c=>c.id===i);k=kMin()*2**9;ox=W/2-c.x*k;oy=H/2-c.y*k;move()}",A[1]);g.wait_for_timeout(500)
         x=g.locator(f'#list li:has([data-word="{A[1]}"])');t(T+'map: a driver said it was down','✕ A driver said it was down yesterday.' in x.inner_text() and nm in x.inner_text() and wide(g),x.inner_text());x.locator('[data-v=down]').click();g.wait_for_timeout(250);t(T+'map: sent',st['put'][-1][1]=='down' and st['put'][-1][2] and st['put'][-1][0].startswith(A[1]+'_') and 'You said it was down today' in x.inner_text() and x.locator('[data-v=down]').get_attribute('aria-pressed')=='true',(st['put'][-1],x.inner_text()))
         x.locator('[data-v=ok]').click();g.wait_for_timeout(250);t(T+'map: changed my mind',st['put'][-1][1]=='ok' and st['put'][-1][0]==st['put'][-2][0] and 'You said it worked today' in x.inner_text());x.locator('[data-v=ok]').click();g.wait_for_timeout(200);t(T+'map: taken back',st['put'][-1][1]=='no');g.close()
         # ---------- 6. share and save ----------

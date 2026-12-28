@@ -21,14 +21,15 @@ Anywhere else, the planner asks a free route service when you plan the trip.
 
 It works in any browser. There is nothing to install.
 
-1. Pick one of 20 cars, then type where you start and where you're going: an address, area, landmark or village anywhere in India, or your own location. In Mumbai, Pune, Bengaluru, Hyderabad, Chennai, Delhi and Kolkata you can also say which part of the city you're in.
+1. Pick one of 20 cars, then type where you start and where you're going: an address, area, landmark or village anywhere in India, or your own location. In Mumbai, Pune, Bengaluru, Hyderabad, Chennai, Delhi and Kolkata you can also say which part of the city you're in. **Add a stop on the way** takes the trip through up to three other places, with how long you stay there and whether you can charge there.
 2. The rest is filled in already: leaving at 7:00 am with 90% battery, arriving with 20%, two people and 30 kg of luggage. Tap **Change** if yours is different, or to set a time limit or budget.
 3. Read the answer at the top: possible, possible but risky, or not possible with the chargers we know, with the km and place of the gap. Below it you can choose another plan, such as the fastest or the cheapest.
 4. Go through the stops: when you arrive, how far to charge, and the backups. Before you leave, open each stop's **Reviews** on Google Maps, then tap **Looks fine** or **It's down**.
-5. If one is down, say where you are. Not left yet: you get a new plan that leaves it out. At this charger: you're rerouted from there.
-6. Tap **Whole route in Google Maps**, or use the **Drive to** buttons to go stop by stop.
-7. **Already driving?** Type the battery level your car really shows, and the rest of the trip is replanned from there.
-8. Something wrong, or a charger missing? Use **Report a problem** at the bottom, or the link under a stop's **Charger details**.
+5. If one is down, say where you are. Not left yet: you get a new plan that leaves it out. At this charger: you're rerouted from there, and other drivers see it.
+6. Charged somewhere? Tap **It worked**. Every driver who uses Plan B sees that at the stop and on the charger map. No account is needed, and no name is stored.
+7. Tap **Whole route in Google Maps**, or use the **Drive to** buttons to go stop by stop. **Share this trip** sends the plan as a link, **Save this trip** keeps it on your phone, and **Plan the way back** turns it round.
+8. **Already driving?** Type the battery level your car really shows, and the rest of the trip is replanned from there.
+9. Something wrong, or a charger missing? Use **Report a problem** at the bottom, or the link under a stop's **Charger details**.
 
 ## How it works
 

@@ -1,0 +1,2 @@
+.app a,#apps a{color:inherit;font-weight:600;text-underline-offset:3px}#apps:empty{display:none}#apps{margin-top:10px!important}
+.cos{grid-column:1/-1}.cos>b{font-size:15px}.cos p{color:#d6d3c8;font-size:15px}#coL{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#coL button{min-height:44px;padding:5px 13px 3px;font-size:15px;border-color:#5b5b62;color:#b9b6aa}#coL [aria-pressed=true]{background:#fff;border-color:#fff;color:#17171a}#coL .q{border-color:transparent;color:var(--y);text-decoration:underline;text-underline-offset:3px}

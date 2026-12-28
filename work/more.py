@@ -20,29 +20,7 @@ i=s.rindex('</style>');s=s[:i]+part('more.css')+s[i:]
 rep("function roadsOf(a,b){const key=","function roadsOf(a,b){const l=midOf(a,b);return l?joined(a,b,l):legRoads(a,b)}\nfunction legRoads(a,b){const key=")
 rep("const cache={},OWN={},WIDE=new Set();",part('stops.js')+"const cache={},OWN={},WIDE=new Set();")
 rep("function plan(cur,chargers,D,end,c,use,mode,g){\n const N=[cur,...chargers.filter(x=>x.d>cur.d&&x.d<D),{d:D,dest:1}]","function plan(cur,chargers,D,end,c,use,mode,g,to){\n const N=[cur,...chargers.filter(x=>x.d>cur.d&&x.d<D),{d:D,dest:1,n:to}]")
-rep(" let cur={d:0,soc:o.soc,t:0},items=[],paid=0,drive=0;const start=o.start??420;\n",""" let cur={d:0,soc:o.soc,t:0},items=[],paid=0,drive=0;const start=o.start??420,stays=[],rest=R.rest||[];
- // On to km "to", with the places on the way where you stay a while: [minutes at the wheel, minutes in all]
- const ride=to=>{let a=cur.d,t=cur.t,w=0;for(const r of rest)if(r.d>cur.d&&r.d<=to){const m=driveMin(R,a,r.d,start+t),arr=Math.max(0,Math.round(cur.soc-(use(r.d)-use(cur.d))-(cur.x||0)/2*use.km));w+=m;t+=m;stays.push({...r,at:t+off(cur),arr,dep:arr});t+=r.min;a=r.d}const m=driveMin(R,a,to,start+t);return [w+m,t+m-cur.t]};
-""")
-rep(""" for(let n=0;n<=evs.length;n++){
-  // Prefer safe plans.""",""" for(let n=0;n<=evs.length;n++)for(;;){
-  // If you charge at a place where you stay, the plan goes that far, and then on from there with a fresh battery
-  const hub=rest.find(r=>r.to&&r.d>cur.d),Z=hub?hub.d:D,least=hub?15:o.end;
-  // Prefer safe plans.""")
-rep("for(const end of n?[o.end,5,3]:[o.end])for(const mode of [0,1,2,3,4])if(!p){\n   p=plan(cur,mode===4?wide:near,D,end,c,use,mode,g);","for(const end of n?[least,5,3]:[least])for(const mode of [0,1,2,3,4])if(!p){\n   p=plan(cur,mode===4?wide:near,Z,end,c,use,mode,g,hub?.n);")
-rep("p=plan(cur,wide,D,end,c,use,4,g)||p}}","p=plan(cur,wide,Z,end,c,use,4,g,hub?.n)||p}}")
-rep("const Q=!near&&n&&roadsOf(o.to,o.from).find(","const Q=!near&&n&&backRoads(o).find(")
-rep("return {D,any:R.any,via:R.via,by:R.by,items,fail:cur,near,back,f}}","return {D,any:R.any,via:R.via,by:R.by,items,stays,fail:cur,near,back,f}}")
-rep("const onRoad=()=>{const dm=driveMin(R,cur.d,ev.d,start+cur.t)+off(cur);drive+=dm;hit=true;\n   reading(ev,n,ev.d,cur.t+dm,","const onRoad=()=>{const [w,z]=ride(ev.d);drive+=w+off(cur);hit=true;\n   reading(ev,n,ev.d,cur.t+z+off(cur),")
-rep("const dm=s.here?0:driveMin(R,cur.d,s.c.d,start+cur.t)+off(cur)+off(s.c),at=cur.t+dm;drive+=dm;","const [w,z]=s.here?[0,0]:ride(s.c.d),x=s.here?0:off(cur)+off(s.c),at=cur.t+z+x;drive+=w+x;")
-rep("""  if(road(D))onRoad();
-  if(!hit){const dm=driveMin(R,cur.d,D,start+cur.t)+off(cur);drive+=dm;return {D,any:R.any,via:R.via,by:R.by,items,arr:p.arr,drive,t:cur.t+dm,charge:paid,toll:R.toll,cost:paid+R.toll,f}}
- }""","""  if(!hit&&road(Z))onRoad();
-  if(hit)break;
-  const [w,z]=ride(Z),x=off(cur);drive+=w+x;
-  if(!hub)return {D,any:R.any,via:R.via,by:R.by,items,stays,arr:p.arr,drive,t:cur.t+z+x,charge:paid,toll:R.toll,cost:paid+R.toll,f};
-  const soc=Math.max(p.arr,hub.to);Object.assign(stays.at(-1),{arr:p.arr,dep:soc});cur={d:Z,soc,t:cur.t+z+x};
- }""")
+i=s.index('function trip(o,evs){');j=s.index('\n}\n',i)+3;s=s[:i]+part('trip.js')+s[j:]
 rep("async function settle(o){",part('stops2.js')+"async function settle(o){")
 rep("globalThis.planB={","globalThis.planB={legsOf,settleAll,setMid:m=>{MID=m},joinRoads,")
 rep("t:`You'd arrive with about ${r.arr}%.`};","t:`You'd arrive with about ${r.arr}%.`,...(r.stays.some(x=>x.dep>x.arr)?{h:`Yes, it's possible if you charge where you stop`}:{})};")

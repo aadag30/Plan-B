@@ -12,11 +12,11 @@ const readLink=h=>{let q;try{q=new URLSearchParams(h.replace(/^#/,''))}catch{ret
  const v={car,ver:String(Math.max(0,MODELS[car].findIndex(x=>x[0]===q.get('ver'))))},put=(i,n)=>{v[i]=PART[n]?PART[n].city:n;v[i+'A']=PART[n]?.area||''};put('from',from);put('to',to);
  for(const i of ['age','soc','end','ppl','bag','dep','lim','bud']){const x=q.get(i);if(x!=null&&/^[\d:.]+$|^now$/.test(x))v[i]=x}
  q.getAll('stop').slice(0,MIDS.length).forEach((t,i)=>{const [n,min,to]=t.split('*'),x=spot(n);if(x){put(MIDS[i],x);v[MIDS[i]+'S']=min;v[MIDS[i]+'C']=to}});
- for(const id of (q.get('out')||'').split(',').slice(0,40)){const c=/^\w+$/.test(id)&&(REAL.find(c=>idOf(c)===id)||EXTRA.find(c=>c.id===id));if(c)MINE[id]=['down',day(),1,c.name,from+'>'+to,0,Date.now(),'']}
- return {v,tag:clean(q.get('plan')||'')}};
+ const out=[];for(const id of (q.get('out')||'').split(',').slice(0,40)){const c=/^\w+$/.test(id)&&(REAL.find(c=>idOf(c)===id)||EXTRA.find(c=>c.id===id));if(c)out.push([id,c.name,from+'>'+to])}
+ return {v,out,tag:clean(q.get('plan')||'')}};
 // hello: a line above the plan, until the driver changes something
 let hello='';const greet=()=>{if(hello&&!evs.length&&!$('msg').innerHTML&&!$('out').hidden){$('msg').className='ok';$('msg').innerHTML=`<p>${hello}</p>`}};
-const openTrip=(h,text)=>{for(const id in MINE)delete MINE[id];for(const k in cache)delete cache[k];for(const k in OWN)delete OWN[k];const d=readLink(h);if(!d)return false;hello=text;evs=[];later=cut=null;readAt=land='';chosen=0;for(const i of MIDS)if(d.v[i]==null)d.v[i]=d.v[i+'A']='';lim=bud=0;keep=d.tag;start(d);greet();return true};
+const openTrip=(h,text)=>{const d=readLink(h);if(!d)return false;for(const id in MINE)mark(id,'');for(const [id,n,k] of d.out)mark(id,'down',day(),1,n,k,0,Date.now(),'');hello=text;evs=[];later=cut=null;readAt=land='';chosen=0;for(const i of MIDS)if(d.v[i]==null)d.v[i]=d.v[i+'A']='';lim=bud=0;keep=d.tag;start(d);greet();return true};
 const tripName=()=>{const n=x=>short(PART[x]?x:cityOf(x));return `${n(o.from)} to ${n(o.to)}`},tripSum=()=>{const n=last.items.filter(i=>i.c&&!i.down&&!i.bat).length;return `${last.D.toLocaleString('en-IN')} km, ${n?n+` charging stop${n>1?'s':''}`:'no charging stops'}, ${hm(last.t)}`};
 const tripText=()=>{const st=last.items.filter(i=>i.c&&!i.down&&!i.bat),all=[...st.map(i=>({d:i.d,t:`${i.c.name}: arrive ${clock(i.at)} with ${i.arr}%, charge to ${i.dep}%`})),...last.stays.map(s=>({d:s.d,t:`Stop in ${short(s.n)}: arrive ${clock(s.at)}${s.min?', leave '+clock(s.at+s.min):''}`}))].sort((a,b)=>a.d-b.d);
  return [`${tripName()} in a ${$('car').value}: ${tripSum()}.`,`Leave ${clock(0)} with ${o.soc}%.`,...all.map((x,i)=>`${i+1}. ${x.t}`),`Arrive ${clock(last.t)} with ${last.arr}%.`].join('\n')};
