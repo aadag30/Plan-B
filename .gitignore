@@ -1,2 +1,4 @@
 work/out/
 __pycache__/
+# The government list (BEE): not on GitHub before BEE has said yes
+work/data/bee.json

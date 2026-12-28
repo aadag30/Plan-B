@@ -1,0 +1,1150 @@
+{
+"bengaluruurban": [
+"bangalore",
+"bangalorerural"
+],
+"bengalururural": [
+"bangalorerural",
+"bangalore"
+],
+"bengaluru": [
+"bangalore",
+"bangalorerural"
+],
+"bengalurusouth": [
+"ramanagara"
+],
+"ramanagara": [
+"bangalorerural"
+],
+"gurugram": [
+"gurgaon"
+],
+"faridabad": [
+"faridabad",
+"gurgaon"
+],
+"nuh": [
+"mewat"
+],
+"mewat": [
+"mewat"
+],
+"charkhidadri": [
+"bhiwani"
+],
+"chengalpattu": [
+"kancheepuram"
+],
+"chennai": [
+"chennai",
+"kancheepuram",
+"thiruvallur"
+],
+"tirupathur": [
+"vellore"
+],
+"ranipet": [
+"vellore"
+],
+"tenkasi": [
+"tirunelveli"
+],
+"kallakurichi": [
+"viluppuram"
+],
+"mayiladuthurai": [
+"nagapattinam"
+],
+"tuticorin": [
+"thoothukkudi"
+],
+"thoothukudi": [
+"thoothukkudi"
+],
+"trichy": [
+"tiruchirappalli"
+],
+"westdelhi": [
+"west",
+"northwest",
+"southwest",
+"newdelhi",
+"central",
+"north",
+"south"
+],
+"southwestdelhi": [
+"southwest",
+"west",
+"newdelhi",
+"south"
+],
+"northwestdelhi": [
+"northwest",
+"north",
+"west"
+],
+"northdelhi": [
+"north",
+"northwest",
+"central"
+],
+"newdelhi": [
+"newdelhi",
+"south",
+"southwest",
+"central",
+"west"
+],
+"centraldelhi": [
+"central",
+"newdelhi",
+"north"
+],
+"eastdelhi": [
+"east",
+"northeast"
+],
+"northeastdelhi": [
+"northeast",
+"east"
+],
+"southdelhi": [
+"south",
+"newdelhi",
+"southwest"
+],
+"southeastdelhi": [
+"south",
+"east",
+"newdelhi"
+],
+"shahdara": [
+"east",
+"northeast"
+],
+"delhi": [
+"newdelhi",
+"south",
+"southwest",
+"central",
+"west",
+"north",
+"northwest",
+"east",
+"northeast"
+],
+"tirupati": [
+"chittoor",
+"sripottisriramulunellore"
+],
+"annamayya": [
+"ysr",
+"chittoor"
+],
+"ysrkadapa": [
+"ysr"
+],
+"ysr": [
+"ysr"
+],
+"kadapa": [
+"ysr"
+],
+"kakinada": [
+"eastgodavari"
+],
+"eluru": [
+"westgodavari",
+"krishna"
+],
+"ntr": [
+"krishna"
+],
+"srisathyasai": [
+"anantapur"
+],
+"palnadu": [
+"guntur"
+],
+"bapatla": [
+"guntur",
+"prakasam"
+],
+"nandyal": [
+"kurnool"
+],
+"anakapalli": [
+"visakhapatnam"
+],
+"anakapalle": [
+"visakhapatnam"
+],
+"allurisitharamaraju": [
+"visakhapatnam",
+"eastgodavari"
+],
+"drbrambedkarkonaseema": [
+"eastgodavari"
+],
+"konaseema": [
+"eastgodavari"
+],
+"parvathipurammanyam": [
+"vizianagaram",
+"srikakulam"
+],
+"nellore": [
+"sripottisriramulunellore"
+],
+"westgodavari": [
+"westgodavari"
+],
+"eastgodavari": [
+"eastgodavari",
+"westgodavari"
+],
+"medchalmalkajgiri": [
+"rangareddy",
+"hyderabad"
+],
+"medchal": [
+"rangareddy",
+"hyderabad"
+],
+"hyderabad": [
+"hyderabad",
+"rangareddy",
+"medak"
+],
+"rangareddy": [
+"rangareddy",
+"mahbubnagar"
+],
+"sangareddy": [
+"medak"
+],
+"siddipet": [
+"medak",
+"karimnagar",
+"warangal"
+],
+"suryapet": [
+"nalgonda"
+],
+"yadadribhuvanagiri": [
+"nalgonda"
+],
+"yadadribhongir": [
+"nalgonda"
+],
+"kamareddy": [
+"nizamabad"
+],
+"wanaparthy": [
+"mahbubnagar"
+],
+"nagarkurnool": [
+"mahbubnagar"
+],
+"narayanpet": [
+"mahbubnagar"
+],
+"jogulambagadwal": [
+"mahbubnagar"
+],
+"gadwal": [
+"mahbubnagar"
+],
+"peddapalli": [
+"karimnagar"
+],
+"jagtial": [
+"karimnagar"
+],
+"jagitial": [
+"karimnagar"
+],
+"rajannasircilla": [
+"karimnagar"
+],
+"mancherial": [
+"adilabad"
+],
+"nirmal": [
+"adilabad"
+],
+"kumurambheemasifabad": [
+"adilabad"
+],
+"komarambheemasifabad": [
+"adilabad"
+],
+"komarambheem": [
+"adilabad"
+],
+"hanumakonda": [
+"warangal"
+],
+"hanamkonda": [
+"warangal"
+],
+"warangalurban": [
+"warangal"
+],
+"warangalrural": [
+"warangal"
+],
+"jangaon": [
+"warangal"
+],
+"mahabubabad": [
+"warangal",
+"khammam"
+],
+"mulugu": [
+"warangal"
+],
+"jayashankarbhupalpally": [
+"warangal",
+"karimnagar"
+],
+"jayashankarbhupalapally": [
+"warangal",
+"karimnagar"
+],
+"bhadradrikothagudem": [
+"khammam"
+],
+"vikarabad": [
+"rangareddy",
+"mahbubnagar"
+],
+"palghar": [
+"thane"
+],
+"thane": [
+"thane"
+],
+"mumbai": [
+"mumbai",
+"mumbaisuburban"
+],
+"mumbaicity": [
+"mumbai"
+],
+"mumbaisuburban": [
+"mumbaisuburban",
+"mumbai",
+"thane"
+],
+"chhatrapatisambhajinagar": [
+"aurangabad"
+],
+"sambhajinagar": [
+"aurangabad"
+],
+"dharashiv": [
+"osmanabad"
+],
+"ahilyanagar": [
+"ahmadnagar"
+],
+"ahmednagar": [
+"ahmadnagar"
+],
+"beed": [
+"bid"
+],
+"raigad": [
+"raigarh"
+],
+"gondia": [
+"gondiya"
+],
+"buldhana": [
+"buldana"
+],
+"morbi": [
+"rajkot",
+"surendranagar",
+"jamnagar"
+],
+"devbhumidwarka": [
+"jamnagar"
+],
+"devbhoomidwarka": [
+"jamnagar"
+],
+"girsomnath": [
+"junagadh"
+],
+"botad": [
+"bhavnagar",
+"ahmadabad"
+],
+"arvalli": [
+"sabarkantha"
+],
+"aravalli": [
+"sabarkantha"
+],
+"aravali": [
+"sabarkantha"
+],
+"mahisagar": [
+"panchmahals",
+"kheda"
+],
+"chhotaudepur": [
+"vadodara"
+],
+"dahod": [
+"dohad"
+],
+"kutch": [
+"kachchh"
+],
+"tapi": [
+"tapi",
+"surat"
+],
+"dang": [
+"thedangs"
+],
+"vavtharad": [
+"banaskantha"
+],
+"paschimbardhaman": [
+"barddhaman"
+],
+"purbabardhaman": [
+"barddhaman"
+],
+"purbhabardhaman": [
+"barddhaman"
+],
+"burdwan": [
+"barddhaman"
+],
+"bardhaman": [
+"barddhaman"
+],
+"westburdwan": [
+"barddhaman"
+],
+"eastburdwan": [
+"barddhaman"
+],
+"jhargram": [
+"paschimmedinipur"
+],
+"alipurduar": [
+"jalpaiguri"
+],
+"kalimpong": [
+"darjiling"
+],
+"howrah": [
+"haora"
+],
+"hooghly": [
+"hugli"
+],
+"coochbehar": [
+"kochbihar"
+],
+"malda": [
+"maldah"
+],
+"darjeeling": [
+"darjiling"
+],
+"westmedinipur": [
+"paschimmedinipur"
+],
+"eastmedinipur": [
+"purbamedinipur"
+],
+"midnapore": [
+"paschimmedinipur",
+"purbamedinipur"
+],
+"eastmidnapore": [
+"purbamedinipur"
+],
+"westmidnapore": [
+"paschimmedinipur"
+],
+"purulia": [
+"puruliya"
+],
+"eastsinghbum": [
+"purbisinghbhum"
+],
+"eastsinghbhum": [
+"purbisinghbhum"
+],
+"westsinghbhum": [
+"pashchimisinghbhum"
+],
+"westsinghbum": [
+"pashchimisinghbhum"
+],
+"seraikelakharsawan": [
+"saraikelakharsawan"
+],
+"hazaribagh": [
+"hazaribagh"
+],
+"koderma": [
+"kodarma"
+],
+"palamu": [
+"palamu"
+],
+"fazilka": [
+"firozpur"
+],
+"pathankot": [
+"gurdaspur"
+],
+"ferozepur": [
+"firozpur"
+],
+"ferozpur": [
+"firozpur"
+],
+"malerkotla": [
+"sangrur"
+],
+"sasnagar": [
+"sahibzadaajitsinghnagar"
+],
+"mohali": [
+"sahibzadaajitsinghnagar"
+],
+"sahibzadaajitsinghnagarmohali": [
+"sahibzadaajitsinghnagar"
+],
+"nawanshahr": [
+"shahidbhagatsinghnagar"
+],
+"sbsnagar": [
+"shahidbhagatsinghnagar"
+],
+"ropar": [
+"rupnagar"
+],
+"muktsar": [
+"srimuktsarsahib",
+"muktsar"
+],
+"taran": [
+"tarntaran"
+],
+"didwanakuchaman": [
+"nagaur"
+],
+"kotputlibehror": [
+"jaipur",
+"alwar"
+],
+"kotputli": [
+"jaipur",
+"alwar"
+],
+"dudu": [
+"jaipur"
+],
+"jaipurrural": [
+"jaipur"
+],
+"shahpura": [
+"bhilwara"
+],
+"phalodi": [
+"jodhpur"
+],
+"jodhpurrural": [
+"jodhpur"
+],
+"balotra": [
+"barmer"
+],
+"kekri": [
+"ajmer",
+"tonk"
+],
+"beawar": [
+"ajmer",
+"pali"
+],
+"khairthaltijara": [
+"alwar"
+],
+"khairthal": [
+"alwar"
+],
+"deeg": [
+"bharatpur"
+],
+"gangapurcity": [
+"sawaimadhopur",
+"karauli"
+],
+"neemkathana": [
+"sikar",
+"jhunjhunun"
+],
+"anupgarh": [
+"ganganagar",
+"bikaner"
+],
+"salumbar": [
+"udaipur"
+],
+"sanchore": [
+"jalor"
+],
+"jhunjhunu": [
+"jhunjhunun"
+],
+"sriganganagar": [
+"ganganagar"
+],
+"chittorgarh": [
+"chittaurgarh"
+],
+"amroha": [
+"jyotibaphulenagar"
+],
+"hathras": [
+"mahamayanagar"
+],
+"prayagraj": [
+"allahabad"
+],
+"ayodhya": [
+"faizabad"
+],
+"hapur": [
+"ghaziabad"
+],
+"sambhal": [
+"moradabad",
+"budaun"
+],
+"shamli": [
+"muzaffarnagar"
+],
+"amethi": [
+"sultanpur",
+"raebareli"
+],
+"kasganj": [
+"kanshiramnagar"
+],
+"bhadohi": [
+"santravidasnagarbhadohi"
+],
+"lakhimpurkheri": [
+"kheri"
+],
+"lakhimpur": [
+"kheri"
+],
+"raebareli": [
+"raebareli"
+],
+"barabanki": [
+"barabanki"
+],
+"siddharthnagar": [
+"siddharthnagar"
+],
+"kanpur": [
+"kanpurnagar",
+"kanpurdehat"
+],
+"kanpurrural": [
+"kanpurdehat"
+],
+"noida": [
+"gautambuddhanagar"
+],
+"greaternoida": [
+"gautambuddhanagar"
+],
+"dehradun": [
+"dehradun"
+],
+"paurigarhwal": [
+"garhwal"
+],
+"pauri": [
+"garhwal"
+],
+"haridwar": [
+"hardwar"
+],
+"usnagar": [
+"udhamsinghnagar"
+],
+"vijayanagara": [
+"bellary"
+],
+"vijayanagar": [
+"bellary"
+],
+"ballari": [
+"bellary"
+],
+"belagavi": [
+"belgaum"
+],
+"mysuru": [
+"mysore"
+],
+"tumakuru": [
+"tumkur"
+],
+"shivamogga": [
+"shimoga"
+],
+"kalaburagi": [
+"gulbarga"
+],
+"vijayapura": [
+"bijapur"
+],
+"chikkamagaluru": [
+"chikmagalur"
+],
+"chikkaballapura": [
+"chikkaballapura"
+],
+"chikballapur": [
+"chikkaballapura"
+],
+"yadgir": [
+"yadgir"
+],
+"uttarakannada": [
+"uttarakannada"
+],
+"biswanath": [
+"sonitpur"
+],
+"hojai": [
+"nagaon"
+],
+"majuli": [
+"jorhat"
+],
+"charaideo": [
+"sivasagar"
+],
+"bajali": [
+"barpeta"
+],
+"tamulpur": [
+"baksa"
+],
+"southsalmaramankachar": [
+"dhubri"
+],
+"westkarbianglong": [
+"karbianglong"
+],
+"eastkarbianglong": [
+"karbianglong"
+],
+"sribhumi": [
+"karimganj"
+],
+"kamrupmetro": [
+"kamrupmetropolitan"
+],
+"kamruprural": [
+"kamrup"
+],
+"surajpur": [
+"surguja"
+],
+"balrampurramanujganj": [
+"surguja"
+],
+"balrampur": [
+"surguja",
+"balrampur"
+],
+"balodabazarbhatapara": [
+"raipur"
+],
+"balodabazar": [
+"raipur"
+],
+"bemetara": [
+"durg"
+],
+"balod": [
+"durg"
+],
+"gariaband": [
+"raipur"
+],
+"gariyaband": [
+"raipur"
+],
+"mungeli": [
+"bilaspur"
+],
+"kondagaon": [
+"bastar"
+],
+"sukma": [
+"dakshinbastardantewada"
+],
+"kanker": [
+"uttarbastarkanker"
+],
+"dantewada": [
+"dakshinbastardantewada"
+],
+"sakti": [
+"janjgirchampa"
+],
+"janjgirchampa": [
+"janjgirchampa"
+],
+"gaurelapendramarwahi": [
+"bilaspur"
+],
+"gaurellapendramarwahi": [
+"bilaspur"
+],
+"sarangarhbilaigarh": [
+"raigarh",
+"raipur"
+],
+"khairagarhchhuikhadangandai": [
+"rajnandgaon"
+],
+"khairagarh": [
+"rajnandgaon"
+],
+"mohlamanpurambagarhchowki": [
+"rajnandgaon"
+],
+"manendragarhchirmiribharatpur": [
+"koriya"
+],
+"manendragarh": [
+"koriya"
+],
+"koriya": [
+"koriya"
+],
+"kabirdham": [
+"kabeerdham"
+],
+"kawardha": [
+"kabeerdham"
+],
+"agarmalwa": [
+"shajapur"
+],
+"niwari": [
+"tikamgarh"
+],
+"mauganj": [
+"rewa"
+],
+"maihar": [
+"satna"
+],
+"pandhurna": [
+"chhindwara"
+],
+"narmadapuram": [
+"hoshangabad"
+],
+"hoshangabad": [
+"hoshangabad"
+],
+"khandwa": [
+"khandwaeastnimar",
+"eastnimar"
+],
+"khargone": [
+"khargonewestnimar",
+"westnimar"
+],
+"narsinghpur": [
+"narsimhapur"
+],
+"ashoknagar": [
+"ashoknagar"
+],
+"eastkhasihills": [
+"eastkhasihills"
+],
+"eastjaintiahills": [
+"jaintiahills"
+],
+"westjaintiahills": [
+"jaintiahills"
+],
+"northgarohills": [
+"eastgarohills"
+],
+"southwestgarohills": [
+"westgarohills"
+],
+"southwestkhasihills": [
+"westkhasihills"
+],
+"easternwestkhasihills": [
+"westkhasihills"
+],
+"ribhoi": [
+"ribhoi"
+],
+"gomati": [
+"southtripura"
+],
+"khowai": [
+"westtripura"
+],
+"sepahijala": [
+"westtripura"
+],
+"sipahijala": [
+"westtripura"
+],
+"unakoti": [
+"northtripura"
+],
+"tripuranorth": [
+"northtripura"
+],
+"tripurawest": [
+"westtripura"
+],
+"tripurasouth": [
+"southtripura"
+],
+"chumoukedima": [
+"dimapur"
+],
+"chumukedima": [
+"dimapur"
+],
+"niuland": [
+"dimapur"
+],
+"tseminyu": [
+"kohima"
+],
+"kakching": [
+"thoubal"
+],
+"kangpokpi": [
+"senapati"
+],
+"jiribam": [
+"imphaleast"
+],
+"tengnoupal": [
+"chandel"
+],
+"pherzawl": [
+"churachandpur"
+],
+"noney": [
+"tamenglong"
+],
+"kamjong": [
+"ukhrul"
+],
+"pakyong": [
+"eastdistrict",
+"east"
+],
+"gangtok": [
+"eastdistrict",
+"east"
+],
+"namchi": [
+"southdistrict",
+"south"
+],
+"gyalshing": [
+"westdistrict",
+"west"
+],
+"soreng": [
+"westdistrict",
+"west"
+],
+"mangan": [
+"northdistrict",
+"north"
+],
+"eastsikkim": [
+"eastdistrict",
+"east"
+],
+"southsikkim": [
+"southdistrict",
+"south"
+],
+"westsikkim": [
+"westdistrict",
+"west"
+],
+"papumpare": [
+"papumpare"
+],
+"namsai": [
+"lohit"
+],
+"lowersiang": [
+"westsiang",
+"eastsiang"
+],
+"leparada": [
+"westsiang"
+],
+"pakkekessang": [
+"eastkameng"
+],
+"kamle": [
+"lowersubansiri",
+"uppersubansiri"
+],
+"siang": [
+"eastsiang",
+"westsiang"
+],
+"balasore": [
+"baleshwar"
+],
+"keonjhar": [
+"kendujhar"
+],
+"kendujhar": [
+"kendujhar"
+],
+"angul": [
+"anugul"
+],
+"deogarh": [
+"debagarh"
+],
+"sonepur": [
+"subarnapur"
+],
+"sonpur": [
+"subarnapur"
+],
+"nabarangpur": [
+"nabarangapur"
+],
+"boudh": [
+"baudh"
+],
+"jagatsinghpur": [
+"jagatsinghapur"
+],
+"jajpur": [
+"jajapur"
+],
+"khordha": [
+"khordha"
+],
+"khurda": [
+"khordha"
+],
+"eastchamparan": [
+"purbachamparan"
+],
+"westchamparan": [
+"pashchimchamparan"
+],
+"kaimur": [
+"kaimurbhabua"
+],
+"bhabua": [
+"kaimurbhabua"
+],
+"purnea": [
+"purnia"
+],
+"northgoa": [
+"northgoa"
+],
+"southgoa": [
+"southgoa"
+],
+"goa": [
+"northgoa",
+"southgoa"
+],
+"leh": [
+"lehladakh"
+],
+"puducherry": [
+"puducherry"
+],
+"pondicherry": [
+"puducherry"
+],
+"trivandrum": [
+"thiruvananthapuram"
+],
+"calicut": [
+"kozhikode"
+],
+"kasargod": [
+"kasaragod"
+],
+"bandipore": [
+"bandipore"
+],
+"shopian": [
+"shupiyan"
+],
+"baramulla": [
+"baramula"
+],
+"budgam": [
+"badgam"
+],
+"poonch": [
+"punch"
+],
+"rajouri": [
+"rajouri"
+],
+"lahaulspiti": [
+"lahulandspiti"
+],
+"lahulspiti": [
+"lahulandspiti"
+],
+"vadodararural": [
+"vadodara"
+],
+"sripottisriramulunellore": [
+"sripottisriramulunellore"
+],
+"visakhapatnam": [
+"visakhapatnam"
+],
+"vizag": [
+"visakhapatnam"
+]
+}
