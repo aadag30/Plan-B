@@ -85,6 +85,7 @@ input[type=range]{display:block;width:100%;height:46px;margin:2px 0 0;accent-col
 </header>
 <section id="trip"><div class="w">
 <form id="f">
+<details id="saved" hidden><summary><span id="savedN"></span><i><span class="o">Show</span><span class="c">Close</span></i></summary><ul id="savedL"></ul></details>
 <div class="car">
 <div class="cb"><label for="carQ">Car</label>
 <input id="carQ" type="text" role="combobox" aria-expanded="false" aria-controls="carL" aria-autocomplete="list" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Type or choose your car">
@@ -101,6 +102,28 @@ input[type=range]{display:block;width:100%;height:46px;margin:2px 0 0;accent-col
 <input id="toQ" type="text" role="combobox" aria-expanded="false" aria-controls="toL" aria-autocomplete="list" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Address, area or town">
 <ul id="toL" role="listbox" aria-label="To" hidden></ul><p id="toN" class="sr" role="status"></p><select id="to" hidden></select></div>
 <label id="toAL" hidden><span></span><select id="toA"></select></label></div>
+<div id="mids"><div class="mid" id="m1B" hidden><div class="cb"><label for="m1Q">Stop on the way</label>
+<input id="m1Q" type="text" role="combobox" aria-expanded="false" aria-controls="m1L" aria-autocomplete="list" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Address, area or town">
+<ul id="m1L" role="listbox" aria-label="Stop on the way" hidden></ul><p id="m1N" class="sr" role="status"></p><select id="m1" hidden></select></div>
+<label id="m1AL" hidden><span></span><select id="m1A"></select></label>
+<label>Stay for<select id="m1S"><option value="0">Just drive through</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="120">2 hours</option><option value="180">3 hours</option><option value="240">4 hours</option><option value="360">6 hours</option><option value="480">8 hours</option><option value="600">A night (10 h)</option><option value="1440">1 day</option><option value="2880">2 days</option></select></label>
+<label>Charge there<select id="m1C"><option value="0">No</option><option value="80">Yes, to 80%</option><option value="100">Yes, to 100%</option></select></label>
+<button type="button" class="x" data-mid="m1">Remove</button></div>
+<div class="mid" id="m2B" hidden><div class="cb"><label for="m2Q">Stop on the way</label>
+<input id="m2Q" type="text" role="combobox" aria-expanded="false" aria-controls="m2L" aria-autocomplete="list" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Address, area or town">
+<ul id="m2L" role="listbox" aria-label="Stop on the way" hidden></ul><p id="m2N" class="sr" role="status"></p><select id="m2" hidden></select></div>
+<label id="m2AL" hidden><span></span><select id="m2A"></select></label>
+<label>Stay for<select id="m2S"><option value="0">Just drive through</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="120">2 hours</option><option value="180">3 hours</option><option value="240">4 hours</option><option value="360">6 hours</option><option value="480">8 hours</option><option value="600">A night (10 h)</option><option value="1440">1 day</option><option value="2880">2 days</option></select></label>
+<label>Charge there<select id="m2C"><option value="0">No</option><option value="80">Yes, to 80%</option><option value="100">Yes, to 100%</option></select></label>
+<button type="button" class="x" data-mid="m2">Remove</button></div>
+<div class="mid" id="m3B" hidden><div class="cb"><label for="m3Q">Stop on the way</label>
+<input id="m3Q" type="text" role="combobox" aria-expanded="false" aria-controls="m3L" aria-autocomplete="list" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Address, area or town">
+<ul id="m3L" role="listbox" aria-label="Stop on the way" hidden></ul><p id="m3N" class="sr" role="status"></p><select id="m3" hidden></select></div>
+<label id="m3AL" hidden><span></span><select id="m3A"></select></label>
+<label>Stay for<select id="m3S"><option value="0">Just drive through</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="120">2 hours</option><option value="180">3 hours</option><option value="240">4 hours</option><option value="360">6 hours</option><option value="480">8 hours</option><option value="600">A night (10 h)</option><option value="1440">1 day</option><option value="2880">2 days</option></select></label>
+<label>Charge there<select id="m3C"><option value="0">No</option><option value="80">Yes, to 80%</option><option value="100">Yes, to 100%</option></select></label>
+<button type="button" class="x" data-mid="m3">Remove</button></div>
+<div class="acts"><button type="button" id="addMid">+ Add a stop on the way</button><button type="button" id="swap">Swap start and end</button></div></div>
 <details id="rest"><summary><span id="restS"></span><i><span class="o">Change</span><span class="c">Close</span></i></summary><div class="in">
 <label class="q">Battery now<select id="soc"><option value="100">100%</option><option value="95">95%</option><option value="90" selected>90%</option><option value="85">85%</option><option value="80">80%</option><option value="75">75%</option><option value="70">70%</option><option value="65">65%</option><option value="60">60%</option><option value="55">55%</option><option value="50">50%</option><option value="45">45%</option><option value="40">40%</option><option value="35">35%</option><option value="30">30%</option><option value="25">25%</option><option value="20">20%</option><option value="15">15%</option></select></label>
 <label class="q">Battery on arrival<select id="end"><option value="80">80%</option><option value="75">75%</option><option value="70">70%</option><option value="65">65%</option><option value="60">60%</option><option value="55">55%</option><option value="50">50%</option><option value="45">45%</option><option value="40">40%</option><option value="35">35%</option><option value="30">30%</option><option value="25">25%</option><option value="20" selected>20%</option><option value="15">15%</option><option value="10">10%</option></select></label>
@@ -159,6 +182,14 @@ footer a{color:inherit}footer{border-top:1px solid var(--line);padding:18px 0 32
 .ckb button:not([aria-pressed=true]):hover,#ckMsg button:hover,#ckOut button:hover{background:var(--ink);color:var(--bg)}
 #ckOut{border-top:2px solid var(--line);margin:0 0 24px;padding-top:12px}#ckOut button{margin:8px 8px 0 0}
 #ckTop{display:inline-block;margin-top:8px;color:inherit;font-weight:600;text-underline-offset:3px}#ckGo{font-weight:600}#ckGo a{color:inherit}#msg .out{flex:1 1 100%}
+#saved,#mids{grid-column:1/-1}#saved>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;padding:8px 14px 6px;border:1px solid #5b5b62;border-radius:8px;font-weight:600}#saved>summary i{font-style:normal;color:var(--y)}#saved[open] .o,#saved:not([open]) .c{display:none}
+#savedL{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}#savedL li{display:flex;gap:8px;padding:0}#savedL li::before{content:none}#savedL [data-open]{flex:1;text-align:start;border-color:#5b5b62;color:#fff;padding:9px 14px 7px;line-height:1.3}#savedL span{display:block;font-weight:400;font-size:15px;color:#d6d3c8}
+.x{border-color:#5b5b62;color:#fff;padding:6px 14px;align-self:stretch}.mid .x{align-self:end;height:48px}.acts{display:flex;flex-wrap:wrap;gap:10px}.acts button{border-color:#5b5b62;color:var(--y)}#trip button.x:hover,.acts button:hover,#savedL button:hover{border-color:var(--y)}
+.mid{display:flex;flex-wrap:wrap;gap:14px 16px;margin-bottom:16px}.mid .cb{flex:3 1 260px}.mid>label{flex:1 1 140px}li.mid{display:grid;margin:0;gap:6px 16px}li.mid>i{background:var(--bg);border:4px solid var(--ink);color:var(--ink);padding:0}
+#keepIt{border-top:2px solid #17171a;margin-top:18px;padding-top:16px;display:flex;flex-wrap:wrap;gap:10px}#keepIt button{border-color:#17171a;color:#17171a;min-height:48px}#keepIt button:hover,#keepIt [aria-pressed=true]{background:#17171a;color:#fff}#keepIt p{flex:1 1 100%;margin:0}#keepIt p:empty{display:none}#keepNote{font-weight:600}#linkBox{display:block;width:100%;height:46px;margin-top:6px;padding:0 10px;border:2px solid #17171a;border-radius:8px;font:16px Overpass,system-ui,sans-serif;background:#fff;color:#17171a}
+.word{font-weight:600;margin:0 0 8px}.word.ok{color:light-dark(#125c2c,#b9efca)}.word.down{color:var(--red)}.ckb.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){li.mid{gap:6px 12px}.mid>label{flex:1 1 120px}}
+@media(min-width:700px){.ckb.four{grid-template-columns:repeat(4,minmax(0,1fr));max-width:580px}}
 </style>
 <main class="w">
 <div id="msg" role="status"></div>
@@ -192,6 +223,7 @@ footer a{color:inherit}footer{border-top:1px solid var(--line);padding:18px 0 32
 <p><a id="here" href="#" target="_blank" rel="noopener">Open all stops from where I am</a></p>
 </div>
 <p id="spotNote"></p>
+<div id="keepIt"><button type="button" id="share">Share this trip</button><button type="button" id="save">Save this trip</button><button type="button" id="wayBack">Plan the way back</button><p id="linkNote"></p><p id="keepNote" role="status"></p></div>
 </section>
 <details id="now" class="fold"><summary>Already driving?</summary>
 <p>Tell us your real battery level, and we'll replan the rest of the trip.</p>
@@ -2142,9 +2174,36 @@ function path(a,b,cost){
  const legs=[];for(let x=b;x!==a;x=prev[x][0])legs.unshift([prev[x][0],x,prev[x][1]]);
  return legs;
 }
+// ---------- Stops on the way ----------
+// MID: the places that the trip on the page goes through, in order: {n: name, min: minutes you stay there, to: the battery you leave with if you charge there, or 0}. a and b: where the trip starts and ends
+let MID=null;
+const midOf=(a,b)=>!MID?null:MID.a===a&&MID.b===b?MID.l:MID.a===b&&MID.b===a?[...MID.l].reverse():null;
+const legsOf=(a,b)=>{const P=[a,...(midOf(a,b)||[]).map(x=>x.n),b];return P.slice(1).map((x,i)=>[P[i],x])},keyOf=(a,b)=>[a,...(midOf(a,b)||[]).map(x=>x.n),b].join('>');
+// One road out of a road for each part. The same charger can be on two parts. It's still only one charger
+function joinRoads(Rs,l){
+ const pts=[],ch=[],left=[],by=[],via=[],rest=[];let d=0,t=0,up=0,toll=0,forest=null,gud=null;
+ Rs.forEach((R,i)=>{
+  R.pts.forEach((p,j)=>{if(!i||j)pts.push({...p,d:p.d+d,t:p.t+t,up:p.up+up})});
+  for(const c of R.chargers)if(!c.real||!ch.some(e=>idOf(e)===idOf(c)))ch.push({...c,d:Math.round((c.d+d)*10)/10});
+  left.push(...R.left);by.push(...R.by);via.push(...R.via);toll+=R.toll;if(R.forest)forest??=R.forest.map(x=>x+d);if(R.gud!=null)gud??=R.gud+d;
+  d+=R.D;t+=R.time(R.D);up+=R.up(R.D);if(l[i]){rest.push({...l[i],d});via.push(l[i].n)}});
+ ch.sort((x,y)=>x.d-y.d).forEach((c,i)=>{if(i&&c.d<=ch[i-1].d)c.d=Math.round((ch[i-1].d+.1)*10)/10});
+ for(const c of ch)if(c.real){c.near=ch.filter(y=>y.real&&y.x<=NEARBY&&y.d>c.d&&y.d<=c.d+15).length;c.rel=64+6*Math.min(5,c.near)+(c.check&&!c.check[2]?6:0)-(c.src==='b'?10:0)}
+ const f=(k,z)=>{let i=1;while(i<pts.length-1&&pts[i].d<k)i++;const p=pts[i-1],q=pts[i];return p[z]+(q[z]-p[z])*(k-p.d)/(q.d-p.d||1)};
+ return {D:d,own:Rs.every(R=>R.own)?1:0,any:Rs.some(R=>R.any)?1:undefined,pts,forest,toll,chargers:ch,gud,left:left.filter((c,i)=>left.findIndex(e=>idOf(e)===idOf(c))===i),via,by:by.filter((x,i)=>by.indexOf(x)===i),rest,time:k=>f(k,'t'),up:k=>f(k,'up')};
+}
+// The quickest road of each part, and then the same with another road on one of the parts
+const JOIN={},joined=(a,b,l)=>{const P=[a,...l.map(x=>x.n),b],sets=P.slice(1).map((x,i)=>legRoads(P[i],x)),key=P.join('>')+JSON.stringify(l),j=JOIN[key];
+ if(j&&j.sets.every((s,i)=>s===sets[i]&&s.length===j.n[i]))return j.out;
+ let out=[];if(sets.every(s=>s.length)){const first=sets.map(()=>0),list=[first];sets.forEach((s,i)=>s.forEach((_,r)=>{if(r)list.push(first.map((x,k)=>k===i?r:x))}));
+  out=list.map(x=>joinRoads(x.map((r,i)=>sets[i][r]),l));out=[out[0],...out.slice(1).sort((p,q)=>p.time(p.D)-q.time(q.D)).slice(0,6)]}
+ const old=Object.keys(JOIN);if(old.length>5)delete JOIN[old[0]];JOIN[key]={sets,n:sets.map(s=>s.length),out};return out};
+// Where you'd come from if you turned round
+const backRoads=o=>MID&&MID.a===o.from&&MID.b===o.to?joined(o.to,o.from,[...MID.l].reverse()):roadsOf(o.to,o.from);
 const cache={},OWN={},WIDE=new Set();
 // The roads we offer between two places. Our own highways only count if every part of the quickest way is measured. Anything else comes from the route service, in findRoads
-function roadsOf(a,b){const key=a+'>'+b;if(cache[key])return cache[key];if(SPOT[a]||SPOT[b]||WIDE.has(key))return [];const l=ownRoads(a,b);return l.length&&l[0].own?cache[key]=l.filter(R=>R.own):[]}
+function roadsOf(a,b){const l=midOf(a,b);return l?joined(a,b,l):legRoads(a,b)}
+function legRoads(a,b){const key=a+'>'+b;if(cache[key])return cache[key];if(SPOT[a]||SPOT[b]||WIDE.has(key))return [];const l=ownRoads(a,b);return l.length&&l[0].own?cache[key]=l.filter(R=>R.own):[]}
 // Quickest road first, then a lower-toll road and different roads if they aren't much slower
 function ownRoads(a,b){
  const key=a+'>'+b;if(OWN[key])return OWN[key];if(SPOT[a]||SPOT[b])return [];
@@ -2242,8 +2301,8 @@ const chargeMin=(a,b,c,kw)=>{const p=Math.min(c.kw,kw),fast=Math.max(0,Math.min(
 // enough to reach the next charger, then anything over 3%. mode 4: any stop may be less safe, but each one then counts
 // as extra minutes: 30 if you can only try one backup, 120 if none, and 20 more for each 1% under 10%.
 // If you're at a charger now (cur.at), you can also charge there first.
-function plan(cur,chargers,D,end,c,use,mode,g){
- const N=[cur,...chargers.filter(x=>x.d>cur.d&&x.d<D),{d:D,dest:1}],last=N.length-1,best=N.map(()=>new Map());
+function plan(cur,chargers,D,end,c,use,mode,g,to){
+ const N=[cur,...chargers.filter(x=>x.d>cur.d&&x.d<D),{d:D,dest:1,n:to}],last=N.length-1,best=N.map(()=>new Map());
  // Battery used up to each place, and to leave the highway for it and come back
  const U=N.map(n=>use(n.d)),X=N.map(n=>(n.x||0)/2*use.km),need=(a,b)=>Math.ceil(U[b]-U[a]+X[a]+X[b]);
  const keep=N.map((n,j)=>n.dest||!j&&!n.at?0:(n.at||n).real?Math.max(15,need(j,j+1)+(j+1<last?need(j+1,j+2):0)+5):need(j,j+1)+5);
@@ -2288,7 +2347,9 @@ function trip(o,evs){
  let f=1,use;const setUse=()=>{const v=f;use=k=>(k*u+R.up(k)*lift)*v;use.km=u*v};setUse();
  const spotOf=c=>c.p||(/^[\d.]+,[\d.]+$/.test(c.q)?c.q.split(',').map(Number):AT[idOf(c)]);
  let live=R.chargers.filter((c,i,l)=>!c.real||!c.co||!l.slice(0,i).some(b=>b.co===c.co&&Math.abs(b.d-c.d)<3&&spotOf(b)&&spotOf(c)&&gap(spotOf(b),spotOf(c))<=.03));
- let cur={d:0,soc:o.soc,t:0},items=[],paid=0,drive=0;const start=o.start??420;
+ let cur={d:0,soc:o.soc,t:0},items=[],paid=0,drive=0;const start=o.start??420,stays=[],rest=R.rest||[];
+ // On to km "to", with the places on the way where you stay a while: [minutes at the wheel, minutes standing still]
+ const ride=to=>{let a=cur.d,t=cur.t,w=0;if(!rest.length)return [driveMin(R,a,to,start+t),0];for(const r of rest)if(r.d>cur.d&&r.d<=to){const m=driveMin(R,a,r.d,start+t),arr=Math.max(0,Math.round(cur.soc-(use(r.d)-use(cur.d))-(cur.x||0)/2*use.km));w+=m;t+=m;stays.push({...r,at:t+off(cur),arr,dep:arr});t+=r.min;a=r.d}return [w+driveMin(R,a,to,start+t),t-w-cur.t]};
  const off=n=>(n.x||0)/2*1.5; // minutes to leave the highway for a charger, or come back, at 40 km/h
  const reading=(ev,n,d,at,want,c)=>{
   const used=cur.soc-want,was=f;
@@ -2297,35 +2358,40 @@ function trip(o,evs){
   items.push({bat:1,ev:n,c,d,at,want,arr:ev.bat,more:Math.round((f/was-1)*100)});
   cur={d,x:c?.x,soc:ev.bat,t:at,at:c};
  };
- for(let n=0;n<=evs.length;n++){
+ for(let n=0;n<=evs.length;n++)for(;;){
+  // If you charge at a place where you stay, the plan goes that far, and then on from there with a fresh battery
+  const hub=rest.find(r=>r.to&&r.d>cur.d),Z=hub?hub.d:D,least=hub?15:o.end;
   // Prefer safe plans. If there are none, or after a surprise, also look further off the highway. After a surprise, accept arriving with less than asked too.
   let p=null;const ev=evs[n];
-  for(const far of n?[NEARBY,FAR]:[NEARBY]){const near=live.filter(x=>!(x.x>far)),wide=live.filter(x=>!(x.x>FAR));for(const end of n?[o.end,5,3]:[o.end])for(const mode of [0,1,2,3,4])if(!p){
-   p=plan(cur,mode===4?wide:near,D,end,c,use,mode,g);
+  for(const far of n?[NEARBY,FAR]:[NEARBY]){const near=live.filter(x=>!(x.x>far)),wide=live.filter(x=>!(x.x>FAR));for(const end of n?[least,5,3]:[least])for(const mode of [0,1,2,3,4])if(!p){
+   p=plan(cur,mode===4?wide:near,Z,end,c,use,mode,g,hub?.n);
    // If staying that safe means stopping with a nearly full battery, or pulling in with under 10%, weigh the risk instead
-   if(p&&mode<4&&live.every(x=>x.real)&&p.stops.some(s=>!s.here&&(s.arr>=75||!n&&s.arr<10)))p=plan(cur,wide,D,end,c,use,4,g)||p}}
+   if(p&&mode<4&&live.every(x=>x.real)&&p.stops.some(s=>!s.here&&(s.arr>=75||!n&&s.arr<10)))p=plan(cur,wide,Z,end,c,use,4,g,hub?.n)||p}}
   if(!p){// Can't finish the trip. Is any charger still in reach?
    let near=null;for(const x of live)if(x.d>cur.d&&x.d<D){const arr=cur.soc-Math.ceil(use(x.d)-use(cur.d)+((cur.x||0)+(x.x||0))/2*use.km);if(arr>=3&&(!near||x.x<=NEARBY&&near.c.x>NEARBY))near={c:x,arr}}
    // Nothing ahead? Then the closest one behind, among those you can use on the way back, with 5 km more to turn round
-   let back=null;const Q=!near&&n&&roadsOf(o.to,o.from).find(r=>r.via.length===R.via.length&&r.via.every((v,i)=>v===R.via.at(-1-i)));
+   let back=null;const Q=!near&&n&&backRoads(o).find(r=>r.via.length===R.via.length&&r.via.every((v,i)=>v===R.via.at(-1-i)));
    if(Q){const id=x=>x.id.split('-')[0],gone=evs.filter(e=>e.id&&e.bat==null).map(id),d0=Q.D-cur.d;
     for(const x of Q.chargers)if(x.d>=d0&&!gone.includes(id(x))){const arr=cur.soc-Math.ceil(((x.d-d0+5+((cur.x||0)+(x.x||0))/2)*u+(Q.up(x.d)-Q.up(d0))*lift)*f);if(arr>=3&&(!back||x.x<=NEARBY&&back.c.x>NEARBY))back={c:x,arr,km:Math.max(1,Math.round(x.d-d0))}}}
-   return {D,any:R.any,via:R.via,by:R.by,items,fail:cur,near,back,f}}
+   return {D,any:R.any,via:R.via,by:R.by,items,stays,fail:cur,near,back,f}}
   let hit=false;
   const road=to=>!hit&&ev?.bat!=null&&!ev.id&&ev.d>=cur.d&&ev.d<to; // a reading taken before the next place
-  const onRoad=()=>{const dm=driveMin(R,cur.d,ev.d,start+cur.t)+off(cur);drive+=dm;hit=true;
-   reading(ev,n,ev.d,cur.t+dm,Math.max(0,Math.round(cur.soc-(use(ev.d)-use(cur.d))-(cur.x||0)/2*use.km)))};
+  const onRoad=()=>{const [w,z]=ride(ev.d),dm=w+off(cur);drive+=dm;hit=true;
+   reading(ev,n,ev.d,cur.t+dm+z,Math.max(0,Math.round(cur.soc-(use(ev.d)-use(cur.d))-(cur.x||0)/2*use.km)))};
   for(const s of p.stops){
    if(!s.here&&road(s.c.d)){onRoad();break}
-   const dm=s.here?0:driveMin(R,cur.d,s.c.d,start+cur.t)+off(cur)+off(s.c),at=cur.t+dm;drive+=dm;
+   const [w,z]=s.here?[0,0]:ride(s.c.d),dm=s.here?0:w+off(cur)+off(s.c),at=cur.t+dm+z;drive+=dm;
    if(ev&&ev.id===s.c.id&&!(s.here&&ev.bat!=null)){hit=true;
     if(ev.bat!=null){reading(ev,n,s.c.d,at,s.arr,s.c);break}
     items.push({...s,d:s.c.d,at,down:1,ev:n});cur={d:s.c.d,x:s.c.x,soc:s.arr,t:at+5};live=live.filter(x=>x.id!==s.c.id);break}
    const min=chargeMin(s.arr,s.dep,c,s.c.kw);const rs=(s.dep-s.arr)/100*c.kwh*s.c.price;paid+=rs;
    items.push({...s,d:s.c.d,at,min,rs});cur={d:s.c.d,x:s.c.x,soc:s.dep,t:at+STOP+min};
   }
-  if(road(D))onRoad();
-  if(!hit){const dm=driveMin(R,cur.d,D,start+cur.t)+off(cur);drive+=dm;return {D,any:R.any,via:R.via,by:R.by,items,arr:p.arr,drive,t:cur.t+dm,charge:paid,toll:R.toll,cost:paid+R.toll,f}}
+  if(!hit&&road(Z))onRoad();
+  if(hit)break;
+  const [w,z]=ride(Z),dm=w+off(cur);drive+=dm;
+  if(!hub)return {D,any:R.any,via:R.via,by:R.by,items,stays,arr:p.arr,drive,t:cur.t+dm+z,charge:paid,toll:R.toll,cost:paid+R.toll,f};
+  const soc=Math.max(p.arr,hub.to);Object.assign(stays.at(-1),{arr:p.arr,dep:soc});cur={d:Z,soc,t:cur.t+dm+z};
  }
 }
 
@@ -2557,6 +2623,28 @@ const back=(a,b)=>{const k=a+'>'+b;if(!WIDE.has(k))return false;for(const x of [
 const LOOK={},riskOf=all=>{const p=choices(all,0,0)[0];return p?p.r.items.reduce((t,i)=>t+(i.safe?0:i.one?1:2),0):99};
 // Plan a trip on roads from the route service. The chargers that a plan counts on (its stops and their backups) are measured first. If that changes the plan, we look again.
 // No plan yet, or a stop without a backup? Then more of the chargers along the road are measured, and once we also look at one of our own highways
+// The same for a trip with stops on the way: every part gets its own roads, and the plan is made for all of it together
+const lookFor=(a,b)=>legsOf(a,b).filter(([x,y])=>looked(x,y)),findAll=async(a,b)=>{for(const [x,y] of lookFor(a,b))await findRoads(x,y)};
+const noWay=(a,b)=>legsOf(a,b).map(([x,y])=>NOWAY[x+'>'+y]).find(Boolean),crosses=(a,b)=>legsOf(a,b).some(([x,y])=>CROSS.has(x+'>'+y));
+const widen=(a,b)=>legsOf(a,b).map(([x,y])=>wider(x,y)).some(Boolean),narrow=(a,b)=>legsOf(a,b).map(([x,y])=>back(x,y)).some(Boolean);
+async function settleAll(o){
+ const a=o.from,b=o.to;if(!midOf(a,b))return settle(o);
+ const open=missed,plans=()=>{all=allPlans(o);opts=choices(all,0,0)},ready=async()=>{for(const [x,y] of lookFor(a,b)){await findRoads(x,y);await warm(x,y)}};let all,opts,more=0,tries=0,wide=[],was=0;
+ await ready();plans();
+ for(let n=0;n<14;n++){
+  const w=riskOf(all),ids=new Set(opts.flatMap(p=>p.r.items.flatMap(i=>[i.c,i.back,i.next])).filter(c=>c?.est).map(idOf)),jobs=[];
+  for(const [x,y] of lookFor(a,b))for(const R of cache[x+'>'+y]||[]){const l=R.ask.filter(q=>ids.has(q.id));if(w&&more<3)l.push(...spread(R.ask.filter(q=>!ids.has(q.id)),Math.max(0,30-l.length)));if(l.length)jobs.push([x,y,R,l.slice(0,30)])}
+  if(w)more++;
+  if(jobs.length){try{for(const [,,R,l] of jobs)Object.assign(R.g.known,await measure(R.g,l))}catch{break}for(const [x,y] of lookFor(a,b))again(x,y);plans();continue}
+  if(!w||tries++>2)break;
+  // Still a stop without a backup, or no plan at all? Then look for other roads on the parts where that is
+  const P=legsOf(a,b),top=opts[0],R=roadsOf(a,b)[top?.road||0],ends=[...R.rest.map(x=>x.d),R.D],weak=P.map((_,i)=>!top||top.r.items.some(q=>!q.safe&&q.d<=ends[i]&&q.d>(ends[i-1]||0)));let did=0;
+  for(const [i,[x,y]] of P.entries())if(weak[i]){const q={...o,from:x,to:y,soc:i?Math.max(30,R.rest[i-1].to||60):o.soc,end:i<P.length-1?15:o.end};
+   try{if(!looked(x,y)){if(wider(x,y)){if(!wide.length)was=w;wide.push([x,y]);await findRoads(x,y);await warm(x,y);did=1}}else if(await safer(x,y,()=>true)||await along(q,1)){await warm(x,y);did=1}}catch{}}
+  if(!did)break;plans()}
+ // Other roads instead of our own highways, and no better? Then back to those
+ if(wide.length&&riskOf(all)>=was){for(const [x,y] of wide)back(x,y);plans()}
+ return {all,opts,part:missed>open}}
 async function settle(o){
  const a=o.from,b=o.to,key=a+'>'+b,open=missed;await findRoads(a,b);await warm(a,b);let all,opts,more=0,roads=0;
  const weak=()=>!opts.length||opts[0].r.items.some(i=>!i.safe),count=()=>{all=allPlans(o);opts=choices(all,0,0)};
@@ -2603,11 +2691,11 @@ const bare=R=>{const l=[...R.chargers.filter(c=>c.x<=FAR),{d:R.D}],k=l.slice(1).
 function verdict(o,r,opts){
  const R=routeOf(o.from,o.to,o.road||0),st=r.items,bad=st.filter(i=>!i.safe),n=st.length,far=Math.round(gaps(R)),q=routeOf(o.from,o.to,0),
   long=(far>=40?` The longest stretch without a charger we know of is ${far} km.`:'')+(o.road&&R.any&&!opts.some(p=>!p.road)?` This isn't the quickest road. That one is ${q.D} km, but this car can't do it, with up to ${Math.round(gaps(q))} km without a charger we know of.`:'');
- if(!n)return {k:'yes',h:'Yes, it\'s possible without charging on the way',t:`You'd arrive with about ${r.arr}%.`};
+ if(!n)return {k:'yes',h:'Yes, it\'s possible without charging on the way',t:`You'd arrive with about ${r.arr}%.`,...(r.stays.some(x=>x.dep>x.arr)?{h:`Yes, it's possible if you charge where you stop`}:{})};
  const gov=st.filter(i=>i.c.src==='b').length,older=gov?` ${gov===n?(n===1?'The stop is':n===2?'Both stops are':`All ${n} stops are`):gov===1?'One stop is':`${gov} stops are`} only on the government's list of October 2025, and some chargers on it aren't switched on.`:'';
  if(!bad.length)return {k:'yes',h:'Yes, it\'s possible',t:`${n===1?'The stop is a real charger':n===2?'Both stops are real chargers':`All ${n} stops are real chargers`} from public lists, with enough battery to reach another one if ${n===1?"it's":"one's"} down.${older}${long}`};
- const good=opts.find(p=>p.r.items.every(i=>i.safe)),i=bad.reduce((a,b)=>b.arr<a.arr||b.arr===a.arr&&!b.one&&a.one?b:a),k=Math.round((i.back.dest?R.D:i.back.d)-i.d);
- return {k:'risk',h:'Possible, but risky',t:`At ${n===1?'the only stop':bad.length===1?'1 of the '+n+' stops':bad.length===n?(n===2?'both':'all '+n)+' stops':bad.length+' of the '+n+' stops'} you'd have ${bad.every(i=>i.one)?'only just enough battery for one other charger':'too little battery to reach another charger'} if it's down. The hardest is ${called(i.c)}: you'd arrive with ${i.arr}%, and ${i.back.dest?`there's no charger we know of in the last ${k} km`:`the next charger is ${k<1?'less than 1':k} km further`}.${older}${long}${good?' The plan "'+good.tags[0]+'" is safer.':''}`}}
+ const good=opts.find(p=>p.r.items.every(i=>i.safe)),i=bad.reduce((a,b)=>b.arr<a.arr||b.arr===a.arr&&!b.one&&a.one?b:a),k=Math.round(i.back.d-i.d);
+ return {k:'risk',h:'Possible, but risky',t:`At ${n===1?'the only stop':bad.length===1?'1 of the '+n+' stops':bad.length===n?(n===2?'both':'all '+n)+' stops':bad.length+' of the '+n+' stops'} you'd have ${bad.every(i=>i.one)?'only just enough battery for one other charger':'too little battery to reach another charger'} if it's down. The hardest is ${called(i.c)}: you'd arrive with ${i.arr}%, and ${i.back.dest?`there's no charger we know of in the last ${k} km${i.back.n?' before '+short(i.back.n):''}`:`the next charger is ${k<1?'less than 1':k} km further`}.${older}${long}${good?' The plan "'+good.tags[0]+'" is safer.':''}`}}
 // Why it doesn't work: the stretches that this car can't cross, on the road where they are shortest
 function whyNot(o){
  const c=o.spec,u=useOf(o),lift=(800+16*c.kwh+70*o.ppl+o.bag)*9.8/3.6e6/.85/c.kwh*100;let best=null;
@@ -2632,16 +2720,16 @@ async function safer(a,b,ok){
  const key=a+'>'+b,out=cache[key];if(!out||out.tried)return false;out.tried=1;
  const mid=ownWay(a,b,ok);if(!mid.length||out.some(R=>passes(R.g,mid)))return false;
  try{store(a,b,[...out,await cook(await via(a,b,mid),a,b)]);return cache[key].length>out.length}catch{return false}}
-globalThis.planB={REALROADS,EXTRA,setTowns:l=>{ALONG=l},cook,via,store,warm,shape,line,walk,gap,gaps,beside,within,abroad,gates,NOWAY,CROSS,chain,along,findRoads,safer,settle,looked,wider,back,WIDE,ownRoads,verdict,whyNot,cache,ownWay,SPOT,WHERE,REAL,CHECKS,MINE,mark,PART,cityOf,HOME,THRU,plan,GOALS,chargeMin,driveMin,trip,allPlans,choices,timeList,costList,roadsOf,tollOf,MODELS,specOf,agesOf,useOf,PLACES,ROADS,routeOf,addr,STATE,mapsParts};
+globalThis.planB={legsOf,settleAll,setMid:m=>{MID=m},joinRoads,REALROADS,EXTRA,setTowns:l=>{ALONG=l},cook,via,store,warm,shape,line,walk,gap,gaps,beside,within,abroad,gates,NOWAY,CROSS,chain,along,findRoads,safer,settle,looked,wider,back,WIDE,ownRoads,verdict,whyNot,cache,ownWay,SPOT,WHERE,REAL,CHECKS,MINE,mark,PART,cityOf,HOME,THRU,plan,GOALS,chargeMin,driveMin,trip,allPlans,choices,timeList,costList,roadsOf,tollOf,MODELS,specOf,agesOf,useOf,PLACES,ROADS,routeOf,addr,STATE,mapsParts};
 
 if(typeof document!=='undefined'){
-const $=i=>document.getElementById(i),ids=['car','ver','age','from','fromA','to','toA','dep','soc','end','ppl','bag','lim','bud'];
+const $=i=>document.getElementById(i),MIDS=['m1','m2','m3'],ENDS=['from','to',...MIDS],ids=['car','ver','age','from','fromA','to','toA','dep','soc','end','ppl','bag','lim','bud',...MIDS.flatMap(i=>[i,i+'A',i+'S',i+'C'])];
 $('car').innerHTML='<option value="">Choose your car</option>'+Object.entries(CARS).map(([b,m])=>`<optgroup label="${b}">${Object.keys(m).map(n=>`<option value="${b} ${n}">${b} ${n}</option>`).join('')}</optgroup>`).join('');
 const setAges=()=>{const a=$('car').value&&$('ver').value!==''?agesOf($('car').value,+$('ver').value):[];$('ageL').hidden=!a.length;
  $('age').innerHTML=(a.length?a:[0]).map(n=>`<option value="${n}">${n?n+(n>1?' years':' year'):'Under 1 year'}</option>`).join('');$('age').value=a.length?a[a.length>>1]:0}; // the middle one, until the driver picks another
 const setVers=()=>{const v=MODELS[$('car').value]||[];$('ver').innerHTML=(v.length!==1?'<option value="">Choose a version</option>':'')+v.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');$('verL').hidden=v.length<2;setAges()};
 setVers();
-$('from').innerHTML=$('to').innerHTML='<option value="">Choose</option>'+Object.entries(PLACES).map(([st,l])=>`<optgroup label="${st}">${l.map(n=>`<option>${n}</option>`).join('')}</optgroup>`).join('');
+for(const i of ENDS)$(i).innerHTML='<option value="">Choose</option>'+Object.entries(PLACES).map(([st,l])=>`<optgroup label="${st}">${l.map(n=>`<option>${n}</option>`).join('')}</optgroup>`).join('');
 
 // In the biggest cities you can also say which part you're in. That's optional.
 const setPart=(id,area)=>{const c=$(id).value,S=$(id+'A'),L=Object.keys(AREAS[c]?.[1]||{}).sort();$(id+'AL').hidden=!L.length;
@@ -2676,13 +2764,13 @@ const KIND={apartments:'Apartments',residential:'Residential area',suburb:'Area'
 const about=x=>{if(!x.p||/^Your/.test(x.s))return x.s;const q=nearTo(x),k=x.k||'';return [k,q.n&&!x.n.split(', ').slice(1).includes(q.n)?q.d<12?'near '+q.n:Math.round(q.d/5)*5+' km from '+q.n:'',x.s].filter(Boolean).join(' · ')};
 let TWIN=null;const twins=()=>{if(!TWIN){TWIN={};for(const x of TOWNLIST)TWIN[x.n+x.s]=(TWIN[x.n+x.s]||0)+1}return TWIN};
 const addSpot=x=>{let n=x.n;if(!n.includes(',')&&x.s&&!/^(Your|Where)/.test(x.s))n+=twins()[x.n+x.s]>1&&nearTo(x).n?', near '+nearTo(x).n:', '+x.s;if(SPOT[n]&&gap(SPOT[n],x.p)>.3&&!/^(Your|Where)/.test(x.s))n+=' (near '+nearTo(x).n+')';while(PLACES&&(STATE[n]&&!SPOT[n]||SPOT[n]&&gap(SPOT[n],x.p)>.3))n+=' ('+(x.s||'2')+')';SPOT[n]=x.p;STATE[n]=x.s;SHORT[n]=n.split(',')[0];FULL[n]=x.p.map(v=>v.toFixed(5)).join(',');
- for(const i of ['from','to'])if(![...$(i).options].some(o=>o.value===n))$(i).add(new Option(n,n));return n};
+ for(const i of ENDS)if(![...$(i).options].some(o=>o.value===n))$(i).add(new Option(n,n));return n};
 // Report a problem: a message with the details that help us find it already in it. The driver sees all of it, and sends it. MAIL: where it goes. Without an address it goes to the site's page on GitHub, which everyone can read
 const MAIL='',report=(about,lines)=>{const q=encodeURIComponent,t=['What is wrong? Please write it here:','','','',MAIL?'These details help us find it:':'These details help us find it. Everyone can read this page, so leave out phone numbers and home addresses.',...lines,`Page: 699423f0, ${innerWidth} px wide, ${navigator.userAgent}`].join('\r\n');
  return MAIL?`mailto:${MAIL}?subject=${q('Plan B: '+about)}&body=${q(t)}`:`https://github.com/aadag30/Plan-B/issues/new?title=${q('Plan B: '+about)}&body=${q(t)}`};
 // What a report says about the trip. A typed address stays out of it: only the nearest town goes in
 const where=n=>SPOT[n]?'a typed place'+(nearTo({n,p:SPOT[n],s:STATE[n]}).n?' near '+nearTo({n,p:SPOT[n],s:STATE[n]}).n:''):n;
-const tripLines=()=>{const c=$('car').value,v=MODELS[c]?.[+$('ver').value],st=last?.items?.filter(i=>i.c)||[],out=$('out').hidden;return [c&&`Car: ${c}${v?' '+v[0]:''}, ${o.age?o.age+' year'+(o.age>1?'s':''):'under 1 year'} old`,o.from&&o.to&&`Trip: ${where(o.from)} to ${where(o.to)}`,`Battery: ${o.soc}% now, ${o.end}% on arrival. ${o.ppl} ${o.ppl===1?'person':'people'}, ${o.bag} kg`,!out&&st.length&&`Stops: ${st.map((i,k)=>`${k+1}. ${i.c.name} (${idOf(i.c)}${i.down?', down':''})`).join(', ')}`,out?$('msg').querySelector('b')&&`Answer: ${$('msg').querySelector('b').textContent}`:!$('ans').hidden&&`Answer: ${$('ans').querySelector('b').textContent}`].filter(Boolean)};
+const tripLines=()=>{const c=$('car').value,v=MODELS[c]?.[+$('ver').value],st=last?.items?.filter(i=>i.c)||[],out=$('out').hidden;return [c&&`Car: ${c}${v?' '+v[0]:''}, ${o.age?o.age+' year'+(o.age>1?'s':''):'under 1 year'} old`,o.from&&o.to&&`Trip: ${where(o.from)} to ${where(o.to)}${o.mid.length?', through '+o.mid.map(m=>where(m.n)).join(', '):''}`,`Battery: ${o.soc}% now, ${o.end}% on arrival. ${o.ppl} ${o.ppl===1?'person':'people'}, ${o.bag} kg`,!out&&st.length&&`Stops: ${st.map((i,k)=>`${k+1}. ${i.c.name} (${idOf(i.c)}${i.down?', down':''})`).join(', ')}`,out?$('msg').querySelector('b')&&`Answer: ${$('msg').querySelector('b').textContent}`:!$('ans').hidden&&`Answer: ${$('ans').querySelector('b').textContent}`].filter(Boolean)};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-report]');if(!a)return;const id=a.dataset.report,c=last?.items?.find(i=>i.c&&idOf(i.c)===id)?.c;
  a.href=c?report(c.name,[`Charger: ${[c.name,c.co,c.area].filter(Boolean).join(', ')} (${id})`,...tripLines()]):report(id==='missing'?'a charger is missing':'a problem',tripLines())});
 Object.assign(globalThis.planB,{webFind,addSpot});
@@ -2730,27 +2818,28 @@ Object.assign(AKA,{'South Mumbai, Mumbai':'Colaba Fort Churchgate CST','Vashi, M
 for(const {n} of PARTS)AKA[n]=(AKA[n]||'')+' '+(AKA[PART[n].city]||'');
 search('car',Object.keys(MODELS).map(n=>({n,s:''})),'No match. We cover 20 popular EVs, so try another name.');
 search('from',PL,'Nothing found. Check the spelling, or try the area, a landmark or the nearest town.',PARTS);
-search('to',PL,'Nothing found. Check the spelling, or try the area, a landmark or the nearest town.',PARTS);
+for(const i of ['to',...MIDS])search(i,PL,'Nothing found. Check the spelling, or try the area, a landmark or the nearest town.',PARTS);
 
 // One tap fills in the whole form, so a first-time visitor can see a plan straight away
 const SAMPLE={car:'Tata Nexon EV',ver:0,age:1,from:'Mumbai',to:'Kolhapur',dep:'07:00',ppl:4,bag:30,soc:90,end:20};
 $('sample').addEventListener('click',()=>{
  for(const [id,v] of Object.entries(SAMPLE)){$(id).value=v;if(id==='car')setVers();if(id==='ver')setAges()}
  for(const id of ['car','from','to'])$(id+'Q').value=$(id).value;
- setPart('from','');setPart('to','');evs=[];later=cut=null;keep=readAt=land='';chosen=lim=bud=0;go();
+ setPart('from','');setPart('to','');for(const i of MIDS){$(i).value=$(i+'Q').value='';setPart(i,'');$(i+'B').hidden=true}showMids();hello='';evs=[];later=cut=null;keep=readAt=land='';chosen=lim=bud=0;go();
  $('out').focus({preventScroll:true});
  $('out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 
 // The road service left a question open, so say that the answer isn't sure. OPEN: trips where we went back to our own highways while it hadn't answered everything about other roads
 const OPEN=new Set(),leftOpen=(key,x)=>{for(const k of [key,key.split('>').reverse().join('>')])x?OPEN.add(k+downs()):OPEN.delete(k+downs())},isOpen=key=>OPEN.has(key+downs());
-const recheck=(el,yes,own)=>{el.insertAdjacentHTML('beforeend',`<span class="part">The free map service didn't answer all our questions about ${own?'other roads':'this road'}, so ${yes?'some distances to the chargers are only estimates':'this may be too careful'}.</span><button type="button" id="again">Check again</button>`);$('again').onclick=()=>{done={};const k=o.from+'>'+o.to;for(const R of cache[k]||[])if(R.g)R.g.did={};if(own){leftOpen(k,0);for(const x of [k,o.to+'>'+o.from])WIDE.off?.delete(x)}go()}};
+const recheck=(el,yes,own)=>{el.insertAdjacentHTML('beforeend',`<span class="part">The free map service didn't answer all our questions about ${own?'other roads':'this road'}, so ${yes?'some distances to the chargers are only estimates':'this may be too careful'}.</span><button type="button" id="again">Check again</button>`);$('again').onclick=()=>{done={};for(const [x,y] of legsOf(o.from,o.to)){for(const R of cache[x+'>'+y]||[])if(R.g)R.g.did={};if(own)for(const k of [x+'>'+y,y+'>'+x])WIDE.off?.delete(k)}if(own)leftOpen(keyOf(o.from,o.to),0);go()}};
 let bad='',done={},busy='',evs=[],last=null,o,opts=[],chosen=0,all=[],lim=0,bud=0,note='';
 const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const hm=m=>{m=Math.round(m);return `${m/60|0} h ${m%60} min`};
 const clock=m=>{const x=Math.round(o.start+m),d=x/1440|0,H=(x/60|0)%24;return `${H%12||12}:${String(x%60).padStart(2,'0')} ${H<12?'am':'pm'}${d===1?' next day':d?' on day '+(d+1):''}`};
 // Clock time when a trip would be on the Bandipur road while it's shut, or ''
 const shut=(p,road)=>{const R=routeOf(o.from,o.to,road||0);if(!R.forest||p.fail)return '';
- for(const d of R.forest){let t=0,at=0;for(const i of p.items)if(i.d<d){t+=driveMin(R,at,i.d,o.start+t)+(i.bat?0:i.down?5:10+i.min);at=i.d}
+ const halts=[...p.items.map(i=>[i.d,i.bat?0:i.down?5:10+i.min]),...(p.stays||[]).map(x=>[x.d,x.min])].sort((a,b)=>a[0]-b[0]);
+ for(const d of R.forest){let t=0,at=0;for(const [k,m] of halts)if(k<d){t+=driveMin(R,at,k,o.start+t)+m;at=k}
   t+=driveMin(R,at,d,o.start+t);const h=(o.start+t)/60%24;if(h>=21||h<6)return clock(t)}return ''};
 const kmTo=(a,b)=>{const k=Math.round(b.d-a.d);return k<1?'less than 1 km ahead':k+' km ahead'};
 const listed=c=>c.src==='o'?`Listed on Open Charge Map, last checked by a volunteer on ${c.seen}.${c.as?" It doesn't give the power, so we've assumed "+c.kw+' kW.':''}`:c.src==='h'?`On HP's own charger list, read on ${c.seen}.`:c.src==='c'||c.src==='j'?`On ${c.src==='c'?'ChargeZone':'Jio-bp'}'s own station list, read on ${c.seen}. It doesn't give the power, so we've assumed ${c.kw===30?'60 kW, or 30 kW a plug':c.kw+' kW'}.`:c.src==='m'?`On map websites, with no date, and on the government's list of October 2025, so it may be old. We read the websites on ${c.seen}.`:c.src==='v'?`On Voltran's own station list, read on ${c.seen}. It says its chargers are 120 kW.`:c.src==='t'?`On Tata Motors' own list of its 120 kW MegaChargers, read on ${c.seen}.`:c.src==='g'?c.as?`Opened by the Ladakh government, in its news of ${c.seen}. It doesn't give the power, so we've assumed 30 kW a plug.`:`On the Uttarakhand government's list of fast chargers on the Char Dham roads, in the news of ${c.seen}.`:c.src==='b'?`On the government's list of public chargers (BEE), as of ${c.seen}. Some on that list aren't switched on, so check first.`:c.src==='w'?`On ${c.co}'s own page, read on ${c.seen}.`:c.src==='r'?`In a news report of ${c.seen}. It doesn't name the plug, so check that it's CCS2.`:c.src==='s'?`Listed as public, with a CCS2 plug, in Spinny's guide to Sikkim, read on ${c.seen}. It doesn't give the power, so we've assumed 60 kW, or 30 kW a plug.`:`From company news, ${c.seen}.`;
@@ -2766,12 +2855,32 @@ function draw(){
   if(!i.here)pts.push([i.d,i.arr]);if(!i.down)pts.push([i.d,i.dep]);
   marks+=`<circle cx="${x(i.c.d)}" cy="${y(i.arr)}" r="${big?11:5}" fill="${i.down?'var(--red)':'var(--y)'}"/><text x="${x(i.c.d)}" y="${y(i.arr)+5}" text-anchor="middle" style="fill:${i.down?'var(--bg)':'#17171a'}">${++n&&!big?'':i.down?(n--,'×'):n}</text>`;
   if(!i.down&&x(i.c.d)-lx>38){lx=x(i.c.d);marks+=`<text x="${lx}" y="${y(i.dep)-8}" text-anchor="middle">${i.dep}%</text>`}}
- pts.push([last.D,last.arr]);
+ for(const x of last.stays)if(x.dep>x.arr)pts.push([x.d,x.arr],[x.d,x.dep]);
+ pts.push([last.D,last.arr]);pts.sort((a,b)=>a[0]-b[0]);
  const line=pts.map(p=>x(p[0])+','+y(p[1])).join(' ');
  s.innerHTML=[0,50,100].map(v=>`<line x1="36" x2="${W-16}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="0" y="${y(v)+5}">${v}%</text>`).join('')
  +`<polygon points="${x(0)},${y(0)} ${line} ${x(last.D)},${y(0)}" fill="var(--y)" opacity=".55"/><polyline points="${line}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>${marks}
  <text x="36" y="${H-8}">${short(o.from)}</text><text x="${W-16}" y="${H-8}" text-anchor="end">${short(o.to)}, ${last.D} km</text>`;
 }
+// ---------- What drivers say about a charger ----------
+// DB: the address of our free database (Google Firebase). It holds one line for each phone and charger: the charger's code and a random number, then 'ok', 'down' or 'no' (taken back) and the time. No name, no car, no trip. The random number is a new one for each charger, so nobody can see that two lines came from the same phone.
+// WORD: the answers of the last 60 days, by charger, the newest first. MYWORD: what this phone said: [its random number for this charger, the answer, the time, 1 if it still has to be sent]
+const DB='https://plan-b-97314-default-rtdb.asia-southeast1.firebasedatabase.app',WORDDAYS=60,WORD={},MYWORD={};
+try{Object.assign(MYWORD,JSON.parse(localStorage.getItem('plan-b-word')||'{}'))}catch{}
+const wordKeep=()=>{try{localStorage.setItem('plan-b-word',JSON.stringify(MYWORD))}catch{}};
+const wordAsk=async(u,x={})=>{const c=new AbortController(),k=setTimeout(()=>c.abort(),9000);try{const r=await fetch(DB+u,{...x,signal:c.signal});if(!r.ok)throw Object.assign(Error(r.status),{no:r.status>399&&r.status<500});return await r.json()}finally{clearTimeout(k)}};
+// What couldn't be sent stays on the phone, and goes out when there's a signal again
+let wordBusy=0,wordAt=0;
+const wordSend=async()=>{if(!DB||wordBusy)return;wordBusy=1;try{for(const id in MYWORD){const m=MYWORD[id];while(m[3]){const v=m[1];try{await wordAsk(`/r/${id}_${m[0]}.json`,{method:'PUT',body:JSON.stringify({v:v||'no',t:{'.sv':'timestamp'}})})}catch(e){if(!e.no)throw e}if(m[1]===v)m[3]=0}}}catch{}wordBusy=0;wordKeep()};
+const wordSay=(id,v)=>{const m=MYWORD[id]??=[[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('')];m[1]=v;m[2]=Date.now();m[3]=1;wordKeep();return wordSend()};
+const wordGet=async()=>{if(!DB||Date.now()-wordAt<3e5)return false;wordAt=Date.now();try{const j=await wordAsk(`/r.json?orderBy=%22t%22&startAt=${Date.now()-WORDDAYS*864e5}&limitToLast=5000`)||{};for(const k in WORD)delete WORD[k];
+ for(const k in j){const [id,who]=k.split('_'),x=j[k];if(x&&(x.v==='ok'||x.v==='down')&&x.t>0&&MYWORD[id]?.[0]!==who)(WORD[id]??=[]).push([x.v,x.t])}
+ for(const k in WORD)WORD[k].sort((p,q)=>q[1]-p[1]);return true}catch{wordAt=0;return false}};
+const wordDay=t=>{const d=Math.round((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5);return d<1?'today':d===1?'yesterday':d<15?d+' days ago':'on '+new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'long'})};
+const wordLine=id=>{if(!DB)return '';const l=WORD[id]||[],m=MYWORD[id],mine=m?.[1]&&Date.now()-m[2]<WORDDAYS*864e5,n=l.length,ok=l.filter(x=>x[0]==='ok').length;
+ return (mine?`<p class="word ${m[1]}">You said it ${m[1]==='ok'?'worked':'was down'} ${wordDay(m[2])}. ${m[3]?"Other drivers will see that when you have a signal.":'Other drivers can see that.'}</p>`:'')+
+ (n?`<p class="word ${l[0][0]}">${l[0][0]==='ok'?'✓ It worked for a driver':'✕ A driver said it was down'} ${wordDay(l[0][1])}.${n>1?` It worked for ${ok} of ${n} drivers in the last ${WORDDAYS} days.`:''}</p>`:'')};
+addEventListener('online',()=>wordSend());
 // ---------- Check before you leave ----------
 // keep: the kind of plan to stay with when the plan changes. cut: the charger the driver just marked, until we've said what changed. later: what the driver told us on the way, while the roads of a kept trip load.
 // readAt: the stop whose reviews were opened last. land: go back to that stop after the page was loaded again
@@ -2792,8 +2901,12 @@ const said=(c,st)=>{const n=st.length,d=Math.round(last.t-c.t),long=m=>m<60?m+' 
  return `<p><b>${c.name} is out.</b> Here's a new plan from ${short(o.from)}, with ${stops}. It ${andList(does)}.${$('ans').className==='risk'&&c.k!=='risk'?' <b>Careful, this one is riskier.</b> <a href="#ans">See why</a>.':''}${add?` ${add===1?n===1?'The stop':'One stop':n===add?'The stops':add+' stops'} ${add===1?'is':'are'} new, so check ${add===1?'it':'them'} too.`:''}${note?' '+note.trim():''}</p><button type="button" data-ck="${c.id}" data-v="">Undo</button>`};
 // The three buttons at a stop. asks: the stop where "It's down" was tapped, until the driver says where they are: planning from the start and rerouting on the way are two different things
 let asks='';
+// "It worked" is for a driver who charged there. "Looks fine" only means that the reviews look good
+const worked=id=>DB?`<button type="button" data-word="${id}" aria-pressed="${MYWORD[id]?.[1]==='ok'}">${MYWORD[id]?.[1]==='ok'?'✓ It worked':'It worked'}</button>`:'';
+const onWay=c=>{const id=idOf(c);return `${wordLine(id)}<div class="ckb${DB?'':' two'}"><a href="${seeUrl(c)}" target="_blank" rel="noopener" aria-label="See reviews of ${c.name} on Google Maps">Reviews</a>${worked(id)}<button type="button" data-id="${c.id}" aria-label="${c.name}: I'm here, it's down">I'm here, it's down</button></div>`};
+const wordShow=id=>{if(!last||last.fail)return;last.items.filter(i=>!i.down&&!i.bat).forEach((i,k)=>{const b=idOf(i.c),e=$('ck-'+b)?.querySelector('.ckw');if(e&&(!id||id===b))e.innerHTML=evs.length?onWay(i.c):tools(i,k+1)})};
 const tools=(i,n)=>{const c=i.c,id=idOf(c),ok=fine(i),ask=asks===id;
- return `<div class="ckb" role="group" aria-label="Stop ${n}, ${c.name}"><a href="${seeUrl(c)}" target="_blank" rel="noopener" data-at="${id}" aria-label="See reviews of ${c.name} on Google Maps">Reviews</a><button type="button" data-ck="${id}" data-v="ok" aria-pressed="${ok}">${ok?'✓ Fine':'Looks fine'}</button><button type="button" data-ask="${id}" aria-expanded="${ask}">It's down</button>${ask?`<p>Where are you now?</p><div class="ask"><button type="button" data-ck="${id}" data-v="down">Not left yet</button><button type="button" data-id="${c.id}">At this charger</button></div>`:''}</div>${ok&&MINE[id][1]!==day()?`<p class="s">You checked it on ${MINE[id][1]}.</p>`:''}`};
+ return `${wordLine(id)}<div class="ckb${DB?' four':''}" role="group" aria-label="Stop ${n}, ${c.name}"><a href="${seeUrl(c)}" target="_blank" rel="noopener" data-at="${id}" aria-label="See reviews of ${c.name} on Google Maps">Reviews</a><button type="button" data-ck="${id}" data-v="ok" aria-pressed="${ok}">${ok?'✓ Fine':'Looks fine'}</button>${worked(id)}<button type="button" data-ask="${id}" aria-expanded="${ask}">It's down</button>${ask?`<p>Where are you now?</p><div class="ask"><button type="button" data-ck="${id}" data-v="down">Not left yet</button><button type="button" data-id="${c.id}">At this charger</button></div>`:''}</div>${ok&&MINE[id][1]!==day()?`<p class="s">You checked it on ${MINE[id][1]}.</p>`:''}`};
 // What the driver checked so far. same: only something at this one stop changed, so the message above the list stays and nothing moves
 function checks(same){
  const top=()=>(same&&$('ck-'+same)||$('list')).getBoundingClientRect().top,y=same?top():0;
@@ -2815,69 +2928,117 @@ const tell=(id,v)=>{if(Date.now()<quiet)return;const key=o.from+'>'+o.to,m=MINE[
  if(v==='ok'&&m?.[0]==='ok')v='';
  if(v!=='down'&&m?.[0]!=='down'){asks='';mark(id,v,day(),1,name,key,0,Date.now());checks(id);$('list').querySelector(`[data-ck="${id}"][data-v=ok]`)?.focus({preventScroll:true});readAt='';keepTrip();return}
  keep=opts[chosen]?.tags[0]||m?.[7]||'';readAt='';cut={id,name,back:!v,t:last.t,cost:last.cost,by:last.by.join(),k:$('ans').className,ids:last.items.filter(i=>i.c).map(i=>idOf(i.c))};
- mark(id,v,day(),1,name,key,WIDE.has(key)?1:0,Date.now(),keep);
+ mark(id,v,day(),1,name,key,legsOf(o.from,o.to).some(([x,y])=>WIDE.has(x+'>'+y))?1:0,Date.now(),keep);
  // Put back? Then start from our own highways again, if that's what the trip was on
- if(!v&&!m[5])for(const k of [key,o.to+'>'+o.from])if(WIDE.has(k)){WIDE.delete(k);delete cache[k]}
+ if(!v&&!m[5])for(const k of legsOf(o.from,o.to).flatMap(([x,y])=>[x+'>'+y,y+'>'+x]))if(WIDE.has(k)){WIDE.delete(k);delete cache[k]}
  evs=[];go();if($('out').hidden)$('msg').scrollIntoView({block:'nearest'})};
 document.addEventListener('click',e=>{const a=e.target.closest('#list a[data-at]'),b=e.target.closest('button');
  if(a){readAt=a.dataset.at;keepTrip()}
  else if(b?.dataset.ask){if(Date.now()<quiet)return;const id=b.dataset.ask;asks=asks===id?'':id;checks(id);$('list').querySelector(`[data-ask="${id}"]`)?.focus({preventScroll:true})}
+ else if(b?.dataset.word){const id=b.dataset.word,on=MYWORD[id]?.[1]==='ok';wordSay(id,on?'':'ok').then(()=>wordShow(id));if(!on&&!evs.length&&MINE[id]?.[0]!=='ok')tell(id,'ok');wordShow(id);$('list').querySelector(`[data-word="${id}"]`)?.focus({preventScroll:true})}
  else if(b?.dataset.ck)tell(b.dataset.ck,b.dataset.v);
  // "It's down" in the list of stops means that you're there. Not left yet? Then plan around it from the start instead
- else if(b?.id==='notYet'){const id=evs[0].id.split('-')[0];evs=[];last=trip(o,[]);tell(id,'down')}});
+ else if(b?.id==='notYet'){const id=evs[0].id.split('-')[0];if(DB&&MYWORD[id]?.[1]==='down')wordSay(id,'');evs=[];last=trip(o,[]);tell(id,'down')}});
 // Phones often load a page again after you've been in another app. So the trip and the checks stay in this tab, on this device, for a day
 const TRIP='plan-b-trip';
-const keepTrip=()=>{if(!noKeep)try{sessionStorage.setItem(TRIP,JSON.stringify({t:Date.now(),v:Object.fromEntries(ids.map(i=>[i,$(i).value])),spots:['from','to'].map(i=>$(i).value).filter(n=>SPOT[n]).map(n=>({n,p:SPOT[n],s:STATE[n]})),evs:later||evs,tag:keep||opts[chosen]?.tags[0]||'',mine:MINE,at:readAt}))}catch{}};
+const keepTrip=()=>{if(!noKeep)try{sessionStorage.setItem(TRIP,JSON.stringify({t:Date.now(),v:Object.fromEntries(ids.map(i=>[i,$(i).value])),spots:ENDS.map(i=>$(i).value).filter(n=>SPOT[n]).map(n=>({n,p:SPOT[n],s:STATE[n]})),evs:later||evs,tag:keep||opts[chosen]?.tags[0]||'',mine:MINE,at:readAt}))}catch{}};
 // The roads from the route service too, with everything we measured. Otherwise the plan could come back with other stops, and only after half a minute, or not at all without a signal
 const TRIPROADS='plan-b-roads';
 // did: the settings that these roads were fully looked at for. Going back to one of them, with Undo for example, needs no new questions
 const setDid=(key,sig,part)=>cache[key]?.forEach(R=>{if(R.g)(R.g.did??={})[sig]=!!part}),did=(key,sig)=>{const l=cache[key];return l?.length&&l.every(R=>R.g?.did&&sig in R.g.did)?{part:l[0].g.did[sig]}:null};
 const poly=L=>{let o='',a=0,b=0;const put=v=>{v=v<0?~(v<<1):v<<1;while(v>=32){o+=String.fromCharCode((32|v&31)+63);v>>=5}o+=String.fromCharCode(v+63)};for(const p of L){const x=Math.round(p[0]*1e5),y=Math.round(p[1]*1e5);put(x-a);put(y-b);a=x;b=y}return o};
-const keepRoads=(key,sig,part)=>{if(!noKeep)try{const l=(cache[key]||[]).filter(R=>R.g);sessionStorage.setItem(TRIPROADS,JSON.stringify({key,wide:WIDE.has(key),off:!!WIDE.off?.has(key),open:isOpen(key),cross:CROSS.has(key),tried:cache[key]?.tried,l:l.map(({g})=>({s:poly(g.L),km:g.km,t:g.steps,h:g.h,k:g.known,m:g.m,keep:g.keep,out:g.out,b:g.F?.known,did:{[sig]:!!part}}))}))}catch{try{sessionStorage.removeItem(TRIPROADS)}catch{}}};
-const keptRoads=()=>{try{const d=JSON.parse(sessionStorage.getItem(TRIPROADS));if(!d?.key)return;const [a,b]=d.key.split('>'),two=[d.key,b+'>'+a];for(const k of two){if(d.off)(WIDE.off??=new Set()).add(k);if(d.open)OPEN.add(k+downs());if(d.wide)WIDE.add(k);if(d.cross)CROSS.add(k)}
+const didAll=sig=>{const l=legsOf(o.from,o.to).filter(([x,y])=>looked(x,y)).map(([x,y])=>did(x+'>'+y,sig));return l.length&&l.every(Boolean)?{part:l.some(x=>x.part)}:null};
+const keepRoads=(sig,part)=>{if(!noKeep)try{const full=keyOf(o.from,o.to);sessionStorage.setItem(TRIPROADS,JSON.stringify(legsOf(o.from,o.to).map(([a,b])=>{const key=a+'>'+b,l=(cache[key]||[]).filter(R=>R.g);return {full,key,wide:WIDE.has(key),off:!!WIDE.off?.has(key),open:isOpen(full),cross:CROSS.has(key),tried:cache[key]?.tried,l:l.map(({g})=>({s:poly(g.L),km:g.km,t:g.steps,h:g.h,k:g.known,m:g.m,keep:g.keep,out:g.out,b:g.F?.known,did:{[sig]:!!part}}))}})))}catch{try{sessionStorage.removeItem(TRIPROADS)}catch{}}};
+const keptRoads=()=>{try{for(const d of [].concat(JSON.parse(sessionStorage.getItem(TRIPROADS))||[]))keptRoad(d)}catch{}};
+const keptRoad=d=>{try{if(!d?.key)return;const [a,b]=d.key.split('>'),two=[d.key,b+'>'+a];if(d.open)leftOpen(d.full||d.key,1);for(const k of two){if(d.off)(WIDE.off??=new Set()).add(k);if(d.wide)WIDE.add(k);if(d.cross)CROSS.add(k)}
  if(!d.l.length)return;const gs=d.l.map(r=>{const L=line(r.s),g={L,km:r.km,at:walk(L,r.km),steps:r.t,h:r.h,known:r.k||{},m:r.m,keep:r.keep,out:r.out,did:r.did};g.F=flipped(g);Object.assign(g.F.known,r.b);return g});
  cache[two[0]]=Object.assign(gs.map(g=>shape(g,a,b,g.known)),{tried:d.tried});cache[two[1]]=gs.map(g=>shape(g.F,b,a,g.F.known))}catch{}};
 const keptTrip=()=>{try{const d=JSON.parse(sessionStorage.getItem(TRIP));if(!d?.v||Date.now()-d.t>DAY)return;d.spots.forEach(addSpot);for(const id in d.mine)if(Date.now()-d.mine[id][6]<DAY)MINE[id]=d.mine[id];keep=d.tag||'';land=readAt=d.at||'';keptRoads();return d}catch{}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)keepTrip()});
+// ---------- Share or save a trip, and the way back ----------
+// A trip as a link. It's all behind the #, a part that browsers don't send to any website. A place that was typed goes in with its spot on the map
+const spotText=n=>SPOT[n]?`${/^My location/.test(n)?'A place near '+nearTo({n,p:SPOT[n],s:STATE[n]}).n:n}@${SPOT[n].map(x=>+x.toFixed(5))}@${/^(Your|Where)/.test(STATE[n]||'')?'':STATE[n]||''}`:n;
+const tripLink=keepNow=>{const q=new URLSearchParams(),c=$('car').value;q.set('from',spotText(o.from));q.set('to',spotText(o.to));for(const m of o.mid)q.append('stop',[spotText(m.n),m.min,m.to].join('*'));
+ q.set('car',c);q.set('ver',MODELS[c]?.[o.ver]?.[0]||'');for(const i of ['age','soc','end','ppl','bag'])q.set(i,$(i).value);
+ let d=$('dep').value;if(d==='now'&&!keepNow){const h=[...$('dep').options].map(x=>x.value).filter(x=>x.includes(':')),m=x=>+x.slice(0,2)*60+ +x.slice(3),far=x=>{const y=Math.abs(m(x)-o.start);return Math.min(y,1440-y)};d=h.reduce((a,b)=>far(b)<far(a)?b:a)}q.set('dep',d);
+ if(lim)q.set('lim',lim);if(bud)q.set('bud',bud);const t=opts[chosen]?.tags[0];if(t&&t!=='Recommended')q.set('plan',t);const x=outs().map(([id])=>id);if(x.length)q.set('out',x.join());return q.toString()};
+// Back from a link to a trip. It can come from anyone, so only what we know gets in, and names lose every sign that could be code
+const readLink=h=>{let q;try{q=new URLSearchParams(h.replace(/^#/,''))}catch{return}
+ const spot=t=>{const [n,p,s]=(t||'').split('@');if(p==null)return PART[n]||STATE[n]&&!SPOT[n]?n:'';const [a,b]=p.split(',').map(Number),m=clean(n).slice(0,120);return m&&a>6&&a<37.5&&b>68&&b<97.5?addSpot({n:m,s:clean(s).slice(0,40),p:[a,b]}):''};
+ const from=spot(q.get('from')),to=spot(q.get('to')),car=q.get('car')||'';if(!from||!to||!MODELS[car])return;
+ const v={car,ver:String(Math.max(0,MODELS[car].findIndex(x=>x[0]===q.get('ver'))))},put=(i,n)=>{v[i]=PART[n]?PART[n].city:n;v[i+'A']=PART[n]?.area||''};put('from',from);put('to',to);
+ for(const i of ['age','soc','end','ppl','bag','dep','lim','bud']){const x=q.get(i);if(x!=null&&/^[\d:.]+$|^now$/.test(x))v[i]=x}
+ q.getAll('stop').slice(0,MIDS.length).forEach((t,i)=>{const [n,min,to]=t.split('*'),x=spot(n);if(x){put(MIDS[i],x);v[MIDS[i]+'S']=min;v[MIDS[i]+'C']=to}});
+ for(const id of (q.get('out')||'').split(',').slice(0,40)){const c=/^\w+$/.test(id)&&(REAL.find(c=>idOf(c)===id)||EXTRA.find(c=>c.id===id));if(c)MINE[id]=['down',day(),1,c.name,from+'>'+to,0,Date.now(),'']}
+ return {v,tag:clean(q.get('plan')||'')}};
+// hello: a line above the plan, until the driver changes something
+let hello='';const greet=()=>{if(hello&&!evs.length&&!$('msg').innerHTML&&!$('out').hidden){$('msg').className='ok';$('msg').innerHTML=`<p>${hello}</p>`}};
+const openTrip=(h,text)=>{for(const id in MINE)delete MINE[id];for(const k in cache)delete cache[k];for(const k in OWN)delete OWN[k];const d=readLink(h);if(!d)return false;hello=text;evs=[];later=cut=null;readAt=land='';chosen=0;for(const i of MIDS)if(d.v[i]==null)d.v[i]=d.v[i+'A']='';lim=bud=0;keep=d.tag;start(d);greet();return true};
+const tripName=()=>{const n=x=>short(PART[x]?x:cityOf(x));return `${n(o.from)} to ${n(o.to)}`},tripSum=()=>{const n=last.items.filter(i=>i.c&&!i.down&&!i.bat).length;return `${last.D.toLocaleString('en-IN')} km, ${n?n+` charging stop${n>1?'s':''}`:'no charging stops'}, ${hm(last.t)}`};
+const tripText=()=>{const st=last.items.filter(i=>i.c&&!i.down&&!i.bat),all=[...st.map(i=>({d:i.d,t:`${i.c.name}: arrive ${clock(i.at)} with ${i.arr}%, charge to ${i.dep}%`})),...last.stays.map(s=>({d:s.d,t:`Stop in ${short(s.n)}: arrive ${clock(s.at)}${s.min?', leave '+clock(s.at+s.min):''}`}))].sort((a,b)=>a.d-b.d);
+ return [`${tripName()} in a ${$('car').value}: ${tripSum()}.`,`Leave ${clock(0)} with ${o.soc}%.`,...all.map((x,i)=>`${i+1}. ${x.t}`),`Arrive ${clock(last.t)} with ${last.arr}%.`].join('\n')};
+// Trips saved on this phone: [the link, name, car and length, day]
+const SAVED='plan-b-saved',savedList=()=>{try{const l=JSON.parse(localStorage.getItem(SAVED)||'[]');return Array.isArray(l)?l.filter(x=>Array.isArray(x)&&typeof x[0]==='string'):[]}catch{return []}},putSaved=l=>{try{localStorage.setItem(SAVED,JSON.stringify(l));return true}catch{return false}};
+const isSaved=()=>last&&!last.fail&&savedList().some(x=>x[0]===tripLink(1));
+const showSaved=()=>{const l=savedList();$('saved').hidden=!l.length;$('savedN').textContent=`Your saved trips (${l.length})`;$('savedL').innerHTML=l.map((x,i)=>`<li><button type="button" data-open="${i}"><b>${clean(x[1])}</b><span>${clean(x[2])}</span></button><button type="button" class="x" data-drop="${i}" aria-label="Remove ${clean(x[1])}">Remove</button></li>`).join('')};
+const showKeep=()=>{const on=isSaved();$('save').textContent=on?'✓ Saved':'Save this trip';$('save').setAttribute('aria-pressed',on);$('wayBack').textContent=`Plan the way back`;$('linkNote').textContent=[o.from,o.to,...o.mid.map(m=>m.n)].some(n=>SPOT[n])?'The link shows the exact places you typed, so only send it to people you trust.':''};
+const keepSay=t=>{$('keepNote').innerHTML=t};
+const swap=()=>{const get=i=>[$(i).value,$(i+'A').value],put=(i,[n,a])=>{$(i).value=n;$(i+'Q').value=n;setPart(i,a||'')},f=get('from'),t=get('to'),on=MIDS.filter(i=>$(i).value),m=on.map(i=>[get(i),$(i+'S').value,$(i+'C').value]).reverse();put('from',t);put('to',f);on.forEach((i,k)=>{put(i,m[k][0]);$(i+'S').value=m[k][1];$(i+'C').value=m[k][2]});evs=[];later=cut=null;keep=readAt=land='';chosen=0};
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='share'){keepSay('');const u=location.href.split(/[?#]/)[0]+'#'+tripLink(),text=tripText();
+  if(navigator.share)try{await navigator.share({title:'Plan B: '+tripName(),text,url:u});return}catch(x){if(x.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+'\n'+u);keepSay('Copied. Paste it into a message.')}catch{keepSay(`Copy this link:<input id="linkBox" readonly aria-label="Link to this trip">`);$('linkBox').value=u;$('linkBox').select()}}
+ else if(b.id==='save'){const h=tripLink(1),l=savedList(),was=l.length,rest=l.filter(x=>x[0]!==h),on=rest.length<was;if(!on)rest.unshift([h,tripName()+(o.mid.length?' with '+(o.mid.length>1?o.mid.length+' stops on the way':'a stop in '+short(cityOf(o.mid[0].n))):''),`${$('car').value}, ${tripSum()}`,day()]);
+  keepSay(!putSaved(rest.slice(0,40))?"This browser doesn't let us save anything.":on?'Removed from your saved trips.':'Saved on this phone. You\'ll find it at the top of the page.'+(/iP(hone|ad|od)/.test(navigator.userAgent)&&!navigator.standalone?' Safari may delete it if you don\'t open Plan B for a week, so also send yourself the link.':''));showSaved();showKeep()}
+ else if(b.id==='wayBack'||b.id==='swap'){hello=b.id==='wayBack'?`This is the way back, starting with ${$('soc').value}% battery. If you'll have less, change that above.`:'';swap();go();greet();if(b.id==='wayBack'){const x=$('out').hidden?$('msg'):$('msg').innerHTML?$('msg'):$('out');x.scrollIntoView({block:'start'})}}
+ else if(b.dataset.open){const x=savedList()[+b.dataset.open];if(x&&openTrip(x[0],''))($('out').hidden?$('msg'):$('out')).scrollIntoView({block:'start'})}
+ else if(b.dataset.drop){const l=savedList();l.splice(+b.dataset.drop,1);putSaved(l);showSaved();if(last&&!last.fail)showKeep()}
+ else if(b.id==='addMid'){const i=MIDS.find(i=>$(i+'B').hidden);if(i){$(i+'B').hidden=false;showMids();$(i+'Q').focus()}}
+ else if(b.dataset.mid){const i=b.dataset.mid,had=$(i).value;
+  // The ones after it move up
+  const k=MIDS.indexOf(i);for(let j=k;j<MIDS.length;j++){const a=MIDS[j],n=MIDS[j+1],on=n&&!$(n+'B').hidden;$(a).value=on?$(n).value:'';$(a+'Q').value=$(a).value;setPart(a,on?$(n+'A').value:'');$(a+'S').value=on?$(n+'S').value:'60';$(a+'C').value=on?$(n+'C').value:'0';$(a+'B').hidden=!on;if(!on)break}
+  showMids();$('addMid').focus();if(had){evs=[];later=cut=null;keep=readAt=land=hello='';chosen=0;go()}}});
+addEventListener('hashchange',()=>{if(location.hash.includes('from=')&&openTrip(location.hash,'Someone shared this trip with you. Change anything you like above.'))history.replaceState(null,'',location.pathname+location.search)});
+const showMids=()=>{const n=MIDS.filter(i=>!$(i+'B').hidden).length;$('addMid').hidden=n===MIDS.length;$('addMid').textContent=n?'+ Add another stop':'+ Add a stop on the way'};
 function go(){
  keepTrip();asks='';
- o=Object.fromEntries(ids.map(i=>[i,i==='from'||i==='to'?place(i):+$(i).value]));
+ o=Object.fromEntries(ids.map(i=>[i,i==='from'||i==='to'?place(i):+$(i).value]));o.mid=MIDS.map(i=>({n:place(i),min:+$(i+'S').value,to:+$(i+'C').value})).filter(m=>m.n);
  const blank=i=>$(i).value==='',ready=i=>!blank(i);
  const v=$('dep').value,w=new Date();o.start=v==='now'?w.getHours()*60+w.getMinutes():v?+v.slice(0,2)*60+ +v.slice(3):420;
  const sp=$('car').value&&ready('ver')&&ready('age')?o.spec=specOf($('car').value,o.ver,o.age):null;$('spec').hidden=!sp;
  if(sp)$('spec').innerHTML=`<b>About ${Math.round(100/useOf({...o,ppl:o.ppl||1})/5)*5} km</b> on a full charge at highway speeds${o.age?`, after ${o.age} year${o.age>1?'s':''} of wear`:''}. ${sp.tested?'From a road test':'An estimate'}. Fast charges at about ${sp.kw} kW.`;
  // What the closed part of the form says
  const sumUp=()=>{$('restS').innerHTML=`Leaving ${v==='now'?'now':'at '+clock(0)} with <b>${o.soc}% battery</b>, arriving with ${o.end}%. ${o.ppl===1?'1 person':o.ppl+' people'}, ${o.bag?o.bag+' kg of luggage':'no luggage'}.${lim?` At most ${hm(lim)}.`:''}${bud?` At most ${rs(bud)}.`:''}`};sumUp();
- $('late').hidden=!!globalThis.CHARGERS;const both=o.from&&o.to,key=o.from+'>'+o.to,any=both&&cityOf(o.from)!==cityOf(o.to)&&looked(o.from,o.to),wait=any&&!cache[key]?.length;
- const one=cityOf(o.from)===cityOf(o.to),far=both&&!one&&!any&&!roadsOf(o.from,o.to).length,dest=o.to?short(cityOf(o.to)):'Where to?',km=both&&!far&&!wait?one?0:routeOf(o.from,o.to).D:'?';
+ $('late').hidden=!!globalThis.CHARGERS;const both=o.from&&o.to,legs=(MID=both&&o.mid.length?{a:o.from,b:o.to,l:o.mid}:null,legsOf(o.from,o.to)),key=keyOf(o.from,o.to),one=legs.some(([x,y])=>cityOf(x)===cityOf(y)),any=both&&!one&&legs.some(([x,y])=>looked(x,y)),wait=any&&legs.some(([x,y])=>looked(x,y)&&!cache[x+'>'+y]?.length);
+ const keyNow=()=>{const m=MIDS.map(place).filter(Boolean);return [place('from'),...m,place('to')].join('>')},cross=both&&any&&crosses(o.from,o.to),far=both&&!one&&!any&&!roadsOf(o.from,o.to).length,dest=o.to?short(cityOf(o.to)):'Where to?',km=both&&!far&&!wait?one?0:routeOf(o.from,o.to).D:'?';
  $('msTo').textContent=dest;{const m=$('msTo'),z=Math.min(22,155/dest.length);m.setAttribute('font-size',z);const w=m.getComputedTextLength();if(w>82)m.setAttribute('font-size',z*82/w)}
  $('msKm').textContent=km.toLocaleString('en-IN');$('msKm').setAttribute('font-size',km>999?35:42);
  const msg=$('msg');msg.innerHTML='';msg.className='';
- if(wait&&bad!==key){findRoads(o.from,o.to).then(()=>{if(place('from')+'>'+place('to')===key)go()},()=>{if(place('from')+'>'+place('to')===key){if(back(o.from,o.to)){leftOpen(key,!NOWAY[key]);go()}else{bad=key;go();bad=''}}})}
+ if(wait&&bad!==key){findAll(o.from,o.to).then(()=>{if(keyNow()===key)go()},()=>{if(keyNow()===key){if(narrow(o.from,o.to)){leftOpen(key,!noWay(o.from,o.to));go()}else{bad=key;go();bad=''}}})}
  const NEED={car:'your car',ver:'its version',age:"the car's age",from:'where you start',to:'where you\'re going'};
  const miss=Object.keys(NEED).filter(i=>blank(i)&&!((i==='ver'||i==='age')&&$(i+'L').hidden));
  $('need').hidden=!miss.length;
  if(miss.length){
   $('out').hidden=true;lim=bud=0;for(const i of ['lim','bud']){$(i).innerHTML='<option value="0">No limit</option>';$(i).disabled=true}
   const l=miss.map(i=>NEED[i]);$('needs').textContent=(!$('car').value&&!both&&!o.from&&!o.to?'Choose your car, where you start and where you\'re going. We\'ll plan the charging stops, with backups, time and cost.':`Still needed: ${l.length>1?l.slice(0,-1).join(', ')+' and '+l.at(-1):l[0]}.`);return}
- if(one){$('out').hidden=true;msg.innerHTML=`<p>${o.from===o.to?'Pick two different places to plan a trip.':`Both places are in ${cityOf(o.to)==='Delhi'?'Delhi NCR':cityOf(o.to)}. Plan B is for longer trips, so pick another town for one of them.`}</p>`;return}
+ if(one){$('out').hidden=true;msg.innerHTML=`<p>${o.mid.length?'A stop on the way has to be in another town than the places before and after it. Pick another one, or remove it.':o.from===o.to?'Pick two different places to plan a trip.':`Both places are in ${cityOf(o.to)==='Delhi'?'Delhi NCR':cityOf(o.to)}. Plan B is for longer trips, so pick another town for one of them.`}</p>`;return}
  if(wait){$('out').hidden=true;
-  if(bad===key&&NOWAY[key]){msg.className='no';msg.innerHTML=`<p><b class="big">✕ Not possible by road</b>${NOWAY[key]}</p>`}
+  if(bad===key&&noWay(o.from,o.to)){msg.className='no';msg.innerHTML=`<p><b class="big">✕ Not possible by road</b>${noWay(o.from,o.to)}</p>`}
   else if(bad===key){msg.innerHTML="<p><b>We couldn't get the road for this trip.</b> The free map service may be busy or your internet may be off.</p><button type=\"button\" id=\"again\">Try again</button>";$('again').onclick=()=>{bad='';go()}}
   else{msg.className='ok';msg.innerHTML='<p><b>Finding the real road…</b> This can take 5 to 15 seconds.</p>'}
   return}
  // On these roads, the chargers that the plan counts on are measured first
- const sig=any&&JSON.stringify([key,o.car,$('car').value,o.ver,o.age,o.soc,o.end,o.ppl,o.bag,o.start,downs()]);
- {const d=any&&!evs.length&&done.sig!==sig&&did(key,sig);if(d)done={sig,all:allPlans(o),part:d.part}}
+ const sig=any&&JSON.stringify([key,o.car,$('car').value,o.ver,o.age,o.soc,o.end,o.ppl,o.bag,o.start,downs(),...o.mid.map(m=>m.min+'/'+m.to)]);
+ {const d=any&&!evs.length&&done.sig!==sig&&didAll(sig);if(d)done={sig,all:allPlans(o),part:d.part}}
  if(any&&!evs.length&&done.sig!==sig){$('out').hidden=true;msg.className='ok';msg.innerHTML='<p><b>Checking the chargers along the road…</b> This can take 5 to 30 seconds.</p>';
-  if(busy!==sig){busy=sig;const q={...o};settle(q).catch(()=>({all:allPlans(q),failed:1})).then(r=>{if(busy===sig){busy='';done={sig,all:r.all,part:r.part};const n=LOOK[key];delete LOOK[key];if(n&&riskOf(r.all)>=n&&back(o.from,o.to))leftOpen(key,r.part||r.failed);if(!r.failed){setDid(key,sig,r.part);keepRoads(key,sig,r.part)}go()}})}
+  if(busy!==sig){busy=sig;const q={...o};settleAll(q).catch(()=>({all:allPlans(q),failed:1})).then(r=>{if(busy===sig){busy='';done={sig,all:r.all,part:r.part};const n=LOOK[key];delete LOOK[key];if(n&&riskOf(r.all)>=n&&narrow(o.from,o.to))leftOpen(key,r.part||r.failed);if(!r.failed){for(const [x,y] of legsOf(o.from,o.to))setDid(x+'>'+y,sig,r.part);keepRoads(sig,r.part)}go()}})}
   return}
  if(far){$('out').hidden=true;msg.innerHTML=`<p><b>We don't have the usual road from ${cityOf(o.from)} to ${cityOf(o.to)} yet.</b> The roads we have so far would take you a long way round.</p>`;return}
  if(!evs.length){
   all=any?done.all:allPlans(o);note='';
   // Not possible on our own highways? Then look at other roads before we say so
-  if(!any&&!one&&!all.length&&wider(o.from,o.to))return go();
-  if(!any&&!one&&all.length){const n=riskOf(all);if(n&&wider(o.from,o.to)){LOOK[key]=n;return go()}}
+  if(!any&&!one&&!all.length&&widen(o.from,o.to))return go();
+  if(!any&&!one&&all.length){const n=riskOf(all);if(n&&widen(o.from,o.to)){LOOK[key]=n;return go()}}
   // A new trip can make an old limit impossible, so drop it and say why
   if(all.length){
    const t=Math.min(...all.map(p=>p.t)),c=Math.min(...all.map(p=>p.cost));
@@ -2895,27 +3056,27 @@ function go(){
  const undo='<button type="button" id="undo">Undo</button>';
  if(r.fail&&r.near&&evs.length)msg.innerHTML=`<p><b>We can't get you all the way to ${o.to} from here.</b> You're ${Math.round(r.fail.d)} km in with ${r.fail.soc}% battery. Go to ${r.near.c.name}, ${kmTo(r.fail,r.near.c)}. You'll get there with about ${r.near.arr}%. Charge as much as you can there, then plan again from the nearest town.</p><a class="map" href="${legUrl(spot(r.near.c))}" target="_blank" rel="noopener">Go to ${short(r.near.c.name)} in Google Maps</a>${undo}`;
  else if(r.fail&&r.back)msg.innerHTML=`<p><b>We can't get you all the way to ${o.to} from here.</b> You're ${Math.round(r.fail.d)} km in with ${r.fail.soc}% battery, and no charger ahead is in reach. Go back to ${r.back.c.name}, about ${r.back.km} km the way you came. You'll get there with about ${r.back.arr}%. Charge as much as you can there, then plan again from the nearest town.</p><a class="map" href="${legUrl(spot(r.back.c))}" target="_blank" rel="noopener">Go back to ${short(r.back.c.name)} in Google Maps</a>${undo}`;
- else if(r.fail&&!evs.length){const a=whyNot(o);msg.className='no';msg.innerHTML=`<p><b class="big">✕ ${a.h}</b>${a.t}${any&&CROSS.has(key)?' The quickest road on the map goes through another country, so we only looked at roads inside India.':''}${a.cuts?' <a href="https://github.com/aadag30/Plan-B/issues/new" data-report="missing" target="_blank" rel="noopener">Know one there? Tell us on GitHub</a>':''}</p>`;if(any?done.part:isOpen(key))recheck(msg,0,!any);without(msg)}
+ else if(r.fail&&!evs.length){const a=whyNot(o);msg.className='no';msg.innerHTML=`<p><b class="big">✕ ${a.h}</b>${a.t}${cross?' The quickest road on the map goes through another country, so we only looked at roads inside India.':''}${a.cuts?' <a href="https://github.com/aadag30/Plan-B/issues/new" data-report="missing" target="_blank" rel="noopener">Know one there? Tell us on GitHub</a>':''}</p>`;if(any?done.part:isOpen(key))recheck(msg,0,!any);without(msg)}
  else if(r.fail)msg.innerHTML=evs.length?`<p><b>No safe charger left within reach.</b> You're ${Math.round(r.fail.d)} km in with ${r.fail.soc}% battery. Look for one near you in Google Maps. If there's none, stop somewhere safe and call roadside help.</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=EV%20charging%20station" target="_blank" rel="noopener">Look near you in Google Maps</a>${undo}`:'';
  else{
   const lk=r.items.findLastIndex(i=>i.ev!=null),le=r.items[lk]; // the last thing the driver told us
   if(le){const nx=r.items[lk+1],before=trip(o,evs.slice(0,-1)),diff=Math.round(r.t-before.t),low=r.arr<o.end?` You'll finish with ${r.arr}%, below the ${o.end}% you wanted.`:'';
-   if(le.down)msg.innerHTML=`<p><b>${le.c.name} is down. You're rerouted.</b> ${nx?`Go to ${nx.c.name}, ${kmTo(le,nx)}. You'll get there with ${nx.arr}%.`:'You have enough battery to finish the trip.'} ${diff>0?`Adds ${diff} min.`:'No time lost.'}${low}</p>${undo}${evs.length===1?'<button type="button" id="notYet">I haven\'t left yet</button>':''}`;
+   if(le.down)msg.innerHTML=`<p><b>${le.c.name} is down. You're rerouted.</b> ${DB?'We\'ve told other drivers too. ':''}${nx?`Go to ${nx.c.name}, ${kmTo(le,nx)}. You'll get there with ${nx.arr}%.`:'You have enough battery to finish the trip.'} ${diff>0?`Adds ${diff} min.`:'No time lost.'}${low}</p>${undo}${evs.length===1?'<button type="button" id="notYet">I haven\'t left yet</button>':''}`;
    else{const gap=le.want-le.arr;msg.className='ok';
     msg.innerHTML=`<p><b>Plan updated from ${le.arr}%.</b> ${gap?`That's ${Math.abs(gap)}% ${gap>0?'less':'more'} than we expected`:"That's what we expected"}${Math.abs(le.more)>2?`. Your car is using about ${Math.abs(le.more)}% ${le.more>0?'more':'less'} battery than planned, so we've counted that in from here.`:'.'} ${nx?nx.here?`Charge here to ${nx.dep}%.`:`Your next stop is ${nx.c.name}, ${kmTo(le,nx)}. You'll get there with ${nx.arr}%.`:'You have enough battery to finish the trip.'} ${diff>0?`Adds ${diff} min.`:diff<0?`Saves ${-diff} min.`:'No time lost.'}${low}</p>${undo}`}}
-  $('msKm').textContent=r.D.toLocaleString('en-IN');$('via').innerHTML=`${r.D.toLocaleString('en-IN')} km from ${o.from} to ${o.to}${r.by.length?`<span class="by">, via ${r.by.join(', ')}</span>`:''}`;
+  $('msKm').textContent=r.D.toLocaleString('en-IN');$('via').innerHTML=`${r.D.toLocaleString('en-IN')} km from ${o.from} to ${o.to}${o.mid.length?`, with ${o.mid.length>1?'stops':'a stop'} in ${andList(o.mid.map(m=>short(m.n)))}`:''}${r.by.length?`<span class="by">, via ${r.by.join(', ')}</span>`:''}`;
   const st=r.items.filter(i=>!i.down&&!i.bat);
   const limited=o.lim||o.bud;
   if(evs.length&&limited){const w=[];if(o.lim&&r.t>o.lim)w.push(hm(r.t-o.lim)+' over your time limit');if(o.bud&&r.cost>o.bud)w.push(rs(r.cost-o.bud)+' over your budget');
    if(w.length)msg.querySelector('p').insertAdjacentHTML('beforeend',` <b>You're now ${w.join(' and ')}.</b>`)}
-  if(reach(cityOf(o.from),cityOf(o.to))===1)$('via').insertAdjacentHTML('beforeend',`<span class="note">There's a quicker way for part of this trip, on roads we don't have yet.</span>`);
+  if(legs.some(([x,y])=>reach(cityOf(x),cityOf(y))===1))$('via').insertAdjacentHTML('beforeend',`<span class="note">There's a quicker way for part of this trip, on roads we don't have yet.</span>`);
   const at=routeOf(o.from,o.to,o.road||0).pts.map(p=>p.at),jal=at.indexOf('Jalna');
   if(jal>=0&&at.indexOf('Nagpur')>jal)$('via').insertAdjacentHTML('beforeend',`<span class="note">Towards Nagpur, we know of only two chargers on the Samruddhi Expressway after Jalna: BPCL Sindhkhedraja and, about 330 km further on, BPCL Wayfal. Both are only on the government's list of October 2025, so check that they work. ${at.includes('Akola')?'So this takes the old highway through Akola and Amravati, which is 4 to 5 hours slower. If another app shows you a working charger in between, stay on the expressway.':'Look for one in between in another app too before you leave.'}</span>`);
   else if(jal>0&&at.includes('Akola'))$('via').insertAdjacentHTML('beforeend','<span class="note">The Samruddhi Expressway is 4 to 5 hours quicker, but in this direction its chargers are over 130 km apart. So this takes the old highway through Amravati and Akola, which has more of them.</span>');
   // The hills of Kashmir: the road can be shut, and it has one long stretch with no chargers
   const ja=at.indexOf('Jammu'),sr=at.indexOf('Srinagar');
   if(ja>=0&&sr>=0)$('via').insertAdjacentHTML('beforeend',`<span class="note">The highway between Jammu and Srinagar can close after snow or a landslide, so check that it's open before you leave.${bare(routeOf(o.from,o.to,o.road||0))}</span>`);
-  if(any&&CROSS.has(key))$('via').insertAdjacentHTML('beforeend','<span class="note">The quickest road on the map goes through another country, so we kept to roads inside India.</span>');
+  if(cross)$('via').insertAdjacentHTML('beforeend','<span class="note">The quickest road on the map goes through another country, so we kept to roads inside India.</span>');
   const sh=shut(r,o.road);if(sh)$('via').insertAdjacentHTML('beforeend',`<span class="warn">You'd be on the Bandipur forest road around ${sh}. It's closed from 9 pm to 6 am, so change your leaving time or pick another road.</span>`);
   const gd=routeOf(o.from,o.to,o.road||0),down=gd.gud!=null&&gd.gud<gd.pts.find(p=>p.at==='Gundlupet')?.d;
   if(gd.gud!=null)$('via').insertAdjacentHTML('beforeend',`<span class="warn">This goes through Gudalur. Google Maps may show a shorter way past Masinagudi, on the Kalhatti road, but ${down?"tourist cars aren't allowed to drive down it":'only a limited number of tourist cars may go up it, from 10 am to 4 pm'}.</span>`);
@@ -2929,15 +3090,15 @@ function go(){
   if(!evs.length){
    // Google Maps link set to leave at the chosen time, today or tomorrow
    const n=new Date(),day=n.getDate()+(v!=='now'&&o.start<n.getHours()*60+n.getMinutes()?1:0),sec=Date.UTC(n.getFullYear(),n.getMonth(),day,0,Math.round(o.start))/1000;
-   $('chk').innerHTML=`About <b>${hm(r.drive)} of driving</b> in typical traffic when leaving at ${clock(0)}. The whole trip usually takes ${hm(Math.round((r.t-r.drive*.17)/10)*10)} to ${hm(Math.round((r.t+r.drive*.38)/10)*10)}. <a href="https://www.google.com/maps/dir/${encodeURIComponent(addr(o.from))}/${encodeURIComponent(addr(o.to))}/data=!4m6!4m5!2m3!6e0!7e2!8j${sec}!3e0" target="_blank" rel="noopener">Check the driving time on Google Maps</a>`}
+   $('chk').innerHTML=`About <b>${hm(r.drive)} of driving</b> in typical traffic when leaving at ${clock(0)}. The whole trip usually takes ${hm(Math.round((r.t-r.drive*.17)/10)*10)} to ${hm(Math.round((r.t+r.drive*.38)/10)*10)}. <a href="https://www.google.com/maps/dir/${[o.from,...o.mid.map(m=>m.n),o.to].map(n=>encodeURIComponent(addr(n))).join('/')}/${o.mid.length?'':`data=!4m6!4m5!2m3!6e0!7e2!8j${sec}!3e0`}" target="_blank" rel="noopener">Check the driving time on Google Maps</a>`}
   $('chk').hidden=!!evs.length;
-  {const next=clock(r.t).match(/ (next|on) day.*/)?.[0]||'',min=Math.round(st.reduce((a,i)=>a+i.min,0));
-   $('sum').innerHTML=[[hm(r.t),r.t>600?'total, without rest breaks':'total'],[clock(r.t).replace(/ (next|on) day.*/,''),`arrive${next} with ${r.arr}%`],[st.length,`charging stop${st.length===1?'':'s'}, ${min>90?hm(min):min+' min'} plugged in`],[rs(r.cost),`${rs(r.charge)} charging, ${r.toll?`about ${rs(r.toll)} tolls`:"little or no toll"}`]].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')}
+  {const still=r.stays.reduce((a,x)=>a+x.min,0),next=clock(r.t).match(/ (next|on) day.*/)?.[0]||'',min=Math.round(st.reduce((a,i)=>a+i.min,0));
+   $('sum').innerHTML=[[hm(r.t),still?`total, with ${still<60?still+' min':hm(still)} where you stop`:r.t>600?'total, without rest breaks':'total'],[clock(r.t).replace(/ (next|on) day.*/,''),`arrive${next} with ${r.arr}%`],[st.length,`charging stop${st.length===1?'':'s'}, ${min>90?hm(min):min+' min'} plugged in`],[rs(r.cost),`${rs(r.charge)} charging, ${r.toll?`about ${rs(r.toll)} tolls`:"little or no toll"}`]].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')}
   $('costNote').textContent=(any?'This road comes from open map data, so its times and tolls are rough. ':'')+"Charging counts each charger's listed price, or ₹24 a unit if we couldn't find one, but not the charge you leave home with. Tolls are rough.";if(evs.length)$('now').open=true;
-  const ahead=r.items.slice(lk+1).filter(i=>!i.here).map(i=>spot(i.c));
+  const go2=[...r.items.slice(lk+1).filter(i=>!i.here).map(i=>({d:i.d,s:spot(i.c)})),...r.stays.filter(x=>x.d>(le?.d||0)).map(x=>({d:x.d,s:x.n}))].sort((a,b)=>a.d-b.d),ahead=go2.map(x=>x.s);
   // Google Maps likes the Kalhatti road to Ooty, so send it through Gudalur, unless you charge there
   const gud=routeOf(o.from,o.to,o.road||0).gud;
-  if(gud!=null&&gud>(le?.d||0)&&!r.items.some(i=>Math.abs(i.d-gud)<8))ahead.splice(r.items.slice(lk+1).filter(i=>!i.here&&i.d<gud).length,0,{n:'Gudalur',q:addr('Gudalur')});
+  if(gud!=null&&gud>(le?.d||0)&&!r.items.some(i=>Math.abs(i.d-gud)<8))ahead.splice(go2.filter(x=>x.d<gud).length,0,{n:'Gudalur',q:addr('Gudalur')});
   const from=le?le.c?spot(le.c):'':o.from,parts=mapsParts(from,ahead,o.to),here=mapsParts('',ahead,o.to),ext='target="_blank" rel="noopener"';
   $('maps').innerHTML=parts.map((p,i)=>`<a class="map" href="${p.url}" ${ext}>${parts.length>1?`Part ${i+1}: ${short(nm(p.from))||'here'} to ${short(nm(p.end))}`:'Whole route in Google Maps'}</a>`).join('');
   $('legList').innerHTML=[...ahead,o.to].map((n,i)=>`<a href="${legUrl(n)}" ${ext}>${i+1}. Drive to ${short(nm(n))}</a>`).join('');
@@ -2954,7 +3115,7 @@ function go(){
   // One card for each stop: what happens there, its backups, the check before leaving, and the rest with a tap
   const cap=(name,text)=>`<li class="end"><i></i><div><h3>${name}</h3><p>${text}</p></div></li>`;
   const seen=i=>i.here?`You're here at ${clock(i.at)} with ${i.arr}%. We expected ${r.items.findLast(x=>x.bat&&x.d===i.d).want}%`:`Arrive ${clock(i.at)}, ${Math.round(i.d)} km from ${short(o.from)}`;
-  const back=i=>{const two=!i.back.dest&&i.next&&!i.next.dest,to=i.back.dest?`carry on to ${short(o.to)}`:`${i.back.name}, ${kmTo(i,i.back)}`;
+  const back=i=>{const two=!i.back.dest&&i.next&&!i.next.dest,to=i.back.dest?`carry on to ${short(i.back.n||o.to)}`:`${i.back.name}, ${kmTo(i,i.back)}`;
    return i.safe?`<p class="s">Backup${two?'s':''}: ${to}${two?`, then ${i.next.name===i.back.name?'another one':i.next.name}, ${kmTo(i,i.next)}`:''}</p>`:`<p class="low">${i.one?'Only just enough battery for a backup':'Not enough battery to reach the backup'}: ${to}. Check this stop before you count on it.</p>`};
   const row=(i,k)=>{const c=i.c;
    if(i.bat){if(r.items[k+1]?.d===i.d&&(r.items[k+1].here||r.items[k+1].down))return ''; // shown on the stop itself
@@ -2964,13 +3125,18 @@ function go(){
   <p>${seen(i)}</p><div class="bar" aria-hidden="true"><b style="width:${i.arr}%"></b><u style="width:${i.dep-i.arr}%"></u></div>
   <p>Charge from ${i.arr}% to <b>${i.dep}%</b>, about ${Math.round(i.min)} min, ${c.guess?'about ':''}₹${Math.round(i.rs)}</p>
   ${back(i)}${UNSEEN.has(idOf(c))?'<p class="low">Google Maps shows this pump, but no charger there (28 December 2026). Check it before you count on it.</p>':''}
-  <div class="ckw">${evs.length?`<div class="ckb two"><a href="${seeUrl(c)}" target="_blank" rel="noopener" aria-label="See reviews of ${c.name} on Google Maps">Reviews</a><button type="button" data-id="${c.id}" aria-label="${c.name}: I'm here, it's down">I'm here, it's down</button></div>`:tools(i,n)}</div>
+  <div class="ckw">${evs.length?onWay(c):tools(i,n)}</div>
   <details class="st"><summary>Charger details</summary><p class="s">${c.plugs>1?c.plugs+' plugs. ':''}Your car charges at about ${Math.round(Math.min(c.kw,o.spec.kw))} kW here. ${c.guess?`We couldn't find its price, so we count ₹${c.price} a unit.`:`₹${c.price} a unit.`}${c.x>=2?` Reaching it adds about ${Math.round(c.x)} km.`:''} ${listed(c)}</p><p class="s"><a href="https://github.com/aadag30/Plan-B/issues/new" data-report="${idOf(c)}" target="_blank" rel="noopener">Something wrong here? Tell us on GitHub</a></p></details></div></li>`};
-  $('list').innerHTML=cap(short(o.from),`Leave ${clock(0)} with ${o.soc}%`)+(r.items.map(row).join('')||'<li><i>✓</i><div><h3>No charging needed</h3><p>Your battery covers the whole trip.</p></div></li>')+cap(short(o.to),`Arrive ${clock(r.t)} with ${r.arr}%`);
-  draw();checks();
+  // A place where you stop on the way, between the chargers
+  const need=x=>x.min?(x.dep-x.arr)/100*o.spec.kwh/x.min*60:1e3,speed=x=>{const k=need(x);return k>o.spec.kw?"Your stop is too short for that, as this car can't charge that fast.":k<=3?'A 15 amp socket is fast enough for that.':k<=7?'For that you need a home charger of about 7 kW.':`For that you need a charger of at least ${Math.ceil(k)} kW.`};
+  const stayAt=x=>`<li class="mid"><i>•</i><div><h3>${short(x.n)}</h3><p>${x.min?`Your stop. Arrive ${clock(x.at)} with ${x.arr}%, leave ${clock(x.at+x.min)}`:`On your way, ${clock(x.at)}, with ${x.arr}%`}</p>${x.dep>x.arr?`<p${need(x)>o.spec.kw?' class="low"':''}>Charge there from ${x.arr}% to <b>${x.dep}%</b>. ${speed(x)} We don't count its cost.</p>`:x.to?'<p>You arrive with enough, so you don\'t have to charge there.</p>':''}</div></li>`;
+  const rows=()=>{const z=[...r.stays],l=[];r.items.forEach((i,k)=>{while(z.length&&z[0].d<=i.d)l.push(stayAt(z.shift()));l.push(row(i,k))});return [...l,...z.map(stayAt)].join('')};
+  $('list').innerHTML=cap(short(o.from),`Leave ${clock(0)} with ${o.soc}%`)+(rows()||'<li><i>✓</i><div><h3>No charging needed</h3><p>Your battery covers the whole trip.</p></div></li>')+cap(short(o.to),`Arrive ${clock(r.t)} with ${r.arr}%`);
+  draw();checks();showKeep();keepSay('');wordGet().then(x=>{if(x)wordShow()});
  }
+ greet();
 }
-$('f').addEventListener('input',e=>{chosen=0;if(e.target.id==='lim')lim=+e.target.value;if(e.target.id==='bud')bud=+e.target.value;if(e.target.id==='car')setVers();if(e.target.id==='ver')setAges();if(e.target.id==='from'||e.target.id==='to')setPart(e.target.id);evs=[];later=cut=null;keep=readAt=land='';go()});
+$('f').addEventListener('input',e=>{chosen=0;if(e.target.id==='lim')lim=+e.target.value;if(e.target.id==='bud')bud=+e.target.value;if(e.target.id==='car')setVers();if(e.target.id==='ver')setAges();if(ENDS.includes(e.target.id))setPart(e.target.id);hello='';evs=[];later=cut=null;keep=readAt=land='';go()});
 $('f').addEventListener('submit',e=>e.preventDefault());
 // What the driver already told us, up to some point in the trip
 const told=f=>evs.filter((_,k)=>{const i=last.items.find(x=>x.ev===k);return i&&f(i)});
@@ -2981,7 +3147,7 @@ for(const i of ['nowKm','nowSoc'])$(i).addEventListener('keydown',e=>{if(e.key==
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.id==='sample')return;
  if(b.dataset.opt){chosen=+b.dataset.opt;go();$('cards').children[chosen].focus();return}
- if(b.id==='undo')evs.pop();
+ if(b.id==='undo'){const e=evs.pop(),id=e?.id&&e.bat==null&&e.id.split('-')[0];if(DB&&id&&MYWORD[id]?.[1]==='down')wordSay(id,'')}
  else if(b.id==='nowGo'){
   const v=Math.round(+$('nowSoc').value),at=$('nowAt').value,bad=(i,t)=>{$('nowErr').textContent=t;$(i).focus()};let d;
   if(at==='road'){const lo=Math.max(1,last.items.findLast(i=>i.ev!=null)?.d||0);d=Math.round(+$('nowKm').value*10)/10;
@@ -2989,15 +3155,15 @@ document.addEventListener('click',e=>{
   else d=last.items.findLast(i=>i.c?.id===at).d;
   if(!(v>=1&&v<=100)){bad('nowSoc','Type the battery level your car shows, from 1 to 100.');return}
   evs=[...told(i=>i.d<d||i.d===d&&i.down),at==='road'?{d,bat:v}:{id:at,bat:v}]}
- else if(b.dataset.id){const id=b.dataset.id,i=last.items.findLast(i=>i.c?.id===id);evs=[...told(x=>x.d<=i.d),{id}]}
+ else if(b.dataset.id){const id=b.dataset.id,i=last.items.findLast(i=>i.c?.id===id);evs=[...told(x=>x.d<=i.d),{id}];if(DB)wordSay(idOf(i.c),'down')}
  else return;
  go();$('msg').scrollIntoView({block:'nearest'});
 });
-const start=d=>{if(d&&d.v){lim=+d.v.lim||0;bud=+d.v.bud||0;ids.forEach(i=>{const e=$(i),v=d.v[i];if(v==null||(e.options&&![...e.options].some(x=>x.value===v)))return;e.value=v;if(i==='car')setVers();if(i==='ver')setAges();if(i==='from'||i==='to')setPart(i)});for(const i of ['car','from','to'])$(i+'Q').value=$(i).value;evs=[];later=d.evs?.length?d.evs:null;chosen=d.chosen||0}go()};
+const start=d=>{if(d&&d.v){lim=+d.v.lim||0;bud=+d.v.bud||0;ids.forEach(i=>{const e=$(i),v=d.v[i];if(v==null||(e.options&&![...e.options].some(x=>x.value===v)))return;e.value=v;if(i==='car')setVers();if(i==='ver')setAges();if(ENDS.includes(i))setPart(i)});for(const i of ['car',...ENDS])$(i+'Q').value=$(i).value;for(const i of MIDS)$(i+'B').hidden=!$(i).value;showMids();evs=[];later=d.evs?.length?d.evs:null;chosen=d.chosen||0}go()};
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({v:Object.fromEntries(ids.map(i=>[i,$(i).value])),evs,chosen}));
 // A kept trip that can't be drawn mustn't come back on every load
-const begin=()=>{const d=keptTrip();if(!d)return start();try{start(d)}catch{noKeep=1;try{sessionStorage.removeItem(TRIP)}catch{}location.reload()}};
+const begin=()=>{showSaved();if(location.hash.includes('from=')){const h=location.hash;history.replaceState(null,'',location.pathname+location.search);if(openTrip(h,'Someone shared this trip with you. Change anything you like above.'))return}const d=keptTrip();if(!d)return start();try{start(d)}catch{noKeep=1;try{sessionStorage.removeItem(TRIP)}catch{}location.reload()}};
 hot?.ready?hot.ready(start):hot?.data?start(hot.data):begin();
 const ro=new ResizeObserver(draw);ro.observe($('ch'));
 }
