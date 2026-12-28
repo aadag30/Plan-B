@@ -4,6 +4,7 @@ Branch: `charger-work`. Live site: `main` (index.html, chargers.js, map.html, te
 The task: finish the charger locations for all of India, following the handoff PDF of 27 December 2026 (attached in the chat).
 
 ## How to restart
+**Read HANDOFF.md first (28 December, 18:10): the approved list of 22 things to build, his rules, and how to set up, test and publish.** It replaces older "offered" and "next" lists below.
 0. New chat: clone this branch into `/home/claude/plan-b` with `--depth 1`, then `sh /home/claude/plan-b/work/setup.sh` (fetches main and the reference files).
 1. Read this file. The working copy is this branch, folder `work/` (`/home/claude/plan-b/work`). `git worktree` of main: `/home/claude/plan-b-main`.
    The scripts in `work/tools` also need `/home/claude/build` (the unzipped kit, for notes/) and `/home/claude/src/ref` (GeoNames IN.txt PIN codes, DataMeet state and 2011 district outlines).
