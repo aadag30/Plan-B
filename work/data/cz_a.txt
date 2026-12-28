@@ -243,3 +243,20 @@ XzEhC3 30.48119609,78.04731808 UK Mussoorie, near Dehradun
 # read on 30 Nov 2026
 4nFbRQ 31.29816557,75.64774632 PB Binngaan, near Jalandhar
 # read on 28 Dec 2026
+6OJEx1 28.5957228,77.33044887 UP Sector 8, Noida
+2BwogY 19.06244431,72.8609845 MH Bandra East, Mumbai
+1RUhwe 13.04601734,80.24781467 TN Teynampet, Chennai
+34SeJj 30.37794811,76.40170216 PB Ranjit Nagar, Patiala
+2J2d9Y 30.38721193,76.49309247 PB Rajpura to Patiala road, near Patiala
+32tD7u 13.912095,75.582325 KA Vidya Nagar, Shivamogga
+6yxO0o 13.61332834,79.44083823 AP Korramenugunta, Tirupati
+# read on 30 Nov 2026
+2tRMb6 30.85678362,75.93783593 PB Jugiana, near Ludhiana
+# read on 28 Dec 2026
+6Uka5D 16.702509,74.25024565 MH Old Pune - Bengaluru highway, Kolhapur
+7GNtqK 28.1492548,76.67069757 HR Delhi - Jaipur highway, near Rewari, on NH 48
+wTjPl6 19.06349,73.027686 MH TTC Industrial Area, Navi Mumbai
+2T55tq 12.984049,77.5762889 KA Gandhi Nagar, Bengaluru
+# read on 29 Oct 2026
+5iJ9yw 13.18301022,77.63814271 KA Amanikere, Bengaluru
+# read on 28 Dec 2026
