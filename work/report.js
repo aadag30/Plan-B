@@ -1,0 +1,3 @@
+// Report a problem: a message with the details that help us find it already in it. The driver sees all of it, and sends it. MAIL: where it goes. Without an address it goes to the site's page on GitHub, which everyone can read
+const MAIL='@MAIL@',report=(about,lines)=>{const q=encodeURIComponent,t=['What is wrong? Please write it here:','','','',MAIL?'These details help us find it:':'These details help us find it. Everyone can read this page, so leave out phone numbers and home addresses.',...lines,`Page: @VER@, ${innerWidth} px wide, ${navigator.userAgent}`].join('\r\n');
+ return MAIL?`mailto:${MAIL}?subject=${q('Plan B: '+about)}&body=${q(t)}`:`https://github.com/aadag30/Plan-B/issues/new?title=${q('Plan B: '+about)}&body=${q(t)}`};

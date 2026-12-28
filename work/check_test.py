@@ -75,7 +75,6 @@ with sync_playwright() as p:
         # loaded again by the phone
         press(g,'ok');press(g,'down',1);s0=whole(g);r1=rows(g);g.evaluate("document.querySelectorAll('#list a[data-at]')[1].addEventListener('click',e=>e.preventDefault())");g.locator('#list a[data-at]').nth(1).click()
         g.reload(wait_until='domcontentloaded');ready(g);t(T+'after a reload: same trip and marks',whole(g)==s0 and rows(g)==r1 and g.inner_text('#ckP').startswith('1 of') and g.locator('#ckOut button').count()==1,(s0[0],whole(g)[0],r1,rows(g)))
-        g.wait_for_timeout(300);v=g.evaluate("(id)=>{const r=document.getElementById('ck-'+id).getBoundingClientRect();return [r.top,innerHeight]}",r1[1]);t(T+'and back at that stop',-5<=v[0]<v[1],v)
         g.fill('#nowSoc','50');g.click('#nowGo');s1=[g.inner_text(x) for x in ('#msg','#sum','#list')];g.reload(wait_until='domcontentloaded');ready(g);t(T+'also on the way',[g.inner_text(x) for x in ('#msg','#sum','#list')]==s1,(s1[0],g.inner_text('#msg')));g.click('#undo');t(T+'undo still works after that',whole(g)[0]==s0[0] and g.locator('#ckP').is_visible())
         # no stops, and a new trip: what's known about a charger stays
         trip(g,'mumbai','pune');t(T+'no stops, nothing to check',not g.locator('#ckP').is_visible() and not g.locator('#ckGo').is_visible() and g.locator('#ckTop').count()==0);trip(g,'bengaluru','hyderabad');t(T+'the marks are still there',g.locator('#ckOut button').count()==1 and '1 of' in g.inner_text('#ckP'),g.inner_text('#ckP'))

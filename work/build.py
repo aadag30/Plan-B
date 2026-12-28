@@ -357,6 +357,12 @@ const about=x=>{if(!x.p||/^Your/.test(x.s))return x.s;const q=nearTo(x),k=x.k||'
 let TWIN=null;const twins=()=>{if(!TWIN){TWIN={};for(const x of TOWNLIST)TWIN[x.n+x.s]=(TWIN[x.n+x.s]||0)+1}return TWIN};
 const addSpot=x=>{let n=x.n;if(!n.includes(',')&&x.s&&!/^(Your|Where)/.test(x.s))n+=twins()[x.n+x.s]>1&&nearTo(x).n?', near '+nearTo(x).n:', '+x.s;if(SPOT[n]&&gap(SPOT[n],x.p)>.3&&!/^(Your|Where)/.test(x.s))n+=' (near '+nearTo(x).n+')';while(PLACES&&(STATE[n]&&!SPOT[n]||SPOT[n]&&gap(SPOT[n],x.p)>.3))n+=' ('+(x.s||'2')+')';SPOT[n]=x.p;STATE[n]=x.s;SHORT[n]=n.split(',')[0];FULL[n]=x.p.map(v=>v.toFixed(5)).join(',');
  for(const i of ['from','to'])if(![...$(i).options].some(o=>o.value===n))$(i).add(new Option(n,n));return n};
+@REPORTJS@
+// What a report says about the trip. A typed address stays out of it: only the nearest town goes in
+const where=n=>SPOT[n]?'a typed place'+(nearTo({n,p:SPOT[n],s:STATE[n]}).n?' near '+nearTo({n,p:SPOT[n],s:STATE[n]}).n:''):n;
+const tripLines=()=>{const c=$('car').value,v=MODELS[c]?.[+$('ver').value],st=last?.items?.filter(i=>i.c)||[],out=$('out').hidden;return [c&&`Car: ${c}${v?' '+v[0]:''}, ${o.age?o.age+' year'+(o.age>1?'s':''):'under 1 year'} old`,o.from&&o.to&&`Trip: ${where(o.from)} to ${where(o.to)}`,`Battery: ${o.soc}% now, ${o.end}% on arrival. ${o.ppl} ${o.ppl===1?'person':'people'}, ${o.bag} kg`,!out&&st.length&&`Stops: ${st.map((i,k)=>`${k+1}. ${i.c.name} (${idOf(i.c)}${i.down?', down':''})`).join(', ')}`,out?$('msg').querySelector('b')&&`Answer: ${$('msg').querySelector('b').textContent}`:!$('ans').hidden&&`Answer: ${$('ans').querySelector('b').textContent}`].filter(Boolean)};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-report]');if(!a)return;const id=a.dataset.report,c=last?.items?.find(i=>i.c&&idOf(i.c)===id)?.c;
+ a.href=c?report(c.name,[`Charger: ${[c.name,c.co,c.area].filter(Boolean).join(', ')} (${id})`,...tripLines()]):report(id==='missing'?'a charger is missing':'a problem',tripLines())});
 Object.assign(globalThis.planB,{webFind,addSpot});
 const search=(id,items,none,extra=[])=>{const web=id!=='car';let ask=0,found={};""")
 rep("const show=t=>{hits=find(t.trim()?[...items,...extra]:items,t);L.innerHTML=hits.map(","""const show=(t,again)=>{const w=t.trim();hits=find(w?[...items,...extra]:items,t);if(web&&!w)hits=[{n:'Use my location',s:'',me:1},...hits];
@@ -401,7 +407,7 @@ rep(" if(far){$('out').hidden=true;",""" if(wait){$('out').hidden=true;
   return}
  if(far){$('out').hidden=true;""")
 rep("  all=allPlans(o);note='';","  all=any?done.all:allPlans(o);note='';\n  // Not possible on our own highways? Then look at other roads before we say so\n  if(!any&&!one&&!all.length&&wider(o.from,o.to))return go();\n  if(!any&&!one&&all.length){const n=riskOf(all);if(n&&wider(o.from,o.to)){LOOK[key]=n;return go()}}")
-rep(""" else if(r.fail)msg.innerHTML=evs.length?""",""" else if(r.fail&&!evs.length){const a=whyNot(o);msg.className='no';msg.innerHTML=`<p><b class="big">✕ ${a.h}</b>${a.t}${any&&CROSS.has(key)?' The quickest road on the map goes through another country, so we only looked at roads inside India.':''}</p>`;if(any?done.part:isOpen(key))recheck(msg,0,!any)}
+rep(""" else if(r.fail)msg.innerHTML=evs.length?""",""" else if(r.fail&&!evs.length){const a=whyNot(o);msg.className='no';msg.innerHTML=`<p><b class="big">✕ ${a.h}</b>${a.t}${any&&CROSS.has(key)?' The quickest road on the map goes through another country, so we only looked at roads inside India.':''}${a.cuts?' <a href="@REPORT@" data-report="missing" target="_blank" rel="noopener">Know one there? Tell us@REPORTON@</a>':''}</p>`;if(any?done.part:isOpen(key))recheck(msg,0,!any)}
  else if(r.fail)msg.innerHTML=evs.length?""")
 i=s.index("allPlans({...o,soc:100,end:10}).length?'<p><b>This trip won");j=s.index(" else{\n  const lk=r.items.findLastIndex");s=s[:i]+"'';\n"+s[j:]
 rep(" We know of no charger you can use for about ${sr>ja?'140 km after Tikri, near Udhampur':'105 km after Mir Bazar, near Anantnag'}.</span>`","${bare(routeOf(o.from,o.to,o.road||0))}</span>`")
@@ -423,6 +429,7 @@ rep("<p>The chargers are now real on thirty-five highways, from Srinagar and Sil
 rep("`Only on map websites, with no date, so it may be old. We read them on ${c.seen}.`","`On map websites, with no date, and on the government's list of October 2025, so it may be old. We read the websites on ${c.seen}.`")
 rep(":`From company news, ${c.seen}.`;",":c.src==='g'?c.as?`Opened by the Ladakh government, in its news of ${c.seen}. It doesn't give the power, so we've assumed 30 kW a plug.`:`On the Uttarakhand government's list of fast chargers on the Char Dham roads, in the news of ${c.seen}.`:c.src==='b'?`On the government's list of public chargers (BEE), as of ${c.seen}. Some on that list aren't switched on, so check first.`:c.src==='w'?`On ${c.co}'s own page, read on ${c.seen}.`:c.src==='r'?`In a news report of ${c.seen}. It doesn't name the plug, so check that it's CCS2.`:c.src==='s'?`Listed as public, with a CCS2 plug, in Spinny's guide to Sikkim, read on ${c.seen}. It doesn't give the power, so we've assumed 60 kW, or 30 kW a plug.`:`From company news, ${c.seen}.`;")
 rep("n = company news, m = map websites","n = company news, g = the governments of Uttarakhand and Ladakh, b = the government's list of public chargers (Bureau of Energy Efficiency, BEE), w = the company's own page, r = a news report that doesn't name the plug, s = Spinny's guide to Sikkim, m = map websites")
+rep(" ${listed(c)}</p></details>"," ${listed(c)}</p><p class=\"s\"><a href=\"${REPORT}\" data-report=\"${idOf(c)}\" target=\"_blank\" rel=\"noopener\">Something wrong here? Tell us@REPORTON@</a></p></details>")
 rep("$('costNote').textContent=\"","$('costNote').textContent=(any?'This road comes from open map data, so its times and tolls are rough. ':'')+\"")
 # ---------- names in the search box ----------
 # A town that has exactly the name you typed comes before a place that only has it as a later word (Gaya before Bodh Gaya), unless they're the same place (New Delhi).
@@ -476,6 +483,14 @@ rep("evs=d.evs||[];chosen=d.chosen||0;if(evs.length){const x=evs;evs=[];go();evs
 rep("hot?.ready?hot.ready(start):start(hot?.data);","""// A kept trip that can't be drawn mustn't come back on every load
 const begin=()=>{const d=keptTrip();if(!d)return start();try{start(d)}catch{noKeep=1;try{sessionStorage.removeItem(TRIP)}catch{}location.reload()}};
 hot?.ready?hot.ready(start):hot?.data?start(hot.data):begin();""")
+# ---------- report a problem ----------
+# Where reports go. Empty: the site's page on GitHub, where drivers need an account. With an address here, the link opens an e-mail instead
+MAIL=''
+REPORTJS=open(KIT+'/report.js',encoding='utf8').read().strip().replace('@MAIL@',MAIL).replace('@VER@',VER)
+def reports(x):
+    x=x.replace('@REPORTJS@',REPORTJS).replace('@REPORTNOTE@','' if MAIL else ' on GitHub (needs a free account)').replace('@REPORTON@','' if MAIL else ' on GitHub').replace('@REPORT@','about.html#report' if MAIL else 'https://github.com/aadag30/Plan-B/issues/new')
+    return re.sub(r'(<a href="about\.html#report" data-report="[^"]*") target="_blank" rel="noopener"',r'\1',x) if MAIL else x
+rep('${REPORT}','@REPORT@');s=reports(s);assert '@REPORT' not in s
 # ---------- the chargers from the separate file ----------
 i=s.rindex('<script>\n{');s=s[:i]+f'<script src="chargers.js?v={VER}"></script>\n'+s[i:]
 rep("const both=o.from&&o.to,key=","$('late').hidden=!!globalThis.CHARGERS;const both=o.from&&o.to,key=")
@@ -491,7 +506,7 @@ if os.path.exists(KIT+'/map.html'):
         if l[0] in own or not p: continue
         own[l[0]]=[*l[:3],{'ChargeZone and Tata.ev':'ChargeZone','Statiq and Jio-bp':'Statiq'}.get(l[3],l[3]),*l[4:7],*[round(x,5) for x in p],l[8],l[9],'' if re.match(r'^[\d.]+,[\d.]+$',l[7]) else l[7]]
     lost=[i for i in {i for i,_ in rows} if i not in own];print('chargers without a spot for the map:',lost)
-    m=open(KIT+'/map.html',encoding='utf8').read();m=m.replace('@OWN@',json.dumps(list(own.values()),ensure_ascii=False,separators=(',',':'))).replace('@VER@',VER).replace('@N@',NN).replace('@NB@',NB).replace('@STATES@',open(KIT+'/states.json').read()).replace('@TOWNS@',TOWNLIST)
+    m=open(KIT+'/map.html',encoding='utf8').read();m=m.replace('@OWN@',json.dumps(list(own.values()),ensure_ascii=False,separators=(',',':'))).replace('@VER@',VER).replace('@N@',NN).replace('@NB@',NB).replace('@STATES@',open(KIT+'/states.json').read()).replace('@TOWNS@',TOWNLIST);m=reports(m)
     open(KIT+'/out/map.html','w',encoding='utf8').write(m)
-a=open(KIT+'/about.html',encoding='utf8').read().replace('@N@',NN).replace('@NB@',NB);assert '@' not in re.sub(r'https?://\S+|wght@\S+','',a);open(KIT+'/out/about.html','w',encoding='utf8').write(a)
+a=open(KIT+'/about.html',encoding='utf8').read().replace('@N@',NN).replace('@NB@',NB);a=reports(a);assert '@' not in re.sub(r'https?://\S+|wght@\S+','',a);open(KIT+'/out/about.html','w',encoding='utf8').write(a)
 print(OUT,len(s.encode()),'chargers.js',len(CJS.encode()),'chargers',N)
