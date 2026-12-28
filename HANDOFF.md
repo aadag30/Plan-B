@@ -43,7 +43,7 @@ The owner approved this order on 28 December. All of it is live unless it says s
 - **"I'm low":** the six closest chargers in reach, by air plus a third for the road. If there is none, the national highway helpline 1033.
 - **Petrol:** 15 km a litre, ₹109 a litre, electricity at home ₹8 a unit. All three can be changed.
 - **Companies:** 15 names and "All others". A link brings its own choice, but doesn't change the phone's.
-- **Newer highways:** one question to the route service after a plan on our own highways. Offered if it's more than 45 minutes and 8% quicker and stays in India. It isn't chosen by itself, because its chargers are only looked up then.
+- **Newer highways:** one question to the route service after a plan on our own highways. Offered if it's more than 45 minutes and 8% quicker and stays in India. It isn't chosen by itself, because its chargers are only looked up when the driver taps "Plan on that road". If this car can't do that road, or isn't at least 10 minutes quicker with its stops, the plan from before comes back and the page says why. On 29 December the Ganga Expressway had none of our chargers on up to 319 km, too far for a Nexon.
 - **Hindi:** the button at the top, never by itself. Names stay in English letters. `about.html` stays in English.
 - **Drivers' answers** from the last 60 days show at the charger, here and on the map. They don't change anyone else's plan. Each answer has its own random number, so two answers can't be linked to one phone.
 
