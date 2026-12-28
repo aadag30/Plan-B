@@ -9,17 +9,18 @@ const site=JSON.parse(fs.readFileSync(W+'data/site.json')),FIX=Object.fromEntrie
 const near=(L,p)=>{let o=1e9,k=0;L.forEach((x,i)=>{const d=B.gap(x,p);if(d<o){o=d;k=i}});return k};
 // the point of a road line that is `far` km from the town, in the direction of the end of the line (1) or its start (-1)
 const off=(name,town,far,dir)=>{const i=Q.findIndex(q=>q.n===name);if(i<0||!A[i]?.s)throw Error('no line '+name);const L=B.line(A[i].s),at=B.walk(L,A[i].km);let k=near(L,town);const goal=at[k]+far*dir;while(dir>0?k<L.length-1&&at[k]<goal:k>0&&at[k]>goal)k+=dir;return L[k]};
-const C={Bhubaneswar:[20.2961,85.8245],Kolkata:[22.5726,88.3639],Ayodhya:[26.7922,82.1998],Indore:[22.7196,75.8577]};
-const ANCH={
- Bhubaneswar:()=>({Brahmapur:off('Visakhapatnam,Brahmapur,Bhubaneswar,Kharagpur,Kolkata',C.Bhubaneswar,50,-1),Kharagpur:off('Visakhapatnam,Brahmapur,Bhubaneswar,Kharagpur,Kolkata',C.Bhubaneswar,60,1),Puri:[19.8135,85.8312]}),
- Kolkata:()=>({Kharagpur:off('Kolkata,Kharagpur,Bhubaneswar,Brahmapur,Visakhapatnam',C.Kolkata,70,1),Durgapur:off('Kolkata,Durgapur,Dhanbad,Dobhi,Varanasi',C.Kolkata,80,1),Malda:off('Kolkata,Malda,Siliguri',C.Kolkata,90,1)}),
- Haridwar:()=>({Roorkee:[29.8543,77.888],Rishikesh:[30.1087,78.2916]}),
- Ayodhya:()=>({Lucknow:off(Q.find(q=>/Lucknow.*,Ayodhya,Gorakhpur/.test(q.n)).n,C.Ayodhya,45,-1),Gorakhpur:off(Q.find(q=>/Lucknow.*,Ayodhya,Gorakhpur/.test(q.n)).n,C.Ayodhya,45,1)}),
- Indore:()=>({Nashik:off('Nashik,Indore,Bhopal',C.Indore,45,-1),Bhopal:off('Nashik,Indore,Bhopal',C.Indore,45,1)})};
-const AREA={'Barrackpore, Kolkata':[22.765,88.37],'Behala, Kolkata':[22.498,88.31],'Dum Dum, Kolkata':[22.622,88.42],'Garia, Kolkata':[22.466,88.378],'Howrah, Kolkata':[22.585,88.329],'Jadavpur, Kolkata':[22.4955,88.3709],'New Town, Kolkata':[22.58,88.46],'Park Street, Kolkata':[22.553,88.352],'Salt Lake, Kolkata':[22.58,88.42]};
+const C={Dobhi:[24.5375,84.893],Bhubaneswar:[20.2961,85.8245],Kolkata:[22.5726,88.3639],Ayodhya:[26.7922,82.1998],Indore:[22.7196,75.8577],Haridwar:[29.9457,78.1642],Tiruchirappalli:[10.7905,78.7047],Nashik:[19.9975,73.7898],Chennai:[13.0827,80.2707],Madurai:[9.9252,78.1198],Raipur:[21.2514,81.6296],Jammu:[32.7266,74.857],Kanpur:[26.4499,80.3319],Lucknow:[26.8467,80.9462],Amritsar:[31.634,74.8723],Dehradun:[30.3165,78.0322],'Bodh Gaya':[24.6959,84.992]};
+// a point on our own road from town t towards x, up to 45 km out (90 for Kolkata)
+const towards=(t,x,far)=>{for(let i=0;i<Q.length;i++){const n=Q[i].n.split(','),k=n.indexOf(t),d=n[k+1]===x?1:k>0&&n[k-1]===x?-1:0;if(k<0||!d||!A[i]?.s)continue;return off(Q[i].n,C[t],Math.min(far||(t==='Kolkata'?85:45),len(t,x)-2),d)}if(C[x])return C[x];throw Error('no line '+t+' '+x)};
+const len=(a,b)=>(B.ROADS.find(r=>r[0]===a&&r[1]===b||r[0]===b&&r[1]===a)||[0,0,60])[2];
+const ANCH=new Proxy({},{get:(_,t)=>()=>new Proxy({},{get:(_,x)=>towards(t,x)})});
+const AREA={'T. Nagar, Chennai':[13.0418,80.2341],'Anna Nagar, Chennai':[13.085,80.2101],'Ambattur, Chennai':[13.1143,80.1548],'Porur, Chennai':[13.0382,80.1565],'Guindy, Chennai':[13.0067,80.2206],'Adyar, Chennai':[13.0012,80.2565],'Velachery, Chennai':[12.9815,80.218],'Barrackpore, Kolkata':[22.765,88.37],'Behala, Kolkata':[22.498,88.31],'Dum Dum, Kolkata':[22.622,88.42],'Garia, Kolkata':[22.466,88.378],'Howrah, Kolkata':[22.585,88.329],'Jadavpur, Kolkata':[22.4955,88.3709],'New Town, Kolkata':[22.58,88.46],'Park Street, Kolkata':[22.553,88.352],'Salt Lake, Kolkata':[22.58,88.42]};
 const ids=(process.argv[4]||'').split(',').filter(Boolean),jobs=[];const add=(id,what,was,a,b,p=FIX[id],o=site[id].p,brg)=>jobs.push({id,what,was,a,b,p,o,brg});
 for(const id of ids){if(TURN[id]){const [t,...v]=TURN[id],K=ANCH[t]();WAYS[t].forEach((w,i)=>{const [x,y]=w.split('>');add(id,'past '+t+' '+w,v[i],K[x],K[y])})}
  for(const area in HOME)for(const r in HOME[area])for(const e of HOME[area][r].split(' ')){const [i,km,s,n]=e.split(',');if(i.split('-')[0]!==id)continue;if(!AREA[area])throw Error('no point for '+area);const K=ANCH[area.split(', ')[1]]()[r];add(id,area+' - '+r+' out (km '+km+')',s,AREA[area],K);add(id,area+' - '+r+' home',n,K,AREA[area])}}
+// the row itself: from the town at that end of the road to a point 30 km further on than the charger
+for(const id of ids)for(const c of B.REAL.filter(c=>c.id.split('-')[0]===id)){const k=Object.keys(B.REALROADS).find(k=>c.km>=B.REALROADS[k]&&c.km<B.REALROADS[k]+len(...k.split('>'))),[x,y]=k.split('>'),l=len(x,y),u=c.km-B.REALROADS[k],t=u<l/2?x:y,o=t===x?y:x,q=towards(t,o,(t===x?u:l-u)+30),e=C[t];
+ const [a,b]=t===x?[e,q]:[q,e];add(id,'ROW '+c.id+' '+k+' s (at '+u.toFixed(1)+')',c.s,a,b);add(id,'ROW '+c.id+' '+k+' n (at '+(l-u).toFixed(1)+' from '+y+')',c.n,b,a)}
 // rows on the road itself that the road lines don't reach: id|name|old s or n|from|to[|spot|bearing]
 for(const l0 of fs.existsSync('/tmp/own/more_m.json')?JSON.parse(fs.readFileSync('/tmp/own/more_m.json')):[]){const l=l0.map(x=>x??undefined);add(...l)}
 const qs=[];for(let i=0;i<jobs.length;i+=11){const part=jobs.slice(i,i+11);qs.push({n:String(qs.length),kind:'legs',p:part.flatMap(j=>[j.a,j.o,j.b,j.a,j.p,j.b,j.a,j.b]),...(part.some(j=>j.brg)?{b:part.flatMap(j=>['','','','',j.brg||'','','','']).join(';')}:{})})}
