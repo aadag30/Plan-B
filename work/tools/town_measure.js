@@ -8,7 +8,7 @@ const i0=src.findIndex(l=>l.startsWith('const HOME={')),i1=src.findIndex((l,i)=>
 const site=JSON.parse(fs.readFileSync(W+'data/site.json')),FIX=Object.fromEntries(fs.readFileSync(W+'data/fix_cz.txt','utf8').split('\n').filter(l=>l&&l[0]!=='#').map(l=>l.split(' ')).map(([i,p])=>['c'+i,p.split(',').map(Number)]));
 const near=(L,p)=>{let o=1e9,k=0;L.forEach((x,i)=>{const d=B.gap(x,p);if(d<o){o=d;k=i}});return k};
 // the point of a road line that is `far` km from the town, in the direction of the end of the line (1) or its start (-1)
-const off=(name,town,far,dir)=>{const i=Q.findIndex(q=>q.n===name);if(i<0||!A[i]?.s)throw Error('no line '+name);const L=B.line(A[i].s),at=B.walk(L,A[i].km);let k=near(L,town);const goal=at[k]+far*dir;while(k>0&&k<L.length-1&&(dir>0?at[k]<goal:at[k]>goal))k+=dir;return L[k]};
+const off=(name,town,far,dir)=>{const i=Q.findIndex(q=>q.n===name);if(i<0||!A[i]?.s)throw Error('no line '+name);const L=B.line(A[i].s),at=B.walk(L,A[i].km);let k=near(L,town);const goal=at[k]+far*dir;while(dir>0?k<L.length-1&&at[k]<goal:k>0&&at[k]>goal)k+=dir;return L[k]};
 const C={Bhubaneswar:[20.2961,85.8245],Kolkata:[22.5726,88.3639],Ayodhya:[26.7922,82.1998],Indore:[22.7196,75.8577]};
 const ANCH={
  Bhubaneswar:()=>({Brahmapur:off('Visakhapatnam,Brahmapur,Bhubaneswar,Kharagpur,Kolkata',C.Bhubaneswar,50,-1),Kharagpur:off('Visakhapatnam,Brahmapur,Bhubaneswar,Kharagpur,Kolkata',C.Bhubaneswar,60,1),Puri:[19.8135,85.8312]}),
