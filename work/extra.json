@@ -36259,6 +36259,84 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c15QtBW",
+"name": "ChargeZone Rajgir bus depot",
+"area": "Rajgir",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "25.01728,85.41612",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c1C9CCc",
+"name": "ChargeZone Sector 82",
+"area": "Mohali",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.65031,76.73267",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c1CN5JN",
+"name": "ChargeZone Akota",
+"area": "Vadodara",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "22.28495,73.16731",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c1GEQ08",
+"name": "ChargeZone Shaikpet",
+"area": "Hyderabad",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.40639,78.40378",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c1HZRz3",
+"name": "ChargeZone Rajajinagar",
+"area": "Bengaluru",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "12.98325,77.55932",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c1IhTkU",
+"name": "ChargeZone Sector 14",
+"area": "Gurugram",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.47083,77.05271",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c1NbhAN",
 "name": "ChargeZone Sangli",
 "area": "near Sangli",
@@ -36311,6 +36389,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c1PlMaA",
+"name": "ChargeZone Industrial Area Phase 1",
+"area": "Panchkula",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.66836,76.84073",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c1RSgSt",
 "name": "ChargeZone Bardipur",
 "area": "near Nizamabad",
@@ -36322,6 +36413,32 @@
 "q": "18.63458,78.17759",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c1RUhwe",
+"name": "ChargeZone Teynampet",
+"area": "Chennai",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "13.04602,80.24781",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c1Rd4Yl",
+"name": "ChargeZone Civil Lines",
+"area": "Agra",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "27.20456,78.01540",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "c1Rz9LU",
@@ -36337,6 +36454,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c1cK4VS",
+"name": "ChargeZone Sector 35",
+"area": "Gurugram",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.42051,77.00108",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c1pqG9D",
 "name": "TATA.ev MegaCharger, Gowravaram",
 "area": "near Kavali, on NH 16",
@@ -36348,6 +36478,45 @@
 "q": "14.81193,79.99509",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c1tCcaR",
+"name": "ChargeZone Thiyagarsanapalli",
+"area": "near Shoolagiri, on NH 44",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "12.66824,77.99065",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c1udkRE",
+"name": "ChargeZone Jalandhar Road",
+"area": "Hoshiarpur",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "31.50670,75.85815",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c1unf0K",
+"name": "ChargeZone Rohtak to Bahadurgarh road",
+"area": "near Rohtak, on NH 9",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.84430,76.67878",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "c1zYNO1",
@@ -36363,6 +36532,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c26XAYo",
+"name": "ChargeZone Sudhowala",
+"area": "Dehradun",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.34487,77.94677",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c2BAZBn",
 "name": "ChargeZone Kansingh ki Seer",
 "area": "between Phalodi and Bikaner, on NH 11",
@@ -36374,6 +36556,32 @@
 "q": "27.53245,72.51769",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c2BwogY",
+"name": "ChargeZone Bandra East",
+"area": "Mumbai",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "19.06244,72.86098",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c2E7aDQ",
+"name": "ChargeZone Artauni",
+"area": "near Agra",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "27.22117,77.91696",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "c2H7EW5",
@@ -36402,6 +36610,32 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c2J2d9Y",
+"name": "ChargeZone Rajpura to Patiala road",
+"area": "near Patiala",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.38721,76.49309",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c2KXA4O",
+"name": "ChargeZone Anjuna",
+"area": "North Goa",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "15.59928,73.74546",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c2MAqtv",
 "name": "ChargeZone Hebbalu",
 "area": "between Davanagere and Chitradurga, on NH 48",
@@ -36426,6 +36660,19 @@
 "q": "26.22038,73.04192",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c2OCZd3",
+"name": "ChargeZone Malsi",
+"area": "Dehradun",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.37718,78.07692",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "c2RLJeK",
@@ -36454,6 +36701,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c2TwtD7",
+"name": "ChargeZone Cantt Service Road",
+"area": "Amritsar",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "31.60623,74.93286",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c2UEQEU",
 "name": "ChargeZone Narendra Nagar",
 "area": "above Rishikesh, on NH 34",
@@ -36465,6 +36725,32 @@
 "q": "30.16115,78.29919",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c2VyxgG",
+"name": "ChargeZone Thaltej",
+"area": "Ahmedabad",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "23.04530,72.48446",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c2WCmQa",
+"name": "ChargeZone Subhanpur",
+"area": "near Kapurthala",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "31.46597,75.41414",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "c2cfvEC",
@@ -36493,6 +36779,45 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c2fWKae",
+"name": "ChargeZone INA Colony",
+"area": "Amritsar",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "31.63625,74.86680",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c2g9kVi",
+"name": "ChargeZone Meenakunte Hosur",
+"area": "Bengaluru",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "13.18275,77.63779",
+"src": "c",
+"seen": "29 Oct 2026"
+},
+{
+"id": "c2knQfi",
+"name": "ChargeZone Garjiya",
+"area": "Khanpur, near Rudrapur",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "29.00431,79.30567",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c2kqRVC",
 "name": "TATA.ev MegaCharger, Shirdi",
 "area": "on the Manmad road",
@@ -36504,6 +36829,45 @@
 "q": "19.77176,74.47323",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c2llxxv",
+"name": "ChargeZone Singhpura Khurd",
+"area": "Rohtak",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.91710,76.57761",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c2tRMb6",
+"name": "ChargeZone Jugiana",
+"area": "near Ludhiana",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.85678,75.93784",
+"src": "c",
+"seen": "30 Nov 2026"
+},
+{
+"id": "c2tyDWr",
+"name": "ChargeZone Vaishali Nagar",
+"area": "Jaipur",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "26.91140,75.74291",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "c2useze",
@@ -36532,6 +36896,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c2yKBgm",
+"name": "ChargeZone Bandra Kurla Complex",
+"area": "G Block, Mumbai",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "19.06677,72.87023",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c30YVGg",
 "name": "ChargeZone Adarsh Nagar",
 "area": "Bathinda",
@@ -36543,6 +36920,32 @@
 "q": "30.26475,74.93593",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c32tD7u",
+"name": "ChargeZone Vidya Nagar",
+"area": "Shivamogga",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "13.91210,75.58232",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c34SeJj",
+"name": "ChargeZone Ranjit Nagar",
+"area": "Patiala",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.37795,76.40170",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "c3FMQEb",
@@ -36558,6 +36961,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c3IHVPn",
+"name": "ChargeZone Jaswantnagar",
+"area": "near Etawah, on NH 19",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "26.84366,78.94029",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c3Ii6VX",
 "name": "ChargeZone Solkhian",
 "area": "near Rupnagar, on NH 205",
@@ -36569,6 +36985,32 @@
 "q": "30.90542,76.54692",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c3MHoVt",
+"name": "ChargeZone Basai",
+"area": "Agra",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "27.15657,78.05893",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c3MKmPw",
+"name": "ChargeZone Khatipura Road",
+"area": "Jaipur",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "26.92083,75.73286",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "c3Rz2T4",
@@ -36584,6 +37026,45 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c3SgEfY",
+"name": "ChargeZone Bhanoo",
+"area": "Panchkula",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.60661,76.94727",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c3SrZrD",
+"name": "ChargeZone Krishna Nagar",
+"area": "Amritsar",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "31.64006,74.88828",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c3UQZOt",
+"name": "ChargeZone Dhikuli",
+"area": "near Ramnagar",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "29.46170,79.14859",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c3eck9O",
 "name": "ChargeZone Thiruvangoor",
 "area": "on the Kappad road near NH 66",
@@ -36597,6 +37078,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c3ftPNp",
+"name": "ChargeZone Kundli",
+"area": "near Sonipat, on NH 44",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.87533,77.12244",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c3iAenj",
 "name": "TATA.ev MegaCharger, Shirol",
 "area": "at Hotel Dalvi, by Umbermali station, on the Mumbai-Nashik highway",
@@ -36608,6 +37102,58 @@
 "q": "19.63094,73.42193",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c3k0PUV",
+"name": "ChargeZone Jayabheri Enclave",
+"area": "Hyderabad",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.42190,78.33732",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c3lnKoI",
+"name": "ChargeZone Sector 85",
+"area": "Noida",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.51621,77.40892",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c3nJAIJ",
+"name": "ChargeZone Kirti Nagar",
+"area": "New Delhi",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.65785,77.14591",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c3sS9wC",
+"name": "ChargeZone Kakkalapalle",
+"area": "Anantapur",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "14.64862,77.58187",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "c3z6qWd",
@@ -36636,6 +37182,32 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c41eQTn",
+"name": "ChargeZone GT Road",
+"area": "Batala",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "31.79501,75.15002",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c433noO",
+"name": "ChargeZone Gajuwaka",
+"area": "Visakhapatnam",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.68406,83.19115",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c47Rfaz",
 "name": "ChargeZone Khambhaliya",
 "area": "near Jamnagar",
@@ -36660,6 +37232,19 @@
 "q": "23.44649,72.39374",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c4A9w1p",
+"name": "ChargeZone Grand Trunk Road",
+"area": "near Phagwara",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "31.27427,75.67999",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "c4G0WxD",
@@ -36714,6 +37299,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c4LIP8F",
+"name": "ChargeZone Bal",
+"area": "Amritsar",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "31.70510,74.82331",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c4Nbyv6",
 "name": "ChargeZone Durgesh Vihar",
 "area": "Bhopal",
@@ -36725,6 +37323,19 @@
 "q": "23.26462,77.45793",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c4QFGRL",
+"name": "ChargeZone Nerul",
+"area": "Navi Mumbai",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "19.04853,73.03207",
+"src": "c",
+"seen": "22 Dec 2026"
 },
 {
 "id": "c4SnmnE",
@@ -36751,6 +37362,19 @@
 "q": "26.91543,70.89898",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c4bhNkp",
+"name": "ChargeZone Sisir Kunja",
+"area": "Madhyamgram",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "22.70317,88.47170",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "c4cIC8G",
@@ -36792,6 +37416,32 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c4nFbRQ",
+"name": "ChargeZone Binngaan",
+"area": "near Jalandhar",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "31.29817,75.64775",
+"src": "c",
+"seen": "30 Nov 2026"
+},
+{
+"id": "c50HNQn",
+"name": "ChargeZone Hare Krishna Marg",
+"area": "Jaipur",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "26.80217,75.85678",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c50SjCv",
 "name": "ChargeZone Mussoorie",
 "area": "Mussoorie",
@@ -36816,6 +37466,19 @@
 "q": "12.50929,75.04465",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c53B6qA",
+"name": "ChargeZone Anjuna",
+"area": "North Goa",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "15.59901,73.74316",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "c552kbN",
@@ -36844,6 +37507,45 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c5BtxNC",
+"name": "ChargeZone Chilkamarri",
+"area": "near Shadnagar",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.01804,78.19711",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c5DZbMi",
+"name": "ChargeZone Anjuna",
+"area": "North Goa",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "15.58868,73.74373",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c5JQXxA",
+"name": "ChargeZone Koyambedu",
+"area": "Chennai",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "13.07225,80.20253",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c5K9HUu",
 "name": "ChargeZone Sohna",
 "area": "near Gurugram",
@@ -36857,6 +37559,32 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c5KN7MA",
+"name": "ChargeZone Chandkheda",
+"area": "Ahmedabad",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "23.12045,72.61268",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c5KhYcu",
+"name": "ChargeZone Jagatpur Patti",
+"area": "by the toll plaza near Kashipur",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "29.24173,78.89014",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c5LRcTU",
 "name": "ChargeZone Mangla",
 "area": "Bilaspur",
@@ -36868,6 +37596,19 @@
 "q": "22.09395,82.12509",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c5Mbhkz",
+"name": "ChargeZone Shivarampally",
+"area": "Hyderabad",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.33177,78.42617",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "c5NJtQk",
@@ -36896,6 +37637,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c5V3Hmu",
+"name": "TATA.ev MegaCharger, Bodakdev",
+"area": "Ahmedabad",
+"co": "ChargeZone",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "23.04051,72.51130",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c5bdnoc",
 "name": "ChargeZone Sihora Baz",
 "area": "near Moradabad, on NH 9",
@@ -36909,6 +37663,32 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c5ggXLL",
+"name": "ChargeZone Civil Lines",
+"area": "Bareilly",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.34813,79.42525",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c5ja0SX",
+"name": "ChargeZone Edappally",
+"area": "Kochi",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "10.02950,76.30751",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c5mErga",
 "name": "ChargeZone Abu Road",
 "area": "Ambaji Industrial Area",
@@ -36920,6 +37700,19 @@
 "q": "24.45936,72.76407",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c5n2rXr",
+"name": "ChargeZone Gauravaddo",
+"area": "Calangute, North Goa",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "15.53200,73.76702",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "c5rs66h",
@@ -36948,6 +37741,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c6223La",
+"name": "ChargeZone Botanical Garden Area",
+"area": "Howrah",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "22.55356,88.30210",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c62flyJ",
 "name": "TATA.ev MegaCharger, Tetagunta",
 "area": "near Tuni, on NH 16",
@@ -36959,6 +37765,19 @@
 "q": "17.31113,82.45196",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c64OLS6",
+"name": "ChargeZone Hinjawadi",
+"area": "Pimpri-Chinchwad",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "18.59145,73.74680",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "c653JGR",
@@ -36987,6 +37806,58 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c69VFH4",
+"name": "ChargeZone Gopalayapalli",
+"area": "Narketpalle, on NH 65",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.21149,79.16670",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c6A1z88",
+"name": "ChargeZone Athirampuzha",
+"area": "near Kottayam",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "9.66188,76.55108",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c6AByfG",
+"name": "ChargeZone D Block",
+"area": "near Kapashera, New Delhi",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.52300,77.08902",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c6BhtjZ",
+"name": "TATA.ev MegaCharger, Kandi",
+"area": "near Sangareddy, on NH 65",
+"co": "ChargeZone",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.58606,78.09319",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c6EcJIe",
 "name": "ChargeZone Dattigaon",
 "area": "near Rajgarh, Dhar",
@@ -37000,6 +37871,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c6GtPnc",
+"name": "ChargeZone Nenmeli",
+"area": "near Sriperumbudur",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "12.93866,79.91364",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c6KF4Wf",
 "name": "ChargeZone Majhola",
 "area": "Moradabad",
@@ -37011,6 +37895,19 @@
 "q": "28.82832,78.72964",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c6KYpGd",
+"name": "ChargeZone Gachibowli",
+"area": "Hyderabad",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.44385,78.35548",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "c6LBLYs",
@@ -37039,6 +37936,110 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c6M8DzW",
+"name": "ChargeZone Singanallur",
+"area": "Coimbatore",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "10.99866,77.01688",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c6OJEx1",
+"name": "ChargeZone Sector 8",
+"area": "Noida",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.59572,77.33045",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c6PhE5v",
+"name": "ChargeZone Vidyadhar Nagar",
+"area": "Jaipur",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "26.97071,75.77556",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c6Wubxe",
+"name": "ChargeZone Chandi Kotla",
+"area": "Panchkula",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.75479,76.90509",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c6c3wNU",
+"name": "ChargeZone Benaulim",
+"area": "South Goa",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "15.25623,73.92313",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c6fVuy7",
+"name": "ChargeZone Madhapur",
+"area": "Hyderabad",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.43704,78.38243",
+"src": "c",
+"seen": "28 Oct 2026"
+},
+{
+"id": "c6lu8Or",
+"name": "ChargeZone Velachery",
+"area": "Chennai",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "12.97056,80.21905",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c6m2T95",
+"name": "ChargeZone Sector 53",
+"area": "Mohali",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.72049,76.72923",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c6mkuqc",
 "name": "ChargeZone Balal",
 "area": "near Kasaragod",
@@ -37065,6 +38066,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c6tnJqU",
+"name": "ChargeZone Industrial Area C",
+"area": "Ludhiana",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.86949,75.88381",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c6xzqTt",
 "name": "ChargeZone Bhujela",
 "area": "near Abu Road, on NH 27",
@@ -37076,6 +38090,32 @@
 "q": "24.57736,72.86660",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c6yxO0o",
+"name": "ChargeZone Korramenugunta",
+"area": "Tirupati",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "13.61333,79.44084",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c72qWer",
+"name": "ChargeZone Sector 49",
+"area": "Gurugram",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.41536,77.04178",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "c75W9cs",
@@ -37102,6 +38142,32 @@
 "q": "15.47302,78.47046",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c78t3NS",
+"name": "ChargeZone Ernakulam",
+"area": "Kochi",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "9.93394,76.31689",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c78wAEv",
+"name": "ChargeZone Puzhal",
+"area": "Chennai",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "13.17784,80.19560",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "c7DTzQa",
@@ -37143,6 +38209,97 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c7GNtqK",
+"name": "ChargeZone Delhi - Jaipur highway",
+"area": "near Rewari, on NH 48",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.14925,76.67070",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c7GltMk",
+"name": "ChargeZone Ansal Plaza Mall",
+"area": "Gurugram",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.51144,77.04223",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c7JYgiu",
+"name": "ChargeZone MIDC",
+"area": "Pimpri-Chinchwad",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "18.66157,73.79229",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c7KdGnU",
+"name": "ChargeZone Kondapur",
+"area": "Hyderabad",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.46463,78.34457",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c7Kwl6d",
+"name": "ChargeZone Viman Nagar",
+"area": "Pune",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "18.55960,73.91306",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c7N2fv9",
+"name": "ChargeZone Sector 18",
+"area": "Panipat",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "29.43239,76.97108",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c7P0VJX",
+"name": "ChargeZone Gondal Road",
+"area": "Rajkot",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "22.26657,70.79941",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c7RHbYy",
 "name": "ChargeZone Ramarajupalle",
 "area": "near Gooty",
@@ -37182,6 +38339,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c7Y2QOM",
+"name": "ChargeZone Sector 80",
+"area": "Noida",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.55834,77.40268",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c7YZVgO",
 "name": "ChargeZone Khativali",
 "area": "near Shahapur, on NH 160",
@@ -37195,6 +38365,45 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c7ZBjDz",
+"name": "ChargeZone Aslali",
+"area": "Main Road, near Ahmedabad",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "22.92779,72.57783",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c7c2vel",
+"name": "ChargeZone Basistha",
+"area": "Guwahati",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "26.11323,91.80054",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c7cIJIa",
+"name": "ChargeZone Mithapur",
+"area": "New Delhi",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.51007,77.29832",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "c7ejmWe",
 "name": "TATA.ev MegaCharger, Puttur",
 "area": "on the Tirupati - Chennai road",
@@ -37206,6 +38415,19 @@
 "q": "13.45617,79.55036",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "c7gxsqa",
+"name": "ChargeZone Tirupati Rajnagar",
+"area": "Palanpur",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "24.19147,72.43199",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "c7hxl1l",
@@ -37247,6 +38469,45 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c8pbldq",
+"name": "ChargeZone Igatpuri",
+"area": "near Gonde, between Igatpuri and Nashik",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "19.80774,73.66995",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "c9CCRB2",
+"name": "ChargeZone Auto Nagar",
+"area": "Vijayawada",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "16.49195,80.67222",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "cCFW928",
+"name": "ChargeZone Pashupati Vihar Colony",
+"area": "Bareilly",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "28.36477,79.45409",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "cESJqu2",
 "name": "ChargeZone Dewas Road",
 "area": "Ujjain",
@@ -37273,6 +38534,32 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "cGeKz7u",
+"name": "ChargeZone Jagadhari Road",
+"area": "Ambala",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.31064,76.94562",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "cPk0J3d",
+"name": "ChargeZone Gandhi Nagar",
+"area": "Bhilwara",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "25.34517,74.63063",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "cRVtDSj",
 "name": "ChargeZone Nawanagar",
 "area": "near Baddi and Nalagarh, on NH 105",
@@ -37284,6 +38571,71 @@
 "q": "30.91111,76.81327",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "cXzEhC3",
+"name": "ChargeZone Mussoorie",
+"area": "near Dehradun",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.48120,78.04732",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "caXj193",
+"name": "ChargeZone Ponniammanmedu",
+"area": "Chennai",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "13.13773,80.22923",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "capZ5gX",
+"name": "ChargeZone Thazhalaikulam",
+"area": "near Nanguneri, on NH 44",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "8.54030,77.66944",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "ce26MyL",
+"name": "ChargeZone Sangamvadi",
+"area": "Pune",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "18.52993,73.87137",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "ceRKWu7",
+"name": "ChargeZone Ram Nagar",
+"area": "Visakhapatnam",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.72118,83.31212",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "ch4xSLt",
@@ -37312,6 +38664,45 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "cnJnlbA",
+"name": "ChargeZone Vardhman Nagar",
+"area": "Jaipur",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "26.88390,75.73977",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "cqpxDyc",
+"name": "ChargeZone Bhankrota",
+"area": "Jaipur",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "26.87139,75.69827",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "cqtNDL5",
+"name": "ChargeZone Gauravaddo",
+"area": "Calangute, North Goa",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "15.53215,73.76503",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "cumrX4w",
 "name": "TATA.ev MegaCharger, Balapanur",
 "area": "near Nandyal, on NH 40",
@@ -37325,6 +38716,32 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "cuxjagM",
+"name": "ChargeZone Jagannadhapuram",
+"area": "East Godavari",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.06889,81.88585",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
+"id": "cwTjPl6",
+"name": "ChargeZone TTC Industrial Area",
+"area": "Navi Mumbai",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "19.06349,73.02769",
+"src": "c",
+"seen": "28 Dec 2026"
+},
+{
 "id": "cwoGiLM",
 "name": "ChargeZone Raipur",
 "area": "north of Guna, on NH 46",
@@ -37336,6 +38753,19 @@
 "q": "24.76435,77.38053",
 "src": "c",
 "seen": "27 Dec 2026"
+},
+{
+"id": "cxbIHO7",
+"name": "ChargeZone Jhotwara",
+"area": "Jaipur",
+"co": "ChargeZone",
+"kw": 30,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "26.94877,75.72251",
+"src": "c",
+"seen": "28 Dec 2026"
 },
 {
 "id": "j10227",
@@ -81052,19 +82482,6 @@
 "seen": "26 Oct 2025"
 },
 {
-"id": "b35292",
-"name": "BPCL Narketpally",
-"area": "20 km from Nalgonda",
-"co": "BPCL",
-"kw": 30,
-"plugs": 2,
-"price": 24,
-"guess": true,
-"q": "17.21125,79.16733",
-"src": "b",
-"seen": "26 Oct 2025"
-},
-{
 "id": "b35295",
 "name": "BPCL Karimnagar",
 "area": "Ramnagar",
@@ -87136,19 +88553,6 @@
 "seen": "26 Oct 2025"
 },
 {
-"id": "b437",
-"name": "Tata Power Habitat Highway Restaurant",
-"area": "13 km from Rajahmundry",
-"co": "Tata Power",
-"kw": 25,
-"plugs": 1,
-"price": 24,
-"guess": true,
-"q": "17.06923,81.88551",
-"src": "b",
-"seen": "26 Oct 2025"
-},
-{
 "id": "b439",
 "name": "Tata Power Highway Grand World",
 "area": "Nagari",
@@ -93086,19 +94490,6 @@
 "price": 24,
 "guess": true,
 "q": "12.63230,77.11845",
-"src": "b",
-"seen": "26 Oct 2025"
-},
-{
-"id": "b19147",
-"name": "BPCL Shivamogga",
-"area": "Urgadoor",
-"co": "BPCL",
-"kw": 30,
-"plugs": 1,
-"price": 24,
-"guess": true,
-"q": "13.91236,75.58288",
 "src": "b",
 "seen": "26 Oct 2025"
 },
@@ -99278,19 +100669,6 @@
 "seen": "26 Oct 2025"
 },
 {
-"id": "b30928",
-"name": "Sharify Amrapali Marg",
-"area": "near Jaipur",
-"co": "Sharify",
-"kw": 30,
-"plugs": 1,
-"price": 24,
-"guess": true,
-"q": "26.91210,75.74310",
-"src": "b",
-"seen": "26 Oct 2025"
-},
-{
 "id": "b30931",
 "name": "Sharify Highway King Behror",
 "area": "near Behror",
@@ -102745,19 +104123,6 @@
 "price": 24,
 "guess": true,
 "q": "10.97416,77.04004",
-"src": "b",
-"seen": "26 Oct 2025"
-},
-{
-"id": "b34084",
-"name": "BPCL Coimbatore",
-"area": "Singanallur Village",
-"co": "BPCL",
-"kw": 30,
-"plugs": 1,
-"price": 24,
-"guess": true,
-"q": "10.99791,77.01679",
 "src": "b",
 "seen": "26 Oct 2025"
 },
