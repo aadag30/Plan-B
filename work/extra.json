@@ -104,6 +104,19 @@
 "seen": "28 Dec 2026"
 },
 {
+"id": "vka",
+"name": "Voltran Kakinada",
+"area": "Achampeta Junction, Thimmapuram, north of Kakinada",
+"co": "Voltran",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "17.02271,82.24878",
+"src": "v",
+"seen": "28 Dec 2026"
+},
+{
 "id": "vma",
 "name": "Voltran Madhapur",
 "area": "Kavuri Hills, Hyderabad",
@@ -36584,6 +36597,19 @@
 "seen": "27 Dec 2026"
 },
 {
+"id": "c3iAenj",
+"name": "TATA.ev MegaCharger, Shirol",
+"area": "at Hotel Dalvi, by Umbermali station, on the Mumbai-Nashik highway",
+"co": "ChargeZone",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "19.63094,73.42193",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
 "id": "c3z6qWd",
 "name": "TATA.ev MegaCharger, Bamori Buzurg",
 "area": "Guna, on NH 46",
@@ -37204,6 +37230,19 @@
 "price": 24,
 "guess": true,
 "q": "23.40359,85.31533",
+"src": "c",
+"seen": "27 Dec 2026"
+},
+{
+"id": "c7in0Gs",
+"name": "TATA.ev MegaCharger, Sahnewal",
+"area": "at Hotel Red Mango, near Ludhiana, on NH 44",
+"co": "ChargeZone",
+"kw": 60,
+"plugs": 0,
+"price": 24,
+"guess": true,
+"q": "30.82143,75.99522",
 "src": "c",
 "seen": "27 Dec 2026"
 },

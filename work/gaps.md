@@ -6,11 +6,11 @@ We planned 57 routes both ways on 28 December 2026, and a few more in the hills 
 - **Jammu to Srinagar:** about 120 km going up, between Udhampur and Kokernag, and 110 km coming down
 - **Sambalpur to Kharagpur (for Kolkata):** about 130 km, between Keonjhar and Baharagora
 - **Dehradun to Uttarkashi:** about 110 km, from Mussoorie to Uttarkashi
+- **Siliguri to Gangtok:** about 110 km. We know of one charger near Gangtok, on the Rumtek road, but it's a detour of about 14 km, so the planner doesn't count on it
 - **Jodhpur to Jaisalmer:** about 110 km
 - **Raipur to Visakhapatnam:** about 110 km, between Charama and Kondagaon
 - **Bhopal to Jhansi:** about 110 km, between Khurai and Talbehat
 - **Guwahati to Dibrugarh:** about 110 km, between Nagaon and Bokakhat
 - **Nagpur to Raipur:** about 105 km, between Sadak Arjuni and Rajnandgaon
-- **Siliguri to Gangtok:** about 100 km, from Siliguri to the first charger we know of, which is on the Rumtek road just before Gangtok
 
 On the quickest road the gap is longer on Patna to Siliguri (140 km), Udaipur to Jodhpur (150 km), Hyderabad to Srisailam (145 km), Jaipur to Indore through Kota (140 km) and Varanasi to Patna (130 km).

@@ -100,3 +100,5 @@ FghBQg 17.82850421,76.900344 KA TATA.ev MegaCharger Sastapur, near Basavakalyan,
 5K9HUu 28.30406126,77.0660654 HR Sohna, near Gurugram
 5pYLUf 15.27820166,75.14743355 KA Pune - Bengaluru highway, Hubballi
 2I81zY 17.24204135,78.45498025 TG Mamidipally, near Hyderabad airport
+7in0Gs 30.821434,75.995218 PB TATA.ev MegaCharger Sahnewal, at Hotel Red Mango, near Ludhiana, on NH 44
+3iAenj 19.630935,73.421933 MH TATA.ev MegaCharger Shirol, at Hotel Dalvi, by Umbermali station, on the Mumbai-Nashik highway
