@@ -1,0 +1,5 @@
+# Exact spots, from ChargeZone's own pages, for stations that were on the site with a rough one: code lat,lon
+# read on 28 Dec 2026 (5PP4Ix from a copy of 10 Dec 2026)
+5PP4Ix 17.21400686,79.1590087
+5lnz3l 17.15369703,79.55985659
+3sMUgI 27.21072584,77.99649081

@@ -185,3 +185,22 @@ CFW928 28.364767,79.454094 UP Pashupati Vihar Colony, Bareilly
 # read on 28 Oct 2026
 6fVuy7 17.43704064,78.38243241 TG Madhapur, Hyderabad
 # read on 28 Dec 2026
+4bhNkp 22.70317317,88.47170313 WB Sisir Kunja, Madhyamgram
+3sS9wC 14.64862062,77.58186829 AP Kakkalapalle, Anantapur
+2llxxv 28.91710298,76.57761259 HR Singhpura Khurd, Rohtak
+5z4UZc 10.070319,78.727462 TN Madurai Road, near Karaikudi
+7C1p5b 25.77884285,74.62305993 RJ Roopaheli, near Bhilwara
+Pk0J3d 25.345168,74.630632 RJ Gandhi Nagar, Bhilwara
+2Wv3Pg 18.45998297,73.78634737 MH Nanded City Road, Pune
+7Kwl6d 18.55960272,73.91305592 MH Viman Nagar, Pune
+e26MyL 18.52993179,73.87136911 MH Sangamvadi, Pune
+1PlMaA 30.66835984,76.84072779 HR Industrial Area Phase 1, Panchkula
+6GtPnc 12.93866043,79.91363741 TN Nenmeli, near Sriperumbudur
+6KYpGd 17.443855,78.355476 TG Gachibowli, Hyderabad
+6tnJqU 30.86948918,75.88381223 PB Industrial Area C, Ludhiana
+2VyxgG 23.045301,72.484457 GJ Thaltej, Ahmedabad
+4IPTlx 12.97036225,76.80131469 KA Bellur, between Bengaluru and Hassan, on NH 75
+3IHVPn 26.8436558,78.94028732 UP Jaswantnagar, near Etawah, on NH 19
+# read on 22 Dec 2026
+4QFGRL 19.0485332,73.03206902 MH Nerul, Navi Mumbai
+# read on 28 Dec 2026
