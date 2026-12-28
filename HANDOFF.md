@@ -3,18 +3,18 @@
 Plan B is an EV road trip planner for India. This file says where things stand, what to build next, and the rules. The technical notes are in PROGRESS.md. That file is long, so search it for what a task needs instead of reading all of it.
 
 ## Where things stand
-- Live site: https://aadag30.github.io/Plan-B/ and the map: https://aadag30.github.io/Plan-B/map.html
+- Live site: https://aadag30.github.io/Plan-B/, the map: https://aadag30.github.io/Plan-B/map.html, and the sources: https://aadag30.github.io/Plan-B/about.html
 - Repo: https://github.com/aadag30/Plan-B. The branch `main` is the live site, `charger-work` has the working files.
 - 10,814 chargers, 20 cars in 50 versions, and trips between any two places in India on real roads.
 - The charger lists are finished and the doubles are out. Don't repeat those searches.
-- "Check before you leave" went live today. Nothing is half done.
+- Numbers 1, 2 and 3 of the list went live on 28 December. Number 4 is next, when he says so. Nothing is half done.
 
 ## The list, in order
 The owner approved this order on 28 December. The times include testing and are rough.
 
-1. Double-check the range and charging speed of the 20 cars (1 hour)
-2. Tidy up the page (1.5 to 2 hours)
-3. "Report a problem" link (40 min)
+1. DONE: Double-check the range and charging speed of the 20 cars
+2. DONE: Tidy up the page
+3. DONE: "Report a problem" link
 4. Works with weak signal (1 to 1.5 hours)
 5. Shared "It worked" and "It's down" buttons (1.5 to 2 hours). He has to make a free database account first
 6. Share or save a trip (1 hour)
@@ -37,21 +37,10 @@ The owner approved this order on 28 December. The times include testing and are 
 
 **Taken off the list by the owner:** counting weather and driving speed, the e-mails to the charging companies, and electric scooters and bikes. Don't bring them back unless he asks.
 
-## Notes for number 1, the cars
-- The figures are in `work/base.html`, in `CARS` (search for "Cars by brand"). The comment above it explains each number.
-- The range there is the real-world range of a new car. The page itself takes 10% off for highway driving and more for age, so don't take those off again.
-- 18 of the 50 versions use an Autocar India road test. The other 32 are estimates: the maker's claim times 0.7, or times what the same model reached in its test. Look at those first.
-- Compare battery size, range and fast-charging speed with the maker's page and road tests. A range that is too high is the dangerous mistake. If sources differ, use the lower one.
-- Run the tests before changing any figure. Afterwards `a5.js` and `better.js` will show differences for the changed cars. Check that each one comes from the new figures.
-- Keep a table of what was checked, with the source, in `work/data/cars.md`.
-
-## Notes for number 2, the page
-- Results: the answer, the stops and "Check before you leave" come first. The battery chart and extra details open with a tap.
-- Move "Already driving?" below the list of stops.
-- Form: start with car, from and to. Fill in sensible values for the rest, which the driver can change.
-- Shorten the notes under each stop, and don't say things twice.
-- Footer: keep the safety warning and the map credits visible. Sources and method go on an "About" page. BEE must stay named as a source.
-- Ask the owner what bothered him on his phone before starting.
+## What was done for 1, 2 and 3
+- **Cars:** 30 of the 50 versions went down, none went up. The rules, the sources and the weak spots are in `work/data/cars.md`. New cars (number 11) follow the same rules. `a5.js` and `better.js` don't show new car figures, because they use the old page's figures for both. `node tools/cars_effect.js old.html new.html` does.
+- **Page:** the form starts with car, from and to. The rest is filled in and opens with "Change". The answer, the plans and the stops come first. The check buttons (Reviews, Looks fine, It's down) sit in each stop. "It's down" asks where the driver is: not left yet, or at this charger. "Already driving?", the battery chart and the charger details open with a tap. The sources and the method are on `about.html`. The footer keeps the warning, BEE and the map credits.
+- **Report a problem:** in the footer, under "Charger details", on the map, on the about page, and when a trip isn't possible. The message has the car, the trip and the stops in it, but no typed address. It goes to GitHub issues, where drivers need an account. For an e-mail instead, put the address in `MAIL` in `build.py`. The owner was asked for one on 28 December.
 
 ## Working with the owner
 - He supervises, Claude does the work. Short, simple, honest replies with the answer first. He is often on his phone.

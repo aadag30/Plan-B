@@ -32,7 +32,7 @@ with sync_playwright() as p:
         t(tag+' sample trip',g.input_value('#from')=='Mumbai' and g.input_value('#to')=='Kolhapur')
         li=g.inner_text('#list');t(tag+' buttons at each stop',real(g) and g.locator('#list .ckb').count()==stops(g),li[:200]);t(tag+' no made-up score','/100' not in li)
         t(tag+' note',"haven't confirmed" in g.inner_text('#srcNote'));t(tag+' nothing left out',g.inner_text('#left')=='')
-        for u in g.eval_on_selector_all('#list a','l=>l.map(a=>a.href)'):t(tag+' see link',re.match(r'https://www\.google\.com/maps/search/(EV\+charging\+station/@1\d\.\d+,7\d\.\d+,17z|\?api=1&query=)',u),u)
+        for u in g.eval_on_selector_all('#list a:not([data-report])','l=>l.map(a=>a.href)'):t(tag+' see link',re.match(r'https://www\.google\.com/maps/search/(EV\+charging\+station/@1\d\.\d+,7\d\.\d+,17z|\?api=1&query=)',u),u)
         m=g.eval_on_selector_all('#maps a','l=>l.map(a=>a.href)')[0];t(tag+' route link',m.startswith('https://www.google.com/maps/dir/Mumbai') and re.search(r'/1\d\.\d+%2C7\d\.\d+/',m) and m.endswith('Kolhapur%2C%20Maharashtra/'),m)
         # wrong input
         for v,msg in(('','battery level'),('0','battery level'),('150','battery level')):
@@ -62,7 +62,7 @@ with sync_playwright() as p:
         for q in(g,lv):fill(q,car='nexon',ver='0',age='1',**{'from':'satara','to':'hubballi'},dep='07:00',ppl='4',bag='30',soc='90',end='20')
         t(tag+' same as live: stops',facts(g)==facts(lv),(facts(g),facts(lv)));t(tag+' same as live: plans',prices(g)==prices(lv),(prices(g),prices(lv)))
         for s in('#via','#legList'):t(tag+' same as live '+s,g.inner_text(s)==lv.inner_text(s),(g.inner_text(s)[:120],lv.inner_text(s)[:120]))
-        y=[sorted(set(q.eval_on_selector_all('#out a[target]','l=>l.map(a=>a.href)'))) for q in(g,lv)];t(tag+' same links',y[0]==y[1] and len(y[0])>4,y)
+        y=[sorted(set(q.eval_on_selector_all('#out a[target]:not([data-report])','l=>l.map(a=>a.href)'))) for q in(g,lv)];t(tag+' same links',y[0]==y[1] and len(y[0])>4,y)
         here(g);lv.locator('#list button').first.click()
         t(tag+' same reroute',re.sub(r"\s*I haven't left yet",'',g.inner_text('#msg')).strip()==lv.inner_text('#msg').strip() and big(g)==big(lv),(g.inner_text('#msg'),lv.inner_text('#msg')))
         lv.close();g.close();g=g0;fill(g,car='nexon',ver='0',age='1',**{'from':'satara','to':'hubballi'},dep='07:00',ppl='4',bag='30',soc='90',end='20')
