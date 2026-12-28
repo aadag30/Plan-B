@@ -1,6 +1,7 @@
 # The new search box with a pretend internet: real reply formats, slow or broken services, odd names
 import json,re,sys
 from playwright.sync_api import sync_playwright
+from ui_lib import *
 F='file://'+__import__('os').path.abspath(sys.argv[1] if len(sys.argv)>1 else 'out/test.html');ok=0;bad=[]
 def t(n,c,i=''):
     global ok
@@ -27,7 +28,7 @@ def route(url,mode):
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
     for w in(360,1000):
-        st={'photon':1,'meteo':1,'osrm':1,'n':0};cx=b.new_context(viewport={'width':w,'height':780},geolocation={'latitude':17.29,'longitude':74.18},permissions=['geolocation']);cx.add_init_script('try{sessionStorage.clear()}catch{}');g=cx.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)))
+        st={'photon':1,'meteo':1,'osrm':1,'n':0};cx=b.new_context(viewport={'width':w,'height':780},geolocation={'latitude':17.29,'longitude':74.18},permissions=['geolocation']);cx.add_init_script('try{sessionStorage.clear()}catch{}');cx.add_init_script(OPEN);g=cx.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)))
         def h(r):
             u=r.request.url;H={'access-control-allow-origin':'*'}
             js=lambda o:r.fulfill(status=200,headers=H,content_type='application/json',body=json.dumps(o))
@@ -51,11 +52,11 @@ with sync_playwright() as p:
         x=g.inner_text('#fromL');t('results',"Krishna Hospital, Malkapur, Karad" in x and 'Karachi' not in x,x);t('no html from outside',g.locator('#fromL img').count()==0)
         t('same name told apart','Area · near Pune · Maharashtra' in x and 'Apartments · near Kolhapur · Maharashtra' in x and 'Hospital ·' in x and 'Not the right one?' in x,x);g.screenshot(path=f'/tmp/list{w}.png');g.locator('#fromL li',has_text='Krishna Hospital').click();t('picked',g.input_value('#from').startswith('Krishna Hospital'),g.input_value('#from'))
         typ('to','mumbai');g.press('#toQ','Enter');t('finding note','Finding the real road' in g.inner_text('#msg'),g.inner_text('#msg'))
-        g.wait_for_selector('#out:not([hidden])',timeout=30000);v=g.inner_text('#via');t('plans it','from Krishna Hospital' in v and 'to Mumbai' in v and 'open map data' in v,v)
+        g.wait_for_selector('#out:not([hidden])',timeout=30000);v=g.inner_text('#via');t('plans it','from Krishna Hospital' in v and 'to Mumbai' in v and 'open map data' in g.inner_text('#costNote'),v)
         m=g.eval_on_selector_all('#maps a','l=>l.map(a=>a.href)');t('link uses the exact spot','/dir/17.28000%2C74.19000/' in m[0] and 'Mumbai' in m[-1],m)
         t('real chargers only','Sample' not in g.inner_text('#list'));t('no sideways scroll',g.evaluate('document.documentElement.scrollWidth')==w,g.evaluate('document.documentElement.scrollWidth'));g.screenshot(path=f'/tmp/any{w}.png',full_page=True)
-        if g.locator('#list button').count():
-            g.locator('#list button').first.click();y=g.inner_text('#msg');t('its down',"rerouted" in y or "can't get you" in y or 'No safe charger' in y,y);g.click('#undo')
+        if stops(g):
+            here(g);y=g.inner_text('#msg');t('its down',"rerouted" in y or "can't get you" in y or 'No safe charger' in y,y);g.click('#undo')
         typ('from','');g.locator('#fromL li').first.click();g.wait_for_timeout(500);t('my location',g.input_value('#from').startswith('My location'),g.input_value('#from'));g.wait_for_selector('#out:not([hidden])',timeout=30000)
         typ('from','17.05, 74.26');g.wait_for_timeout(800);t('coordinates','Pin at 17.0500' in g.inner_text('#fromL'),g.inner_text('#fromL'));g.press('#fromQ','Enter')
         g.wait_for_selector('#out:not([hidden])',timeout=30000)
@@ -63,7 +64,7 @@ with sync_playwright() as p:
         st['meteo']=0;typ('from','baramati');g.wait_for_timeout(1500);t('town works with search down','Baramati' in g.inner_text('#fromL') and "isn't" not in g.inner_text('#fromL'),g.inner_text('#fromL'));typ('from','zzqqx');g.wait_for_timeout(1500);t('search down',"isn't answering" in g.inner_text('#fromL'),g.inner_text('#fromL'))
         st.update(photon=1,meteo=1,osrm=0);typ('from','krishna hos');g.wait_for_timeout(900);typ('to','satara');g.press('#toQ','Enter');typ('from','krishna hos');g.wait_for_timeout(900);g.locator('#fromL li',has_text='Krishna Hospital').click();g.wait_for_timeout(300);g.wait_for_function("!/Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=90000)
         t('road service down',"couldn't get the road" in g.inner_text('#msg'),g.inner_text('#msg'));st['osrm']=1;g.click('#again');g.wait_for_selector('#out:not([hidden])',timeout=30000);t('try again works','to Satara' in g.inner_text('#via'))
-        n0=st['n'];typ('from','pune');g.press('#fromQ','Enter');typ('to','kolhapur');g.press('#toQ','Enter');t('known towns as before','from Pune to Kolhapur' in g.inner_text('#via') and 'open map data' not in g.inner_text('#via'),g.inner_text('#via'))
+        n0=st['n'];typ('from','pune');g.press('#fromQ','Enter');typ('to','kolhapur');g.press('#toQ','Enter');t('known towns as before','from Pune to Kolhapur' in g.inner_text('#via') and 'open map data' not in g.inner_text('#costNote'),g.inner_text('#via'))
         # a small car on our own highways: other roads are tried before it says no, and if that service is down the answer from our own highways stays
         g.reload(wait_until='domcontentloaded')
         def car(n):
@@ -74,7 +75,7 @@ with sync_playwright() as p:
         st['osrm']=0;g.select_option('#ver','3');g.select_option('#age','1');typ('from','sambalpur');g.press('#fromQ','Enter');typ('to','kolkata');g.press('#toQ','Enter');g.wait_for_timeout(300);g.wait_for_function("!/Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=90000);y=g.inner_text('#msg');t('no road service: our own answer','Not possible' in y and "couldn't" not in y,y)
         g.reload(wait_until='domcontentloaded');st['osrm']=1;car('tiago')
         typ('from','jammu');g.press('#fromQ','Enter');typ('to','srinagar');g.press('#toQ','Enter');y=g.inner_text('#msg');t('looks at other roads',"Finding the real road" in y,y)
-        g.wait_for_function("!/Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=60000);y=g.inner_text('#msg')+g.inner_text('#via');t('then answers','Not possible' in y or 'open map data' in y,y)
+        g.wait_for_function("!/Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=60000);y=g.inner_text('#msg')+g.inner_text('#via')+g.inner_text('#costNote');t('then answers','Not possible' in y or 'open map data' in y,y)
         t('no sideways scroll on that answer',g.evaluate('document.documentElement.scrollWidth')==w)
         # the road service leaves questions open: say so, and check again on request. One missed question is simply asked again
         def both():

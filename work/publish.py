@@ -8,5 +8,5 @@ mix=f"{f(c['b'])} come from the government's list of public charging stations by
 s=open(K+'README.tpl.md',encoding='utf8').read().replace('@N@',f(n)).replace('@MIX@',mix).replace('@GAPS@',open(K+'gaps.md',encoding='utf8').read().strip())
 assert '@' not in re.sub(r'https?://\S+','',s),'a gap in the README is not filled in'
 open(T+'/README.md','w',encoding='utf8').write(s)
-for x in ('index.html','chargers.js','map.html','test.html'): shutil.copy(K+'out/'+x,T+'/'+x)
+for x in ('index.html','chargers.js','map.html','about.html','test.html'): shutil.copy(K+'out/'+x,T+'/'+x)
 print(f(n),mix)

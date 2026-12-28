@@ -16,38 +16,38 @@ const said=(c,st)=>{const n=st.length,d=Math.round(last.t-c.t),long=m=>m<60?m+' 
  const add=st.filter(i=>!c.ids.includes(idOf(i.c))&&!fine(i)).length,way=last.by.join(),m=Math.round((last.cost-c.cost)/10)*10;
  const does=['takes '+(d>1?long(d)+' longer':d<-1?long(-d)+' less':'about as long'),m&&`costs about ${rs(Math.abs(m))} ${m>0?'more':'less'}`,way!==c.by&&`goes another way${way?', through '+andList(last.by.map(short)):''}`].filter(Boolean);
  return `<p><b>${c.name} is out.</b> Here's a new plan from ${short(o.from)}, with ${stops}. It ${andList(does)}.${$('ans').className==='risk'&&c.k!=='risk'?' <b>Careful, this one is riskier.</b> <a href="#ans">See why</a>.':''}${add?` ${add===1?n===1?'The stop':'One stop':n===add?'The stops':add+' stops'} ${add===1?'is':'are'} new, so check ${add===1?'it':'them'} too.`:''}${note?' '+note.trim():''}</p><button type="button" data-ck="${c.id}" data-v="">Undo</button>`};
-// Draws the list. same: only a tick changed, so the message above it stays and nothing moves
+// The three buttons at a stop. asks: the stop where "It's down" was tapped, until the driver says where they are: planning from the start and rerouting on the way are two different things
+let asks='';
+const tools=(i,n)=>{const c=i.c,id=idOf(c),ok=fine(i),ask=asks===id;
+ return `<div class="ckb" role="group" aria-label="Stop ${n}, ${c.name}"><a href="${seeUrl(c)}" target="_blank" rel="noopener" data-at="${id}" aria-label="See reviews of ${c.name} on Google Maps">Reviews</a><button type="button" data-ck="${id}" data-v="ok" aria-pressed="${ok}">${ok?'✓ Fine':'Looks fine'}</button><button type="button" data-ask="${id}" aria-expanded="${ask}">It's down</button>${ask?`<p>Where are you now?</p><div class="ask"><button type="button" data-ck="${id}" data-v="down">Not left yet</button><button type="button" data-id="${c.id}">At this charger</button></div>`:''}</div>${ok&&MINE[id][1]!==day()?`<p class="s">You checked it on ${MINE[id][1]}.</p>`:''}`};
+// What the driver checked so far. same: only something at this one stop changed, so the message above the list stays and nothing moves
 function checks(same){
- const top=()=>$('ckL').getBoundingClientRect().top,y=same?top():0;
+ const top=()=>(same&&$('ck-'+same)||$('list')).getBoundingClientRect().top,y=same?top():0;
  const st=evs.length||!last||last.fail?[]:last.items.filter(i=>!i.down&&!i.bat),L=evs.length?[]:outs(),n=st.length,k=st.filter(fine).length,all=n&&k===n;
- $('ck').hidden=!n&&!L.length;$('ckHow').hidden=!n;
- const c=cut;if(!same){cut=null;$('ckMsg').innerHTML=c?said(c,st):''}
+ const c=cut;if(!same){cut=null;$('ckMsg').innerHTML=c?said(c,st):''}else st.forEach((i,j)=>{$('ck-'+idOf(i.c)).querySelector('.ckw').innerHTML=tools(i,j+1)});
  $('ckP').textContent=!n?'':all?`✓ ${n===1?'Checked':n===2?'Both checked':`All ${n} checked`}. You're ready to go.`:`${k} of ${n} checked`;
- $('ckL').innerHTML=st.map((i,j)=>{const c=i.c,id=idOf(c),m=MINE[id],ok=fine(i);
-  return `<div class="ckr" id="ck-${id}" role="group" aria-label="Stop ${j+1}, ${c.name}"><div><h3>${j+1}. ${c.name}</h3><p class="s">${[c.co,c.area].filter(Boolean).join(', ')}. You'd get there at ${clock(i.at)}.</p>${i.safe?'':`<p class="low">${i.one?'Only just enough battery for one backup here':'Not enough battery to reach a backup from here'}, so call ahead too.</p>`}${UNSEEN.has(id)?'<p class="s">We saw the pump on Google Maps on 28 December 2026, but no charger. So call before you count on it.</p>':''}${ok&&m[1]!==day()?`<p class="s">You checked it on ${m[1]}.</p>`:''}</div>
-  <div class="ckb"><a href="${seeUrl(c)}" target="_blank" rel="noopener" data-at="${id}" aria-label="See reviews of ${c.name} on Google Maps">See reviews</a><button type="button" data-ck="${id}" data-v="ok" aria-pressed="${ok}">${ok?'✓ ':''}Looks fine</button><button type="button" data-ck="${id}" data-v="down">It's down</button></div></div>`}).join('');
  $('ckOut').innerHTML=L.length?`<p class="s">Left out, because you marked ${L.length===1?'it':'them'} as down: ${andList(L.map(([,m])=>m[3]))}.</p>${L.map(putBack).join('')}`:'';
- // The same news in the answer at the top, in "Ready to go?" and in the list of stops
+ // The same news in the answer at the top and in "Ready to go?"
  $('ckTop')?.remove();if(n)$('ans').insertAdjacentHTML('beforeend',`<a id="ckTop" href="#ck">${all?`✓ You've checked ${some(n,'your stop')}`:`Check ${k?'the other '+(n-k===1?'stop':n-k+' stops'):'your '+(n===1?'stop':n+' stops')} before you leave`}</a>`);
  $('ckGo').hidden=!n;$('ckGo').innerHTML=!n?'':all?`✓ You've checked ${some(n,'your stop')}.`:`You haven't checked ${k?`${n-k} of your ${n} stops`:n===1?'your stop':`your ${n} stops`} yet. <a href="#ck">Check before you leave</a>`;
- for(const e of $('list').querySelectorAll('[data-tag]')){const ok=MINE[e.dataset.tag]?.[0]==='ok';if(!e.dataset.phone){e.className=ok?'tag':'tag mid';e.textContent=ok?'You checked it':'Not confirmed yet'}}
  if(same){const d=top()-y;if(Math.abs(d)>.5)scrollBy(0,d);return}
  if(c){quiet=Date.now()+700;$('ck').scrollIntoView({block:'start'});$('ckMsg').focus({preventScroll:true})}
- else if(land){const e=$('ck-'+land);land='';e?.scrollIntoView({block:'center'})}
+ else if(land){const e=$('ck-'+land);land='';e?.scrollIntoView({block:'start'})}
 }
 // No plan without the chargers that the driver marked: say so, with a way to put them back
 const without=msg=>{const L=outs();if(L.length)msg.insertAdjacentHTML('beforeend',`<p class="out">That's without ${andList(L.map(([,m])=>m[3]))}, because you marked ${L.length===1?'it':'them'} as down.</p>${L.map(putBack).join('')}`);land='';if(cut){cut=null;quiet=Date.now()+700;msg.scrollIntoView({block:'nearest'});msg.querySelector('[data-ck]')?.focus({preventScroll:true})}};
 // The driver looked at a charger. v: 'ok', 'down', or '' to take that back
 const tell=(id,v)=>{if(Date.now()<quiet)return;const key=o.from+'>'+o.to,m=MINE[id],i=last?.items.find(i=>i.c&&idOf(i.c)===id),name=i?.c.name||m?.[3];
  if(v==='ok'&&m?.[0]==='ok')v='';
- if(v!=='down'&&m?.[0]!=='down'){mark(id,v,day(),1,name,key,0,Date.now());checks(1);$('ckL').querySelector(`[data-ck="${id}"][data-v=ok]`)?.focus({preventScroll:true});readAt='';keepTrip();return}
+ if(v!=='down'&&m?.[0]!=='down'){asks='';mark(id,v,day(),1,name,key,0,Date.now());checks(id);$('list').querySelector(`[data-ck="${id}"][data-v=ok]`)?.focus({preventScroll:true});readAt='';keepTrip();return}
  keep=opts[chosen]?.tags[0]||m?.[7]||'';readAt='';cut={id,name,back:!v,t:last.t,cost:last.cost,by:last.by.join(),k:$('ans').className,ids:last.items.filter(i=>i.c).map(i=>idOf(i.c))};
  mark(id,v,day(),1,name,key,WIDE.has(key)?1:0,Date.now(),keep);
  // Put back? Then start from our own highways again, if that's what the trip was on
  if(!v&&!m[5])for(const k of [key,o.to+'>'+o.from])if(WIDE.has(k)){WIDE.delete(k);delete cache[k]}
  evs=[];go();if($('out').hidden)$('msg').scrollIntoView({block:'nearest'})};
-document.addEventListener('click',e=>{const a=e.target.closest('#ckL a'),b=e.target.closest('button');
+document.addEventListener('click',e=>{const a=e.target.closest('#list a[data-at]'),b=e.target.closest('button');
  if(a){readAt=a.dataset.at;keepTrip()}
+ else if(b?.dataset.ask){if(Date.now()<quiet)return;const id=b.dataset.ask;asks=asks===id?'':id;checks(id);$('list').querySelector(`[data-ask="${id}"]`)?.focus({preventScroll:true})}
  else if(b?.dataset.ck)tell(b.dataset.ck,b.dataset.v);
  // "It's down" in the list of stops means that you're there. Not left yet? Then plan around it from the start instead
  else if(b?.id==='notYet'){const id=evs[0].id.split('-')[0];evs=[];last=trip(o,[]);tell(id,'down')}});

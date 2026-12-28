@@ -1,10 +1,8 @@
-#ck{margin:4px 0 36px;scroll-margin-top:14px}#ckHow{max-width:70ch;margin-top:8px}#ckHow p+p{margin-top:6px}#ckP{margin-top:14px;font-weight:600}#ckP:empty,#ckMsg:empty,#ckOut:empty{display:none}
+#ck{margin-bottom:8px;scroll-margin-top:14px}#srcNote{margin-top:6px;max-width:70ch}#ckP{margin-top:8px;font-weight:600}#ckP:empty,#ckMsg:empty,#ckOut:empty{display:none}
 #ckMsg{background:light-dark(#fff3c4,#4a3f12);border-radius:10px;padding:14px 16px;margin-top:12px;max-width:80ch}#ckMsg p{margin:0}#ckMsg button{margin-top:12px}#ckMsg a{color:inherit;font-weight:600}
-.ckr{border-top:2px solid var(--line);margin-top:12px;padding:14px 0 4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center}
-.ckr h3{font-size:19px}.ckr p{margin-top:2px;max-width:60ch}.ckb{display:grid;grid-template-columns:118px 128px 100px;gap:8px}
+.ckw{margin-top:10px}.ckb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:430px}.ckb.two{grid-template-columns:repeat(2,minmax(0,1fr))}.ckb p{grid-column:1/-1;margin:4px 0 0;font-weight:600}.ask{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .ckb a,.ckb button{font-size:15px;line-height:1.15;text-align:center;min-height:46px;padding:6px 4px 4px;display:inline-flex;align-items:center;justify-content:center}.ckb a{background:var(--ink);color:var(--bg);border:2px solid var(--ink);border-radius:8px;font-weight:600;text-decoration:none}
-.ckb [aria-pressed=true]{background:#1c7a3e;border-color:#1c7a3e;color:#fff}
+.ckb [aria-expanded=true]{background:var(--ink);color:var(--bg)}.ckb [aria-pressed=true]{background:#1c7a3e;border-color:#1c7a3e;color:#fff}
 .ckb button:not([aria-pressed=true]):hover,#ckMsg button:hover,#ckOut button:hover{background:var(--ink);color:var(--bg)}
-#ckOut{border-top:2px solid var(--line);margin-top:16px;padding-top:12px}#ckOut button{margin:8px 8px 0 0}
+#ckOut{border-top:2px solid var(--line);margin:0 0 24px;padding-top:12px}#ckOut button{margin:8px 8px 0 0}
 #ckTop{display:inline-block;margin-top:8px;color:inherit;font-weight:600;text-underline-offset:3px}#ckGo{font-weight:600}#ckGo a{color:inherit}#msg .out{flex:1 1 100%}
-@media(max-width:700px){.ckr{grid-template-columns:minmax(0,1fr)}.ckb{grid-template-columns:1.1fr 1.2fr 1fr}}
