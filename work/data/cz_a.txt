@@ -204,3 +204,23 @@ e26MyL 18.52993179,73.87136911 MH Sangamvadi, Pune
 # read on 22 Dec 2026
 4QFGRL 19.0485332,73.03206902 MH Nerul, Navi Mumbai
 # read on 28 Dec 2026
+8pbldq 19.80773911,73.66994642 MH Igatpuri, near Gonde, between Igatpuri and Nashik
+64OLS6 18.59144943,73.74680185 MH Hinjawadi, Pimpri-Chinchwad
+aXj193 13.13773181,80.22923443 TN Ponniammanmedu, Chennai
+6cMF5P 29.24537241,79.53586885 UK Bhotia Parao, Haldwani
+xbIHO7 26.948766,75.72251 RJ Jhotwara, Jaipur
+2tyDWr 26.911402,75.742908 RJ Vaishali Nagar, Jaipur
+50HNQn 26.802174,75.856777 RJ Hare Krishna Marg, Jaipur
+nJnlbA 26.883902,75.739771 RJ Vardhman Nagar, Jaipur
+qpxDyc 26.871388,75.698265 RJ Bhankrota, Jaipur
+3MKmPw 26.920831,75.732855 RJ Khatipura Road, Jaipur
+6PhE5v 26.970713,75.775558 RJ Vidyadhar Nagar, Jaipur
+15QtBW 25.01727758,85.41611643 BR Rajgir bus depot, Rajgir
+5KN7MA 23.12045329,72.61267884 GJ Chandkheda, Ahmedabad
+5n2rXr 15.53199717,73.76701689 GA Gauravaddo, Calangute, North Goa
+6lu8Or 12.97055929,80.21904778 TN Velachery, Chennai
+78wAEv 13.1778369,80.19559739 TN Puzhal, Chennai
+5JQXxA 13.07224867,80.20253111 TN Koyambedu, Chennai
+9CCRB2 16.49194813,80.67222087 AP Auto Nagar, Vijayawada
+5DZbMi 15.588677,73.743734 GA Anjuna, North Goa
+apZ5gX 8.540296278,77.66944379 TN Thazhalaikulam, near Nanguneri, on NH 44
