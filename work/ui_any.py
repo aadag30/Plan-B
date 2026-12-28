@@ -71,7 +71,7 @@ with sync_playwright() as p:
             for k,v in dict(ver='0',age='1',dep='07:00',ppl='2',bag='30',soc='90',end='20').items():
                 if g.locator('#'+k).is_visible():g.select_option('#'+k,v)
         car('tiago')
-        st['osrm']=0;typ('from','jammu');g.press('#fromQ','Enter');typ('to','srinagar');g.press('#toQ','Enter');g.wait_for_timeout(300);g.wait_for_function("!/Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=90000);y=g.inner_text('#msg');t('no road service: our own answer','Not possible' in y and "couldn't" not in y,y)
+        st['osrm']=0;g.select_option('#ver','1');typ('from','sambalpur');g.press('#fromQ','Enter');typ('to','kolkata');g.press('#toQ','Enter');g.wait_for_timeout(300);g.wait_for_function("!/Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=90000);y=g.inner_text('#msg');t('no road service: our own answer','Not possible' in y and "couldn't" not in y,y)
         g.reload(wait_until='domcontentloaded');st['osrm']=1;car('tiago')
         typ('from','jammu');g.press('#fromQ','Enter');typ('to','srinagar');g.press('#toQ','Enter');y=g.inner_text('#msg');t('looks at other roads',"Finding the real road" in y,y)
         g.wait_for_function("!/Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=60000);y=g.inner_text('#msg')+g.inner_text('#via');t('then answers','Not possible' in y or 'open map data' in y,y)

@@ -103581,19 +103581,6 @@
 "seen": "26 Oct 2025"
 },
 {
-"id": "b35112",
-"name": "Tata Power 7 Food Court",
-"area": "near Suriapet",
-"co": "Tata Power",
-"kw": 25,
-"plugs": 1,
-"price": 24,
-"guess": true,
-"q": "17.15063,79.57748",
-"src": "b",
-"seen": "26 Oct 2025"
-},
-{
 "id": "b35113",
 "name": "Tata Power 7 Midway Plaza Hotel",
 "area": "27 km from Nalgonda",
@@ -104348,19 +104335,6 @@
 "seen": "26 Oct 2025"
 },
 {
-"id": "b35260",
-"name": "Tata Power Vivera Hotels & Resorts",
-"area": "21 km from Nalgonda",
-"co": "Tata Power",
-"kw": 25,
-"plugs": 1,
-"price": 24,
-"guess": true,
-"q": "17.21280,79.16675",
-"src": "b",
-"seen": "26 Oct 2025"
-},
-{
 "id": "b35457",
 "name": "BPCL Medchal",
 "area": "Athvelli Village",
@@ -104877,19 +104851,6 @@
 "price": 24,
 "guess": true,
 "q": "29.41183,77.70067",
-"src": "b",
-"seen": "26 Oct 2025"
-},
-{
-"id": "b37636",
-"name": "Tata Power Coco Ale 101",
-"area": "near Karhal",
-"co": "Tata Power",
-"kw": 30,
-"plugs": 1,
-"price": 24,
-"guess": true,
-"q": "26.96871,79.01951",
 "src": "b",
 "seen": "26 Oct 2025"
 },

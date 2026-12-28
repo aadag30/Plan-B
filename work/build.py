@@ -298,6 +298,8 @@ async function safer(a,b,ok){
 # The government's list has two chargers on the Samruddhi Expressway after Jalna, on the side towards Nagpur (the route service: no detour)
 rep("Towards Nagpur, we haven't found a charger on the Samruddhi Expressway for 360 km after Jalna. ${at.includes('Akola')?'So this takes the old highway through Akola and Amravati, which is 4 to 5 hours slower. If another app shows you a charger that works there, stay on the expressway.':'Look for one in another app too before you leave.'}",
  "Towards Nagpur, we know of only two chargers on the Samruddhi Expressway after Jalna: BPCL Sindhkhedraja and, about 330 km further on, BPCL Wayfal. Both are only on the government's list of October 2025, so check that they work. ${at.includes('Akola')?'So this takes the old highway through Akola and Amravati, which is 4 to 5 hours slower. If another app shows you a working charger in between, stay on the expressway.':'Look for one in between in another app too before you leave.'}")
+# A stop without two backups counts three times if the charger is only on map websites. The same if it's only on the government's list, because some of those aren't switched on
+rep("old=i=>!i.safe&&i.c?.src==='m'","old=i=>!i.safe&&(i.c?.src==='m'||i.c?.src==='b')")
 # On our own highways too, the planner trusts the government list's chargers 10 points less, because some aren't switched on
 rep("c.rel=64+6*Math.min(5,c.near)+(c.check?6:0)}\n const at=","c.rel=64+6*Math.min(5,c.near)+(c.check?6:0)-(c.src==='b'?10:0)}\n const at=")
 # Two chargers of one company on the same spot (Jio-bp gives rough spots) could be one charger, so a trip only counts the first one
