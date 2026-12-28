@@ -15,7 +15,7 @@ def here(lat,lon,want=None):
 # --- HP
 for r in json.load(open(D+'new_hp.json')):
     kw,pl=KW[r['rate']];n=re.sub(r'\s+',' ',r['name']).strip(' ,.')
-    all_.append(dict(id=f"h{r['n']}",name=cut('HP '+re.sub(r'^HP\b ?','',n)),area=r['area'] or near(r['lat'],r['lon']),co='HP',kw=kw,plugs=pl,price=24,guess=True,p=(r['lat'],r['lon']),q='',src='h',seen=SEEN,state=here(r['lat'],r['lon'],r['state'])))
+    all_.append(dict(id=f"h{r['n']}",name=cut('HP '+re.sub(r'^HP\b ?|\s+HP$','',n)),area=r['area'] or near(r['lat'],r['lon']),co='HP',kw=kw,plugs=pl,price=24,guess=True,p=(r['lat'],r['lon']),q='',src='h',seen=SEEN,state=here(r['lat'],r['lon'],r['state'])))
 # --- Open Charge Map
 for e in json.load(open(D+'new_ocm.json')):
     lat,lon=map(float,e['q'].split(','))

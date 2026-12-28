@@ -12,7 +12,12 @@ with sync_playwright() as p:
     def net(r):
         u=r.request.url;H={'access-control-allow-origin':'*'};js=lambda o:r.fulfill(status=200,headers=H,content_type='application/json',body=json.dumps(o))
         if 'firebasedatabase' in u:return js(None)
-        if 'routed-car' in u:return js(road(u)) if st['up'] else r.abort()
+        if 'routed-car' in u:
+            if not st['up']:return r.abort()
+            x=road(u)
+            if 'overview=false&steps=true' in u:
+                for l in x['routes'][0]['legs']:l['steps']=[dict(l['steps'][0],duration=l['distance']/100000*3600,name=random.choice(('Ganga Expressway','Some Road','Bundelkhand Expressway')),maneuver={'location':[78.5,25.1]})]
+            return js(x)
         if 'elevation' in u:return js({'elevation':[st['high']+random.choice((0,0,900,2500))*(i%7>3) for i in range(len(re.search('latitude=([^&]+)',u).group(1).split(',')))]})
         r.abort()
     cx.route(lambda u:u.startswith('http'),net);cx.add_init_script("try{localStorage.setItem('plan-b-talk','hi')}catch{}")
@@ -27,6 +32,8 @@ with sync_playwright() as p:
             what=f'{a} > {z}, {c}, {d}'
             g.evaluate("""([a,z,c,d])=>{const $=i=>document.getElementById(i);document.querySelector('#rest').open=true;const put=(i,v)=>{const e=$(i);if(!e)return;if(typeof v==='number')e.selectedIndex=v;else if([...e.options].some(o=>o.value===v))e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))};put('car',c);$('ver').selectedIndex=1;$('ver').dispatchEvent(new Event('change',{bubbles:true}));put('from',a);put('to',z);for(const k in d)put(k,d[k])}""",[a,z,c,d])
             g.wait_for_function("!/ढूँढ रहे|जाँच रहे|Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=60000);g.wait_for_timeout(60);g.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)");g.wait_for_timeout(60);note(g,what)
+            if g.locator('#goNew').is_visible() and random.random()<.6:
+                g.click('#goNew');g.wait_for_timeout(60);note(g,what+' newer road: looking');g.wait_for_function("!/ढूँढ रहे|जाँच रहे/.test(document.querySelector('#msg').innerText)",timeout=60000);g.wait_for_timeout(120);note(g,what+' newer road')
             for q in ('lim','bud'):
                 if random.random()<.3 and g.evaluate(f"document.getElementById('{q}').options.length")>2:g.evaluate(f"(()=>{{const e=document.getElementById('{q}');e.selectedIndex=1+Math.floor(Math.random()*(e.options.length-1));e.dispatchEvent(new Event('change',{{bubbles:true}}))}})()");g.wait_for_timeout(150);note(g,what+' '+q)
             for _ in range(random.randint(0,3)):

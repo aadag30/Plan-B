@@ -740,3 +740,8 @@ Company not listed ({n})	कंपनी नहीं लिखी ({0})
 {p}, on the expressway.	{0}, एक्सप्रेसवे पर।
 {p}, {n} km from {p}.	{0}, {2} से {1} किमी।
 {p}, between {p} and {p}.	{0}, {1} और {2} के बीच।
+We looked up the chargers on {l}.	हमने {0} के चार्जर देखे।
+We looked up the chargers on the newer road.	हमने नई सड़क के चार्जर देखे।
+There's none that we know of on up to {n} km of it, too far for this car.	उसके {0} किमी तक के हिस्से में हमें कोई चार्जर नहीं पता, जो इस कार के लिए बहुत दूर है।
+With the stops that this car needs, it isn't quicker.	इस कार को जितने पड़ाव चाहिए, उनके साथ वह तेज़ नहीं है।
+So this is your plan from before.	इसलिए यह आपका पहले वाला प्लान है।
