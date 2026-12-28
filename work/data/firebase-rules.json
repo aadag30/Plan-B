@@ -1,0 +1,15 @@
+{
+  "rules": {
+    "r": {
+      ".read": true,
+      ".indexOn": "t",
+      "$k": {
+        ".write": "newData.exists()",
+        ".validate": "$k.length > 17 && $k.length < 32 && $k.matches(/^[A-Za-z0-9]+_[a-f0-9]+$/) && newData.hasChildren(['v', 't'])",
+        "v": { ".validate": "newData.val() === 'ok' || newData.val() === 'down' || newData.val() === 'no'" },
+        "t": { ".validate": "newData.val() === now" },
+        "$x": { ".validate": false }
+      }
+    }
+  }
+}
