@@ -20,7 +20,7 @@ def fill(g,**k):
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
     for w,h,dark in((360,740,0),(1000,800,0),(390,844,1)):
-        cx=b.new_context(viewport={'width':w,'height':h},color_scheme='dark' if dark else 'light');cx.route('**/*',mock);cx.set_default_timeout(3000);g=cx.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)))
+        cx=b.new_context(viewport={'width':w,'height':h},color_scheme='dark' if dark else 'light');cx.route('**/*',mock);cx.add_init_script('try{sessionStorage.clear()}catch{}');cx.set_default_timeout(3000);g=cx.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)))
         tag=f'{w}{"d" if dark else ""}'
         g.goto(F,wait_until='domcontentloaded')
         t(tag+' blank form',g.locator('#need').is_visible() and not g.locator('#out').is_visible() and g.input_value('#carQ')=='')
@@ -58,10 +58,10 @@ with sync_playwright() as p:
         lv=cx.new_page();lv.goto(L,wait_until='domcontentloaded');g0=g;g=cx.new_page();g.goto(F,wait_until='domcontentloaded')
         t(tag+' has new chargers on our highways',g.evaluate("planB.REAL.filter(c=>c.src==='b').length")>1000);g.evaluate("planB.REAL.splice(0,1e9,...planB.REAL.filter(c=>c.src!=='b'))")
         for q in(g,lv):fill(q,car='nexon',ver='0',age='1',**{'from':'satara','to':'hubballi'},dep='07:00',ppl='4',bag='30',soc='90',end='20')
-        for s in('#cards','#sum','#list','#fit','#spec','#via','#maps','#legList','#chk'):t(tag+' same as live '+s,g.inner_text(s)==lv.inner_text(s),(g.inner_text(s)[:120],lv.inner_text(s)[:120]))
-        t(tag+' same links',g.eval_on_selector_all('#out a','l=>l.map(a=>a.href)')==lv.eval_on_selector_all('#out a','l=>l.map(a=>a.href)'))
+        for s in('#cards','#sum','#list','#fit','#spec','#via','#maps','#legList','#chk'):t(tag+' same as live '+s,g.inner_text(s).replace("I'm here, it's down","It's down")==lv.inner_text(s),(g.inner_text(s)[:120],lv.inner_text(s)[:120]))
+        t(tag+' same links',g.eval_on_selector_all('#out a:not(#ck a,#ckTop,#ckGo a)','l=>l.map(a=>a.href)')==lv.eval_on_selector_all('#out a','l=>l.map(a=>a.href)'))
         for q in(g,lv):q.locator('#list button').first.click()
-        t(tag+' same reroute',g.inner_text('#msg')==lv.inner_text('#msg') and g.inner_text('#sum')==lv.inner_text('#sum'),(g.inner_text('#msg'),lv.inner_text('#msg')))
+        t(tag+' same reroute',re.sub(r"\s*I haven't left yet",'',g.inner_text('#msg')).strip()==lv.inner_text('#msg').strip() and g.inner_text('#sum')==lv.inner_text('#sum'),(g.inner_text('#msg'),lv.inner_text('#msg')))
         lv.close();g.close();g=g0;fill(g,car='nexon',ver='0',age='1',**{'from':'satara','to':'hubballi'},dep='07:00',ppl='4',bag='30',soc='90',end='20')
         t(tag+' no slower with the new chargers','6 h 33 min' in g.inner_text('#cards') and re.search(r'\d\+ backups near it',g.inner_text('#cards')) is not None,g.inner_text('#cards'))
         # the road to Chennai

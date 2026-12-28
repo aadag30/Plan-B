@@ -27,7 +27,7 @@ def route(url,mode):
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
     for w in(360,1000):
-        st={'photon':1,'meteo':1,'osrm':1,'n':0};cx=b.new_context(viewport={'width':w,'height':780},geolocation={'latitude':17.29,'longitude':74.18},permissions=['geolocation']);g=cx.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)))
+        st={'photon':1,'meteo':1,'osrm':1,'n':0};cx=b.new_context(viewport={'width':w,'height':780},geolocation={'latitude':17.29,'longitude':74.18},permissions=['geolocation']);cx.add_init_script('try{sessionStorage.clear()}catch{}');g=cx.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)))
         def h(r):
             u=r.request.url;H={'access-control-allow-origin':'*'}
             js=lambda o:r.fulfill(status=200,headers=H,content_type='application/json',body=json.dumps(o))

@@ -446,6 +446,53 @@ const like=t=>{const f=flat(t);if(f.length<4)return [];const max=f.length>7?2:1,
 const search=(id,items,none,extra=[])=>{""")
 rep("if(web&&w&&many&&!wait)L.insertAdjacentHTML(","if(guess&&hits.length&&!wait)L.insertAdjacentHTML('beforeend','<li role=\"presentation\" class=\"no\">We don’t know that exact name. Did you mean one of these?</li>');if(web&&w&&many&&!wait&&!guess)L.insertAdjacentHTML(")
 rep("mark(t&&hits.length?0:hits.findIndex(x=>x.n===S.value))","mark(guess?-1:t&&hits.length?0:hits.findIndex(x=>x.n===S.value))")
+# ---------- check before you leave (its parts are in the folder check) ----------
+part=lambda n:open(KIT+'/check/'+n,encoding='utf8').read()
+# A charger counts as down if our phone check says so, or the driver
+for a,n in (('CHECKS[idOf(y.z.c)]',1),('CHECKS[idOf(c)]',3),('CHECKS[id]',3)):rep(a,a.replace('CHECKS[','checkOf(')[:-1]+')',n)
+rep("const CHECKS={},idOf=c=>c.id.split('-')[0];","const CHECKS={},idOf=c=>c.id.split('-')[0];\n"+part('plan.js').strip())
+rep("SPOT,WHERE,REAL,CHECKS,","SPOT,WHERE,REAL,CHECKS,MINE,mark,")
+# Chargers left out along the road: with the reason, so the page can tell our own check from the driver's
+rep("left:left.filter(c=>c.x<=NEARBY)","left:left.filter(c=>c.x<=NEARBY||c.check[2])")
+rep("const best={},runs={},own=[];","const best={},runs={},own=[],gone=[];")
+rep("if(b0.x<=FAR&&checkOf(id)?.[0]!=='down')ch.push(","if(b0.x<=FAR&&checkOf(id)?.[0]==='down')gone.push({...b0.c,x:b0.x,check:checkOf(id)});else if(b0.x<=FAR)ch.push(")
+rep("gud:gud!=null&&oot!=null&&Math.min(oot,D-oot)<12?gud:null,left:[],","gud:gud!=null&&oot!=null&&Math.min(oot,D-oot)<12?gud:null,left:gone,")
+rep("+(c.check?6:0)-(c.src==='b'?10:0)","+(c.check&&!c.check[2]?6:0)-(c.src==='b'?10:0)",2)
+# Stay with the chargers that the driver has checked already: they count as fully trusted, and as 9 minutes quicker. A stop still never comes for free, so there are no extra ones
+rep("const cost=(s,n,arr,t)=>s.cost+g.t*(STOP+chargeMin(arr,t,c,n.kw)","const seen=n=>n.check?.[2]&&n.check[0]==='ok',cost=(s,n,arr,t)=>s.cost+g.t*((seen(n)?1:STOP)+chargeMin(arr,t,c,n.kw)")
+rep("+g.r*(100-n.rel)+(g.s||0)","+g.r*(seen(n)?0:100-n.rel)+(g.s||0)")
+# The answer at the top leads to the checks now, so it needn't ask for them as well
+rep("${older}${ask}${long}","${older}${long}");rep(",ask=gov?` So check ${gov===1?'it':'them'} before you leave.`:'';",";")
+rep('''below is safer.':'Check them on Google Maps before you leave.'}`''','''below is safer.':''}`''')
+# The page: its look, the section, and what it does
+i=s.index('</style>\n<main class="w">');s=s[:i]+part('style.css')+s[i:]
+rep('<section id="go">\n<h2>Ready to go?</h2>\n',part('section.html')+'<section id="go">\n<h2>Ready to go?</h2>\n<p id="ckGo" hidden></p>\n')
+rep("function go(){\n",part('page.js').replace('@UNSEEN@',' '.join(json.load(open(KIT+'/data/looked.json'))['pump']))+"function go(){\n keepTrip();\n")
+# On looked-up roads, a mark means new plans: the chargers they count on are measured first
+rep("o.soc,o.end,o.ppl,o.bag,o.start]);","o.soc,o.end,o.ppl,o.bag,o.start,downs()]);")
+rep("opts=choices(all,lim,bud);if(chosen>=opts.length)chosen=0}","opts=choices(all,lim,bud);if(keep){chosen=Math.max(0,opts.findIndex(p=>p.tags.includes(keep)));keep=''}if(chosen>=opts.length)chosen=0}")
+rep(" if(any&&!evs.length&&done.sig!==sig){"," {const d=any&&!evs.length&&done.sig!==sig&&did(key,sig);if(d)done={sig,all:allPlans(o),part:d.part}}\n if(any&&!evs.length&&done.sig!==sig){")
+rep("settle(q).catch(()=>({all:allPlans(q)})).then(","settle(q).catch(()=>({all:allPlans(q),failed:1})).then(")
+rep("if(n&&riskOf(r.all)>=n)back(o.from,o.to);go()","if(n&&riskOf(r.all)>=n)back(o.from,o.to);if(!r.failed){setDid(key,sig,r.part);keepRoads(key,sig,r.part)}go()")
+rep("$('again').onclick=()=>{done={};go()}","$('again').onclick=()=>{done={};for(const R of cache[o.from+'>'+o.to]||[])if(R.g)R.g.did={};go()}")
+rep(" const r=last=trip(o,evs);"," if(later&&!evs.length){const x=later;later=null;if(opts.length&&trip(o,x).items.some(i=>i.ev===x.length-1))evs=x}\n const r=last=trip(o,evs);")
+rep("if(any&&done.part)recheck(msg)}\n","if(any&&done.part)recheck(msg);without(msg)}\n")
+rep("'No time lost.'}${low}</p>${undo}`;\n   else{","'No time lost.'}${low}</p>${undo}${evs.length===1?'<button type=\"button\" id=\"notYet\">I haven\\'t left yet</button>':''}`;\n   else{")
+rep("  draw();\n }\n}\n","  draw();checks();\n }\n}\n")
+rep("""<span class="tag ${c.check?'':'mid'}">${c.check?'Confirmed by phone, '+c.check[1]:'Not confirmed yet'}</span>""","""<span class="tag ${c.check&&!c.check[2]?'':'mid'}" data-tag="${idOf(c)}"${c.check&&!c.check[2]?' data-phone="1"':''}>${c.check&&!c.check[2]?'Confirmed by phone, '+c.check[1]:'Not confirmed yet'}</span>""")
+rep("${st.some(i=>i.c.check)?', apart from","${st.some(i=>i.c.check&&!i.c.check[2])?', apart from")
+rep("""Check them on Google Maps before you leave, and if one is down, tap "It's down" to reroute.`""","""Check them before you leave, right below this list. If one turns out to be down when you get there, tap "I'm here, it's down" and we'll reroute you.`""")
+# Two buttons with one name would be confusing: the one in the list of stops is for when you're standing there
+rep("""${c.name}: it's down">It's down</button></li>`""","""${c.name}: I'm here, it's down">I'm here, it's down</button></li>`""")
+rep("const lf=routeOf(o.from,o.to,o.road||0).left;","const lf=routeOf(o.from,o.to,o.road||0).left.filter(c=>!c.check[2]);")
+# A change in the form starts afresh, but what the driver knows about a charger stays
+rep("setPart(e.target.id);evs=[];go()});","setPart(e.target.id);evs=[];later=cut=null;keep=readAt=land='';go()});")
+rep("setPart('from','');setPart('to','');evs=[];chosen=lim=bud=0;go();","setPart('from','');setPart('to','');evs=[];later=cut=null;keep=readAt=land='';chosen=lim=bud=0;go();")
+rep("evs=d.evs||[];chosen=d.chosen||0;if(evs.length){const x=evs;evs=[];go();evs=x}}go()};","evs=[];later=d.evs?.length?d.evs:null;chosen=d.chosen||0}go()};")
+rep("hot?.ready?hot.ready(start):start(hot?.data);","""// A kept trip that can't be drawn mustn't come back on every load
+const begin=()=>{const d=keptTrip();if(!d)return start();try{start(d)}catch{noKeep=1;try{sessionStorage.removeItem(TRIP)}catch{}location.reload()}};
+hot?.ready?hot.ready(start):hot?.data?start(hot.data):begin();""")
+rep("We don't keep any of it.","We don't keep any of it. Your trip and your checks only stay in this tab, on your own device.")
 # ---------- the chargers from the separate file ----------
 i=s.rindex('<script>\n{');s=s[:i]+f'<script src="chargers.js?v={VER}"></script>\n'+s[i:]
 rep("const both=o.from&&o.to,key=","$('late').hidden=!!globalThis.CHARGERS;const both=o.from&&o.to,key=")

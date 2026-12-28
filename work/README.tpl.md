@@ -1,6 +1,6 @@
 # Plan B
 
-An EV trip planner for India. Type any start and end, and it finds the real road, says whether the trip is possible, risky or not possible with the chargers it knows, and gives the stops, times, costs and backups. If a charger is down when you arrive, it reroutes you.
+An EV trip planner for India. Type any start and end, and it finds the real road, says whether the trip is possible, risky or not possible with the chargers it knows, and gives the stops, times, costs and backups. Before you leave, it takes you through the newest reviews of every stop. And if a charger is down when you arrive, it reroutes you.
 
 **It uses @N@ real fast chargers from public lists.** [See them all on a map](https://aadag30.github.io/Plan-B/map.html), by company. There are no sample chargers any more. @MIX@
 
@@ -25,9 +25,10 @@ It works in any browser. There is nothing to install.
 2. Read the answer at the top: possible, possible but risky, or not possible with the chargers we know, with the km and place of the gap.
 3. Set a time limit or budget if you have one, then choose a plan, such as fastest, cheapest or most backups nearby.
 4. Check the stops: how long to charge, what percentage to charge to, and the backups.
-5. Tap **It's down** on any stop to see the trip reroute.
-6. Already driving? Type the battery level your car really shows, and the rest of the trip is replanned from there.
-7. Tap **See the whole route** to check it in Google Maps, then use the **Drive to** buttons to go stop by stop.
+5. Check before you leave: open each stop's newest reviews on Google Maps, then tap **Looks fine** or **It's down**. If one is down, you get a new plan that leaves it out.
+6. On the road, tap **I'm here, it's down** at any stop in the list to see the trip reroute.
+7. Already driving? Type the battery level your car really shows, and the rest of the trip is replanned from there.
+8. Tap **See the whole route** to check it in Google Maps, then use the **Drive to** buttons to go stop by stop.
 
 ## How it works
 
@@ -60,6 +61,7 @@ It works in any browser. There is nothing to install.
 - **Cost:** adds up charging prices and rough toll estimates. Chargers use their listed price, or ₹24 a unit if there's none from 2026. EVs are counted as toll-free on the Mumbai-Pune and Samruddhi expressways.
 - **Backups:** where possible, you reach each stop with enough battery to get to the next charger, plus 5% spare. It's enough to be able to try two backups in a row, and to arrive with at least 15%. If no plan is that safe, it picks the least risky one, and may use chargers up to 12 km off the highway instead of 5. The app warns you about any stop where you can't.
 - **Google Maps:** uses plain Google Maps links, so no API key is needed. One link shows the whole route with every stop, and separate buttons drive to one stop at a time from your current location. Chargers open at their exact spot, or at their address if their list only gives a rough spot.
+- **Check before you leave:** every stop of your plan, with a link to its reviews on Google Maps. We don't copy the reviews: you read them and tap what you found. A charger you mark as down is left out everywhere, also as a backup, and the trip is planned again from the start. The new plan keeps the stops you've already checked if it can. Your trip and your marks only stay in that browser tab, for up to a day, so they're still there when your phone loads the page again.
 - **Rerouting:** replans from the broken charger using the battery you have left. If no charger ahead is in reach, it sends you back to the closest one behind you. If your real battery is lower or higher than planned, it also learns how much your car is using.
 
 ## Where the gaps still are
