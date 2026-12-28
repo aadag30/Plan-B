@@ -54,6 +54,7 @@ def close(p,co,r):
 SAME=json.load(open(D+'same.json')) # the same charger as another one, seen by hand: id -> why
 for i,c in site.items():
     if c['p']: G[cell(c['p'])].append(dict(id=i,co=c['co'],p=tuple(c['p']),src=c['src'],site=1,rough=not re.match(r'^[\d.]+,[\d.]+$',c['q'] or ''),name=c['name']))
+CZ=[e for e in all_ if e['src']=='c']
 out=[];same=collections.Counter();log=[]
 for e in sorted(all_,key=lambda e:(rank[e['src']],e.get('ord',0),e['id'])):
     if e['id'] in site: same['id on the site']+=1;continue
@@ -61,6 +62,8 @@ for e in sorted(all_,key=lambda e:(rank[e['src']],e.get('ord',0),e['id'])):
     hit=[x for x in close(e['p'],e['co'],1.6) if e['co'] and km(e['p'],x['p'])<=(1.3 if (e.get('rough') or x.get('rough')) and x['src']!=e['src'] else .15 if e['src'] not in 'jc' or x['src']==e['src'] else .4)]
     # two rough spots on the same list: only the same if the name matches too
     hit=[x for x in hit if not (x['src']==e['src'] and (e.get('rough') or x.get('rough'))) or x['name'].lower()==e['name'].lower()]
+    # two stations of ChargeZone's own list can't both be the same charger of another list: only the closer one is (Aerocity in Delhi)
+    if e['src']=='c': hit=[x for x in hit if x['src']=='c' or not any(f is not e and km(f['p'],x['p'])<km(e['p'],x['p'])-.1 for f in CZ)]
     if hit: same[e['src']+' = '+hit[0]['src']+(' on the site' if hit[0].get('site') else '')]+=1;log.append((e['id'],e['name'],hit[0]['id'],hit[0]['name'],round(km(e['p'],hit[0]['p']),2)));continue
     # The government's list is older and can have a rough spot: the same company within a kilometre is the same charger, and so is any charger within 100 metres
     if e['src']=='b' and not hit:

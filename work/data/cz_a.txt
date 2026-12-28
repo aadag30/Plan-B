@@ -224,3 +224,22 @@ qpxDyc 26.871388,75.698265 RJ Bhankrota, Jaipur
 9CCRB2 16.49194813,80.67222087 AP Auto Nagar, Vijayawada
 5DZbMi 15.588677,73.743734 GA Anjuna, North Goa
 apZ5gX 8.540296278,77.66944379 TN Thazhalaikulam, near Nanguneri, on NH 44
+2knQfi 29.004306,79.305667 UK Garjiya, Khanpur, near Rudrapur
+7ZBjDz 22.927785,72.577827 GJ Aslali, Main Road, near Ahmedabad
+2yKBgm 19.066765,72.870235 MH Bandra Kurla Complex, G Block, Mumbai
+6M8DzW 10.99866449,77.01687798 TN Singanallur, Coimbatore
+7ONVPK 28.24954329,76.81743694 HR Fortune Park Road, near Dharuhera, on NH 48
+qtNDL5 15.53214737,73.76502649 GA Gauravaddo, Calangute, North Goa
+XzEhC3 30.48119609,78.04731808 UK Mussoorie, near Dehradun
+3IUNrv 12.92835747,79.93437768 TN Sriperumbudur, near Kanchipuram
+6AByfG 28.52299635,77.0890163 DL D Block, near Kapashera, New Delhi
+3e4y0i 28.61836138,77.21777197 DL Windsor Place, New Delhi
+6jQex5 28.5530771,77.1215901 DL Aerocity, New Delhi
+6nsrEQ 28.55329876,77.12364129 DL Aerocity, New Delhi
+7cIJIa 28.51007475,77.29832297 DL Mithapur, New Delhi
+3nJAIJ 28.65784847,77.14591448 DL Kirti Nagar, New Delhi
+3lnKoI 28.51620679,77.40892417 UP Sector 85, Noida
+7Y2QOM 28.55834198,77.40268171 UP Sector 80, Noida
+# read on 30 Nov 2026
+4nFbRQ 31.29816557,75.64774632 PB Binngaan, near Jalandhar
+# read on 28 Dec 2026
