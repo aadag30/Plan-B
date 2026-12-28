@@ -1,6 +1,6 @@
 #!/bin/sh
 # The government's list of public chargers (BEE) -> data/bee.json, which tools/merge.py reads.   sh bee/make.sh <EV_PCS_Data_29277.pdf>
-# data/bee.json is in .gitignore: BEE's list may only go on GitHub or the site after BEE has said yes. Everything else stays in /tmp/bee
+# BEE said yes on 28 December 2026 (their mail went to Tanishk), as long as they are named as the source
 set -e
 mkdir -p /tmp/bee
 D=$(dirname "$0")

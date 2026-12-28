@@ -39,9 +39,12 @@ for src,co,pre,link,pat in LISTS:
 if os.path.exists(D+'more.json'):
     for e in json.load(open(D+'more.json')):
         e=dict(e);e['p']=tuple(e['p']);e.setdefault('q','');e.setdefault('state',here(*e['p']));e.setdefault('price',24);e.setdefault('guess',True);all_.append(e)
+# --- the government's list (BEE, as of 26 Oct 2025): checked and named by tools/bee_*.py. It comes last, so every newer list wins
+if os.path.exists(D+'bee.json'):
+    for n,e in enumerate(json.load(open(D+'bee.json'))): all_.append(dict(e,p=tuple(e['p']),q='',price=24,guess=True,src='b',seen='26 Oct 2025',ord=n))
 print('collected',len(all_),collections.Counter(e['src'] for e in all_));print('in the wrong state, left out:',wrong)
 # --- the same charger on two lists, or already on the site, counts once. Best details first
-rank={'t':0,'v':0,'n':0,'w':0,'g':1,'r':1,'s':1,'o':1,'h':2,'c':3,'j':4}
+rank={'t':0,'v':0,'n':0,'w':0,'g':1,'r':1,'s':1,'o':1,'h':2,'c':3,'j':4,'b':5}
 firm=lambda c:{'ChargeZone and Tata.ev':['ChargeZone'],'Statiq and Jio-bp':['Statiq','Jio-bp']}.get(c,[c])
 G=collections.defaultdict(list);cell=lambda p:(int(p[0]*20),int(p[1]*20))
 def close(p,co,r):
@@ -50,13 +53,18 @@ SAME=json.load(open(D+'same.json')) # the same charger as another one, seen by h
 for i,c in site.items():
     if c['p']: G[cell(c['p'])].append(dict(id=i,co=c['co'],p=tuple(c['p']),src=c['src'],site=1,rough=not re.match(r'^[\d.]+,[\d.]+$',c['q'] or ''),name=c['name']))
 out=[];same=collections.Counter();log=[]
-for e in sorted(all_,key=lambda e:(rank[e['src']],e['id'])):
+for e in sorted(all_,key=lambda e:(rank[e['src']],e.get('ord',0),e['id'])):
     if e['id'] in site: same['id on the site']+=1;continue
     if e['id'] in SAME: same['by hand']+=1;log.append((e['id'],e['name'],'',SAME[e['id']],0));continue
     hit=[x for x in close(e['p'],e['co'],1.6) if e['co'] and km(e['p'],x['p'])<=(1.3 if (e.get('rough') or x.get('rough')) and x['src']!=e['src'] else .15 if e['src'] not in 'jc' or x['src']==e['src'] else .4)]
     # two rough spots on the same list: only the same if the name matches too
     hit=[x for x in hit if not (x['src']==e['src'] and (e.get('rough') or x.get('rough'))) or x['name'].lower()==e['name'].lower()]
     if hit: same[e['src']+' = '+hit[0]['src']+(' on the site' if hit[0].get('site') else '')]+=1;log.append((e['id'],e['name'],hit[0]['id'],hit[0]['name'],round(km(e['p'],hit[0]['p']),2)));continue
+    # The government's list is older and can have a rough spot: the same company within a kilometre is the same charger, and so is any charger within 100 metres
+    if e['src']=='b' and not hit:
+        a,b=cell(e['p']);near=[(km(e['p'],x['p']),x) for i in range(a-1,a+2) for j in range(b-1,b+2) for x in G[(i,j)]]
+        hit=[x for d,x in near if d<=.1 or d<=1 and x['src']!='b' and set(firm(x['co']))&set(firm(e['co']))]
+        if hit: same['b = '+hit[0]['src']+(' on the site' if hit[0].get('site') else '')]+=1;log.append((e['id'],e['name'],hit[0]['id'],hit[0]['name'],round(km(e['p'],hit[0]['p']),2)));continue
     G[cell(e['p'])].append(e);out.append(e)
 print('same charger:',dict(same));print('new',len(out),collections.Counter(e['src'] for e in out))
 json.dump(log,open(D+'merged_away.json','w'),ensure_ascii=False)

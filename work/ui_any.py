@@ -82,15 +82,14 @@ with sync_playwright() as p:
         g.reload(wait_until='domcontentloaded');st['osrm']=2;car('tiago');typ('from','jammu');y=both();t('says that questions stayed open',"didn't answer all our questions" in y and g.locator('#again').count()==1,y);t('no sideways scroll with that note',g.evaluate('document.documentElement.scrollWidth')==w);g.screenshot(path=f'/tmp/open{w}.png')
         st['osrm']=1;g.click('#again');g.wait_for_timeout(300);g.wait_for_function("!/Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=90000);y=g.inner_text('#msg')+(g.inner_text('#ans') if g.locator('#ans').is_visible() else '');t('check again',"didn't answer" not in y and len(y)>20,y)
         g.reload(wait_until='domcontentloaded');st['osrm']=3;car('tiago');typ('from','jammu');y=both();t('a missed question is asked again',"didn't answer" not in y and "couldn't" not in y and len(y)>20,y);st['osrm']=1
-        # risky on our own highways: a button to look further
+        # risky on our own highways: it looks further by itself, and keeps the better answer
         r=g.evaluate("""()=>{const l=[];for(const a of ['Mumbai','Nagpur','Jaipur','Udaipur','Hyderabad','Lucknow','Delhi','Kolkata','Ranchi','Chennai'])for(const b of ['Nagpur','Mumbai','Udaipur','Ahmedabad','Indore','Delhi','Varanasi','Ranchi','Kolkata','Hyderabad']){if(a===b||!planB.STATE[a]||!planB.STATE[b]||!planB.ownRoads(a,b)[0]?.own)continue;const o={from:a,to:b,soc:90,end:20,ppl:2,bag:30,start:420,lim:0,bud:0,spec:planB.specOf('Tata Tiago EV',0,1)},all=planB.allPlans(o);if(all.length){const p=planB.choices(all,0,0)[0];o.road=p.road;if(p.r.items.some(i=>!i.safe))l.push([a,b])}}return l}""");t('some are risky',len(r)>0,r)
         if r:
             g.reload(wait_until='domcontentloaded');car('tiago')
             typ('from',r[0][0]);g.press('#fromQ','Enter');typ('to',r[0][1]);g.press('#toQ','Enter');g.wait_for_timeout(300)
             if g.locator('#fromA').is_visible():g.select_option('#fromA','')
-            t('button to look further',g.locator('#more').count()==1,(r[0],g.inner_text('#ans')));
-            if g.locator('#more').count():
-                g.click('#more');t('it looks further','Finding the real road' in g.inner_text('#msg'),g.inner_text('#msg'));g.wait_for_function("!/Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=60000);y=g.inner_text('#msg')+g.inner_text('#via');t('and answers','Not possible' in y or 'open map data' in y,y)
+            t('it looks further by itself',re.search('Finding the real road|Checking the chargers',g.inner_text('#msg'))!=None or g.locator('#ans').is_visible(),(r[0],g.inner_text('#msg')))
+            g.wait_for_function("!/Finding|Checking/.test(document.querySelector('#msg').innerText)",timeout=90000);y=g.inner_text('#msg')+(g.inner_text('#ans')+g.inner_text('#via') if g.locator('#ans').is_visible() else '');t('and answers',len(y)>40 and ('possible' in y or 'Possible' in y),y);t('no button any more',g.locator('#more').count()==0)
         # the quickest road goes through another country, there's only a ship, or the spot isn't in India
         g.reload(wait_until='domcontentloaded');st['osrm']=1;car('nexon');typ('from','kolkata');g.press('#fromQ','Enter')
         def go(x):
