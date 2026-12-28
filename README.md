@@ -2,7 +2,7 @@
 
 An EV trip planner for India. Type any start and end, and it finds the real road, says whether the trip is possible, risky or not possible with the chargers it knows, and gives the stops, times, costs and backups. If a charger is down when you arrive, it reroutes you.
 
-**It uses 10,820 real fast chargers from public lists.** [See them all on a map](https://aadag30.github.io/Plan-B/map.html), by company. There are no sample chargers any more. 5,624 come from the government's list of public charging stations by the [Bureau of Energy Efficiency (BEE)](https://beeindia.gov.in/WriteReadData/RTF1984/EV_PCS_Data_29277.pdf), as of 26 October 2025. 2,594 come from HP's list, 1,332 from Open Charge Map, 956 from Jio-bp's list, 259 from ChargeZone's and 55 from Voltran, Tata Motors, VDYUT, the governments of Uttarakhand and Ladakh, a guide, and the news.
+**It uses 10,818 real fast chargers from public lists.** [See them all on a map](https://aadag30.github.io/Plan-B/map.html), by company. There are no sample chargers any more. 5,623 come from the government's list of public charging stations by the [Bureau of Energy Efficiency (BEE)](https://beeindia.gov.in/WriteReadData/RTF1984/EV_PCS_Data_29277.pdf), as of 26 October 2025. 2,594 come from HP's list, 1,332 from Open Charge Map, 956 from Jio-bp's list, 258 from ChargeZone's and 55 from Voltran, Tata Motors, VDYUT, the governments of Uttarakhand and Ladakh, a guide, and the news.
 
 We haven't confirmed yet that they work, and we don't know every charger in India, so please don't rely on it alone for a real drive.
 
