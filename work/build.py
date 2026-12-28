@@ -384,9 +384,10 @@ rep(" const both=o.from&&o.to,one="," const both=o.from&&o.to,key=o.from+'>'+o.t
 rep("far=both&&!one&&!roadsOf(o.from,o.to).length","far=both&&!one&&!any&&!roadsOf(o.from,o.to).length")
 rep("km=both&&!far?one?0:","km=both&&!far&&!wait?one?0:")
 rep(" const msg=$('msg');msg.innerHTML='';",""" const msg=$('msg');msg.innerHTML='';msg.className='';
- if(wait&&bad!==key){findRoads(o.from,o.to).then(()=>{if(place('from')+'>'+place('to')===key)go()},()=>{if(place('from')+'>'+place('to')===key){if(back(o.from,o.to))go();else{bad=key;go();bad=''}}})}""")
-rep("let evs=[],last=null,o,","""// The road service left a question open, so say that the answer isn't sure
-const recheck=(el,yes)=>{el.insertAdjacentHTML('beforeend',`<span class="part">The free map service didn't answer all our questions about this road, so ${yes?'some distances to the chargers are only estimates':'this may be too careful'}.</span><button type="button" id="again">Check again</button>`);$('again').onclick=()=>{done={};go()}};
+ if(wait&&bad!==key){findRoads(o.from,o.to).then(()=>{if(place('from')+'>'+place('to')===key)go()},()=>{if(place('from')+'>'+place('to')===key){if(back(o.from,o.to)){leftOpen(key,!NOWAY[key]);go()}else{bad=key;go();bad=''}}})}""")
+rep("let evs=[],last=null,o,","""// The road service left a question open, so say that the answer isn't sure. OPEN: trips where we went back to our own highways while it hadn't answered everything about other roads
+const OPEN=new Set(),leftOpen=(key,x)=>{for(const k of [key,key.split('>').reverse().join('>')])x?OPEN.add(k+downs()):OPEN.delete(k+downs())},isOpen=key=>OPEN.has(key+downs());
+const recheck=(el,yes,own)=>{el.insertAdjacentHTML('beforeend',`<span class="part">The free map service didn't answer all our questions about ${own?'other roads':'this road'}, so ${yes?'some distances to the chargers are only estimates':'this may be too careful'}.</span><button type="button" id="again">Check again</button>`);$('again').onclick=()=>{done={};go()}};
 let bad='',done={},busy='',evs=[],last=null,o,""")
 rep(" if(far){$('out').hidden=true;",""" if(wait){$('out').hidden=true;
   if(bad===key&&NOWAY[key]){msg.className='no';msg.innerHTML=`<p><b class="big">✕ Not possible by road</b>${NOWAY[key]}</p>`}
@@ -400,12 +401,12 @@ rep(" if(far){$('out').hidden=true;",""" if(wait){$('out').hidden=true;
   return}
  if(far){$('out').hidden=true;""")
 rep("  all=allPlans(o);note='';","  all=any?done.all:allPlans(o);note='';\n  // Not possible on our own highways? Then look at other roads before we say so\n  if(!any&&!one&&!all.length&&wider(o.from,o.to))return go();\n  if(!any&&!one&&all.length){const n=riskOf(all);if(n&&wider(o.from,o.to)){LOOK[key]=n;return go()}}")
-rep(""" else if(r.fail)msg.innerHTML=evs.length?""",""" else if(r.fail&&!evs.length){const a=whyNot(o);msg.className='no';msg.innerHTML=`<p><b class="big">✕ ${a.h}</b>${a.t}${any&&CROSS.has(key)?' The quickest road on the map goes through another country, so we only looked at roads inside India.':''}</p>`;if(any&&done.part)recheck(msg)}
+rep(""" else if(r.fail)msg.innerHTML=evs.length?""",""" else if(r.fail&&!evs.length){const a=whyNot(o);msg.className='no';msg.innerHTML=`<p><b class="big">✕ ${a.h}</b>${a.t}${any&&CROSS.has(key)?' The quickest road on the map goes through another country, so we only looked at roads inside India.':''}</p>`;if(any?done.part:isOpen(key))recheck(msg,0,!any)}
  else if(r.fail)msg.innerHTML=evs.length?""")
 i=s.index("allPlans({...o,soc:100,end:10}).length?'<p><b>This trip won");j=s.index(" else{\n  const lk=r.items.findLastIndex");s=s[:i]+"'';\n"+s[j:]
 rep(" We know of no charger you can use for about ${sr>ja?'140 km after Tikri, near Udhampur':'105 km after Mir Bazar, near Anantnag'}.</span>`","${bare(routeOf(o.from,o.to,o.road||0))}</span>`")
 rep("  const sh=shut(r,o.road);","  if(any&&CROSS.has(key))$('via').insertAdjacentHTML('beforeend','<span class=\"note\">The quickest road on the map goes through another country, so we kept to roads inside India.</span>');\n  if(any)$('via').insertAdjacentHTML('beforeend','<span class=\"note\">This road comes from open map data, so times and tolls are rougher than on our own highways. Google Maps will show you the exact way.</span>');\n  const sh=shut(r,o.road);")
-rep("  if(!evs.length){\n   const kind=","  {const a=evs.length?null:verdict(o,r,opts);$('ans').hidden=!a;if(a){$('ans').className=a.k;$('ans').innerHTML=`<b class=\"big\">${a.k==='yes'?'✓':'!'} ${a.h}</b><span>${a.t}</span>`;if(any&&done.part&&r.items.length)recheck($('ans'),a.k==='yes');}}\n  if(!evs.length){\n   const kind=")
+rep("  if(!evs.length){\n   const kind=","  {const a=evs.length?null:verdict(o,r,opts);$('ans').hidden=!a;if(a){$('ans').className=a.k;$('ans').innerHTML=`<b class=\"big\">${a.k==='yes'?'✓':'!'} ${a.h}</b><span>${a.t}</span>`;if((any?done.part:a.k!=='yes'&&isOpen(key))&&r.items.length)recheck($('ans'),a.k==='yes',!any);}}\n  if(!evs.length){\n   const kind=")
 rep('<section id="opts">','<div id="ans" role="status" hidden></div>\n<section id="opts">')
 rep("main.w{padding-block:24px 40px}\n","main.w{padding-block:24px 40px}\n#ans{border-radius:10px;padding:14px 18px;margin-bottom:26px;max-width:80ch}#ans span{display:block;margin-top:4px}.big{font-size:21px;line-height:1.25;font-weight:800;display:block}#ans.yes{background:light-dark(#dff2e4,#1d4a2c);color:light-dark(#0f4a23,#d3f7dd)}#ans button{margin-top:10px}#ans.risk{background:light-dark(#fff0b8,#54470f);color:light-dark(#453600,#ffefb0)}#msg .big{margin-bottom:4px}.part{display:block;margin:8px 0 0}#msg .part{margin-bottom:10px}\n")
 # ---------- wording ----------
@@ -473,10 +474,10 @@ rep("o.soc,o.end,o.ppl,o.bag,o.start]);","o.soc,o.end,o.ppl,o.bag,o.start,downs(
 rep("opts=choices(all,lim,bud);if(chosen>=opts.length)chosen=0}","opts=choices(all,lim,bud);if(keep){chosen=Math.max(0,opts.findIndex(p=>p.tags.includes(keep)));keep=''}if(chosen>=opts.length)chosen=0}")
 rep(" if(any&&!evs.length&&done.sig!==sig){"," {const d=any&&!evs.length&&done.sig!==sig&&did(key,sig);if(d)done={sig,all:allPlans(o),part:d.part}}\n if(any&&!evs.length&&done.sig!==sig){")
 rep("settle(q).catch(()=>({all:allPlans(q)})).then(","settle(q).catch(()=>({all:allPlans(q),failed:1})).then(")
-rep("if(n&&riskOf(r.all)>=n)back(o.from,o.to);go()","if(n&&riskOf(r.all)>=n)back(o.from,o.to);if(!r.failed){setDid(key,sig,r.part);keepRoads(key,sig,r.part)}go()")
-rep("$('again').onclick=()=>{done={};go()}","$('again').onclick=()=>{done={};for(const R of cache[o.from+'>'+o.to]||[])if(R.g)R.g.did={};go()}")
+rep("if(n&&riskOf(r.all)>=n)back(o.from,o.to);go()","if(n&&riskOf(r.all)>=n&&back(o.from,o.to))leftOpen(key,r.part||r.failed);if(!r.failed){setDid(key,sig,r.part);keepRoads(key,sig,r.part)}go()")
+rep("$('again').onclick=()=>{done={};go()}","$('again').onclick=()=>{done={};const k=o.from+'>'+o.to;for(const R of cache[k]||[])if(R.g)R.g.did={};if(own){leftOpen(k,0);for(const x of [k,o.to+'>'+o.from])WIDE.off?.delete(x)}go()}")
 rep(" const r=last=trip(o,evs);"," if(later&&!evs.length){const x=later;later=null;if(opts.length&&trip(o,x).items.some(i=>i.ev===x.length-1))evs=x}\n const r=last=trip(o,evs);")
-rep("if(any&&done.part)recheck(msg)}\n","if(any&&done.part)recheck(msg);without(msg)}\n")
+rep("if(any?done.part:isOpen(key))recheck(msg,0,!any)}\n","if(any?done.part:isOpen(key))recheck(msg,0,!any);without(msg)}\n")
 rep("'No time lost.'}${low}</p>${undo}`;\n   else{","'No time lost.'}${low}</p>${undo}${evs.length===1?'<button type=\"button\" id=\"notYet\">I haven\\'t left yet</button>':''}`;\n   else{")
 rep("  draw();\n }\n}\n","  draw();checks();\n }\n}\n")
 rep("""<span class="tag ${c.check?'':'mid'}">${c.check?'Confirmed by phone, '+c.check[1]:'Not confirmed yet'}</span>""","""<span class="tag ${c.check&&!c.check[2]?'':'mid'}" data-tag="${idOf(c)}"${c.check&&!c.check[2]?' data-phone="1"':''}>${c.check&&!c.check[2]?'Confirmed by phone, '+c.check[1]:'Not confirmed yet'}</span>""")

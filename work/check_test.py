@@ -5,7 +5,7 @@ H={'access-control-allow-origin':'*'};st={'osrm':1}
 def net(r):
     u=r.request.url
     if 'routed-car' in u:st['n']=st.get('n',0)+1
-    if 'routed-car' in u:return r.fulfill(json=route(u,1),headers=H) if st['osrm'] else r.abort()
+    if 'routed-car' in u:return r.fulfill(json=route(u,1),headers=H) if st['osrm']==1 or st['osrm']==2 and 'overview=false' not in u else r.abort() # 2: roads, but no distances to chargers
     if 'elevation' in u:return r.fulfill(json={'elevation':[300]*len(re.search('latitude=([^&]+)',u)[1].split(','))},headers=H)
     return r.abort()
 with sync_playwright() as p:
@@ -109,6 +109,9 @@ with sync_playwright() as p:
         g.close();g=page();own(g);trip(g,'bengaluru','hyderabad');press(g,'ok');g.evaluate("()=>{const d=JSON.parse(sessionStorage.getItem('plan-b-trip'));for(const k in d.mine){d.mine[k][1]='27 Dec 2026';d.mine[k][6]-=5e7}sessionStorage.setItem('plan-b-trip',JSON.stringify(d));Object.defineProperty(document,'hidden',{get:()=>false})}");g.reload(wait_until='domcontentloaded');t(T+'says when it was checked','You checked it on 27 Dec 2026' in g.inner_text('#ckL') and '1 of' in g.inner_text('#ckP'),g.inner_text('#ckL'))
         # the route service stops answering halfway
         g.close();g=page();trip(g,'darjeeling','patna',car='windsor',ver='0');st['osrm']=0;press(g,'down');t(T+'no answer from the service: still a plan',rows(g)==lst(g) and g.locator('#ck').is_visible() or 'Not possible' in g.inner_text('#msg'),g.inner_text('#msg'));st['osrm']=1;g.close()
+        # it left questions about other roads open: the answer from our own highways says so, also after a reload, until it's checked again
+        g=page();st['osrm']=2;trip(g,'jammu','srinagar',car='tiago',ver='0');z=whole(g);q=st['n'];g.reload(wait_until='domcontentloaded');g.wait_for_timeout(150);t(T+'open questions: still there after a reload','about other roads' in z[4] and whole(g)==z and g.locator('#again').count()==1 and st['n']==q,(z[4],g.inner_text('#ans'),q,st['n']))
+        st['osrm']=1;g.click('#again');ready(g);y=g.inner_text('#ans');t(T+'open questions: checked again',"didn't answer" not in y and st['n']>q and len(y)>20,y);g.close()
         # no storage, broken or old storage
         g=page("Object.defineProperty(window,'sessionStorage',{get(){throw new Error('blocked')}})");own(g);trip(g,'bengaluru','hyderabad');press(g,'ok');press(g,'down',1);t(T+'works without storage','is out' in g.inner_text('#ckMsg'));g.close()
         for nn,v in (('broken','{"t":'),('empty','{}'),('odd',json.dumps({'t':4e12,'v':{'car':5,'from':'Nowhere'},'spots':None,'mine':7})),('odd events',json.dumps({'t':4e12,'v':{'car':'Tata Nexon EV','ver':'0','age':'1','from':'Pune','to':'Kolhapur','dep':'07:00','ppl':'2','bag':'0','soc':'90','end':'20'},'spots':[],'evs':[{'id':'zzz','bat':40}],'tag':'x','mine':{}}))):
