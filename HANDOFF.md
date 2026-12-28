@@ -1,46 +1,57 @@
-# Plan B handoff, 28 December 2026
+# Plan B handoff, 29 December 2026
 
 Plan B is an EV road trip planner for India. This file says where things stand, what to build next, and the rules. The technical notes are in PROGRESS.md. That file is long, so search it for what a task needs instead of reading all of it.
 
 ## Where things stand
 - Live site: https://aadag30.github.io/Plan-B/, the map: https://aadag30.github.io/Plan-B/map.html, and the sources: https://aadag30.github.io/Plan-B/about.html
 - Repo: https://github.com/aadag30/Plan-B. The branch `main` is the live site, `charger-work` has the working files.
-- 10,814 chargers, 20 cars in 50 versions, and trips between any two places in India on real roads.
-- The charger lists are finished and the doubles are out. Don't repeat those searches.
-- Numbers 1, 2 and 3 of the list went live on 28 December. Number 4 is next, when he says so. Nothing is half done.
+- 10,814 chargers, 37 cars in 74 versions, and trips between any two places in India on real roads. In English and Hindi.
+- **Numbers 1 to 21 of the list are built and live** (29 December). Number 22 can't be built until the companies share their live status. Nothing is half done.
+- **Waiting for him:** which language comes after Hindi, an e-mail address for problem reports (until then they go to GitHub), somebody who reads the Hindi, and "update the chargers" around the end of March 2027.
 
-## The list, in order
-The owner approved this order on 28 December. The times include testing and are rough.
+## The list
+The owner approved this order on 28 December. All of it is live unless it says something else.
 
-1. DONE: Double-check the range and charging speed of the 20 cars
-2. DONE: Tidy up the page
-3. DONE: "Report a problem" link
-4. Works with weak signal (1 to 1.5 hours)
-5. Shared "It worked" and "It's down" buttons (1.5 to 2 hours). He has to make a free database account first
-6. Share or save a trip (1 hour)
-7. Add a stop on the way (1.5 to 2 hours)
-8. Return trip with one tap (45 min)
-9. Pick your charging companies (1 hour)
-10. Show which app you need at each stop (1 hour)
-11. More cars, plus "my car isn't listed" (1 to 1.5 hours)
-12. Meal and rest breaks (1 hour)
-13. Overnight stops for long trips (2 hours, if there is a good free source)
-14. "I'm low, find a charger now" (1 hour)
-15. EV against petrol savings (45 min)
-16. Newer highways, such as the Ganga Expressway (1 hour)
-17. Food and toilets near stops (2 hours, if there is a good free source)
-18. Add to home screen, like an app (30 to 40 min)
-19. Hindi, then other languages (2 to 3 hours)
-20. Charger updates every few months (1 to 2 hours each time)
-21. Dark mode (45 min)
-22. Live charger status, only if the companies agree to share it
+1. The range and charging speed of the 20 cars
+2. A tidier page
+3. "Report a problem"
+4. Works without a signal: the pages, the chargers and the last trip stay on the phone
+5. "It worked" and "It's down", shared with other drivers
+6. Share or save a trip
+7. Stops on the way (up to three)
+8. The way back with one tap
+9. Pick your charging companies
+10. The app for each stop
+11. 17 more cars, and "My car isn't listed"
+12. Breaks and meals
+13. Nights on long trips
+14. "I'm low, find a charger"
+15. Savings against petrol
+16. Newer highways, such as the Ganga Expressway: offered when they're much quicker
+17. Food and toilets near stops
+18. Home screen, like an app
+19. Hindi. DONE. **Other languages: one list of sentences each. He has to say which one is next**
+20. Charger updates every few months: `work/UPDATE.md` is the recipe. The next one is due around the end of March 2027, when he says "update the chargers"
+21. Light and dark
+22. Live charger status: **not built, only if the companies agree to share it.** The government's Unified Bharat e-Charge (live since 15 August 2026 in the BHIM app, first in five states) may open such data later. Look again when he asks
 
 **Taken off the list by the owner:** counting weather and driving speed, the e-mails to the charging companies, and electric scooters and bikes. Don't bring them back unless he asks.
 
-## What was done for 1, 2 and 3
-- **Cars:** 30 of the 50 versions went down, none went up. The rules, the sources and the weak spots are in `work/data/cars.md`. New cars (number 11) follow the same rules. `a5.js` and `better.js` don't show new car figures, because they use the old page's figures for both. `node tools/cars_effect.js old.html new.html` does.
-- **Page:** the form starts with car, from and to. The rest is filled in and opens with "Change". The answer, the plans and the stops come first. The check buttons (Reviews, Looks fine, It's down) sit in each stop. "It's down" asks where the driver is: not left yet, or at this charger. "Already driving?", the battery chart and the charger details open with a tap. The sources and the method are on `about.html`. The footer keeps the warning, BEE and the map credits.
-- **Report a problem:** in the footer, under "Charger details", on the map, on the about page, and when a trip isn't possible. The message has the car, the trip and the stops in it, but no typed address. It goes to GitHub issues, where drivers need an account. For an e-mail instead, put the address in `MAIL` in `build.py`. The owner was asked for one on 28 December.
+## Small decisions that he was told about
+- **Own car:** asks for the highway range, the battery size and the minutes from 10 to 80%.
+- **Breaks:** 15 minutes after two and a half hours at the wheel, 45 minutes for lunch (12 to 3 pm) and dinner (7:30 to 10 pm), eaten at a charger if it fits. Nights: stop by 7 to 11 pm, go on at 5 to 10 am. Off until he asks for them; on long drives the page offers them.
+- **"I'm low":** the six closest chargers in reach, by air plus a third for the road. If there is none, the national highway helpline 1033.
+- **Petrol:** 15 km a litre, ₹109 a litre, electricity at home ₹8 a unit. All three can be changed.
+- **Companies:** 15 names and "All others". A link brings its own choice, but doesn't change the phone's.
+- **Newer highways:** one question to the route service after a plan on our own highways. Offered if it's more than 45 minutes and 8% quicker and stays in India. It isn't chosen by itself, because its chargers are only looked up then.
+- **Hindi:** the button at the top, never by itself. Names stay in English letters. `about.html` stays in English.
+- **Drivers' answers** from the last 60 days show at the charger, here and on the map. They don't change anyone else's plan. Each answer has its own random number, so two answers can't be linked to one phone.
+
+## The database (Firebase, his own free account)
+- Address (not a secret): https://plan-b-97314-default-rtdb.asia-southeast1.firebasedatabase.app. It's `DB` in `work/build.py`. The rules are in `work/data/firebase-rules.json`, and he published them himself.
+- One line for each phone and charger under `/r`: ok, down or no (taken back), and the time. Nobody can delete or read anything else through the page.
+- To clear wrong reports, he opens the Firebase console, Realtime Database, Data, and deletes the lines under `r` that start with the charger's number. Or everything under `r`.
+- **Tests never write to it.** The test page has a pretend address. `publish.py` stops if a live page has the pretend one.
 
 ## Working with the owner
 - He supervises, Claude does the work. Short, simple, honest replies with the answer first. He is often on his phone.
@@ -67,6 +78,7 @@ The owner approved this order on 28 December. The times include testing and are 
 1. Add the repo with push access and clone `charger-work` into `/home/claude/plan-b`.
 2. Run `sh /home/claude/plan-b/work/setup.sh`. It also puts `main` into `/home/claude/plan-b-main`.
 3. Build: `cd /home/claude/plan-b/work/tools && python3 merge.py && cd .. && python3 build.py test && python3 build.py live`. Without changes, `out/index.html` is the same as the live one.
-4. Test: copy `work` to `/tmp/t/work` and `/tmp/t2/work`, then run `work/tools/lane1.sh` and `work/tools/lane2.sh` side by side in the background. About 25 minutes. The results are in `/tmp/lane1.txt` and `/tmp/lane2.txt`.
+4. Test: copy `work` to `/tmp/t/work` and `/tmp/t2/work`, then run `work/tools/lane1.sh` and `work/tools/lane2.sh` side by side in the background. About 45 minutes, with nothing else running. The results are in `/tmp/lane1.txt` and `/tmp/lane2.txt`: read "passed N failed M", because `run_ui.py` always ends with exit 0. If one check fails with "Checking the chargers along the road…", the machine was slow: run that test again on its own.
 5. Publish: `python3 publish.py /home/claude/plan-b-main`, then commit there and `git push origin HEAD:main`. GitHub needs 1 to 3 minutes. The shell can't open github.io, so look at it in the cloud browser with `?v=` and the commit number.
 6. At the end, update PROGRESS.md and this list, and push `charger-work`.
+7. A new sentence on the page needs its Hindi in `work/lang/hi.txt` (English, a tab, Hindi). `node work/lang/check.js` checks that file, and `ui_hi.py` finds English that is left on the Hindi page.

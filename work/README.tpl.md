@@ -19,17 +19,18 @@ Anywhere else, the planner asks a free route service when you plan the trip.
 
 **Live site:** https://aadag30.github.io/Plan-B/
 
-It works in any browser. There is nothing to install.
+It works in any browser, in English or Hindi (the button at the top). There is nothing to install, but you can add it to your home screen, and then it opens like an app. After the first visit it also opens without a signal, with your last trip.
 
 1. Pick one of 37 cars, or type the range of your own, then type where you start and where you're going: an address, area, landmark or village anywhere in India, or your own location. In Mumbai, Pune, Bengaluru, Hyderabad, Chennai, Delhi and Kolkata you can also say which part of the city you're in. **Add a stop on the way** takes the trip through up to three other places, with how long you stay there and whether you can charge there.
-2. The rest is filled in already: leaving at 7:00 am with 90% battery, arriving with 20%, two people and 30 kg of luggage. Tap **Change** if yours is different, or to set a time limit or budget.
+2. The rest is filled in already: leaving at 7:00 am with 90% battery, arriving with 20%, two people and 30 kg of luggage. Tap **Change** if yours is different, to set a time limit or budget, to pick your charging companies, or to count breaks, meals and nights.
 3. Read the answer at the top: possible, possible but risky, or not possible with the chargers we know, with the km and place of the gap. Below it you can choose another plan, such as the fastest or the cheapest.
-4. Go through the stops: when you arrive, how far to charge, and the backups. Before you leave, open each stop's **Reviews** on Google Maps, then tap **Looks fine** or **It's down**.
+4. Go through the stops: when you arrive, how far to charge, which app you need, and the backups. **Food and toilets** shows what's near. Before you leave, open each stop's **Reviews** on Google Maps, then tap **Looks fine** or **It's down**.
 5. If one is down, say where you are. Not left yet: you get a new plan that leaves it out. At this charger: you're rerouted from there, and other drivers see it.
 6. Charged somewhere? Tap **It worked**. Every driver who uses Plan B sees that at the stop and on the charger map. No account is needed, and no name is stored.
 7. Tap **Whole route in Google Maps**, or use the **Drive to** buttons to go stop by stop. **Share this trip** sends the plan as a link, **Save this trip** keeps it on your phone, and **Plan the way back** turns it round.
-8. **Already driving?** Type the battery level your car really shows, and the rest of the trip is replanned from there.
-9. Something wrong, or a charger missing? Use **Report a problem** at the bottom, or the link under a stop's **Charger details**.
+8. **Already driving?** Type the battery level your car really shows, and the rest of the trip is replanned from there. Running low without a plan? **I'm low, find a charger** at the top shows the closest ones that you can still reach.
+9. If the open map has a newer road that is much quicker, such as the Ganga Expressway, the page offers to plan on that one.
+10. Something wrong, or a charger missing? Use **Report a problem** at the bottom, or the link under a stop's **Charger details**.
 
 ## How it works
 
@@ -41,7 +42,12 @@ It works in any browser. There is nothing to install.
 - **Range:** uses road tests where available, mostly Autocar India's and the lowest one if they differ, or an estimate from the maker's claimed range. It then cuts 10% for highway driving and adjusts for passengers and luggage.
 - **Charging speed:** worked out from measured charging times where we found one, otherwise from the maker's.
 - **Battery age:** assumes 2.3% of capacity is lost each year, the average in Geotab's 2026 study.
-- **Cars:** based on the 20 best-selling electric cars of October 2026. The MG Comet is swapped for the MG ZS EV because the Comet can't use DC fast chargers.
+- **Cars:** 37, in 74 versions: the 20 best-selling electric cars of October 2026 and 17 more. The MG Comet is left out because it can't use DC fast chargers. If a car isn't listed, the driver types its highway range, battery size and charging time.
+- **Breaks and nights:** only if the driver asks for them. 15 minutes after two and a half hours at the wheel, and 45 minutes for lunch and dinner, eaten at a charger if it fits. For a night, the driver picks when to stop and when to go on, and whether the car charges there.
+- **Against petrol:** a petrol car at 15 km a litre and ₹109 a litre, and electricity at home at ₹8 a unit. The driver can change all three.
+- **"It worked" and "It's down":** shared through a free Google database (Firebase). It stores which charger it is, the answer and the time, and no name, car or trip.
+- **Food and toilets:** from OpenStreetMap, through Photon by komoot, and links to Google Maps.
+- **Hindi:** the page writes itself in English, and a list of about 740 sentences turns it into Hindi. Nobody has proofread it yet.
 - **Driving time:** changes with the leaving time. Road speeds and time-of-day traffic were set against typical weekday times on Google Maps, for eleven routes at first and then, in December 2026, for the highways added since. These are estimates, not live traffic, so each plan links to Google Maps to check.
 - **Any start and end:** for typed addresses, and for places that our thirty-five highways don't connect, the page asks a free route service for the real road, compares it with our own highways, and picks chargers within about 5.5 km of it. Where it follows our highways, it uses our own times, climbs and tolls. Elsewhere those are rougher. The free services only suit light use.
 - **Inside India only:** the route service often takes a short cut through Nepal or Bangladesh, for example from Kolkata to Guwahati. The page leaves out every road that leaves India. If that leaves none, it asks for one that passes points on the main roads inside India, and it tells you. For an island, or a spot without a road, it says so.
@@ -72,11 +78,11 @@ It works in any browser. There is nothing to install.
 
 ## Not included yet
 
-- Which chargers really work, live charger data and driver reports
-- Live traffic, weather, every small hill, and rest breaks
+- Live charger status: which chargers are free or working right now. The companies would have to share it
+- Live traffic, weather and every small hill
 - Night closures on forest roads, apart from a warning for Bandipur
 - Exact toll prices
-- Round trips, food, overnight stays and sightseeing
+- Hotels of our own: the links open a search on Google Maps
 
 ## Data credits
 
