@@ -6,7 +6,9 @@ const fs=require('fs'),B=require('../load.js')(__dirname+'/../out/test.html',JSO
 const mode=process.argv[2],rad=Math.PI/180,Q=JSON.parse(fs.readFileSync('/tmp/own/lines_q.json')),A=JSON.parse(fs.readFileSync(__dirname+'/../data/own_lines.json')),gap=B.gap,batch=process.argv[3]||'';
 // The second batch: lines that were asked again
 const F2=__dirname+'/../data/own_lines2.json';if(fs.existsSync(F2)){const q2=JSON.parse(fs.readFileSync('/tmp/own/lines_q2.json')),a2=JSON.parse(fs.readFileSync(F2));q2.forEach((q,i)=>{if(q.at!=null)A[q.at]=a2[i];else if(!q.look){Q.push(q);A.push(a2[i])}})}
-const F3=__dirname+'/../data/own_lines3.json';if(fs.existsSync(F3)){Q.push(...JSON.parse(fs.readFileSync('/tmp/own/lines_q3.json')));A.push(...JSON.parse(fs.readFileSync(F3)))}
+const F3=__dirname+'/../data/own_lines3.json';if(fs.existsSync(F3)){Q.push(...JSON.parse(fs.readFileSync('/tmp/own/lines_q3.json')));A.push(...JSON.parse(fs.readFileSync(F3)));
+ // The route service has a gap on the way down from Srinagar and goes over the Mughal Road instead (324 km). So there: the line of the way up, turned round, and points that face down
+ const i=Q.findLastIndex(q=>q.n==='Srinagar,Jammu'),u=A[i-1];A[i]={km:u.km,s:u.s,L:B.line(u.s).reverse(),bear:1}}
 const LAST=/^(Krishnagiri>Salem|Salem>Coimbatore)|^Jammu>Srinagar<$/;
 const LATE=/^(Krishnagiri>Salem|Bengaluru>Salem|Salem>Madurai|Salem>Coimbatore)|^(Amravati>Nagpur|Akola>Amravati|Khamgaon>Akola|Jalna>Khamgaon|Chhatrapati Sambhajinagar>Jalna|Maliwada>Chhatrapati Sambhajinagar|Jammu>Srinagar|Pathankot>Jammu)<$/;
 const row=t=>fs.readFileSync(__dirname+'/../base.html','utf8').split('\n').find(l=>l.startsWith(t)),{WAYS,TURN}=Function(row('const WAYS=').split(' // ')[0]+';return {WAYS,TURN}')(),ZONE=Function(row('const ZONE=')+';return ZONE')();
@@ -24,7 +26,7 @@ const best={},W={},notes=[]; // W[road>charger]={k,id,km:[..],s,n}
 const jobs=[]; // {n: name, dir, key, p, d, L, at, km}
 const all=[];for(let c=0;c<Q.length;c+=2)for(const h of [0,1])all.push([c,h]);
 for(const pass1 of [1,0])for(const [c,h] of all){{const q=Q[c+h],a=A[c+h];if(!a||a.err||!a.s){notes.push('no line: '+q.n);continue}
-  const L=B.line(a.s),at=B.walk(L,a.km),N=q.n.split(',');
+  const L=a.L||B.line(a.s),at=B.walk(L,a.km),N=q.n.split(',');
   // our own chargers right on this line tell where our km are on it
   const P=[];for(let i=1;i<N.length;i++){const f=N[i-1]+'>'+N[i],r=N[i]+'>'+N[i-1],k=B.REALROADS[f]!=null?f:r,flip=k===r,b=B.REALROADS[k],l=len(k);
    let an=REAL.filter(x=>x.km>=b&&x.km<b+l&&spot(x)).map(x=>({u:flip?b+l-x.km:x.km-b,...nearest(L,at,spot(x),2)})).filter(x=>x.off<.5).sort((x,y)=>x.d-y.d);
@@ -40,13 +42,14 @@ for(const pass1 of [1,0])for(const [c,h] of all){{const q=Q[c+h],a=A[c+h];if(!a|
    const pass=(t,o)=>WAYS[t]&&!ZONE[t]&&WAYS[t].length===2&&o, z0=pass(p.A,i>0)?0:zoneKm(p.A,p.k,!p.flip),z1=pass(p.B,i<P.length-1)?0:zoneKm(p.B,p.k,p.flip);
    const test=mode==='est'?[]:REAL.filter((x,j)=>x.km>=p.b&&x.km<p.b+p.l&&spot(x)&&!TURN[id(x)]&&j%19===0).map(x=>({id:'='+x.id,p:spot(x)}));
    for(const e of [...NEW,...test]){const r=nearest(L,at,e.p,5.6);if(r.off>5.6||r.d<cut[i]||r.d>=cut[i+1])continue;const u=kmOf(r.d);if(e.id[0]!=='='&&(u<z0||p.l-u<z1))continue;
-    const w=W[p.k+' '+e.id]??={k:p.k,id:e.id,km:[],off:[]};w.km.push(p.b+(p.flip?p.l-u:u));w.off.push(r.off);jobs.push({w,side:p.flip?'n':'s',e,d:r.d,off:r.off,L,at,D:a.km})}})}}
+    const w=W[p.k+' '+e.id]??={k:p.k,id:e.id,km:[],off:[]};w.km.push(p.b+(p.flip?p.l-u:u));w.off.push(r.off);jobs.push({w,side:p.flip?'n':'s',e,d:r.d,off:r.off,L,at,D:a.km,bear:a.bear})}})}}
 if(mode==='notes')console.log(notes.slice(notes.length/2).join('\n'));console.log('no good line for',Object.entries(best).filter(([,v])=>v[0]<-9).map(x=>x[0]).join(', ')||'none');
 const list=Object.values(W);console.log('chargers along our roads',list.filter(w=>w.id[0]!=='=').length,'different',new Set(list.filter(w=>w.id[0]!=='=').map(w=>w.id)).size,'to measure',jobs.length);
 // Right beside the road always; further off only where there are few others
 const crowd={};for(const j of jobs)if(Math.min(...j.w.off)<=2.2&&j.e.id[0]!=='=')(crowd[j.w.k]??=[]).push(j.w.km[0]);for(const c of REAL)for(const k in B.REALROADS)if(c.km>=B.REALROADS[k]&&c.km<B.REALROADS[k]+len(k)&&Math.min(c.s,c.n)<=5)(crowd[k]??=[]).push(c.km);
 const pick=jobs.filter(j=>j.e.id[0]==='='||Math.min(...j.w.off)<=2.2||(crowd[j.w.k]||[]).filter(k=>Math.abs(k-j.w.km[0])<=15).length<4);
-if(mode==='ask'){const out=[],by=new Map();for(const j of pick){const k=j.L;(by.get(k)||by.set(k,[]).get(k)).push(j)}let cur=[];const flush=()=>{if(cur.length)out.push({n:String(out.length),kind:'legs',p:cur.flatMap(j=>[spotAt(j.L,j.at,Math.max(0,j.d-12)),j.e.p,spotAt(j.L,j.at,Math.min(j.D,j.d+12))]),of:cur.map(j=>[j.w.k,j.w.id,j.side,+(Math.min(j.D,j.d+12)-Math.max(0,j.d-12)).toFixed(3)])});cur=[]};
+const face=(j,d)=>{const p=spotAt(j.L,j.at,Math.max(0,d-.15)),q=spotAt(j.L,j.at,Math.min(j.D,d+.15));return Math.round((Math.atan2((q[1]-p[1])*Math.cos(p[0]*rad),q[0]-p[0])/rad+360)%360)+',60'};
+if(mode==='ask'){const out=[],by=new Map();for(const j of pick){const k=j.L;(by.get(k)||by.set(k,[]).get(k)).push(j)}let cur=[];const flush=()=>{if(cur.length)out.push({n:String(out.length),kind:'legs',p:cur.flatMap(j=>[spotAt(j.L,j.at,Math.max(0,j.d-12)),j.e.p,spotAt(j.L,j.at,Math.min(j.D,j.d+12))]),...(cur[0].bear?{b:cur.flatMap(j=>[face(j,Math.max(.1,j.d-12)),'',face(j,Math.min(j.D-.1,j.d+12))]).join(';')}:{}),of:cur.map(j=>[j.w.k,j.w.id,j.side,+(Math.min(j.D,j.d+12)-Math.max(0,j.d-12)).toFixed(3)])});cur=[]};
  for(const l of by.values()){l.sort((x,y)=>x.d-y.d);for(const j of l){cur.push(j);if(cur.length===30)flush()}}flush();fs.writeFileSync(`/tmp/own/legs_q${batch}.json`,JSON.stringify(out));console.log(out.length,'questions for',pick.length,'distances')}
 if(mode==='rows'||mode==='est'){const M={};if(mode==='rows'){let miss=0;const q=[],r=[];for(const f of ['a','b','c'])if(fs.existsSync(`/tmp/own/legs_q${f}.json`)&&fs.existsSync(__dirname+`/../data/own_legs_${f}.json`)){const x=JSON.parse(fs.readFileSync(`/tmp/own/legs_q${f}.json`));q.push(...x);r.push(...JSON.parse(fs.readFileSync(__dirname+`/../data/own_legs_${f}.json`)).filter(z=>/^\d+$/.test(z.n)))}q.forEach((z,i)=>{const l=r[i]?.l;if(!l){miss+=z.of.length;return}z.of.forEach(([k,n,s,base],j)=>{M[k+' '+n+' '+s]=Math.max(0,(l[3*j]+l[3*j+1])/1000-base)})});console.log('without an answer',miss)}
  const out=[],chk=[];for(const j of pick){const m=mode==='est'?2.6*j.off+(j.off<.25?0:1):M[j.w.k+' '+j.w.id+' '+j.side];if(m!=null)j.w[j.side]=Math.round(m*10)/10}
