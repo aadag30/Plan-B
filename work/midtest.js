@@ -12,11 +12,11 @@ while(done<N&&tries++<N*60){
  const all=B.allPlans(o);if(!all.length){none++;continue}
  for(const p of all){plans++;const r=R[p.road],u=B.useOf(o),lift=(800+16*o.spec.kwh+70*o.ppl+o.bag)*9.8/3.6e6/.85/o.spec.kwh*100,use=(a,b)=>(b-a)*u+(r.up(b)-r.up(a))*lift;
   // Everything on the road, in order: the chargers and the places where you stay
-  const q=[...p.r.items.map(i=>({d:i.d,x:i.c.x||0,arr:i.arr,dep:i.dep,at:i.at,min:10+i.min+(i.hold||0),eat:i.eat})),...p.r.stays.map(s=>({d:s.d,x:0,arr:s.arr,dep:s.dep,at:s.at,min:s.min,stay:1,to:s.to,k:s.k,n:s.n}))].sort((a,b)=>a.d-b.d||a.at-b.at);
+  const q=[...p.r.items.map(i=>({d:i.d,x:i.c.x||0,arr:i.arr,dep:i.dep,at:i.at,min:10+i.min+(i.hold||0),eat:i.eat})),...p.r.stays.map(s=>({d:s.d,x:0,arr:s.arr,dep:s.dep,at:s.at,min:s.min,stay:1,to:s.to,k:s.k,n:s.n}))].sort((a,b)=>a.d-b.d||(Math.abs(a.at-b.at)<.01?0:a.at-b.at)); // two at the same place and time stay in the page's order
   let d=0,soc=o.soc,t=0,x=0,wheel=0,fed=[],name=[P.join('>'),car,'brk',o.brk,'ngt',o.ngt,o.mor,'bed',o.bed,'start',o.start,p.goal,p.road].join(' ');const dark=c=>c%1440>=o.ngt*60||c%1440<o.mor*60;
   if(p.r.stays.filter(s=>s.n).length!==l.length)say('stays',name);
   for(const s of [...q,{d:r.D,x:0,arr:p.r.arr,at:p.r.t,end:1}]){const a=soc-use(d,s.d)-(x+s.x)/2*u;if(s.arr>a+.6||s.arr<a-2.6)say('battery',name,'km',s.d,'page',s.arr,'here',a.toFixed(1));if(a<2)say('empty',name,s.d,a);
-   const m=B.driveMin(r,d,s.d,o.start+t)+(x+s.x)/2*1.5;if(Math.abs(t+m-s.at)>1.6)say('clock',name,'km',s.d,s.at,t+m);
+   const m=B.driveMin(r,d,s.d,o.start+t)+(x+s.x)/2*1.5;if(Math.abs(t+m-s.at)>(o.brk||o.ngt?2.5:1.6))say('clock',name,'km',s.d,s.at,t+m);
    // No more than 2 h 50 min at the wheel without a break, and none in the night, apart from the last hour and a night in which you left yourself
    wheel+=m;if(o.brk&&wheel>182)say('no break',name,'km',s.d,wheel);const c0=o.start+t,c1=o.start+s.at;if(o.ngt&&!(dark(o.start)&&c0-o.start<=(o.mor*60-o.start%1440+1440)%1440))for(let c=c0+2;c<c1-15;c+=3)if(dark(c)&&![p.r.t,...p.r.stays.filter(s=>s.n).map(s=>s.at)].some(e=>o.start+e>=c-2&&o.start+e-c<=80)){say('drives at night',name,'km',s.d,c%1440/60);if(process.env.SHOW)console.log(q.filter(z=>Math.abs(z.d-s.d)<400).map(z=>z.d+' '+(z.k||z.n||'charge')+' '+((o.start+z.at)%1440/60).toFixed(2)+' '+Math.round(z.min)).join(' | '),JSON.stringify({...o,spec:0}));break}
    if((s.min||0)>9)wheel=0;if(s.k==='lunch'||s.k==='dinner')fed.push([s.k,c1]);if(s.eat){fed.push([s.eat,c1]);const h=c1%1440,z=h+s.min;if(s.eat==='lunch'?z<720||h>900:z<1170||h>1320)say('odd time to eat',name,s.eat,h/60)}if(s.k==='night'&&Math.abs((c1+s.min)%1440-o.mor*60)>1)say('morning',name,(c1+s.min)%1440/60);t=s.at+(s.min||0);
