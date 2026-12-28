@@ -1,0 +1,20 @@
+# Asks the route service a list of questions (made by tools/own_lines.js or tools/own_measure.js), one every 1.2 seconds, and draws the answers as a picture, like ask.py.
+# kind line: the road through the points p, thinned to 12 m. kind legs: the length of each leg between the points p.   -> run/ask2.html. Open it with ?0,60 for a part
+import json,sys
+L=[{'n':q['n'],'k':q['kind'][1]=='i' and 1 or 0,'p':';'.join(f'{x[1]:.5f},{x[0]:.5f}' for x in q['p'])} for q in json.load(open(sys.argv[1]))]
+js=r'''<!doctype html><meta charset=utf-8><title>Plan B road check</title><style>html,body{margin:0;overflow:hidden}#pp{white-space:pre-wrap;font:12px/1.3 monospace;margin:0;height:50px;overflow:hidden}canvas{display:block}</style><canvas id=pc width=500 height=540></canvas><pre id=pp>working</pre><button id=pn>next page</button><script>
+const L=@L@.slice(...(location.search.match(/\d+/g)||[0,9999]).map(Number)),W=500,H=540,CAP=W*H*3-16;let Z=new Uint8Array(0),pg=0;const pp=document.getElementById('pp'),pc=document.getElementById('pc'),pn=document.getElementById('pn');
+const crc=b=>{let c=~0;for(let i=0;i<b.length;i++){c^=b[i];for(let k=0;k<8;k++)c=c&1?c>>>1^0xEDB88320:c>>>1}return ~c>>>0};
+const draw=()=>{const part=Z.subarray(pg*CAP,(pg+1)*CAP),h=new DataView(new ArrayBuffer(16)),g=pc.getContext('2d'),I=g.createImageData(W,H);h.setUint32(0,0x504C4E42);h.setUint32(4,part.length);h.setUint16(8,pg);h.setUint16(10,Math.ceil(Z.length/CAP)||1);h.setUint32(12,crc(part));
+ const all=new Uint8Array(16+part.length);all.set(new Uint8Array(h.buffer));all.set(part,16);for(let i=0,j=0;i<W*H;i++){I.data[i*4]=all[j++]||0;I.data[i*4+1]=all[j++]||0;I.data[i*4+2]=all[j++]||0;I.data[i*4+3]=255}g.putImageData(I,0,0)};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const dec=t=>{const o=[];let i=0,la=0,lo=0;while(i<t.length){for(const k of [0,1]){let b,sh=0,v=0;do{b=t.charCodeAt(i++)-63;v|=(b&31)<<sh;sh+=5}while(b>=32);v=v&1?~(v>>1):v>>1;k?lo+=v:la+=v}o.push([la/1e5,lo/1e5])}return o};
+const enc=L=>{let o='',p=[0,0];for(const q of L)for(const i of [0,1]){const w=Math.round(q[i]*1e5);let v=w-p[i];p[i]=w;v=v<0?~(v<<1):v<<1;while(v>=32){o+=String.fromCharCode((32|v&31)+63);v>>=5}o+=String.fromCharCode(v+63)}return o};
+const thin=L=>{const k=new Uint8Array(L.length);k[0]=k[L.length-1]=1;const st=[[0,L.length-1]];while(st.length){const [i,j]=st.pop(),a=L[i],b=L[j],c=Math.cos(a[0]*Math.PI/180)*111190,x=(b[1]-a[1])*c,y=(b[0]-a[0])*111190,n=x*x+y*y||1;let m=0,q=-1;for(let t=i+1;t<j;t++){const u=(L[t][1]-a[1])*c,v=(L[t][0]-a[0])*111190,f=Math.min(1,Math.max(0,(u*x+v*y)/n)),e=Math.hypot(u-x*f,v-y*f);if(e>m){m=e;q=t}}if(m>8){k[q]=1;st.push([i,q],[q,j])}}return L.filter((_,i)=>k[i])};
+(async()=>{const out=[];let turn=0,err=0;for(const q of L){const u='https://routing.openstreetmap.de/routed-car/route/v1/driving/'+q.p+(q.k?'?overview=full&geometries=polyline':'?overview=false');const r={n:q.n};
+ for(let i=0;i<3;i++){const w=turn-Date.now();if(w>0)await wait(w);turn=Date.now()+1200;try{const c=new AbortController(),t=setTimeout(()=>c.abort(),30000),j=await(await fetch(u,{signal:c.signal})).json();clearTimeout(t);if(j.code!=='Ok'){r.err=j.code||'?';break}const x=j.routes[0];delete r.err;r.km=x.distance/1000;if(q.k){r.s=enc(thin(dec(x.geometry)));r.snap=j.waypoints.map(w=>Math.round(w.distance))}else r.l=x.legs.map(l=>Math.round(l.distance));break}catch(e){r.err=String(e).slice(0,80);await wait(2500)}}
+ if(r.err)err++;out.push(r);pp.textContent=out.length+' of '+L.length+' done, '+err+' errors'}
+ const s=new Blob([JSON.stringify(out)]).stream().pipeThrough(new CompressionStream('deflate-raw'));Z=new Uint8Array(await new Response(s).arrayBuffer());draw();
+ pp.textContent='FINISHED '+out.length+' answers, '+err+' without an answer, '+Z.length+' bytes, page 1 of '+(Math.ceil(Z.length/CAP)||1);pn.onclick=()=>{pg++;draw();pp.textContent='page '+(pg+1)}})();
+</script>'''.replace('@L@',json.dumps(L,ensure_ascii=False,separators=(',',':')))
+open('run/ask2.html','w',encoding='utf8').write(js);print('run/ask2.html',len(js),len(L),'questions')
