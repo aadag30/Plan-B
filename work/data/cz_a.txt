@@ -102,6 +102,10 @@ FghBQg 17.82850421,76.900344 KA TATA.ev MegaCharger Sastapur, near Basavakalyan,
 2I81zY 17.24204135,78.45498025 TG Mamidipally, near Hyderabad airport
 7in0Gs 30.821434,75.995218 PB TATA.ev MegaCharger Sahnewal, at Hotel Red Mango, near Ludhiana, on NH 44
 3iAenj 19.630935,73.421933 MH TATA.ev MegaCharger Shirol, at Hotel Dalvi, by Umbermali station, on the Mumbai-Nashik highway
+# read on 29 Oct 2026
+2g9kVi 13.18275217,77.63778614 KA Meenakunte Hosur, Bengaluru
+75KrLj 13.19204555,77.64475308 KA Jala, Bengaluru
+# read on 28 Dec 2026
 5x5fcs 22.56751818,71.77463311 GJ TATA.ev MegaCharger Limbdi, Highway Food Mall, on NH 47
 4uDHHB 14.05227061,76.56125461 KA TATA.ev MegaCharger Hiriyur, between Hiriyur and Chitradurga, on NH 48
 5V3Hmu 23.04051273,72.51130388 GJ TATA.ev MegaCharger Bodakdev, Ahmedabad
@@ -112,7 +116,7 @@ FghBQg 17.82850421,76.900344 KA TATA.ev MegaCharger Sastapur, near Basavakalyan,
 3SgEfY 30.6066125,76.9472656 HR Bhanoo, Panchkula
 GeKz7u 30.31064093,76.94561813 HR Jagadhari Road, Ambala
 4LIP8F 31.705103,74.823307 PB Bal, Amritsar
-1tCcaR 12.66824121,77.99064583 TN Thiyagarsanapalli, near Krishnagiri, on NH 48
+1tCcaR 12.66824121,77.99064583 TN Thiyagarsanapalli, near Shoolagiri, on NH 44
 3UQZOt 29.46169967,79.14858729 UK Dhikuli, near Ramnagar
 uxjagM 17.06888666,81.88584739 AP Jagannadhapuram, East Godavari
 2WCmQa 31.46596932,75.41414109 PB Subhanpur, near Kapurthala
@@ -143,3 +147,19 @@ eRKWu7 17.72118079,83.31211936 AP Ram Nagar, Visakhapatnam
 7P0VJX 22.26657115,70.79940755 GJ Gondal Road, Rajkot
 3uH3Rm 28.3717939,77.2103678 HR Gothda Mohbtabad, Faridabad
 2IIubj 12.978876,77.7278732 KA Whitefield, Bengaluru
+6223La 22.55356369,88.30210125 WB Botanical Garden Area, Howrah
+2fWKae 31.6362519,74.86679625 PB INA Colony, Amritsar
+3SrZrD 31.6400568,74.8882822 PB Krishna Nagar, Amritsar
+2TwtD7 31.60623377,74.93285831 PB Cantt Service Road, Amritsar
+4A9w1p 31.2742708,75.67998593 PB Grand Trunk Road, near Phagwara
+4Ev4U0 21.88560684,77.88407698 MP Danora, Betul
+7c2vel 26.11323134,91.80054439 AS Basistha, Guwahati
+1IhTkU 28.47082664,77.05270951 HR Sector 14, Gurugram
+4JoYmr 28.4800713,77.10848761 HR Sector 26, Gurugram
+72qWer 28.41536252,77.04177628 HR Sector 49, Gurugram
+1cK4VS 28.42050791,77.00107944 HR Sector 35, Gurugram
+4Yvc1s 15.156926,73.949553 GA Cavelossim, South Goa
+5ggXLL 28.34813126,79.42525068 UP Civil Lines, Bareilly
+CFW928 28.364767,79.454094 UP Pashupati Vihar Colony, Bareilly
+5pTY8t 10.74116053,79.10765559 TN Trichy to Thanjavur main road, Thanjavur
+6c3wNU 15.25622969,73.92313042 GA Benaulim, South Goa

@@ -24,8 +24,10 @@ for e in json.load(open(D+'new_ocm.json')):
 LISTS=[('j','Jio-bp','Jio-bp ','Jio-bp pulse charging station, ','jio_*.txt'),('c','ChargeZone','ChargeZone ','ChargeZone charging station, ','cz_*.txt')]
 for src,co,pre,link,pat in LISTS:
     for f in sorted(glob.glob(D+pat)):
+        seen=SEEN
         for l in open(f,encoding='utf8'):
             l=l.strip()
+            if l.startswith('# read on '): seen=l[10:];continue # the date for the lines below it
             if not l or l[0]=='#': continue
             m=re.match(r'(\S+) ([\d.]+),([\d.]+) ([A-Z]{2}) ([^|]+)(?:\|(.*))?$',l)
             if not m: print('cannot read',l);continue
@@ -34,7 +36,7 @@ for src,co,pre,link,pat in LISTS:
             dec=min(len(re.sub(r'0+1?$','',x.split('.')[1])) if '.' in x else 0 for x in (la,lo));rough=dec<=2
             nm,_,rest=nm.partition(', ');mega=nm.startswith('TATA.ev MegaCharger ')
             full=re.sub(r'^(TATA.ev MegaCharger) ',r'\1, ',nm) if mega else pre+nm
-            all_.append(dict(id=src+i,name=cut(full),area=rest or near(lat,lon),co=co,kw=60 if mega else 30,plugs=0,price=24,guess=True,p=(lat,lon),q=(link+(ad or nm+(', '+rest if rest else ''))+('' if st in (ad or '') else ', '+st)) if rough else '',src=src,seen=SEEN,state=st,rough=rough))
+            all_.append(dict(id=src+i,name=cut(full),area=rest or near(lat,lon),co=co,kw=60 if mega else 30,plugs=0,price=24,guess=True,p=(lat,lon),q=(link+(ad or nm+(', '+rest if rest else ''))+('' if st in (ad or '') else ', '+st)) if rough else '',src=src,seen=seen,state=st,rough=rough))
 # --- single entries typed by hand (Tata, Voltran, news, government lists)
 if os.path.exists(D+'more.json'):
     for e in json.load(open(D+'more.json')):
