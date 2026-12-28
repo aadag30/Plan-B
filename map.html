@@ -71,7 +71,7 @@ function paint(){
 // ---------- What drivers say about a charger ----------
 // DB: the address of our free database (Google Firebase). It holds one line for each phone and charger: the charger's code and a random number, then 'ok', 'down' or 'no' (taken back) and the time. No name, no car, no trip. The random number is a new one for each charger, so nobody can see that two lines came from the same phone.
 // WORD: the answers of the last 60 days, by charger, the newest first. MYWORD: what this phone said: [its random number for this charger, the answer, the time, 1 if it still has to be sent]
-const DB='https://plan-b-test.asia-southeast1.firebasedatabase.app',WORDDAYS=60,WORD={},MYWORD={};
+const DB='https://plan-b-97314-default-rtdb.asia-southeast1.firebasedatabase.app',WORDDAYS=60,WORD={},MYWORD={};
 try{Object.assign(MYWORD,JSON.parse(localStorage.getItem('plan-b-word')||'{}'))}catch{}
 const wordKeep=()=>{try{localStorage.setItem('plan-b-word',JSON.stringify(MYWORD))}catch{}};
 const wordAsk=async(u,x={})=>{const c=new AbortController(),k=setTimeout(()=>c.abort(),9000);try{const r=await fetch(DB+u,{...x,signal:c.signal});if(!r.ok)throw Object.assign(Error(r.status),{no:r.status>399&&r.status<500});return await r.json()}finally{clearTimeout(k)}};
