@@ -163,3 +163,25 @@ eRKWu7 17.72118079,83.31211936 AP Ram Nagar, Visakhapatnam
 CFW928 28.364767,79.454094 UP Pashupati Vihar Colony, Bareilly
 5pTY8t 10.74116053,79.10765559 TN Trichy to Thanjavur main road, Thanjavur
 6c3wNU 15.25622969,73.92313042 GA Benaulim, South Goa
+7gxsqa 24.19147,72.43199 GJ Tirupati Rajnagar, Palanpur
+5ortIq 12.9283594,77.682625 KA Bellandur, Bengaluru
+2lgQBY 12.93667984,77.69498494 KA Bellandur, Bengaluru
+6jtgMm 12.25880806,79.06847568 TN Vengikkal, Tiruvannamalai
+7N2fv9 29.43239156,76.97108102 HR Sector 18, Panipat
+1CN5JN 22.2849465,73.16731096 GJ Akota, Vadodara
+3ftPNp 28.87532975,77.12244082 HR Kundli, near Sonipat, on NH 44
+26XAYo 30.34487428,77.9467715 UK Sudhowala, Dehradun
+2OCZd3 30.37718,78.076919 UK Malsi, Dehradun
+# read on 1 Dec 2026
+6sUKw2 15.24571602,73.93005217 GA Benaulim, South Goa
+# read on 28 Dec 2026
+1HZRz3 12.98325254,77.55931752 KA Rajajinagar, Bengaluru
+3k0PUV 17.421897,78.337324 TG Jayabheri Enclave, Hyderabad
+5Mbhkz 17.33176785,78.42617125 TG Shivarampally, Hyderabad
+7KdGnU 17.46463,78.34457 TG Kondapur, Hyderabad
+1GEQ08 17.40638727,78.40377645 TG Shaikpet, Hyderabad
+5KhYcu 29.24172904,78.89013939 UK Jagatpur Patti, by the toll plaza near Kashipur
+1unf0K 28.8443004,76.67878095 HR Rohtak to Bahadurgarh road, near Rohtak, on NH 9
+# read on 28 Oct 2026
+6fVuy7 17.43704064,78.38243241 TG Madhapur, Hyderabad
+# read on 28 Dec 2026
