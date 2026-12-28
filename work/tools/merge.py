@@ -52,6 +52,7 @@ G=collections.defaultdict(list);cell=lambda p:(int(p[0]*20),int(p[1]*20))
 def close(p,co,r):
     a,b=cell(p);return [x for i in range(a-1,a+2) for j in range(b-1,b+2) for x in G[(i,j)] if km(p,x['p'])<=r and set(firm(x['co']))&set(firm(co)) ]
 SAME=json.load(open(D+'same.json')) # the same charger as another one, seen by hand: id -> why
+KEEP=json.load(open(D+'keep.json')) # of the government's list: seen to be a different charger than the one of another company within 100 m: id -> why
 OFF=json.load(open(D+'off.json')) # looked at one by one and not there, or closed: id -> why. Take the line out when it's back
 for i,c in site.items():
     if c['p']: G[cell(c['p'])].append(dict(id=i,co=c['co'],p=tuple(c['p']),src=c['src'],site=1,rough=not re.match(r'^[\d.]+,[\d.]+$',c['q'] or ''),name=c['name']))
@@ -68,7 +69,7 @@ for e in sorted(all_,key=lambda e:(rank[e['src']],e.get('ord',0),e['id'])):
     if e['src']=='c': hit=[x for x in hit if x['src']=='c' or not any(f is not e and km(f['p'],x['p'])<km(e['p'],x['p'])-.1 for f in CZ)]
     if hit: same[e['src']+' = '+hit[0]['src']+(' on the site' if hit[0].get('site') else '')]+=1;log.append((e['id'],e['name'],hit[0]['id'],hit[0]['name'],round(km(e['p'],hit[0]['p']),2)));continue
     # The government's list is older and can have a rough spot: the same company within a kilometre is the same charger, and so is any charger within 100 metres
-    if e['src']=='b' and not hit:
+    if e['src']=='b' and not hit and e['id'] not in KEEP:
         a,b=cell(e['p']);near=[(km(e['p'],x['p']),x) for i in range(a-1,a+2) for j in range(b-1,b+2) for x in G[(i,j)]]
         hit=[x for d,x in near if d<=.1 or d<=1 and x['src']!='b' and set(firm(x['co']))&set(firm(e['co']))]
         if hit: same['b = '+hit[0]['src']+(' on the site' if hit[0].get('site') else '')]+=1;log.append((e['id'],e['name'],hit[0]['id'],hit[0]['name'],round(km(e['p'],hit[0]['p']),2)));continue

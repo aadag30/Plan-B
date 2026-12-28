@@ -83820,6 +83820,19 @@
 "seen": "26 Oct 2025"
 },
 {
+"id": "b37689",
+"name": "Tata Power Shalimar Corporate Park",
+"area": "near Lucknow",
+"co": "Tata Power",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "26.86801,81.00924",
+"src": "b",
+"seen": "26 Oct 2025"
+},
+{
 "id": "b37692",
 "name": "Tata Power Shalimar Gateway Mall",
 "area": "Lucknow",
@@ -99498,6 +99511,19 @@
 "seen": "26 Oct 2025"
 },
 {
+"id": "b28863",
+"name": "Tata Power Gramps Auto",
+"area": "near Remuna",
+"co": "Tata Power",
+"kw": 30,
+"plugs": 1,
+"price": 24,
+"guess": true,
+"q": "21.49787,86.88961",
+"src": "b",
+"seen": "26 Oct 2025"
+},
+{
 "id": "b28865",
 "name": "Tata Power Gugnani Autocars",
 "area": "near Bhubaneswar",
@@ -99507,6 +99533,19 @@
 "price": 24,
 "guess": true,
 "q": "20.30666,85.85282",
+"src": "b",
+"seen": "26 Oct 2025"
+},
+{
+"id": "b28866",
+"name": "Tata Power Gugnani Autocars",
+"area": "near Cuttack",
+"co": "Tata Power",
+"kw": 25,
+"plugs": 1,
+"price": 24,
+"guess": true,
+"q": "20.40517,85.87978",
 "src": "b",
 "seen": "26 Oct 2025"
 },
@@ -119410,6 +119449,19 @@
 "price": 24,
 "guess": true,
 "q": "26.82500,82.81566",
+"src": "b",
+"seen": "26 Oct 2025"
+},
+{
+"id": "b38329",
+"name": "BPCL Khalilabad",
+"area": "Maniara",
+"co": "BPCL",
+"kw": 30,
+"plugs": 2,
+"price": 24,
+"guess": true,
+"q": "26.78537,83.01178",
 "src": "b",
 "seen": "26 Oct 2025"
 },
