@@ -1,0 +1,9 @@
+// every moved station on the open road: 12 km before it to 12 km after it, both ways, with the direct distance measured too
+const fs=require('fs');const W='/home/claude/plan-b/work/';const B=require(W+'load.js')(W+'out/test.html',{...new Function(fs.readFileSync(W+'out/chargers.js','utf8')+';return CHARGERS')(),own:[]});
+let Q=JSON.parse(fs.readFileSync('/tmp/own/lines_q.json')),A=JSON.parse(fs.readFileSync(W+'data/own_lines.json'));
+const add=(q,a)=>{const x=JSON.parse(fs.readFileSync(q)),y=JSON.parse(fs.readFileSync(a));x.forEach((z,i)=>{if(z.at!=null)A[z.at]=y[i];else if(!z.look){Q.push(z);A.push(y[i])}})};add('/tmp/own/lines_q2.json',W+'data/own_lines2.json');
+const FIX=Object.fromEntries(fs.readFileSync(W+'data/fix_cz.txt','utf8').split('\n').filter(l=>l&&l[0]!=='#').map(l=>l.split(' ')).map(([i,p])=>['c'+i,p.split(',').map(Number)]));
+const G=[['c2NvDlJ','Bhubaneswar','Kharagpur'],['c5DlVZ8','Kolkata','Durgapur'],['c5VcR7n','Dhanbad','Dobhi'],['c45iEdM','Pune','Solapur'],['c5DN68Y','Chennai','Villupuram'],['c53AOd3','Villupuram','Ulundurpet'],['c2MlV91','Jammu','Srinagar'],['c30NuCI','Amritsar','Pathankot'],['c54IDVy','Ayodhya','Gorakhpur'],['c1FLG2N','Indore','Bhopal'],['cmReNyr','Bhubaneswar','Kharagpur'],['cr67POW','Bhubaneswar','Kharagpur'],['c4bBIJg','Nashik','Indore']];
+const O=[];for(const [id,a,b] of G)for(const [x,y,h] of [[a,b,'s'],[b,a,'n']]){const p=FIX[id];let best=null;Q.forEach((q,i)=>{const n=q.n.split(','),k=n.indexOf(x);if(k<0||n[k+1]!==y||!A[i]?.s)return;const L=B.line(A[i].s),w=B.walk(L,A[i].km);let o=1e9,j0=0;L.forEach((z,j)=>{const d=B.gap(z,p);if(d<o){o=d;j0=j}});if(!best||o<best.o)best={o,j0,L,w}});
+ if(!best){console.log('no line',id,x,y);continue}const at=f=>{let k=best.j0;const g=best.w[k]+f;while(f>0?k<best.L.length-1&&best.w[k]<g:k>0&&best.w[k]>g)k+=f>0?1:-1;return best.L[k]};O.push([id,a+'>'+b+' '+h,'',at(-12),at(12)])}
+fs.writeFileSync('/tmp/own/more_m.json',JSON.stringify(O));console.log(O.length)
