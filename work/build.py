@@ -291,6 +291,9 @@ async function safer(a,b,ok){
  const mid=ownWay(a,b,ok);if(!mid.length||out.some(R=>passes(R.g,mid)))return false;
  try{store(a,b,[...out,await cook(await via(a,b,mid),a,b)]);return cache[key].length>out.length}catch{return false}}
 '''.replace('@WHERE@',json.dumps(where,ensure_ascii=False,separators=(',',':'))).replace('@AT@',json.dumps(bare,separators=(',',':'))).replace('@LAND@',json.dumps(open(KIT+'/data/land.txt').read())).replace('@GATES@',json.dumps(GATES,separators=(',',':')))
+# The government's list has two chargers on the Samruddhi Expressway after Jalna, on the side towards Nagpur (the route service: no detour)
+rep("Towards Nagpur, we haven't found a charger on the Samruddhi Expressway for 360 km after Jalna. ${at.includes('Akola')?'So this takes the old highway through Akola and Amravati, which is 4 to 5 hours slower. If another app shows you a charger that works there, stay on the expressway.':'Look for one in another app too before you leave.'}",
+ "Towards Nagpur, we know of only two chargers on the Samruddhi Expressway after Jalna: BPCL Sindhkhedraja and, about 330 km further on, BPCL Wayfal. Both are only on the government's list of October 2025, so check that they work. ${at.includes('Akola')?'So this takes the old highway through Akola and Amravati, which is 4 to 5 hours slower. If another app shows you a working charger in between, stay on the expressway.':'Look for one in between in another app too before you leave.'}")
 # Two chargers of one company on the same spot (Jio-bp gives rough spots) could be one charger, so a trip only counts the first one
 rep(" let live=R.chargers;",""" const spotOf=c=>c.p||(/^[\\d.]+,[\\d.]+$/.test(c.q)?c.q.split(',').map(Number):AT[idOf(c)]);
  let live=R.chargers.filter((c,i,l)=>!c.real||!c.co||!l.slice(0,i).some(b=>b.co===c.co&&Math.abs(b.d-c.d)<3&&spotOf(b)&&spotOf(c)&&gap(spotOf(b),spotOf(c))<=.03));""")
