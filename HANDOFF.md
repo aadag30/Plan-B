@@ -1,6 +1,6 @@
 # Plan B handoff, 28 December 2026
 
-Plan B is an EV road trip planner for India. This file says where things stand, what to build next, and the rules. The technical notes are in PROGRESS.md.
+Plan B is an EV road trip planner for India. This file says where things stand, what to build next, and the rules. The technical notes are in PROGRESS.md. That file is long, so search it for what a task needs instead of reading all of it.
 
 ## Where things stand
 - Live site: https://aadag30.github.io/Plan-B/ and the map: https://aadag30.github.io/Plan-B/map.html
@@ -38,8 +38,9 @@ Aadi approved this order on 28 December. The times include testing and are rough
 **Taken off the list by Aadi:** counting weather and driving speed, the e-mails to the charging companies, and electric scooters and bikes. Don't bring them back unless he asks.
 
 ## Notes for number 1, the cars
-- The figures are in `work/base.html`, in `MODELS` (search for "Cars by brand"). The comment above it explains each number.
-- 18 of the 50 versions use an Autocar India road test. The other 32 are estimates from the maker's claim, so look at those first.
+- The figures are in `work/base.html`, in `CARS` (search for "Cars by brand"). The comment above it explains each number.
+- The range there is the real-world range of a new car. The page itself takes 10% off for highway driving and more for age, so don't take those off again.
+- 18 of the 50 versions use an Autocar India road test. The other 32 are estimates: the maker's claim times 0.7, or times what the same model reached in its test. Look at those first.
 - Compare battery size, range and fast-charging speed with the maker's page and road tests. A range that is too high is the dangerous mistake. If sources differ, use the lower one.
 - Run the tests before changing any figure. Afterwards `a5.js` and `better.js` will show differences for the changed cars. Check that each one comes from the new figures.
 - Keep a table of what was checked, with the source, in `work/data/cars.md`.
