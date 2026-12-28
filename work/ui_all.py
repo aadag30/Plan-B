@@ -32,7 +32,7 @@ with sync_playwright() as p:
         t(tag+' sample trip',g.input_value('#from')=='Mumbai' and g.input_value('#to')=='Kolhapur')
         li=g.inner_text('#list');t(tag+' buttons at each stop',real(g) and g.locator('#list .ckb').count()==stops(g),li[:200]);t(tag+' no made-up score','/100' not in li)
         t(tag+' note',"haven't confirmed" in g.inner_text('#srcNote'));t(tag+' nothing left out',g.inner_text('#left')=='')
-        for u in g.eval_on_selector_all('#list a:not([data-report])','l=>l.map(a=>a.href)'):t(tag+' see link',re.match(r'https://www\.google\.com/maps/search/(EV\+charging\+station/@1\d\.\d+,7\d\.\d+,17z|\?api=1&query=)',u),u)
+        for u in g.eval_on_selector_all('#list a[data-at],#list .ckb a','l=>l.map(a=>a.href)'):t(tag+' see link',re.match(r'https://www\.google\.com/maps/search/(EV\+charging\+station/@1\d\.\d+,7\d\.\d+,17z|\?api=1&query=)',u),u)
         m=g.eval_on_selector_all('#maps a','l=>l.map(a=>a.href)')[0];t(tag+' route link',m.startswith('https://www.google.com/maps/dir/Mumbai') and re.search(r'/1\d\.\d+%2C7\d\.\d+/',m) and m.endswith('Kolhapur%2C%20Maharashtra/'),m)
         # wrong input
         for v,msg in(('','battery level'),('0','battery level'),('150','battery level')):

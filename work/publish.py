@@ -9,5 +9,7 @@ s=open(K+'README.tpl.md',encoding='utf8').read().replace('@N@',f(n)).replace('@M
 assert '@' not in re.sub(r'https?://\S+','',s),'a gap in the README is not filled in'
 open(T+'/README.md','w',encoding='utf8').write(s)
 for x in ('index.html','chargers.js','map.html','about.html','test.html'): shutil.copy(K+'out/'+x,T+'/'+x)
+for x in ('manifest.webmanifest','icon-192.png','icon-512.png','icon-mask.png','icon-180.png'): shutil.copy(K+'app/'+x,T+'/'+x)
+shutil.copy(K+'out/sw.js',T+'/sw.js')
 live=json.dumps([open(T+'/'+x,encoding='utf8').read().count('plan-b-test.') for x in ('index.html','map.html')]);assert live=='[0, 0]','a live page has the pretend database: '+live
 print(f(n),mix)

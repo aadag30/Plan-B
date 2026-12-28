@@ -1,0 +1,2 @@
+#off{background:#17171a;color:#fff;padding:10px 16px 8px;font-weight:600;text-align:center;border-bottom:1px solid #5b5b62}#lastP{grid-column:1/-1}#goLast{border-color:var(--y);color:var(--y);width:100%;text-align:start}#app{margin-top:12px}#addApp{color:var(--ink)}
+.more{display:flex;flex-wrap:wrap;gap:0 22px}.more details[open]{flex:1 1 100%}

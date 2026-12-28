@@ -98,3 +98,40 @@ km and kW: "old -> new" where it changed. T = from a road test (21 of 50), E = e
 25. EVSoch, Limo Green: https://www.evsoch.com/cars/vinfast-limo-green
 26. VinFast, VF MPV 7: https://vinfastauto.us/investor-relations/news/vinfast-launches-the-all-new-vf-mpv-7-a-spacious-electric-seven-seater-for
 27. CarWale, Sealion 7: https://www.carwale.com/news/byd-sealion-7-real-world-range-tested/
+
+# 17 more cars, added on 28 December 2026
+
+The same rules, with two additions:
+
+6. No timed charging claim found: the average is 65% of the car's highest DC power. On the cars above, that share runs from 51% to 93%.
+7. A range from the European test (WLTP) counts for 80%, or 75% where only a round-up site gives it. An old Indian claim (from before the two-part test, so up to about 2023) counts for 60%, which is what the tested older Tatas reached (54 to 67%).
+
+| Car | Version | km | | kW | What it rests on |
+|---|---|---|---|---|---|
+| Tata Tigor EV | 26 kWh | 189 | E | 16 | old claim 315 km [30]; peak 25 kW [31] |
+| Mahindra XUV400 | 39.4 kWh | 246 | E | 33 | old claim 456 km [30] would give 274, but it isn't lighter than the XUV 3XO EV with the same battery, so that one's figure; peak 50 kW [31] |
+| | 34.5 kWh | 215 | E | 29 | rule 3 |
+| MG Hector Tomahawk EV | 69.2 kWh | 362 | E | 58 | claim 517 km [30][32]; peak 90 kW [31] |
+| Toyota Urban Cruiser Ebella | 61 and 49 kWh | 380, 305 | E | 57, 46 | the e Vitara's twin: same batteries [33], same claim of 543 km [30] |
+| Honda Alpha | 51.3 kWh | 351 | E | 62 | claim 502 km, 15 to 80% in 32 min [34] |
+| Hyundai Ioniq 5 | 84 kWh, 2026 model | 501 | T | 196 | Autocar India: 501 of 690 km [35]. 10 to 80% in 18 min on a 350 kW charger [36] |
+| | 72.6 kWh (older) | 457 | T | 169 | Autocar India: 457 km [37]. 18 min [38] |
+| Kia EV6 | 84 kWh | 498 | T | 196 | Autocar India's 498 of 663 km, as quoted by [39]. 18 min [36] |
+| | 77.4 kWh (older) | 400 | E | 180 | [40]; same 18 min |
+| Kia EV9 | 99.8 kWh | 393 | E | 156 | claim 561 km [30]; peak 240 kW [31] |
+| VinFast VF MPV 7 | 60.1 kWh | 358 | E | 72 | the Limo Green's twin: 60.13 kWh, claim 517 km [33] |
+| BYD Atto 3 | 60.5 kWh | 365 | E | 52 | claim 521 km [30]; peak 80 kW [31] |
+| | 49.9 kWh | 301 | E | 45 | rule 3; peak 70 kW [31] |
+| BYD eMax 7 | 71.8 kWh | 371 | E | 75 | claim 530 km [30]; peak 115 kW [31] |
+| | 55.4 kWh | 286 | E | 58 | rule 3; peak 89 kW [31] |
+| BYD Seal | 82.6 kWh | 455 | E | 98 | claim 650 km [30]; peak 150 kW [31] |
+| | 61.4 kWh | 338 | E | 72 | rule 3; peak 110 kW [31] |
+| BMW iX1 LWB | 66.4 kWh | 372 | E | 85 | claim 531 km [30]; peak 130 kW [31] |
+| Volvo EX30 | 69 kWh | 384 | E | 111 | WLTP 480 km [30]; 26 min [41] |
+| Volvo EC40 | 78 kWh | 424 | E | 130 | WLTP 530 km [30]; peak 200 kW [31] |
+| MINI Countryman Electric | 66.5 kWh | 370 | E | 85 | WLTP 462 km [30]; peak 130 kW [31] |
+| Tesla Model Y | 82 kWh Long Range | 511 | E | 162 | WLTP 681 km [30] at 75%; peak 250 kW [31] |
+
+Left out, because we found no source for the range or the fast charging: Hyundai Kona Electric, Citroen eC3, the smaller Tesla Model Y, the electric Mercedes, Audi and Porsche cars, MG M9 and Cyberster. The MG Comet can't fast charge at all. Drivers of these can use "My car isn't listed".
+
+[30] https://thatsmyev.com/electric-cars  [31] https://www.zevpoint.com/blogs/guides/dc-fast-charging-speed-by-car-india (makers' figures, as of 28 December 2026)  [32] https://www.evraja.in/new-cars/  [33] https://www.cardekho.com/news/general/cardekho-rearview-12-electric-cars-launched-in-2026-from-e-vitara-to-honda-alpha-37202.htm  [34] https://www.autocarindia.com/cars/honda/alpha  [35] https://www.autocarindia.com/auto-features/2026-hyundai-ioniq-5-real-world-range-tested-explained-440980  [36] https://evindexindia.com/ev-index/electric-suvs-ccs2-charging-port-india  [37] https://www.autocarindia.com/advice/which-electric-car-suits-1000-km-monthly-travel-among-ix1-lwb-ev6-sealion-7-ioniq-5-2305  [38] https://thatsmyev.com/news/ev-charging-time-comparison-india  [39] https://www.evblogs.in/electric-vehicle/best-electric-cars-with-500km-range-india-2026/  [40] https://autofreak.com/ev-range-calculator/  [41] https://www.meraev.com/electric-suv-with/fast-charging
