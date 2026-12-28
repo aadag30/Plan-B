@@ -431,6 +431,21 @@ rep("station lists, and company news, mainly",'station lists, the Uttarakhand go
 rep("on the dates shown. The one on the Agra","on the dates shown. Most lists give the spot, but some Jio-bp ones and the two governments' ones are rough and can be a few kilometres off, so for those we link to the address. A few spots, such as malls and hotels with a Tata charger, come from OpenStreetMap. The one on the Agra")
 rep("contributors. Everywhere else, charger names, scores and speeds are samples. All distances","contributors (<a href=\"https://www.openstreetmap.org/fixthemap\" target=\"_blank\" rel=\"noopener\">fix the map</a>). When you type an address, what you type goes to <a href=\"https://photon.komoot.io\" target=\"_blank\" rel=\"noopener\">Photon by komoot</a> or <a href=\"https://open-meteo.com\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a> (place names from <a href=\"https://www.geonames.org\" target=\"_blank\" rel=\"noopener\">GeoNames</a>, CC BY 4.0), and for most trips the spots where you start and end go to the <a href=\"https://routing.openstreetmap.de/about.html\" target=\"_blank\" rel=\"noopener\">FOSSGIS route service</a>. Hills come from Open-Meteo. We don't keep any of it. The outline that keeps roads inside India comes from DataMeet (CC BY 4.0). All distances")
 rep("Real chargers use their listed price, or ₹24 a unit if we couldn't find a recent one. Samples cost between ₹18 and ₹27. Neither includes the charge you leave home with.","Chargers use their listed price, or ₹24 a unit if we couldn't find a recent one. That doesn't include the charge you leave home with.")
+# ---------- names in the search box ----------
+# A town that has exactly the name you typed comes before a place that only has it as a later word (Gaya before Bodh Gaya), unless they're the same place (New Delhi).
+# Nothing found? Then names one or two letters away, without picking one by itself.
+rep(".slice(0,have.length?6:8)]}",""".slice(0,have.length?6:8)];
+   const f=flat(w),e=hits.findIndex(x=>x.p&&flat(x.n)===f);if(e>0&&have.length&&!(WHERE[have[0].n]&&gap(WHERE[have[0].n],hits[e].p)<8)&&words(have[0].n)[0]!==words(w)[0]&&!words(AKA[have[0].n]||'').includes(f))hits.unshift(...hits.splice(e,1));
+   if(!hits.length){hits=like(w);if(hits.length)guess=1}}""")
+rep("const show=(t,again)=>{const w=t.trim();","let guess=0;const show=(t,again)=>{const w=t.trim();guess=0;")
+rep("const search=(id,items,none,extra=[])=>{","""// Swapped, missing, extra or wrong letters between two names
+const slips=(a,b,max)=>{if(Math.abs(a.length-b.length)>max)return 9;let p=[],q=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const r=[i];for(let j=1;j<=b.length;j++){const c=a[i-1]===b[j-1]?0:1;r[j]=Math.min(q[j]+1,r[j-1]+1,q[j-1]+c);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])r[j]=Math.min(r[j],p[j-2]+1)}p=q;q=r}return q[b.length]};
+const like=t=>{const f=flat(t);if(f.length<4)return [];const max=f.length>7?2:1,o=[],add=(x,names,big)=>{const d=Math.min(...names.map(n=>slips(f,flat(n),max)));if(d<=max)o.push({x,d:d-(big?.5:0)})};
+ for(const x of PL)add(x,[short(x.n),x.n,...(AKA[x.n]||'').split(' ').filter(w=>w.length>4)],1);for(const x of TOWNLIST)if(!PL.some(y=>y.n===x.n))add(x,[x.n]);
+ return o.sort((a,b)=>a.d-b.d||(a.x.r??0)-(b.x.r??0)).slice(0,5).map(y=>y.x)};
+const search=(id,items,none,extra=[])=>{""")
+rep("if(web&&w&&many&&!wait)L.insertAdjacentHTML(","if(guess&&hits.length&&!wait)L.insertAdjacentHTML('beforeend','<li role=\"presentation\" class=\"no\">We don’t know that exact name. Did you mean one of these?</li>');if(web&&w&&many&&!wait&&!guess)L.insertAdjacentHTML(")
+rep("mark(t&&hits.length?0:hits.findIndex(x=>x.n===S.value))","mark(guess?-1:t&&hits.length?0:hits.findIndex(x=>x.n===S.value))")
 # ---------- the chargers from the separate file ----------
 i=s.rindex('<script>\n{');s=s[:i]+f'<script src="chargers.js?v={VER}"></script>\n'+s[i:]
 rep("const both=o.from&&o.to,key=","$('late').hidden=!!globalThis.CHARGERS;const both=o.from&&o.to,key=")

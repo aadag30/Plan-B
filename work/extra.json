@@ -2272,19 +2272,6 @@
 "seen": "18 Feb 2025"
 },
 {
-"id": "o308812",
-"name": "RMZ EcoWorld",
-"area": "Bengaluru",
-"co": "Zeon",
-"kw": 50,
-"plugs": 1,
-"price": 24,
-"guess": true,
-"q": "12.92542,77.68788",
-"src": "o",
-"seen": "18 Feb 2025"
-},
-{
 "id": "o308819",
 "name": "Poojari’s Nirantara",
 "area": "Jayapura, Karnataka",
@@ -5379,19 +5366,6 @@
 "seen": "11 Jun 2025"
 },
 {
-"id": "o313399",
-"name": "JKV Power Hub",
-"area": "Thiruvananthapuram",
-"co": "ChargeMOD",
-"kw": 30,
-"plugs": 1,
-"price": 24,
-"guess": true,
-"q": "8.50367,76.95392",
-"src": "o",
-"seen": "19 Jun 2025"
-},
-{
 "id": "o313400",
 "name": "Sleeba & Sons Station",
 "area": "Thiruvananthapuram",
@@ -5858,19 +5832,6 @@
 "q": "8.73755,76.70790",
 "src": "o",
 "seen": "25 Feb 2026"
-},
-{
-"id": "o313492",
-"name": "Best",
-"area": "Karunagappalli, near Ponmana, on NH 47",
-"co": "ChargeZone",
-"kw": 30,
-"plugs": 1,
-"price": 24,
-"guess": true,
-"q": "9.04605,76.53663",
-"src": "o",
-"seen": "11 Jun 2025"
 },
 {
 "id": "o313496",
@@ -10230,19 +10191,6 @@
 "seen": "10 Feb 2026"
 },
 {
-"id": "o471853",
-"name": "Hotel Shivani",
-"area": "Biora, on NH 46",
-"co": "ChargeZone",
-"kw": 30,
-"plugs": 2,
-"price": 24,
-"guess": true,
-"q": "23.96396,76.93830",
-"src": "o",
-"seen": "28 Dec 2025"
-},
-{
 "id": "o471854",
 "name": "Green Mountain Resort",
 "area": "Guna, on NH 46",
@@ -10359,19 +10307,6 @@
 "q": "11.04641,77.07956",
 "src": "o",
 "seen": "7 Jan 2026"
-},
-{
-"id": "o472798",
-"name": "Kr Resort",
-"area": "Ganganagar",
-"co": "",
-"kw": 30,
-"plugs": 1,
-"price": 21.0,
-"guess": false,
-"q": "29.88699,73.92474",
-"src": "o",
-"seen": "12 Jan 2026"
 },
 {
 "id": "o472820",
@@ -25542,19 +25477,6 @@
 "price": 24,
 "guess": true,
 "q": "11.10263,79.15169",
-"src": "h",
-"seen": "27 Dec 2026"
-},
-{
-"id": "h2791",
-"name": "HP TRP Agency",
-"area": "near Lalgudi",
-"co": "HP",
-"kw": 30,
-"plugs": 2,
-"price": 24,
-"guess": true,
-"q": "10.75788,78.80536",
 "src": "h",
 "seen": "27 Dec 2026"
 },
@@ -42090,20 +42012,6 @@
 "price": 24,
 "guess": true,
 "q": "11.76818,79.38618",
-"src": "j",
-"seen": "27 Dec 2026"
-},
-{
-"id": "j36729",
-"name": "Jio-bp L&T Mall",
-"area": "Irrum Manzil, Hyderabad",
-"co": "Jio-bp",
-"kw": 30,
-"plugs": 0,
-"price": 24,
-"guess": true,
-"q": "Jio-bp pulse charging station, L&T Mall, Irram Manzil Colony, Punjagutta, Hyderabad, Telangana",
-"p": "17.42000,78.46000",
 "src": "j",
 "seen": "27 Dec 2026"
 },
@@ -104629,19 +104537,6 @@
 "price": 24,
 "guess": true,
 "q": "17.42386,78.34733",
-"src": "b",
-"seen": "26 Oct 2025"
-},
-{
-"id": "b35147",
-"name": "Tata Power Highway Hospitality",
-"area": "near Suriapet",
-"co": "Tata Power",
-"kw": 25,
-"plugs": 1,
-"price": 24,
-"guess": true,
-"q": "17.15254,79.56992",
 "src": "b",
 "seen": "26 Oct 2025"
 },
