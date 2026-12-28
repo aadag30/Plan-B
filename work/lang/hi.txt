@@ -22,7 +22,7 @@ Go there in Google Maps	Google Maps में वहाँ जाएँ
 We know of no fast charger that you can reach with {n}%	{0}% में पहुँचने लायक कोई फ़ास्ट चार्जर हमें नहीं पता
 The closest one is {x}, about {n} km away.	सबसे पास {0} है, लगभग {1} किमी दूर।
 There's none within {n} km or so.	लगभग {0} किमी के अंदर कोई नहीं है।
-Look for any socket nearby: a hotel, dhaba or petrol pump may let you charge from a {n} amp socket.	आसपास कोई भी सॉकेट ढूँढें: होटल, ढाबा या पेट्रोल पंप आपको {0} amp के सॉकेट से चार्ज करने दे सकता है।
+Look for any socket nearby: a hotel, dhaba or petrol pump may let you charge from a {n} amp socket.	आसपास कोई भी सॉकेट ढूँढें: होटल, ढाबा या पेट्रोल पंप आपको {0} एम्पियर के सॉकेट से चार्ज करने दे सकता है।
 On a national highway you can call {n} for help.	राष्ट्रीय राजमार्ग पर मदद के लिए {0} पर कॉल करें।
 This browser can't tell us where you are.	यह ब्राउज़र हमें आपकी जगह नहीं बता सकता।
 Choose your place under From, and tap the button below.	"कहाँ से" में अपनी जगह चुनें और नीचे का बटन दबाएँ।
@@ -35,8 +35,8 @@ Car	कार
 Type or choose your car	कार का नाम लिखें या चुनें
 Choose your car	अपनी कार चुनें
 My car isn't listed	मेरी कार सूची में नहीं है
-Version	मॉडल
-Choose a version	मॉडल चुनें
+Version	वेरिएंट
+Choose a version	वेरिएंट चुनें
 {x} (older)	{0} (पुराना)
 {n} kWh, {n} model	{0} kWh, {1} मॉडल
 {x}, rear-wheel drive	{0}, रियर-व्हील ड्राइव
@@ -54,7 +54,7 @@ Which part of {x}? (optional)	{0} का कौन-सा हिस्सा? (�
 Not sure, or the centre	पता नहीं, या शहर का बीच
 + Add a stop on the way	+ रास्ते में एक पड़ाव जोड़ें
 + Add another stop	+ एक और पड़ाव जोड़ें
-Swap start and end	शुरू और अंत बदलें
+Swap start and end	शुरू और अंत की जगह बदलें
 Stop on the way	रास्ते का पड़ाव
 Stay for	कितनी देर रुकेंगे
 Just drive through	बस गुज़रना है
@@ -68,8 +68,8 @@ Remove	हटाएँ
 Remove {x}	{0} हटाएँ
 Leaving at {t} with <1>{n}% battery</1>, arriving with {n}%.	{0} <1>{1}% बैटरी</1> के साथ निकलना, {2}% के साथ पहुँचना।
 Leaving now with <1>{n}% battery</1>, arriving with {n}%.	अभी <1>{0}% बैटरी</1> के साथ निकलना, {1}% के साथ पहुँचना।
-{n} people, {n} kg of luggage.	{0} लोग, {1} किग्रा सामान।
-{n} person, {n} kg of luggage.	{0} व्यक्ति, {1} किग्रा सामान।
+{n} people, {n} kg of luggage.	{0} लोग, {1} किलो सामान।
+{n} person, {n} kg of luggage.	{0} व्यक्ति, {1} किलो सामान।
 {n} people, no luggage.	{0} लोग, कोई सामान नहीं।
 {n} person, no luggage.	{0} व्यक्ति, कोई सामान नहीं।
 At most {d}.	ज़्यादा से ज़्यादा {0}।
@@ -95,11 +95,11 @@ Night	रात
 People	लोग
 Luggage	सामान
 None	कुछ नहीं
-Light, {n} kg (backpacks)	हल्का, {0} किग्रा (पिट्ठू बैग)
-Medium, {n} kg ({n} cabin bags)	मध्यम, {0} किग्रा ({1} केबिन बैग)
-Heavy, {n} kg ({n} big suitcases)	भारी, {0} किग्रा ({1} बड़े सूटकेस)
-Very heavy, {n} kg ({n} big suitcases)	बहुत भारी, {0} किग्रा ({1} बड़े सूटकेस)
-Full boot, {n} kg	पूरी डिक्की, {0} किग्रा
+Light, {n} kg (backpacks)	हल्का, {0} किलो (पिट्ठू बैग)
+Medium, {n} kg ({n} cabin bags)	मध्यम, {0} किलो ({1} केबिन बैग)
+Heavy, {n} kg ({n} big suitcases)	भारी, {0} किलो ({1} बड़े सूटकेस)
+Very heavy, {n} kg ({n} big suitcases)	बहुत भारी, {0} किलो ({1} बड़े सूटकेस)
+Full boot, {n} kg	पूरी डिक्की, {0} किलो
 Time limit (optional)	समय सीमा (ज़रूरी नहीं)
 Budget (optional)	बजट (ज़रूरी नहीं)
 No limit	कोई सीमा नहीं
@@ -108,11 +108,11 @@ Breaks and meals	आराम और खाना
 Don't count them	न गिनें
 Short breaks	छोटे ब्रेक
 Breaks, lunch, dinner	ब्रेक, लंच, डिनर
-Stop for the night	रात में रुकें
+Stop for the night	रात में रुकना
 No, drive on	नहीं, चलते रहेंगे
 By 7 pm	शाम 7 बजे तक
 By {n} pm	रात {0} बजे तक
-Drive on at	फिर कब निकलेंगे
+Drive on at	सुबह निकलना
 {n} am	सुबह {0} बजे
 Charge overnight	रात भर चार्ज
 Charging companies	चार्जिंग कंपनियाँ
@@ -151,7 +151,7 @@ Choose your car, where you start and where you're going.	अपनी कार,
 We'll plan the charging stops, with backups, time and cost.	हम चार्जिंग के पड़ाव, बैकअप, समय और खर्च बता देंगे।
 Still needed: {l}.	अभी चाहिए: {0}।
 your car	आपकी कार
-its version	उसका मॉडल
+its version	उसका वेरिएंट
 the car's age	कार की उम्र
 where you start	शुरू की जगह
 where you're going	पहुँचने की जगह
@@ -172,16 +172,16 @@ Check your internet, or pick a big town from the list.	इंटरनेट ज
 We don't have that one.	यह कार हमारे पास नहीं है।
 Pick "My car isn't listed" and tell us its range.	"मेरी कार सूची में नहीं है" चुनें और उसकी रेंज बताएँ।
 {n} found	{0} मिले
-✓ Yes, it's possible	✓ हाँ, हो सकता है
-✓ Yes, it's possible without charging on the way	✓ हाँ, रास्ते में चार्ज किए बिना हो सकता है
-✓ Yes, it's possible if you charge where you stop	✓ हाँ, अगर आप पड़ाव पर चार्ज करें
-! Possible, but risky	! हो सकता है, पर जोखिम है
-✕ Not possible with the chargers we know	✕ जो चार्जर हमें पता हैं, उनसे नहीं हो सकता
-✕ Not possible with the companies you picked	✕ आपकी चुनी कंपनियों से नहीं हो सकता
-✕ Not possible by road	✕ सड़क से नहीं जा सकते
-✕ Not possible if you start with {n}%	✕ {0}% से शुरू करने पर नहीं हो सकता
-✕ Not possible if you want to arrive with {n}%	✕ {0}% के साथ पहुँचना हो तो नहीं हो सकता
-✕ Not possible with these battery levels	✕ इन बैटरी स्तरों पर नहीं हो सकता
+✓ Yes, it's possible	✓ हाँ, यह संभव है
+✓ Yes, it's possible without charging on the way	✓ हाँ, रास्ते में चार्ज किए बिना संभव है
+✓ Yes, it's possible if you charge where you stop	✓ हाँ, पड़ाव पर चार्ज करें तो संभव है
+! Possible, but risky	! संभव है, पर जोखिम है
+✕ Not possible with the chargers we know	✕ जो चार्जर हमें पता हैं, उनसे संभव नहीं
+✕ Not possible with the companies you picked	✕ आपकी चुनी हुई कंपनियों से संभव नहीं
+✕ Not possible by road	✕ सड़क से जाना संभव नहीं
+✕ Not possible if you start with {n}%	✕ {0}% से शुरू करने पर संभव नहीं
+✕ Not possible if you want to arrive with {n}%	✕ {0}% के साथ पहुँचना हो, तो संभव नहीं
+✕ Not possible with these battery levels	✕ इतनी बैटरी के साथ संभव नहीं
 You'd arrive with about {n}%.	आप लगभग {0}% के साथ पहुँचेंगे।
 The stop is a real charger from public lists, with enough battery to reach another one if it's down.	यह पड़ाव सार्वजनिक सूची का असली चार्जर है। वह बंद हो, तो दूसरे तक पहुँचने की बैटरी बचेगी।
 Both stops are real chargers from public lists, with enough battery to reach another one if one's down.	दोनों पड़ाव सार्वजनिक सूचियों के असली चार्जर हैं। कोई बंद हो, तो दूसरे तक पहुँचने की बैटरी बचेगी।
@@ -260,7 +260,7 @@ Choose your plan	अपना प्लान चुनें
 {m}, {n} stops	{0}, {1} पड़ाव
 {m}, {n} stop	{0}, {1} पड़ाव
 {m}, no stops	{0}, कोई पड़ाव नहीं
-Via {l}	{0} होकर
+Via {l}	{0} से होकर
 Direct road	सीधा रास्ता
 Reaches Bandipur when it's closed	बांदीपुर बंद होने के समय पहुँचता है
 Fits your limits	आपकी सीमा में
@@ -276,7 +276,7 @@ You're now {l}.	अब आप {0} हैं।
 {n} km from {x} to {x}	{1} से {2} तक {0} किमी
 {n} km from {x} to {x}, with a stop in {l}	{1} से {2} तक {0} किमी, {3} में एक पड़ाव के साथ
 {n} km from {x} to {x}, with stops in {l}	{1} से {2} तक {0} किमी, {3} में पड़ावों के साथ
-, via {l}	, {0} होकर
+, via {l}	, {0} से होकर
 There's a quicker way for part of this trip, on roads we don't have yet.	इस यात्रा के कुछ हिस्से के लिए तेज़ रास्ता है, पर वे सड़कें अभी हमारे पास नहीं हैं।
 The quickest road on the map goes through another country, so we kept to roads inside India.	नक्शे का सबसे तेज़ रास्ता दूसरे देश से होकर जाता है, इसलिए हमने भारत के अंदर की सड़कें ही ली हैं।
 The highway between Jammu and Srinagar can close after snow or a landslide, so check that it's open before you leave.	जम्मू-श्रीनगर हाईवे बर्फ़ या भूस्खलन के बाद बंद हो सकता है, इसलिए निकलने से पहले देख लें कि वह खुला है।
@@ -298,7 +298,7 @@ a night	एक रात
 {n} nights	{0} रातें
 arrive with {n}%	{0}% के साथ पहुँचेंगे
 arrive next day with {n}%	अगले दिन {0}% के साथ पहुँचेंगे
-arrive on day {n} with {n}%	{0}वें दिन {1}% के साथ पहुँचेंगे
+arrive on day {o} with {n}%	{0} दिन {1}% के साथ पहुँचेंगे
 charging stop, {d} plugged in	चार्जिंग पड़ाव, {0} चार्जिंग
 charging stops, {d} plugged in	चार्जिंग पड़ाव, {0} चार्जिंग
 {m} charging, {m} tolls	{0} चार्जिंग, {1} टोल
@@ -320,7 +320,7 @@ If one is down when you get there, tap "I'm here, it's down" and we'll reroute y
 ✓ Checked.	✓ जाँच लिया।
 ✓ Both checked.	✓ दोनों जाँच लिए।
 ✓ All {n} checked.	✓ सभी {0} जाँच लिए।
-You're ready to go.	आप निकलने को तैयार हैं।
+You're ready to go.	आप निकलने के लिए तैयार हैं।
 Leave {t} with {n}%	{0} {1}% के साथ निकलें
 Arrive {t} with {n}%	{0} {1}% के साथ पहुँचेंगे
 Arrive {t}, {n} km from {x}	{0} पहुँचेंगे, {2} से {1} किमी
@@ -355,13 +355,13 @@ Reviews	रिव्यू
 See reviews of {x} on Google Maps	Google Maps पर {0} के रिव्यू देखें
 Looks fine	ठीक लगता है
 ✓ Fine	✓ ठीक है
-It worked	चार्ज हुआ
-✓ It worked	✓ चार्ज हुआ
+It worked	चार्ज हो गया
+✓ It worked	✓ चार्ज हो गया
 It's down	बंद है
 I'm here, it's down	यहाँ हूँ, बंद है
 {x}: I'm here, it's down	{0}: यहाँ हूँ, बंद है
 Where are you now?	अभी आप कहाँ हैं?
-Not left yet	अभी निकला नहीं
+Not left yet	अभी निकले नहीं
 At this charger	इसी चार्जर पर
 You checked it on {x}.	आपने इसे {0} को जाँचा था।
 Stop {n}, {x}	पड़ाव {0}, {1}
@@ -397,7 +397,7 @@ On Google Maps: <1>food</1>, <2>toilets</2>.	Google Maps पर: <1>खाना
 Your stop.	आपका पड़ाव।
 On your way, {t}, with {n}%	रास्ते में, {0}, {1}% के साथ
 Charge there from {n}% to <1>{n}%</1>.	वहाँ {0}% से <1>{1}%</1> तक चार्ज करें।
-A {n} amp socket is fast enough for that.	उसके लिए {0} amp का सॉकेट काफ़ी है।
+A {n} amp socket is fast enough for that.	उसके लिए {0} एम्पियर का सॉकेट काफ़ी है।
 For that you need a home charger of about {n} kW.	उसके लिए लगभग {0} kW का होम चार्जर चाहिए।
 For that you need a charger of at least {n} kW.	उसके लिए कम से कम {0} kW का चार्जर चाहिए।
 Your stop is too short for that, as this car can't charge that fast.	उसके लिए आपका पड़ाव बहुत छोटा है, यह कार इतनी जल्दी चार्ज नहीं होती।
@@ -439,7 +439,7 @@ takes about as long	समय लगभग उतना ही लगेगा
 costs {m} more	{0} ज़्यादा खर्च होंगे
 costs {m} less	{0} कम खर्च होंगे
 goes another way	रास्ता दूसरा है
-through {x}	{0} होकर
+through {x}	{0} से होकर
 Careful, this one is riskier.	ध्यान दें, यह ज़्यादा जोखिम वाला है।
 See why	क्यों, देखें
 One stop is new, so check it too.	एक पड़ाव नया है, उसे भी जाँच लें।
@@ -463,7 +463,7 @@ Adds {d}.	{0} ज़्यादा लगेंगे।
 Saves {d}.	{0} बचेंगे।
 No time lost.	कोई समय नहीं गया।
 You'll finish with {n}%, below the {n}% you wanted.	आप {0}% के साथ पहुँचेंगे, जो आपके चाहे {1}% से कम है।
-I haven't left yet	मैं अभी निकला नहीं
+I haven't left yet	हम अभी निकले नहीं हैं
 Go to {x} in Google Maps	Google Maps में {0} जाएँ
 Go back to {x} in Google Maps	Google Maps में {0} वापस जाएँ
 We can't get you all the way to {x} from here.	यहाँ से हम आपको {0} तक नहीं पहुँचा सकते।
@@ -483,7 +483,7 @@ Your car is using about {n}% more battery than planned, so we've counted that in
 Your car is using about {n}% less battery than planned, so we've counted that in from here.	आपकी कार अनुमान से लगभग {0}% कम बैटरी ले रही है, इसलिए आगे हमने यह गिन लिया है।
 Charge here to {n}%.	यहाँ {0}% तक चार्ज करें।
 Your next stop is {x}, {k}.	आपका अगला पड़ाव {0} है, {1}।
-Ready to go?	निकलने को तैयार?
+Ready to go?	निकलने के लिए तैयार?
 You haven't checked your {n} stops yet.	आपने अपने {0} पड़ाव अभी नहीं जाँचे।
 You haven't checked your stop yet.	आपने अपना पड़ाव अभी नहीं जाँचा।
 You haven't checked {n} of your {n} stops yet.	आपने {1} में से {0} पड़ाव अभी नहीं जाँचे।
@@ -536,7 +536,7 @@ Type how far you've driven, from {n} to {n} km.	लिखें कि आप �
 Type the battery level your car shows, from {n} to {n}.	कार में दिख रही बैटरी लिखें, {0} से {1}।
 Battery chart, time and cost	बैटरी चार्ट, समय और खर्च
 Expected battery percentage along the route	रास्ते में बैटरी का अनुमान
-About <1>{d} of driving</1> in typical traffic when leaving at {t}.	{1} निकलने पर आम ट्रैफ़िक में <1>लगभग {0} गाड़ी चलाना</1>।
+About <1>{d} of driving</1> in typical traffic when leaving at {t}.	{1} निकलें, तो आम ट्रैफ़िक में <1>लगभग {0}</1> गाड़ी चलानी होगी।
 The whole trip usually takes {d} to {d}.	पूरी यात्रा में आम तौर पर {0} से {1} लगते हैं।
 Check the driving time on Google Maps	Google Maps पर समय देखें
 This road comes from open map data, so its times and tolls are rough.	यह सड़क खुले नक्शे से है, इसलिए समय और टोल मोटे अंदाज़े से हैं।
@@ -581,13 +581,13 @@ About Plan B: sources, method and privacy	Plan B के बारे में: 
 Report a problem	समस्या बताएँ
 Colours	रंग
 Like my phone	मेरे फ़ोन जैसा
-Light	हल्का
-Dark	गहरा
+Light	लाइट
+Dark	डार्क
 Add Plan B to your home screen	Plan B को होम स्क्रीन पर जोड़ें
-Use Plan B like an app: tap the Share button of your browser, then "Add to Home Screen".	Plan B को ऐप की तरह इस्तेमाल करें: ब्राउज़र का शेयर बटन दबाएँ, फिर "Add to Home Screen"।
+Use Plan B like an app: tap the Share button of your browser, then "Add to Home Screen".	Plan B को ऐप की तरह इस्तेमाल करें: ब्राउज़र का शेयर बटन दबाएँ, फिर "Add to Home Screen" (होम स्क्रीन में जोड़ें)।
 It then opens without a signal too.	फिर यह बिना सिग्नल के भी खुलेगा।
 ← Plan a trip	← यात्रा की योजना बनाएँ
-Every charger we know	सभी चार्जर जो हमें पता हैं
+Every charger we know	सभी चार्जर
 {n} real fast chargers in India, from public lists.	भारत के {0} असली फ़ास्ट चार्जर, सार्वजनिक सूचियों से।
 {n} of them come from the government's list by the Bureau of Energy Efficiency (BEE), as of {n} October {n}.	इनमें से {0} ऊर्जा दक्षता ब्यूरो (BEE) की {1} अक्टूबर {2} की सरकारी सूची से हैं।
 We haven't confirmed that they work, so check before you count on one.	हमने जाँचा नहीं है कि ये चल रहे हैं, इसलिए भरोसा करने से पहले जाँच लें।
@@ -599,7 +599,7 @@ Type a town	शहर का नाम लिखें (अंग्रेज़
 Zoom in	पास से देखें
 Zoom out	दूर से देखें
 Show all of India	पूरा भारत दिखाएँ
-All India	पूरा भारत
+All India	भारत
 Map of India with a dot for each charger.	भारत का नक्शा, हर चार्जर के लिए एक बिंदु।
 The list below the map shows the ones in view.	नक्शे के नीचे की सूची में वे हैं जो दिख रहे हैं।
 {n} chargers in view.	{0} चार्जर दिख रहे हैं।
@@ -618,3 +618,125 @@ See it on Google Maps	Google Maps पर देखें
 Something wrong?	कुछ गलत है?
 Charged here?	यहाँ चार्ज किया?
 Price not listed.	दाम नहीं लिखा।
+{d}	{0}
+{t}	{0}
+{n} km	{0} किमी
+km {n}	किमी {0}
+{n} km from {x} · {x}	{1} से {0} किमी · {2}
+near {x} · {x}	{0} के पास · {1}
+{n} km from {x}	{1} से {0} किमी
+{x}, {n} km	{0}, {1} किमी
+{p} to {p}	{0} से {1}
+Which part of ?	कौन-सा हिस्सा?
+(optional)	(ज़रूरी नहीं)
+Your coordinates	आपके निर्देशांक
+Pin at {x}	पिन: {0}
+Your location	आपकी जगह
+A place near {x}	{0} के पास की जगह
+My location	मेरी जगह
+Plan B: EV trip planner for India	Plan B: भारत के लिए EV यात्रा प्लानर
+The map doesn't show a road to {x}.	नक्शे पर {0} तक कोई सड़क नहीं दिखती।
+The closest one it can use is about {n} km away.	सबसे पास की सड़क लगभग {0} किमी दूर है।
+We couldn't find a road that stays inside India.	हमें ऐसी सड़क नहीं मिली जो भारत के अंदर ही रहे।
+The quickest one on the map goes through another country.	नक्शे की सबसे तेज़ सड़क दूसरे देश से होकर जाती है।
+There's one more stretch like that: {x}.	ऐसा एक और हिस्सा है: {0}।
+There are {n} more stretches like that: {x}.	ऐसे {0} और हिस्से हैं: {1}।
+and more	और भी
+{n} km between {x} and {x}	{1} और {2} के बीच {0} किमी
+{n} km between {x} and {x}, from about km {n}	{1} और {2} के बीच {0} किमी (किमी {3} के आसपास से)
+{n} km between {x} and {x}, from about km {n}, mostly uphill	{1} और {2} के बीच {0} किमी, ज़्यादातर चढ़ाई (किमी {3} के आसपास से)
+{n} km between {x} and {x}, mostly uphill	{1} और {2} के बीच {0} किमी, ज़्यादातर चढ़ाई
+We know of no fast charger that this car could use for about {n} km between {x} and {x}, mostly uphill.	{1} और {2} के बीच लगभग {0} किमी की ज़्यादातर चढ़ाई में इस कार के लायक कोई फ़ास्ट चार्जर नहीं पता।
+These companies have no fast charger we know of for about {n} km between {x} and {x}, mostly uphill.	{1} और {2} के बीच लगभग {0} किमी की ज़्यादातर चढ़ाई में इन कंपनियों का कोई फ़ास्ट चार्जर नहीं पता।
+These companies have no fast charger we know of for about {n} km between {x} and {x}, from about km {n}, mostly uphill.	{1} और {2} के बीच लगभग {0} किमी की ज़्यादातर चढ़ाई में इन कंपनियों का कोई फ़ास्ट चार्जर नहीं पता (किमी {3} के आसपास से)।
+There's no charger we know of for the last {n} km.	आख़िरी {0} किमी में कोई चार्जर नहीं पता।
+After {x}, there's no charger we know of for the last {n} km.	{0} के बाद आख़िरी {1} किमी में कोई चार्जर नहीं पता।
+There's no charger from these companies for the last {n} km.	आख़िरी {0} किमी में इन कंपनियों का कोई चार्जर नहीं है।
+After {x}, there's no charger from these companies for the last {n} km.	{0} के बाद आख़िरी {1} किमी में इन कंपनियों का कोई चार्जर नहीं है।
+Even from a full battery, this car would arrive with about {n}%, which is too close to empty.	फुल बैटरी से भी यह कार लगभग {0}% के साथ पहुँचेगी, जो खाली होने के बहुत करीब है।
+On map websites, with no date, and on the government's list of October {n}, so it may be old.	नक्शे की वेबसाइटों पर बिना तारीख़ के, और अक्टूबर {0} की सरकारी सूची में है, इसलिए जानकारी पुरानी हो सकती है।
+We read the websites on {x}.	वेबसाइटें हमने {0} को देखीं।
+Opened by the Ladakh government, in its news of {x}.	लद्दाख सरकार ने खोला, उसकी {0} की ख़बर के अनुसार।
+On the Uttarakhand government's list of fast chargers on the Char Dham roads, in the news of {x}.	चार धाम की सड़कों के फ़ास्ट चार्जरों की उत्तराखंड सरकार की सूची में है, {0} की ख़बर के अनुसार।
+In a news report of {x}.	{0} की एक ख़बर में है।
+It doesn't name the plug, so check that it's CCS2.	उसमें प्लग नहीं बताया, इसलिए जाँच लें कि वह CCS2 है।
+Listed as public, with a CCS2 plug, in Spinny's guide to Sikkim, read on {x}.	Spinny की सिक्किम गाइड में CCS2 प्लग वाला सार्वजनिक चार्जर लिखा है, {0} को देखी गई।
+Confirmed by phone, {x}.	फ़ोन पर पक्का किया, {0}।
+We don't have the usual road from {x} to {x} yet.	{0} से {1} का आम रास्ता अभी हमारे पास नहीं है।
+The roads we have so far would take you a long way round.	अभी जो सड़कें हमारे पास हैं, उनसे बहुत घूमकर जाना पड़ेगा।
+Towards Nagpur, we know of only two chargers on the Samruddhi Expressway after Jalna: BPCL Sindhkhedraja and, about {n} km further on, BPCL Wayfal.	नागपुर की ओर जालना के बाद समृद्धि एक्सप्रेसवे पर हमें सिर्फ़ दो चार्जर पता हैं: BPCL Sindhkhedraja और लगभग {0} किमी आगे BPCL Wayfal।
+Both are only on the government's list of October {n}, so check that they work.	दोनों सिर्फ़ अक्टूबर {0} की सरकारी सूची में हैं, इसलिए जाँच लें कि वे चल रहे हैं।
+So this takes the old highway through Akola and Amravati, which is {n} to {n} hours slower.	इसलिए यह अकोला और अमरावती के पुराने हाईवे से जाता है, जो {0} से {1} घंटे धीमा है।
+If another app shows you a working charger in between, stay on the expressway.	अगर कोई दूसरा ऐप बीच में चालू चार्जर दिखाए, तो एक्सप्रेसवे पर ही रहें।
+Look for one in between in another app too before you leave.	निकलने से पहले किसी दूसरे ऐप में भी बीच का चार्जर देख लें।
+{x}: arrive {t} with {n}%, charge to {n}%	{0}: {1} {2}% के साथ पहुँचें, {3}% तक चार्ज करें
+Stop in {x}: arrive {t}, leave {t}	{0} में पड़ाव: {1} पहुँचें, {2} निकलें
+Stop in {x}: arrive {t}	{0} में पड़ाव: {1} पहुँचें
+{n}. Stop in {x}: arrive {t}, leave {t}	{0}. {1} में पड़ाव: {2} पहुँचें, {3} निकलें
+{n}. Stop in {x}: arrive {t}	{0}. {1} में पड़ाव: {2} पहुँचें
+{n}. {x}: arrive {t} with {n}%, charge to {n}%	{0}. {1}: {2} {3}% के साथ पहुँचें, {4}% तक चार्ज करें
+{n}. Short break near {x}: {t}, {d}	{0}. {1} के पास छोटा ब्रेक: {2}, {3}
+{n}. Lunch near {x}: {t}, {d}	{0}. {1} के पास लंच: {2}, {3}
+{n}. Dinner near {x}: {t}, {d}	{0}. {1} के पास डिनर: {2}, {3}
+{n}. Night near {x}: {t}, leave {t}	{0}. रात {1} के पास: {2}, {3} निकलें
+{n}. Short break: {t}, {d}	{0}. छोटा ब्रेक: {1}, {2}
+{n}. Lunch: {t}, {d}	{0}. लंच: {1}, {2}
+{n}. Dinner: {t}, {d}	{0}. डिनर: {1}, {2}
+{n}. Night: {t}, leave {t}	{0}. रात: {1}, {2} निकलें
+Leave {t} with {n}%.	{0} {1}% के साथ निकलें।
+Arrive {t} with {n}%.	{0} {1}% के साथ पहुँचेंगे।
+{p} to {p} in {x}: {n} km, {n} charging stops, {d}.	{2} में {0} से {1}: {3} किमी, {4} चार्जिंग पड़ाव, {5}।
+{p} to {p} in {x}: {n} km, {n} charging stop, {d}.	{2} में {0} से {1}: {3} किमी, {4} चार्जिंग पड़ाव, {5}।
+{p} to {p} in {x}: {n} km, no charging stops, {d}.	{2} में {0} से {1}: {3} किमी, कोई चार्जिंग पड़ाव नहीं, {4}।
+Every charger on Plan B's map	Plan B के नक्शे के सभी चार्जर
+Every charger we know, on a map | Plan B	सभी चार्जर नक्शे पर | Plan B
+The chargers come from the list of public charging stations of the <1>Bureau of Energy Efficiency (BEE)</1>, Ministry of Power, Government of India, <2>Open Charge Map</2> contributors (<3>CC BY 4.0</3>), the station lists of <4>HP</4>, <5>Jio-bp</5>, <6>ChargeZone</6>, <7>Voltran</7> and <8>Tata Motors</8>, the Uttarakhand government in <9>Garhwal Post</9>, the <10>Ladakh government's</10> news, <11>VDYUT's</11> own page, <12>India Today NE</12> for Agartala, <13>Spinny's guide</13> for Gangtok, and company news, on the dates shown.	चार्जर इन सूचियों से हैं: <1>Bureau of Energy Efficiency (BEE)</1>, विद्युत मंत्रालय, भारत सरकार की सार्वजनिक चार्जिंग स्टेशन सूची, <2>Open Charge Map</2> के योगदानकर्ता (<3>CC BY 4.0</3>), <4>HP</4>, <5>Jio-bp</5>, <6>ChargeZone</6>, <7>Voltran</7> और <8>Tata Motors</8> की सूचियाँ, <9>Garhwal Post</9> में उत्तराखंड सरकार, <10>लद्दाख सरकार</10> की ख़बर, <11>VDYUT</11> का अपना पेज, अगरतला के लिए <12>India Today NE</12>, गंगटोक के लिए <13>Spinny की गाइड</13>, और कंपनियों की ख़बरें, दिखाई गई तारीख़ों पर।
+A few spots come from © <1>OpenStreetMap</1> contributors.	कुछ जगहें © <1>OpenStreetMap</1> के योगदानकर्ताओं से हैं।
+State outlines: <1>DataMeet</1> (CC BY 4.0), simplified.	राज्यों की रेखाएँ: <1>DataMeet</1> (CC BY 4.0), सरल की हुई।
+Town names: <1>GeoNames</1> (CC BY 4.0).	शहरों के नाम: <1>GeoNames</1> (CC BY 4.0)।
+About Plan B	Plan B के बारे में (अंग्रेज़ी में)
+Report a missing or wrong charger	छूटा या गलत चार्जर बताएँ
+on GitHub (needs a free account)	GitHub पर (मुफ़्त अकाउंट चाहिए)
+Report a missing or wrong charger on GitHub (needs a free account)	GitHub पर छूटा या गलत चार्जर बताएँ (मुफ़्त अकाउंट चाहिए)
+<1>Report a missing or wrong charger</1> on GitHub (needs a free account)	GitHub पर <1>छूटा या गलत चार्जर बताएँ</1> (मुफ़्त अकाउंट चाहिए)
+Power not listed, so we assume {n} kW, or {n} kW a plug.	पावर नहीं लिखी, इसलिए हम {0} kW, या {1} kW प्रति प्लग मान रहे हैं।
+Power not listed, so we assume {n} kW.	पावर नहीं लिखी, इसलिए हम {0} kW मान रहे हैं।
+{n} kW a plug, {n} plugs.	{0} kW प्रति प्लग, {1} प्लग।
+On Tata Motors' own list, read on {x}.	Tata Motors की अपनी सूची में है, {0} को देखी गई।
+On Open Charge Map, last checked by a volunteer on {x}.	Open Charge Map पर है, एक स्वयंसेवक ने आख़िरी बार {0} को जाँचा।
+On map websites, without a date, and on the government's list of October {n}.	नक्शे की वेबसाइटों पर बिना तारीख़ के, और अक्टूबर {0} की सरकारी सूची में है।
+On the Uttarakhand government's list, in the news of {x}.	उत्तराखंड सरकार की सूची में है, {0} की ख़बर के अनुसार।
+Some on that list aren't switched on.	उस सूची के कुछ चार्जर चालू नहीं हैं।
+In a news report of {x}, which doesn't name the plug.	{0} की एक ख़बर में है, जिसमें प्लग नहीं बताया।
+In Spinny's guide to Sikkim, read on {x}.	Spinny की सिक्किम गाइड में है, {0} को देखी गई।
+by its address, because its list only gives a rough spot	पते से, क्योंकि सूची में सही जगह नहीं दी है
+Something wrong? Tell us	कुछ गलत है? बताएँ
+Something wrong? Tell us on GitHub	कुछ गलत है? GitHub पर बताएँ
+Something wrong here? Tell us	यहाँ कुछ गलत है? बताएँ
+Something wrong here? Tell us on GitHub	यहाँ कुछ गलत है? GitHub पर बताएँ
+No driving after 7 pm.	शाम 7 बजे के बाद गाड़ी नहीं चलाएँगे।
+{p} to {p} in a {x}: {n} km, {n} charging stops, {d}.	{2} में {0} से {1}: {3} किमी, {4} चार्जिंग पड़ाव, {5}।
+{p} to {p} in a {x}: {n} km, {n} charging stop, {d}.	{2} में {0} से {1}: {3} किमी, {4} चार्जिंग पड़ाव, {5}।
+{p} to {p} in a {x}: {n} km, no charging stops, {d}.	{2} में {0} से {1}: {3} किमी, कोई चार्जिंग पड़ाव नहीं, {4}।
+{p} to {p} with a stop in {x}	{0} से {1}, {2} में एक पड़ाव के साथ
+{p} to {p} with {n} stops on the way	{0} से {1}, रास्ते में {2} पड़ावों के साथ
+your own car	आपकी अपनी कार
+my car	मेरी कार
+my own car ({n} km range)	मेरी अपनी कार ({0} किमी रेंज)
+Plan B EV trips	Plan B: EV यात्राएँ
+{n} kWh or {p}	{0} kWh या {1}
+Company not listed ({n})	कंपनी नहीं लिखी ({0})
+{p}, near {p}	{0}, {1} के पास
+{p}, on NH {n}	{0}, NH {1} पर
+{p}, near {p}, on NH {n}	{0}, {1} के पास, NH {2} पर
+{p}, on the old highway	{0}, पुराने हाईवे पर
+{p}, on the expressway	{0}, एक्सप्रेसवे पर
+{p}, {n} km from {p}	{0}, {2} से {1} किमी
+{p}, between {p} and {p}	{0}, {1} और {2} के बीच
+{p}, near {p}.	{0}, {1} के पास।
+{p}, on NH {n}.	{0}, NH {1} पर।
+{p}, near {p}, on NH {n}.	{0}, {1} के पास, NH {2} पर।
+{p}, on the old highway.	{0}, पुराने हाईवे पर।
+{p}, on the expressway.	{0}, एक्सप्रेसवे पर।
+{p}, {n} km from {p}.	{0}, {2} से {1} किमी।
+{p}, between {p} and {p}.	{0}, {1} और {2} के बीच।

@@ -20,7 +20,7 @@ const COKEEP='plan-b-companies',COS=[...COMPANIES,'Others'],coName=k=>k==='Other
 const coOn=()=>coWant||COS.filter(k=>!CO||(coMode==='only')===coSet.has(k)),coText=l=>l.length===COS.length?'':l.length*2<=COS.length+1?'only:'+l.join('|'):'not:'+COS.filter(k=>!l.includes(k)).join('|');
 const coSay=()=>!CO?'':(coMode==='only'?'Only ':'Without ')+andList([...coSet].map(coName));
 const showCo=()=>{const l=coOn();$('coS').textContent=!l.length?'Pick at least one.':l.length===COS.length?'We use all of them. Tap one to leave it out.':`${l.length} of ${COS.length} picked. We remember this for your next trip.`;
- const h=COS.map(k=>`<button type="button" data-co="${k}" aria-pressed="${l.includes(k)}">${k==='Others'?'All others':k}</button>`).join('')+`<button type="button" class="q" data-co="${l.length===COS.length?'-':'+'}">${l.length===COS.length?'Untick all':'Use all'}</button>`;if($('coL').innerHTML!==h)$('coL').innerHTML=h};
+ const h=COS.map(k=>`<button type="button" data-co="${k}" aria-pressed="${l.includes(k)}">${k==='Others'?'All others':k}</button>`).join('')+`<button type="button" class="q" data-co="${l.length===COS.length?'-':'+'}">${l.length===COS.length?'Untick all':'Use all'}</button>`;if(coH!==h)$('coL').innerHTML=coH=h};let coH='';
 const coKeep=()=>{try{CO?localStorage.setItem(COKEEP,CO):localStorage.removeItem(COKEEP)}catch{}};
 const coDone=()=>{clearTimeout(coTimer);const l=coWant;coWant=null;if(!l?.length)return;setCo(coText(l));coKeep();evs=[];later=cut=null;hello='';keep=opts[chosen]?.tags[0]||'';go()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-co]');if(!b)return;const k=b.dataset.co;let l=coOn();

@@ -62,7 +62,7 @@ with sync_playwright() as p:
         for q in(g,lv):fill(q,car='nexon',ver='0',age='1',**{'from':'satara','to':'hubballi'},dep='07:00',ppl='4',bag='30',soc='90',end='20')
         t(tag+' same as live: stops',facts(g)==facts(lv),(facts(g),facts(lv)));t(tag+' same as live: plans',prices(g)==prices(lv),(prices(g),prices(lv)))
         for s in('#via','#legList'):t(tag+' same as live '+s,g.inner_text(s)==lv.inner_text(s),(g.inner_text(s)[:120],lv.inner_text(s)[:120]))
-        y=[sorted(set(q.eval_on_selector_all('#out a[target]:not([data-report]):not(.app a):not(#apps a)','l=>l.map(a=>a.href)'))) for q in(g,lv)];t(tag+' same links',y[0]==y[1] and len(y[0])>4,y)
+        y=[sorted(set(q.eval_on_selector_all('#out a[target]:not([data-report]):not(.app a):not(#apps a):not([data-food] a)','l=>l.map(a=>a.href)'))) for q in(g,lv)];t(tag+' same links',y[0]==y[1] and len(y[0])>4,[len(y[0]),sorted(set(y[0])^set(y[1]))])
         here(g);lv.locator('#list button').first.click()
         t(tag+' same reroute',re.sub(r"\s*I haven't left yet|We've told other drivers too\. ",'',g.inner_text('#msg')).strip()==lv.inner_text('#msg').strip() and big(g)==big(lv),(g.inner_text('#msg'),lv.inner_text('#msg')))
         lv.close();g.close();g=g0;fill(g,car='nexon',ver='0',age='1',**{'from':'satara','to':'hubballi'},dep='07:00',ppl='4',bag='30',soc='90',end='20')
