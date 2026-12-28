@@ -27,7 +27,9 @@ def row(e):
     r=[e['id'],e['name'],e['area'],CO.index(e['co']),e['kw'],e['plugs'],0 if e['guess'] else e['price'],*num(e.get('p') or e['q']),e['src'],SN.index(e['seen']),e['q'] if e.get('p') else '',1 if e.get('as') else 0]
     while r[-1] in ('',0) and len(r)>11:r.pop()
     return r
-CJS='// Fast chargers in India that are not on one of our own 35 measured highways. Sources and dates are in README.md\nvar CHARGERS='+json.dumps({'co':CO,'seen':SN,'rows':[row(e) for e in EXTRA]},ensure_ascii=False,separators=(',',':')).replace('],[','],\n[')+';\n'
+# The government list's chargers along our own 35 highways (tools/own_measure.js): [row, km on our road, extra km one way, extra km the other way]
+AT_ROW={e['id']:i for i,e in enumerate(EXTRA)};OWNNEW=[[AT_ROW[i],*z] for i,*z in (json.load(open(KIT+'/data/own_new.json')) if os.path.exists(KIT+'/data/own_new.json') else []) if i in AT_ROW]
+CJS='// Fast chargers in India, apart from the ones that are built into the page. own: the ones of these along our own 35 highways, as [row, km on our road, extra km one way, extra km the other way]. Sources and dates are in README.md\nvar CHARGERS='+json.dumps({'co':CO,'seen':SN,'rows':[row(e) for e in EXTRA],'own':OWNNEW},ensure_ascii=False,separators=(',',':')).replace('],[','],\n[')+';\n'
 VER=hashlib.sha1(CJS.encode()).hexdigest()[:8]
 rows=json.loads(subprocess.run(['node','-e',"const B=require('"+KIT+"/load.js')('"+SRC+"');console.log(JSON.stringify(B.REAL.map(r=>[r.id.split('-')[0],r.q])))"],capture_output=True,text=True).stdout)
 bare={i:[round(x,4) for x in P['C'][i]] for i,q in rows if not re.match(r'^[\d.]+,[\d.]+$',q or '') and P['C'].get(i)}
@@ -47,6 +49,8 @@ const xyOf=n=>SPOT[n]||WHERE[n];
 // Which way the km numbers of our measured highways run at each charger, and whether that road is an expressway
 const EXPWAY=/Samruddhi|Expressway|\bNE-? ?\d|\bME-? ?\d/i,OWNEXP=['Delhi>Bandikui','Delhi>Agra','Agra>Lucknow','Amane>Sinnar','Sinnar>Kopargaon','Kopargaon>Maliwada','Maliwada>Jalna','Jalna>Nagpur','Delhi>Rampur Maniharan','Rampur Maniharan>Dehradun'],EITHER=['Panvel>Lonavala','Lonavala>Pune','Bengaluru>Mysuru'];
 const PACK=globalThis.CHARGERS||{rows:[]},EXTRA=PACK.rows.map(([id,name,area,co,kw,plugs,price,a,b,src,seen,q,as])=>({id,name,area,co:PACK.co[co],kw,plugs,price:price||24,guess:!price,q:q||a.toFixed(5)+','+b.toFixed(5),p:[a,b],src,seen:PACK.seen[seen],as}));
+// The government list's chargers along our own highways, measured like the others: [row in EXTRA, km on our road, extra km one way, extra km the other way]
+{const n={};for(const [i,km,s,m] of PACK.own||[]){const e=EXTRA[i],k=n[e.id]=(n[e.id]||0)+1;REAL.push({...e,id:k>1?e.id+'-'+k:e.id,km,s,n:m,real:1})}}
 let SITES=null;
 const sites=()=>{if(SITES)return SITES;SITES=[];
  for(const r of ROADS){const k=r[0]+'>'+r[1],b=REALROADS[k];if(b==null)continue;
@@ -211,7 +215,7 @@ const looked=(a,b)=>!!(SPOT[a]||SPOT[b]||WIDE.has(a+'>'+b)||!ownRoads(a,b)[0]?.o
 // If the car can't do a trip on our own highways, look at other roads too: the route service then finds them like for any address. back: that didn't work, so our own highways again
 const wider=(a,b)=>{const k=a+'>'+b;if(looked(a,b)||WIDE.off?.has(k))return false;for(const x of [k,b+'>'+a]){WIDE.add(x);delete cache[x]}return true};
 const back=(a,b)=>{const k=a+'>'+b;if(!WIDE.has(k))return false;for(const x of [k,b+'>'+a]){WIDE.delete(x);(WIDE.off??=new Set()).add(x);delete cache[x]}return true};
-// Our own highways don't have the chargers of the government's list yet. So if a trip there is risky, look at the roads of the route service too, and go back if that isn't better. LOOK: how risky it was
+// If a trip on our own highways is risky, look at the roads of the route service too, and go back if that isn't better. LOOK: how risky it was
 const LOOK={},riskOf=all=>{const p=choices(all,0,0)[0];return p?p.r.items.reduce((t,i)=>t+(i.safe?0:i.one?1:2),0):99};
 // Plan a trip on roads from the route service. The chargers that a plan counts on (its stops and their backups) are measured first. If that changes the plan, we look again.
 // No plan yet, or a stop without a backup? Then more of the chargers along the road are measured, and once we also look at one of our own highways
@@ -294,6 +298,8 @@ async function safer(a,b,ok){
 # The government's list has two chargers on the Samruddhi Expressway after Jalna, on the side towards Nagpur (the route service: no detour)
 rep("Towards Nagpur, we haven't found a charger on the Samruddhi Expressway for 360 km after Jalna. ${at.includes('Akola')?'So this takes the old highway through Akola and Amravati, which is 4 to 5 hours slower. If another app shows you a charger that works there, stay on the expressway.':'Look for one in another app too before you leave.'}",
  "Towards Nagpur, we know of only two chargers on the Samruddhi Expressway after Jalna: BPCL Sindhkhedraja and, about 330 km further on, BPCL Wayfal. Both are only on the government's list of October 2025, so check that they work. ${at.includes('Akola')?'So this takes the old highway through Akola and Amravati, which is 4 to 5 hours slower. If another app shows you a working charger in between, stay on the expressway.':'Look for one in between in another app too before you leave.'}")
+# On our own highways too, the planner trusts the government list's chargers 10 points less, because some aren't switched on
+rep("c.rel=64+6*Math.min(5,c.near)+(c.check?6:0)}\n const at=","c.rel=64+6*Math.min(5,c.near)+(c.check?6:0)-(c.src==='b'?10:0)}\n const at=")
 # Two chargers of one company on the same spot (Jio-bp gives rough spots) could be one charger, so a trip only counts the first one
 rep(" let live=R.chargers;",""" const spotOf=c=>c.p||(/^[\\d.]+,[\\d.]+$/.test(c.q)?c.q.split(',').map(Number):AT[idOf(c)]);
  let live=R.chargers.filter((c,i,l)=>!c.real||!c.co||!l.slice(0,i).some(b=>b.co===c.co&&Math.abs(b.d-c.d)<3&&spotOf(b)&&spotOf(c)&&gap(spotOf(b),spotOf(c))<=.03));""")
