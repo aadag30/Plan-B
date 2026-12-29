@@ -3,7 +3,8 @@
 Plan B is an EV road trip planner for India. This file says where things stand, what to build next, and the rules. The technical notes are in PROGRESS.md. That file is long, so search it for what a task needs instead of reading all of it.
 
 ## Where things stand
-- Live site: https://aadag30.github.io/Plan-B/, the map: https://aadag30.github.io/Plan-B/map.html, and the sources: https://aadag30.github.io/Plan-B/about.html
+- Live site: https://evplanb.web.app/, the map: https://evplanb.web.app/map.html, and the sources: https://evplanb.web.app/about.html
+- **The address (since 29 December 2026):** evplanb.web.app is Firebase Hosting, free plan, site `evplanb` in his project `plan-b-97314`. On `main`, the site is in `_live/`; a push there runs `.github/workflows/publish.yml`, which uses the GitHub secret `FIREBASE_SERVICE_ACCOUNT` (he made it; never ask for it). The free limit is 10 GB a month, about 15,000 new visitors; over it the site is switched off until the next month or until he pays. The old address, aadag30.github.io/Plan-B/, only forwards and keeps the trip in the link: `work/old/`. Saved trips stay with the old address.
 - Repo: https://github.com/aadag30/Plan-B. The branch `main` is the live site, `charger-work` has the working files.
 - 10,814 chargers, 37 cars in 74 versions, and trips between any two places in India on real roads. In English and Hindi.
 - **Numbers 1 to 21 of the list are built and live** (29 December). Number 22 can't be built until the companies share their live status. Nothing is half done.
@@ -59,7 +60,7 @@ The owner approved this order on 28 December. All of it is live unless it says s
 - Make small decisions yourself and tell him at the end. Stop only for something that costs money, needs a password or a new account, or can't be undone.
 - Update the live site only after all the tests pass, then look at the live page once.
 - No scheduled check-ins. Keep usage low. Only one chat works on the site at a time.
-- Give him github.io links. The preview site raw.githack.com fails in his Safari.
+- Give him evplanb.web.app links. The preview site raw.githack.com fails in his Safari.
 - Don't push phone calls to chargers, and don't promise real test drivers.
 
 ## Rules for data
@@ -79,6 +80,6 @@ The owner approved this order on 28 December. All of it is live unless it says s
 2. Run `sh /home/claude/plan-b/work/setup.sh`. It also puts `main` into `/home/claude/plan-b-main`.
 3. Build: `cd /home/claude/plan-b/work/tools && python3 merge.py && cd .. && python3 build.py test && python3 build.py live`. Without changes, `out/index.html` is the same as the live one.
 4. Test: copy `work` to `/tmp/t/work` and `/tmp/t2/work`, then run `work/tools/lane1.sh` and `work/tools/lane2.sh` side by side in the background. About 45 minutes, with nothing else running. The results are in `/tmp/lane1.txt` and `/tmp/lane2.txt`: read "passed N failed M", because `run_ui.py` always ends with exit 0. If one check fails with "Checking the chargers along the road…", the machine was slow: run that test again on its own.
-5. Publish: `python3 publish.py /home/claude/plan-b-main`, then commit there and `git push origin HEAD:main`. GitHub needs 1 to 3 minutes. The shell can't open github.io, so look at it in the cloud browser with `?v=` and the commit number.
+5. Publish: `python3 publish.py /home/claude/plan-b-main`, then commit there and `git push origin HEAD:main`. GitHub needs 1 to 3 minutes. The shell can't open web.app or github.io, so look at it in the cloud browser with `?v=` and the commit number.
 6. At the end, update PROGRESS.md and this list, and push `charger-work`.
 7. A new sentence on the page needs its Hindi in `work/lang/hi.txt` (English, a tab, Hindi). `node work/lang/check.js` checks that file, and `ui_hi.py` finds English that is left on the Hindi page.

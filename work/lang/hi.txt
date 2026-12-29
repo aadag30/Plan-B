@@ -584,7 +584,7 @@ Like my phone	मेरे फ़ोन जैसा
 Light	लाइट
 Dark	डार्क
 Add Plan B to your home screen	Plan B को होम स्क्रीन पर जोड़ें
-Use Plan B like an app: tap the Share button of your browser, then "Add to Home Screen".	Plan B को ऐप की तरह इस्तेमाल करें: ब्राउज़र का शेयर बटन दबाएँ, फिर "Add to Home Screen" (होम स्क्रीन में जोड़ें)।
+Use Plan B like an app: tap the Share button of your browser (it may be behind the three dots), then "Add to Home Screen".	Plan B को ऐप की तरह इस्तेमाल करें: ब्राउज़र का शेयर बटन दबाएँ (वह तीन बिंदुओं के पीछे हो सकता है), फिर "Add to Home Screen" (होम स्क्रीन में जोड़ें)।
 It then opens without a signal too.	फिर यह बिना सिग्नल के भी खुलेगा।
 ← Plan a trip	← यात्रा की योजना बनाएँ
 Every charger we know	सभी चार्जर

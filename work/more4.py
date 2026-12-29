@@ -5,7 +5,7 @@ KEEPJS="if('serviceWorker' in navigator&&/^https:$|^localhost$/.test(location.pr
 rep('<link rel="stylesheet" href="https://fonts.googleapis.com',APPHEAD+'<link rel="stylesheet" href="https://fonts.googleapis.com')
 rep('</header>\n<section id="lowP" hidden>','</header>\n<p id="off" role="status" hidden>No internet. Your last trip, trips on the main highways and "I\'m low" still work.</p>\n<section id="lowP" hidden>')
 rep('<details id="saved" hidden>','<p id="lastP" hidden><button type="button" id="goLast"></button></p>\n<details id="saved" hidden>')
-rep('<p class="look"><b>Colours</b>','<p id="app" hidden><button type="button" id="addApp" hidden>Add Plan B to your home screen</button><span id="appHow" hidden>Use Plan B like an app: tap the Share button of your browser, then "Add to Home Screen". It then opens without a signal too.</span></p>\n<p class="look"><b>Colours</b>')
+rep('<p class="look"><b>Colours</b>','<p id="app" hidden><button type="button" id="addApp" hidden>Add Plan B to your home screen</button><span id="appHow" hidden>Use Plan B like an app: tap the Share button of your browser (it may be behind the three dots), then "Add to Home Screen". It then opens without a signal too.</span></p>\n<p class="look"><b>Colours</b>')
 rep("</style>\n<main class=\"w\">",part('more4.css')+"</style>\n<main class=\"w\">")
 rep("function go(){\n keepTrip();",part('food.js')+part('app.js')+"function go(){\n keepTrip();")
 rep("draw();checks();showKeep();","draw();checks();showKeep();$('lastP').hidden=true;keepTrip();keepLast();")

@@ -2,7 +2,7 @@
  "name": "Plan B EV trips",
  "short_name": "Plan B",
  "description": "Plan charging stops, backups, time and cost for electric car trips anywhere in India.",
- "id": "/Plan-B/",
+ "id": "/",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

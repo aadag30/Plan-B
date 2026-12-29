@@ -13,7 +13,7 @@ We haven't confirmed yet that they work, so please don't rely on it alone for a 
 
 ## Try it
 
-**Live site:** https://aadag30.github.io/Plan-B/
+**Live site:** https://evplanb.web.app/
 
 It works in any browser. There is nothing to install.
 

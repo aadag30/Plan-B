@@ -156,3 +156,6 @@ Spot against address: HP by PIN code and district (all), Open Charge Map by PIN,
 
 ## Check-ins
 None. On 27 December he asked to stop them: work only when he sends a message. Don't schedule new ones. A reply may use 20 web calls (WebFetch + WebSearch), so about 20 more stations each time.
+
+## The move to evplanb.web.app (29 December 2026)
+See "The address" in HANDOFF.md. `publish.py` puts the site into `_live/` on main and the forwarding pages (`work/old/`) beside it. GitHub Pages leaves out folders that start with `_`, so there is no second copy. The old `sw.js` now clears its own copies, so installed phones forward too. The manifest id is `/`.

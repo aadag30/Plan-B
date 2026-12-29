@@ -2,7 +2,7 @@
 
 An EV trip planner for India. Type any start and end, and it finds the real road, says whether the trip is possible, risky or not possible with the chargers it knows, and gives the stops, times, costs and backups. Before you leave, it takes you through the newest reviews of every stop. And if a charger is down when you arrive, it reroutes you.
 
-**It uses @N@ real fast chargers from public lists.** [See them all on a map](https://aadag30.github.io/Plan-B/map.html), by company. There are no sample chargers any more. @MIX@
+**It uses @N@ real fast chargers from public lists.** [See them all on a map](https://evplanb.web.app/map.html), by company. There are no sample chargers any more. @MIX@
 
 We haven't confirmed yet that they work, and we don't know every charger in India, so please don't rely on it alone for a real drive.
 
@@ -17,7 +17,7 @@ Anywhere else, the planner asks a free route service when you plan the trip.
 
 ## Try it
 
-**Live site:** https://aadag30.github.io/Plan-B/
+**Live site:** https://evplanb.web.app/
 
 It works in any browser, in English or Hindi (the button at the top). There is nothing to install, but you can add it to your home screen, and then it opens like an app. After the first visit it also opens without a signal, with your last trip.
 
