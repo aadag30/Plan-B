@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "site": "evplanb",
+    "public": "_live",
+    "ignore": ["**/.*"],
+    "headers": [
+      {"source": "**", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
+      {"source": "**/*.png", "headers": [{"key": "Cache-Control", "value": "public, max-age=86400"}]}
+    ]
+  }
+}
