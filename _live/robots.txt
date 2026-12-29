@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://evplanb.web.app/sitemap.xml

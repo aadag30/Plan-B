@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>try{if(localStorage.getItem('plan-b-talk')==='hi')document.write('<script src="hi.js?v=5691cb66"><\/script>')}catch{}</script>
+<script>try{if(localStorage.getItem('plan-b-talk')==='hi')document.write('<script src="hi.js?v=4565bb9f"><\/script>')}catch{}</script>
 <title>Every charger on Plan B's map</title>
 <meta name="description" content="A map of India with the 10,814 real fast chargers that the Plan B trip planner knows, by company.">
 <meta property="og:title" content="Every charger on Plan B's map">
 <meta property="og:description" content="A map of India with the 10,814 real fast chargers that the Plan B trip planner knows, by company.">
+<link rel="canonical" href="https://evplanb.web.app/map.html">
 <meta name="theme-color" content="#ffd021">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd021'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-8z' fill='%2317171a'/%3E%3C/svg%3E">
 <script>try{const t=localStorage.getItem('plan-b-look');if(t)document.documentElement.dataset.theme=t}catch{}</script>
@@ -123,7 +124,7 @@ if('serviceWorker' in navigator&&/^https:$|^localhost$/.test(location.protocol==
 // ---------- Hindi ----------
 // The choice stays on this phone. To Hindi: the words are loaded and put in. Back to English: the page is loaded again, with the same trip
 document.addEventListener('click',e=>{if(e.target.closest('button')?.id!=='talk')return;const on=!!globalThis.sayPage;try{on?localStorage.removeItem('plan-b-talk'):localStorage.setItem('plan-b-talk','hi')}catch{}
- if(on){location.reload();return}const x=document.createElement('script');x.src='hi.js?v=5691cb66';x.onload=()=>sayPage();document.head.append(x)});
+ if(on){location.reload();return}const x=document.createElement('script');x.src='hi.js?v=4565bb9f';x.onload=()=>sayPage();document.head.append(x)});
 wordSend();wordGet().then(x=>{if(x)for(const id in WORD)again(id)});
 </script>
 </body>

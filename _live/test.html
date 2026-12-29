@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>try{if(localStorage.getItem('plan-b-talk')==='hi')document.write('<script src="hi.js?v=5691cb66"><\/script>')}catch{}</script>
+<script>try{if(localStorage.getItem('plan-b-talk')==='hi')document.write('<script src="hi.js?v=4565bb9f"><\/script>')}catch{}</script>
 <title>Plan B EV trips</title>
 <meta name="claude:search" content="An electric car trip planner for India. Start and end at any address, town or village, and it says whether the trip is possible, risky or not possible with the chargers it knows. Pick from 20 electric cars sold in India, with version and age, then a battery level and load, and it plans charging stops with backups for each. Mark a charger as down, or enter the battery you really have, and the trip reroutes. Yellow and black, with a car on a hill road beside an Indian highway milestone. 10,814 real fast chargers, also shown on a map by company. Also called an EV route planner.">
 <meta name="description" content="Plan charging stops, backups, time and cost for EV road trips anywhere in India. It tells you if the trip is possible with the 10,814 real fast chargers on its list, or where the gap is.">
@@ -215,11 +215,12 @@ footer a{color:inherit}footer{border-top:1px solid var(--line);padding:18px 0 32
 .more{display:flex;flex-wrap:wrap;gap:0 22px}.more details[open]{flex:1 1 100%}
 #newer{border:2px solid var(--y);border-radius:10px;padding:14px 16px;margin-bottom:22px;max-width:80ch}#newer button{margin-top:10px}
 html.wait body{visibility:hidden}header #talk{float:right;min-height:44px;margin:0 0 6px 12px;padding:0 16px;background:none;border:2px solid #17171a;border-radius:8px;color:#17171a;font:600 16px Overpass,system-ui,sans-serif;cursor:pointer}html:lang(hi) body{line-height:1.6}
+#need #pop{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;max-width:none}#pop b{flex:1 1 100%;font-weight:600}#pop a{display:flex;align-items:center;min-height:44px;padding:5px 13px 3px;border:2px solid var(--line);border-radius:8px;color:inherit;font-weight:600;font-size:15px;text-decoration:none}#pop a:hover{border-color:var(--ink)}@media(max-width:600px){#pop a{font-size:14.5px;padding:5px 9px 3px}}
 </style>
 <main class="w">
 <div id="msg" role="status"></div>
 <p id="late" class="low" hidden>Most of our charger list didn't load, so trips may look worse than they are. Check your internet and reload the page.</p>
-<div id="need"><h2>Where are you going?</h2><p id="needs"></p></div>
+<div id="need"><h2>Where are you going?</h2><p id="needs"></p><p id="pop"><b>Popular trips</b> <a href="mumbai-to-goa-by-ev.html">Mumbai to Goa</a> <a href="mumbai-to-pune-by-ev.html">Mumbai to Pune</a> <a href="mumbai-to-ahmedabad-by-ev.html">Mumbai to Ahmedabad</a> <a href="delhi-to-jaipur-by-ev.html">Delhi to Jaipur</a> <a href="delhi-to-agra-by-ev.html">Delhi to Agra</a> <a href="delhi-to-chandigarh-by-ev.html">Delhi to Chandigarh</a> <a href="bengaluru-to-mysuru-by-ev.html">Bengaluru to Mysuru</a> <a href="bengaluru-to-chennai-by-ev.html">Bengaluru to Chennai</a> <a href="bengaluru-to-hyderabad-by-ev.html">Bengaluru to Hyderabad</a> <a href="bengaluru-to-coorg-by-ev.html">Bengaluru to Coorg</a></p></div>
 <div id="out" tabindex="-1" hidden>
 <div id="ans" role="status" hidden></div>
 <div id="newer" hidden></div>
@@ -3067,6 +3068,7 @@ const readLink=h=>{let q;try{q=new URLSearchParams(h.replace(/^#/,''))}catch{ret
 // hello: a line above the plan, until the driver changes something
 let hello='';const greet=()=>{if(hello&&!evs.length&&!$('msg').innerHTML&&!$('out').hidden){$('msg').className='ok';$('msg').innerHTML=`<p>${hello}</p>`}};
 const openTrip=(h,text)=>{const d=readLink(h);if(!d)return false;for(const id in MINE)mark(id,'');for(const [id,n,k] of d.out)mark(id,'down',day(),1,n,k,0,Date.now(),'');hello=text;evs=[];later=cut=null;readAt=land='';chosen=0;for(const i of MIDS)if(d.v[i]==null)d.v[i]=d.v[i+'A']='';lim=bud=0;keep=d.tag;clearTimeout(coTimer);coWant=null;setCo(d.co);start(d);greet();return true};
+const camBy=h=>/[#&]guide=1/.test(h)?'Choose your own car above, or change anything you like.':'Someone shared this trip with you. Change anything you like above.';
 const tripName=()=>{const n=x=>short(PART[x]?x:cityOf(x));return `${n(o.from)} to ${n(o.to)}`},tripSum=()=>{const n=last.items.filter(i=>i.c&&!i.down&&!i.bat).length;return `${last.D.toLocaleString('en-IN')} km, ${n?n+` charging stop${n>1?'s':''}`:'no charging stops'}, ${hm(last.t)}`};
 const tripText=()=>{const st=last.items.filter(i=>i.c&&!i.down&&!i.bat),all=[...st.map(i=>({d:i.d,t:`${i.c.name}: arrive ${clock(i.at)} with ${i.arr}%, charge to ${i.dep}%`})),...last.stays.map(s=>({d:s.d,t:s.k?`${REST[s.k]}${placeAt(s.d)?' near '+placeAt(s.d):''}: ${clock(s.at)}${s.k==='night'?', leave '+clock(s.at+s.min):`, ${s.min} min`}`:`Stop in ${short(s.n)}: arrive ${clock(s.at)}${s.min?', leave '+clock(s.at+s.min):''}`}))].sort((a,b)=>a.d-b.d);
  return [`${tripName()} in ${$('car').value===OWN_CAR?'':'a '}${carName()}: ${tripSum()}.`,`Leave ${clock(0)} with ${o.soc}%.`,...all.map((x,i)=>`${i+1}. ${x.t}`),`Arrive ${clock(last.t)} with ${last.arr}%.`].join('\n')};
@@ -3091,7 +3093,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   // The ones after it move up
   const k=MIDS.indexOf(i);for(let j=k;j<MIDS.length;j++){const a=MIDS[j],n=MIDS[j+1],on=n&&!$(n+'B').hidden;$(a).value=on?$(n).value:'';$(a+'Q').value=$(a).value;setPart(a,on?$(n+'A').value:'');$(a+'S').value=on?$(n+'S').value:'60';$(a+'C').value=on?$(n+'C').value:'0';$(a+'B').hidden=!on;if(!on)break}
   showMids();$('addMid').focus();if(had){evs=[];later=cut=null;keep=readAt=land=hello='';chosen=0;go()}}});
-addEventListener('hashchange',()=>{if(location.hash.includes('from=')&&openTrip(location.hash,'Someone shared this trip with you. Change anything you like above.'))history.replaceState(null,'',location.pathname+location.search)});
+addEventListener('hashchange',()=>{if(location.hash.includes('from=')&&openTrip(location.hash,camBy(location.hash)))history.replaceState(null,'',location.pathname+location.search)});
 const showMids=()=>{const n=MIDS.filter(i=>!$(i+'B').hidden).length;$('addMid').hidden=n===MIDS.length;$('addMid').textContent=n?'+ Add another stop':'+ Add a stop on the way'};
 // The driver's choice of companies stays on this phone, for the next trip too. coWant: what's ticked, until the driver stops tapping for a moment
 const COKEEP='plan-b-companies',COS=[...COMPANIES,'Others'],coName=k=>k==='Others'?'all the others':k;let coWant=null,coTimer=0;
@@ -3194,7 +3196,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#goNew')){const k=key
 // ---------- Hindi ----------
 // The choice stays on this phone. To Hindi: the words are loaded and put in. Back to English: the page is loaded again, with the same trip
 document.addEventListener('click',e=>{if(e.target.closest('button')?.id!=='talk')return;const on=!!globalThis.sayPage;try{on?localStorage.removeItem('plan-b-talk'):localStorage.setItem('plan-b-talk','hi')}catch{}
- if(on){location.reload();return}const x=document.createElement('script');x.src='hi.js?v=5691cb66';x.onload=()=>sayPage();document.head.append(x)});
+ if(on){location.reload();return}const x=document.createElement('script');x.src='hi.js?v=4565bb9f';x.onload=()=>sayPage();document.head.append(x)});
 function go(){
  keepTrip();asks='';
  o=Object.fromEntries(ids.map(i=>[i,i==='from'||i==='to'?place(i):+$(i).value]));o.mid=MIDS.map(i=>({n:place(i),min:+$(i+'S').value,to:+$(i+'C').value})).filter(m=>m.n);
@@ -3360,7 +3362,7 @@ const start=d=>{if(d&&d.v){lim=+d.v.lim||0;bud=+d.v.bud||0;ids.forEach(i=>{const
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({v:Object.fromEntries(ids.map(i=>[i,$(i).value])),evs,chosen}));
 // A kept trip that can't be drawn mustn't come back on every load
-const begin=()=>{showSaved();if(location.hash.includes('from=')){const h=location.hash;history.replaceState(null,'',location.pathname+location.search);if(openTrip(h,'Someone shared this trip with you. Change anything you like above.'))return}let d=keptTrip();if(!d&&(asApp()||offline())&&openLast())d=keptTrip();if(!d){const x=lastTrip();$('lastP').hidden=!x;if(x)$('goLast').textContent='Go on with your last trip, '+clean(x.n);start();if(location.hash==='#low')$('low').click();return}try{start(d)}catch{noKeep=1;try{sessionStorage.removeItem(TRIP)}catch{}location.reload()}};
+const begin=()=>{showSaved();if(location.hash.includes('from=')){const h=location.hash;history.replaceState(null,'',location.pathname+location.search);if(openTrip(h,camBy(h)))return}let d=keptTrip();if(!d&&(asApp()||offline())&&openLast())d=keptTrip();if(!d){const x=lastTrip();$('lastP').hidden=!x;if(x)$('goLast').textContent='Go on with your last trip, '+clean(x.n);start();if(location.hash==='#low')$('low').click();return}try{start(d)}catch{noKeep=1;try{sessionStorage.removeItem(TRIP)}catch{}location.reload()}};
 hot?.ready?hot.ready(start):hot?.data?start(hot.data):begin();
 const looks=()=>{const v=document.documentElement.dataset.theme||'';for(const b of document.querySelectorAll('[data-look]'))b.setAttribute('aria-pressed',b.dataset.look===v)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-look]');if(!b)return;const v=b.dataset.look;if(v)document.documentElement.dataset.theme=v;else delete document.documentElement.dataset.theme;try{v?localStorage.setItem('plan-b-look',v):localStorage.removeItem('plan-b-look')}catch{}looks()});looks();

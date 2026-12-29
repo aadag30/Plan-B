@@ -19,6 +19,8 @@ Anywhere else, the planner asks a free route service when you plan the trip.
 
 **Live site:** https://evplanb.web.app/
 
+**Popular trips, worked out:** [Mumbai to Goa](https://evplanb.web.app/mumbai-to-goa-by-ev.html), [Mumbai to Pune](https://evplanb.web.app/mumbai-to-pune-by-ev.html), [Mumbai to Ahmedabad](https://evplanb.web.app/mumbai-to-ahmedabad-by-ev.html), [Delhi to Jaipur](https://evplanb.web.app/delhi-to-jaipur-by-ev.html), [Delhi to Agra](https://evplanb.web.app/delhi-to-agra-by-ev.html), [Delhi to Chandigarh](https://evplanb.web.app/delhi-to-chandigarh-by-ev.html), [Bengaluru to Mysuru](https://evplanb.web.app/bengaluru-to-mysuru-by-ev.html), [Bengaluru to Chennai](https://evplanb.web.app/bengaluru-to-chennai-by-ev.html), [Bengaluru to Hyderabad](https://evplanb.web.app/bengaluru-to-hyderabad-by-ev.html), [Bengaluru to Coorg](https://evplanb.web.app/bengaluru-to-coorg-by-ev.html).
+
 It works in any browser, in English or Hindi (the button at the top). There is nothing to install, but you can add it to your home screen, and then it opens like an app. After the first visit it also opens without a signal, with your last trip.
 
 1. Pick one of 37 cars, or type the range of your own, then type where you start and where you're going: an address, area, landmark or village anywhere in India, or your own location. In Mumbai, Pune, Bengaluru, Hyderabad, Chennai, Delhi and Kolkata you can also say which part of the city you're in. **Add a stop on the way** takes the trip through up to three other places, with how long you stay there and whether you can charge there.
