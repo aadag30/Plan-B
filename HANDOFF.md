@@ -8,6 +8,8 @@ Plan B is an EV road trip planner for India. This file says where things stand, 
 - Repo: https://github.com/aadag30/Plan-B. The branch `main` is the live site, `charger-work` has the working files.
 - 10,814 chargers, 37 cars in 74 versions, and trips between any two places in India on real roads. In English and Hindi.
 - **Numbers 1 to 21 of the list are built and live** (29 December). Number 22 can't be built until the companies share their live status. Nothing is half done.
+- **Pages for ten popular trips** (29 December, he said yes): `mumbai-to-goa-by-ev.html`, Mumbai to Pune and Ahmedabad, Delhi to Jaipur, Agra and Chandigarh, Bengaluru to Mysuru, Chennai, Hyderabad and Coorg. For people who search on Google. The first page links to them ("Popular trips"). They're in English only. Another trip on our own highways: one line in `work/data/trips.json`, then `tools/pics.py` for its picture. Trips on other roads (Delhi to Manali) can't have a page yet, because pages.js only plans on our own highways.
+- **Google Search Console:** not set up. It needs his Google account: he adds https://evplanb.web.app/ as "URL prefix" and sends the code of the HTML tag (it isn't a secret). It goes into the live page's head (`more7.py`) and has to stay there. Then he presses Verify and adds `sitemap.xml` under Sitemaps.
 - **Waiting for him:** which language comes after Hindi, an e-mail address for problem reports (until then they go to GitHub), somebody who reads the Hindi, and "update the chargers" around the end of March 2027.
 
 ## The list

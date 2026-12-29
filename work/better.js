@@ -1,5 +1,5 @@
 // Trips on our own highways, with the live page and with a new build: the roads must be the same, and no trip may get worse.  usage: node better.js out/index.html [every n-th trip] [live index.html]
-const load=require('./load.js'),A=load(process.argv[4]||'/home/claude/plan-b-main/index.html'),B=load(process.argv[2]),step=+process.argv[3]||9;
+const load=require('./load.js'),A=load(process.argv[4]||'/home/claude/plan-b-main/_live/index.html'),B=load(process.argv[2]),step=+process.argv[3]||9;
 const P=[...Object.values(A.PLACES).flat(),...Object.keys(A.PART)],cars=[['Tata Nexon EV',0,1],['Tata Tiago EV',0,1],['Mahindra XEV 9e',0,0]];
 const risk=(X,all)=>{const p=X.choices(all,0,0)[0];return p?p.r.items.reduce((t,i)=>t+(i.safe?0:i.one?1:2),0):99};
 let k=0,n=0,roads=0,same=0,safer=0,riskier=[],quicker=0,slower=[],tA=0,tB=0,sA=0,sB=0,no=[0,0],safe=[0,0],gov=0,stops=0,bad=[],tot=0;
