@@ -1,0 +1,10 @@
+# The pages for popular trips (mumbai-to-goa-by-ev.html and nine more, 29 December 2026). build.py runs this after more6.py: the links on the first page and the line above a trip that was opened from one of them.
+# The pages themselves come from pages.js at the end of build.py
+TRIPS=json.load(open(KIT+'/data/trips.json',encoding='utf8'));tname=lambda p:TRIPS['names'].get(p,[p])[0]
+rep('<p id="needs"></p></div>','<p id="needs"></p><p id="pop"><b>Popular trips</b> '+' '.join(f'<a href="{t["slug"]}.html">{tname(t["from"])} to {tname(t["to"])}</a>' for t in TRIPS['trips'])+'</p></div>')
+rep('</style>\n<main class="w">','#need #pop{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;max-width:none}#pop b{flex:1 1 100%;font-weight:600}#pop a{display:flex;align-items:center;min-height:44px;padding:5px 13px 3px;border:2px solid var(--line);border-radius:8px;color:inherit;font-weight:600;font-size:15px;text-decoration:none}#pop a:hover{border-color:var(--ink)}@media(max-width:600px){#pop a{font-size:14.5px;padding:5px 9px 3px}}\n</style>\n<main class="w">')
+rep("'Someone shared this trip with you. Change anything you like above.'","camBy(HASH)",2)
+rep("openTrip(h,camBy(HASH))","openTrip(h,camBy(h))");rep("openTrip(location.hash,camBy(HASH))","openTrip(location.hash,camBy(location.hash))")
+rep("const tripName=()=>","const camBy=h=>/[#&]guide=1/.test(h)?'Choose your own car above, or change anything you like.':'Someone shared this trip with you. Change anything you like above.';\nconst tripName=()=>")
+# The site answers on evplanb.firebaseapp.com too, so search engines are told which address counts. The picture is for links in messages
+if LIVE: rep('<meta name="theme-color"','<link rel="canonical" href="https://evplanb.web.app/">\n<meta property="og:url" content="https://evplanb.web.app/"><meta property="og:site_name" content="Plan B"><meta property="og:image" content="https://evplanb.web.app/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">\n<meta name="theme-color"')

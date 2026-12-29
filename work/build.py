@@ -498,7 +498,7 @@ rep('<div id="msg" role="status"></div>','<div id="msg" role="status"></div>\n<p
 # ---------- shared reports, share and save, stops on the way, the way back ----------
 # DB: the address of the owner's free database (Firebase) for "It worked" and "It's down". It isn't a secret: its rules (data/firebase-rules.json) only let the page add an answer about a charger. Empty: these buttons stay off. The test page has a pretend address, so a test can never write in the real one
 DB='https://plan-b-97314-default-rtdb.asia-southeast1.firebasedatabase.app' if LIVE else 'https://plan-b-test.asia-southeast1.firebasedatabase.app'
-for f in ('more.py','more2.py','more3.py','more4.py','more5.py','more6.py'): exec(open(KIT+'/'+f,encoding='utf8').read())
+for f in ('more.py','more2.py','more3.py','more4.py','more5.py','more6.py','more7.py'): exec(open(KIT+'/'+f,encoding='utf8').read())
 if not LIVE:
     rep('<meta name="theme-color"','<meta name="robots" content="noindex"><meta name="theme-color"');rep('<h1>Plan B</h1>','<h1>Plan B, test copy</h1>')
 os.makedirs(os.path.dirname(OUT),exist_ok=True);open(OUT,'w',encoding='utf8').write(s);open(KIT+'/out/chargers.js','w',encoding='utf8').write(CJS)
@@ -520,4 +520,8 @@ if LIVE:
     out=lambda f:open(KIT+'/out/'+f,'rb').read()
     SWV=hashlib.sha1(b''.join(out(f) for f in ('index.html','map.html','about.html','chargers.js','hi.js'))).hexdigest()[:10]
     open(KIT+'/out/sw.js','w',encoding='utf8').write(open(KIT+'/app/sw.js',encoding='utf8').read().replace('@SWV@',SWV).replace('@FILES@',json.dumps(['./','map.html','about.html','chargers.js?v='+VER,'hi.js?v='+HV,'manifest.webmanifest','icon-192.png','icon-180.png'])))
+if LIVE:
+    # The pages for popular trips, from the finished live page
+    open(KIT+'/out/trip.tpl.html','w',encoding='utf8').write(open(KIT+'/trip.html',encoding='utf8').read().replace('@EARLY@',EARLY).replace('@APPHEAD@',APPHEAD).replace('@LOOKCSS@',LOOKCSS))
+    subprocess.run(['node',KIT+'/pages.js'],check=True)
 print(OUT,len(s.encode()),'chargers.js',len(CJS.encode()),'chargers',N)

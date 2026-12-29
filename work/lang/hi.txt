@@ -745,3 +745,5 @@ We looked up the chargers on the newer road.	हमने नई सड़क �
 There's none that we know of on up to {n} km of it, too far for this car.	उसके {0} किमी तक के हिस्से में हमें कोई चार्जर नहीं पता, जो इस कार के लिए बहुत दूर है।
 With the stops that this car needs, it isn't quicker.	इस कार को जितने पड़ाव चाहिए, उनके साथ वह तेज़ नहीं है।
 So this is your plan from before.	इसलिए यह आपका पहले वाला प्लान है।
+Popular trips	लोकप्रिय यात्राएँ (अंग्रेज़ी में)
+Choose your own car above, or change anything you like.	ऊपर अपनी कार चुनें, या जो चाहें बदलें।

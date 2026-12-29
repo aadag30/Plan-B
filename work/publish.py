@@ -12,5 +12,10 @@ for x in ('index.html','chargers.js','map.html','about.html','test.html','hi.js'
 for x in ('manifest.webmanifest','icon-192.png','icon-512.png','icon-mask.png','icon-180.png'): shutil.copy(K+'app/'+x,L+x)
 shutil.copy(K+'out/sw.js',L+'sw.js')
 for x in ('index.html','map.html','about.html','sw.js'): shutil.copy(K+'old/'+x,T+'/'+x)
+# The pages for popular trips, their pictures, and what search engines read first
+import os
+for x in [t['slug'] for t in json.load(open(K+'data/trips.json',encoding='utf8'))['trips']]: shutil.copy(K+'out/'+x+'.html',L+x+'.html');shutil.copy(K+'pics/'+x+'.png',L+x+'.png')
+shutil.copy(K+'pics/share.png',L+'share.png')
+for x in ('sitemap.xml','robots.txt'): shutil.copy(K+'out/'+x,L+x)
 live=json.dumps([open(L+x,encoding='utf8').read().count('plan-b-test.') for x in ('index.html','map.html')]);assert live=='[0, 0]','a live page has the pretend database: '+live
 print(f(n),mix)

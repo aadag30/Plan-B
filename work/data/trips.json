@@ -1,0 +1,21 @@
+{
+"note": "The trips that have a page of their own, such as mumbai-to-goa-by-ev.html. pages.js makes them from the planner. Only trips on our own highways. roads: what we call each road, by the places that the planner goes through (via). day: when the numbers were last worked out. Change it when the chargers or the plans change.",
+"day": "29 December 2026",
+"iso": "2026-12-29",
+"names": {"Goa (Panaji)": ["Goa", "Panaji, Goa"], "Coorg (Madikeri)": ["Coorg", "Madikeri, Coorg"], "Bengaluru": ["Bengaluru", "Bengaluru (Bangalore)", "Bengaluru (Bangalore)"], "Mysuru": ["Mysuru", "Mysuru (Mysore)", "Mysuru (Mysore)"]},
+"main": ["Tata Nexon EV", "45 kWh"],
+"small": ["Tata Tiago EV", "24 kWh, 2026 model"],
+"cars": [["Tata Tiago EV", "24 kWh, 2026 model"], ["MG Windsor EV", "38 kWh"], ["Tata Punch EV", "40 kWh"], ["Mahindra BE 6", "59 kWh"], ["Tata Nexon EV", "45 kWh"], ["Maruti Suzuki e Vitara", "61 kWh"], ["Hyundai Creta Electric", "51.4 kWh Long Range"], ["Mahindra XEV 9e", "79 kWh"]],
+"trips": [
+ {"slug": "mumbai-to-goa-by-ev", "from": "Mumbai", "to": "Goa (Panaji)", "roads": {"Panvel>Ratnagiri": "NH 66, through Panvel and Ratnagiri", "Panvel>Lonavala>Pune>Satara>Kolhapur>Nipani": "NH 48, through Pune and Kolhapur"}},
+ {"slug": "mumbai-to-pune-by-ev", "from": "Mumbai", "to": "Pune", "roads": {"Panvel>Lonavala": "the Mumbai-Pune Expressway"}, "note": "Electric cars don't pay toll on the Mumbai-Pune Expressway, under Maharashtra's EV policy (checked in December 2026)."},
+ {"slug": "mumbai-to-ahmedabad-by-ev", "from": "Mumbai", "to": "Ahmedabad", "roads": {"Vasai>Pardi>Surat>Vadodara": "NH 48, through Surat and Vadodara"}},
+ {"slug": "delhi-to-jaipur-by-ev", "from": "Delhi", "to": "Jaipur", "roads": {"": "NH 48", "Bandikui": "the Delhi-Mumbai Expressway and the Bandikui link road", "Bandikui>Dausa": "the Delhi-Mumbai Expressway and Dausa"}},
+ {"slug": "delhi-to-agra-by-ev", "from": "Delhi", "to": "Agra", "roads": {"": "the Yamuna Expressway", "Mathura": "NH 44, through Mathura"}},
+ {"slug": "delhi-to-chandigarh-by-ev", "from": "Delhi", "to": "Chandigarh", "roads": {"Ambala": "NH 44, through Panipat and Ambala"}},
+ {"slug": "bengaluru-to-mysuru-by-ev", "from": "Bengaluru", "to": "Mysuru", "roads": {"": "the Bengaluru-Mysuru Expressway"}},
+ {"slug": "bengaluru-to-chennai-by-ev", "from": "Bengaluru", "to": "Chennai", "roads": {"Krishnagiri>Vellore": "NH 48, through Krishnagiri and Vellore"}},
+ {"slug": "bengaluru-to-hyderabad-by-ev", "from": "Bengaluru", "to": "Hyderabad", "roads": {"Anantapur>Kurnool": "NH 44, through Anantapur and Kurnool"}},
+ {"slug": "bengaluru-to-coorg-by-ev", "from": "Bengaluru", "to": "Coorg (Madikeri)", "roads": {"Mysuru": "the road through Mysuru and Kushalnagar"}, "note": "The last part, after Kushalnagar, goes uphill. The plan counts that."}
+]
+}

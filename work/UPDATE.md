@@ -13,4 +13,6 @@
 9. **Newer cars and their figures:** `data/cars.md` has the rules and sources.
 10. **Put it together:** `cd work/tools && python3 merge.py && cd .. && python3 build.py test && python3 build.py live`, the full tests (HANDOFF.md, step 4), `python3 publish.py /home/claude/plan-b-main`. New ones on our own 35 highways only count there once they're measured (`tools/own_measure.js`, PROGRESS.md: "How they were measured"). Everywhere else they count at once.
 
+The pages for popular trips (`mumbai-to-goa-by-ev.html` and nine more) are worked out again with every live build. Change `day` and `iso` in `data/trips.json`, and check the note about tolls for Mumbai to Pune there.
+
 The date of the last update stands in `about.html` ("We last read these lists in ..."). Change it.
