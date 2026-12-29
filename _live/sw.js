@@ -1,5 +1,5 @@
 // Plan B without a signal: the pages and the charger list stay on the phone. Made by work/build.py from work/app/sw.js
-const KEEP='plan-b-7ba022f2f8',FONTS='plan-b-fonts',FILES=["./", "map.html", "about.html", "chargers.js?v=d1bdeee6", "hi.js?v=7fb9a019", "manifest.webmanifest", "icon-192.png", "icon-180.png"];
+const KEEP='plan-b-a910762bce',FONTS='plan-b-fonts',FILES=["./", "map.html", "about.html", "chargers.js?v=d1bdeee6", "hi.js?v=5691cb66", "manifest.webmanifest", "icon-192.png", "icon-180.png"];
 addEventListener('install',e=>e.waitUntil(caches.open(KEEP).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'no-cache'})))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('plan-b-')&&k!==KEEP&&k!==FONTS).map(k=>caches.delete(k)))).then(()=>clients.claim())));
 // A page comes from the internet if that answers within three seconds, so it's the newest one. Otherwise it's the one we kept

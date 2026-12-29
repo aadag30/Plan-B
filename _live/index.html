@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>try{if(localStorage.getItem('plan-b-talk')==='hi')document.write('<script src="hi.js?v=7fb9a019"><\/script>')}catch{}</script>
+<script>try{if(localStorage.getItem('plan-b-talk')==='hi')document.write('<script src="hi.js?v=5691cb66"><\/script>')}catch{}</script>
 <title>Plan B EV trips</title>
 <meta name="claude:search" content="An electric car trip planner for India. Start and end at any address, town or village, and it says whether the trip is possible, risky or not possible with the chargers it knows. Pick from 20 electric cars sold in India, with version and age, then a battery level and load, and it plans charging stops with backups for each. Mark a charger as down, or enter the battery you really have, and the trip reroutes. Yellow and black, with a car on a hill road beside an Indian highway milestone. 10,814 real fast chargers, also shown on a map by company. Also called an EV route planner.">
 <meta name="description" content="Plan charging stops, backups, time and cost for EV road trips anywhere in India. It tells you if the trip is possible with the 10,814 real fast chargers on its list, or where the gap is.">
@@ -275,7 +275,7 @@ html.wait body{visibility:hidden}header #talk{float:right;min-height:44px;margin
 <footer><div class="w"><p><b>Please don't rely on Plan B alone for a real drive.</b> We haven't confirmed that the chargers work, and we don't know every charger in India.</p>
 <p>Chargers: <a href="https://beeindia.gov.in/WriteReadData/RTF1984/EV_PCS_Data_29277.pdf" target="_blank" rel="noopener">Bureau of Energy Efficiency (BEE)</a>, Government of India, <a href="https://openchargemap.org" target="_blank" rel="noopener">Open Charge Map</a> contributors (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), HP, Jio-bp, ChargeZone and others. Roads: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
 <p><a href="about.html">About Plan B: sources, method and privacy</a></p>
-<p id="app" hidden><button type="button" id="addApp" hidden>Add Plan B to your home screen</button><span id="appHow" hidden>Use Plan B like an app: tap the Share button of your browser, then "Add to Home Screen". It then opens without a signal too.</span></p>
+<p id="app" hidden><button type="button" id="addApp" hidden>Add Plan B to your home screen</button><span id="appHow" hidden>Use Plan B like an app: tap the Share button of your browser (it may be behind the three dots), then "Add to Home Screen". It then opens without a signal too.</span></p>
 <p class="look"><b>Colours</b> <button type="button" data-look="">Like my phone</button><button type="button" data-look="light">Light</button><button type="button" data-look="dark">Dark</button></p>
 <p><a href="https://github.com/aadag30/Plan-B/issues/new" data-report="" target="_blank" rel="noopener">Report a problem</a> on GitHub (needs a free account)</p></div></footer>
 <script>globalThis.sayPage&&sayPage()</script>
@@ -3194,7 +3194,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#goNew')){const k=key
 // ---------- Hindi ----------
 // The choice stays on this phone. To Hindi: the words are loaded and put in. Back to English: the page is loaded again, with the same trip
 document.addEventListener('click',e=>{if(e.target.closest('button')?.id!=='talk')return;const on=!!globalThis.sayPage;try{on?localStorage.removeItem('plan-b-talk'):localStorage.setItem('plan-b-talk','hi')}catch{}
- if(on){location.reload();return}const x=document.createElement('script');x.src='hi.js?v=7fb9a019';x.onload=()=>sayPage();document.head.append(x)});
+ if(on){location.reload();return}const x=document.createElement('script');x.src='hi.js?v=5691cb66';x.onload=()=>sayPage();document.head.append(x)});
 function go(){
  keepTrip();asks='';
  o=Object.fromEntries(ids.map(i=>[i,i==='from'||i==='to'?place(i):+$(i).value]));o.mid=MIDS.map(i=>({n:place(i),min:+$(i+'S').value,to:+$(i+'C').value})).filter(m=>m.n);
